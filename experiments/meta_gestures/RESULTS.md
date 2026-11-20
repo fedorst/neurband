@@ -381,6 +381,13 @@ while a finger is pressed, so outside that state they are noise, and the student
 copying it. The full-data run masks the teacher loss on the release channels with the same mask as
 the labels (`fulltrain.loss_fn`).
 
+A TCN retrained locally with that mask (`h_tcn_maskrel`, d = 96, int8) lands on the same curve as
+before. It misses 383 of 468 at 1 phantom per minute, against 392, and needs 103 phantoms per minute
+to reach 18 % misses, against 93. At Meta's threshold of 0.35 it misses fewer gestures (181 against
+213) but makes more phantoms (28.8 against 25.5 per minute), which is a move along the same curve.
+Its CLER is 0.208 (95 % interval 0.15 to 0.27), against 0.179. The mask does not help on 3 people. The
+full-data run keeps it, because it stops the student from copying outputs that carry no information.
+
 ## Full-data run on Modal: plan and decision rule (not launched)
 
 `modal_ladder.py` with `fulltrain.py` trains on Meta's 80 train participants, chooses the detection
