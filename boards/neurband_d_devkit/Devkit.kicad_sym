@@ -4566,9 +4566,9 @@
 (polyline (pts (xy 2.54 2.032) (xy 2.54 -2.032)) (stroke (width 0) (type default)) (fill (type none)))
 (polyline (pts (xy 4.572 -2.032) (xy 4.572 2.032) (xy 3.048 2.032) (xy 3.048 -2.032) (xy 4.572 -2.032)) (stroke (width 0) (type default)) (fill (type none)))
 (polyline (pts (xy 5.08 2.032) (xy 5.08 -2.032)) (stroke (width 0) (type default)) (fill (type none)))
-(pin passive line (at 7.366 -7.112 90) (length 2.54) hide (name "GND" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 7.62 -7.62 90) (length 2.54) hide (name "GND" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
 (pin passive line (at 7.62 0 180) (length 2.54) (name "out" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
-(pin passive line (at 5.08 -7.112 90) (length 2.54) hide (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 5.08 -7.62 90) (length 2.54) hide (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
 (pin passive line (at 0 0 0) (length 2.54) (name "inp" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))))
 (symbol "Nordic_Rail_VOUT1"
 (power)
@@ -4663,10 +4663,10 @@
 (text "R" (at 1.524 -2.54 0) (effects (font (size 1.016 1.016))))
 (text "G" (at 6.604 -2.54 0) (effects (font (size 1.016 1.016))))
 (text "B" (at 11.684 -2.54 0) (effects (font (size 1.016 1.016))))
-(pin passive line (at 5.08 -7.62 90) (length 2.54) (name "C_GREEN" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 5.08 -7.62 90) (length 2.54) (name "C_GREEN" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
 (pin passive line (at 10.16 -7.62 90) (length 2.54) (name "C_BLUE" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
-(pin passive line (at 5.08 2.54 270) (length 2.54) (name "A" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
-(pin passive line (at 0 -7.62 90) (length 2.54) (name "C_RED" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))))
+(pin passive line (at 5.08 2.54 270) (length 2.54) (name "A" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 0 -7.62 90) (length 2.54) (name "C_RED" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))))
 (symbol "Nordic_Battery_pack_NTC"
 
 (pin_numbers hide)

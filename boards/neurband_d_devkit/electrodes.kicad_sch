@@ -5954,6 +5954,122 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "power:PWR_FLAG"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#FLG"
+				(at 0 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "PWR_FLAG"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Special symbol for telling ERC where power comes from"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "flag power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_0"
+				(pin power_out line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_1_1")
+			(embedded_fonts no)
+		)
 	)
 	(text "R201–R232    10 kΩ per electrode lead"
 		(exclude_from_sim no)
@@ -8755,6 +8871,7 @@
 	(global_label "VOUT1"
 		(shape bidirectional)
 		(at 104.14 152.4 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -8763,7 +8880,7 @@
 		)
 		(uuid "02b02620-4468-4352-83d9-4a99d537baf7")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 96.2481 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8771,12 +8888,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "ADC_MOSI"
 		(shape bidirectional)
 		(at 104.14 81.28 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -8785,7 +8904,7 @@
 		)
 		(uuid "03510232-aca2-47aa-a49d-f7be72a4fe50")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 114.6034 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8793,12 +8912,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
 	(global_label "CH7_P"
 		(shape bidirectional)
 		(at 40.64 86.36 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -8807,7 +8928,7 @@
 		)
 		(uuid "074a52ca-4dd6-4675-a276-a8ba0bbcbb90")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 32.6528 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8815,12 +8936,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "CH3_N"
 		(shape bidirectional)
 		(at 29.21 58.42 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -8829,7 +8952,7 @@
 		)
 		(uuid "0a06ac9c-fbee-4e80-963b-d60f2e8e9744")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 21.1752 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8837,12 +8960,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "CH12_P"
 		(shape bidirectional)
 		(at 167.64 63.5 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -8851,7 +8976,7 @@
 		)
 		(uuid "0a45dede-38cc-47d2-bd5d-f194c49d3c05")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 158.7004 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8859,12 +8984,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "CH12_N"
 		(shape bidirectional)
 		(at 156.21 66.04 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -8873,7 +9000,7 @@
 		)
 		(uuid "0a4916db-5f5a-4cd3-9361-c12522d8d5b2")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 147.2228 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8881,12 +9008,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "VOUT1"
 		(shape bidirectional)
 		(at 264.16 138.43 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -8895,7 +9024,7 @@
 		)
 		(uuid "136e451f-a184-4409-a873-630d47b063f0")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 272.0519 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8903,12 +9032,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
 	(global_label "ADC_RESET"
 		(shape bidirectional)
 		(at 104.14 104.14 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -8917,7 +9048,7 @@
 		)
 		(uuid "144f2a3e-d04a-464e-b306-514c15d0cd91")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 115.5082 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8925,12 +9056,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
 	(global_label "VOUT1"
 		(shape bidirectional)
 		(at 284.48 138.43 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -8939,7 +9072,7 @@
 		)
 		(uuid "15f3f3ab-e606-462f-9355-9b662322c470")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 292.3719 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8947,12 +9080,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
 	(global_label "CH6_P"
 		(shape bidirectional)
 		(at 40.64 78.74 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -8961,7 +9096,7 @@
 		)
 		(uuid "17d702cb-64e9-4445-8bb5-a5a27daf09ae")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 32.6528 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8969,12 +9104,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "VOUT1"
 		(shape bidirectional)
 		(at 213.36 152.4 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -8983,7 +9120,7 @@
 		)
 		(uuid "17f7cb83-117b-4e16-b693-2f884ff15310")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 205.4681 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8991,12 +9128,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "ADC_START"
 		(shape bidirectional)
 		(at 104.14 96.52 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9005,7 +9144,7 @@
 		)
 		(uuid "1b489c73-0cf4-4c48-9402-ad4a9254484e")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 115.3176 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9013,12 +9152,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
 	(global_label "CH4_N"
 		(shape bidirectional)
 		(at 29.21 66.04 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9027,7 +9168,7 @@
 		)
 		(uuid "1f0db9eb-3b3e-4465-aa95-391f697430b4")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 21.1752 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9035,12 +9176,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "CH8_N"
 		(shape bidirectional)
 		(at 29.21 96.52 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9049,7 +9192,7 @@
 		)
 		(uuid "2909ee49-4200-402b-9696-da9856ed284c")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 21.1752 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9057,12 +9200,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "CH13_P"
 		(shape bidirectional)
 		(at 167.64 71.12 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9071,7 +9216,7 @@
 		)
 		(uuid "29f15b4c-59d7-409d-840f-74d7ff6982ec")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 158.7004 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9079,12 +9224,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "ADC_MISO"
 		(shape bidirectional)
 		(at 231.14 86.36 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9093,7 +9240,7 @@
 		)
 		(uuid "2c325ed4-801c-4fba-981f-53eb46296532")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 241.6034 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9101,12 +9248,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
 	(global_label "CH16_P"
 		(shape bidirectional)
 		(at 167.64 93.98 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9115,7 +9264,7 @@
 		)
 		(uuid "2cbe4916-3e57-4104-b3b4-7d1d714a659b")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 158.7004 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9123,12 +9272,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "VOUT1"
 		(shape bidirectional)
 		(at 231.14 152.4 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9137,7 +9288,7 @@
 		)
 		(uuid "2da4d487-78c5-4419-ac8c-94795999261c")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 223.2481 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9145,12 +9296,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "BIAS"
 		(shape bidirectional)
 		(at 142.24 172.72 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9159,7 +9312,7 @@
 		)
 		(uuid "38de6ea7-cdd4-4fc1-9f3f-5fd73f973b35")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 135.729 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9167,12 +9320,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "ADC_RESET"
 		(shape bidirectional)
 		(at 231.14 104.14 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9181,7 +9336,7 @@
 		)
 		(uuid "39627e30-6ffc-441a-a777-441c27b36d5c")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 242.5082 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9189,12 +9344,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
 	(global_label "ADC_MOSI"
 		(shape bidirectional)
 		(at 231.14 81.28 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9203,7 +9360,7 @@
 		)
 		(uuid "41be8b9d-67e6-406e-9cb7-e1c09c5c7ec6")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 241.6034 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9211,12 +9368,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
 	(global_label "CH5_N"
 		(shape bidirectional)
 		(at 29.21 73.66 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9225,7 +9384,7 @@
 		)
 		(uuid "43a5c8a6-5cfc-4252-ba7a-e8a59fc8fe3f")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 21.1752 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9233,12 +9392,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "ADC_SCK"
 		(shape bidirectional)
 		(at 231.14 78.74 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9247,7 +9408,7 @@
 		)
 		(uuid "44405a62-9d8e-45be-9979-e5304ee11e17")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 240.9367 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9255,12 +9416,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
 	(global_label "VOUT2"
 		(shape bidirectional)
 		(at 162.56 172.72 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9269,7 +9432,7 @@
 		)
 		(uuid "444b3c3f-8b6d-401f-882a-b2247ab5942f")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 154.6681 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9277,12 +9440,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "CH3_P"
 		(shape bidirectional)
 		(at 40.64 55.88 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9291,7 +9456,7 @@
 		)
 		(uuid "5fd3d948-0292-417c-884a-e2ed1f100e07")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 32.6528 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9299,12 +9464,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "ADC_CS1"
 		(shape bidirectional)
 		(at 104.14 83.82 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9313,7 +9480,7 @@
 		)
 		(uuid "62100f58-97f6-4950-99c1-a6aa3499681a")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 113.8891 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9321,12 +9488,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
 	(global_label "VOUT1"
 		(shape bidirectional)
 		(at 215.9 33.02 90)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9335,7 +9504,7 @@
 		)
 		(uuid "68400572-b559-45dd-adb7-c48d1ba3d481")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 215.9 25.1281 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9343,12 +9512,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
 	(global_label "CH10_P"
 		(shape bidirectional)
 		(at 167.64 48.26 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9357,7 +9528,7 @@
 		)
 		(uuid "69b95b6f-4063-4978-9043-ce665947ed22")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 158.7004 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9365,12 +9536,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "ADC_PWDN"
 		(shape bidirectional)
 		(at 231.14 101.6 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9379,7 +9552,7 @@
 		)
 		(uuid "6a656947-1004-4b81-ba6e-f98ecd563abf")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 242.1748 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9387,12 +9560,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
 	(global_label "ADC_CS2"
 		(shape bidirectional)
 		(at 231.14 83.82 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9401,7 +9576,7 @@
 		)
 		(uuid "6ab6b73e-850e-43f0-8b2a-e310cf2be036")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 240.8891 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9409,12 +9584,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
 	(global_label "VOUT1"
 		(shape bidirectional)
 		(at 304.8 138.43 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9423,7 +9600,7 @@
 		)
 		(uuid "6d528779-fde7-4988-a04d-29bb63a7b89c")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 312.6919 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9431,12 +9608,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
 	(global_label "CH11_P"
 		(shape bidirectional)
 		(at 167.64 55.88 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9445,7 +9624,7 @@
 		)
 		(uuid "79ec8a26-96a0-437f-8e6d-6c56c4a6124c")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 158.7004 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9453,12 +9632,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "CH6_N"
 		(shape bidirectional)
 		(at 29.21 81.28 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9467,7 +9648,7 @@
 		)
 		(uuid "7bb87e65-91bd-46a4-aab2-94d423c43a3b")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 21.1752 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9475,12 +9656,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "CH5_P"
 		(shape bidirectional)
 		(at 40.64 71.12 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9489,7 +9672,7 @@
 		)
 		(uuid "89b776ab-507c-4859-be6d-5f74e64aa1e1")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 32.6528 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9497,12 +9680,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "VOUT1"
 		(shape bidirectional)
 		(at 251.51 176.73 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9511,7 +9696,7 @@
 		)
 		(uuid "8a5a0927-fef9-45a5-846d-dc8d0a5527a9")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 259.4019 176.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9519,12 +9704,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
 	(global_label "ADC_DRDY"
 		(shape bidirectional)
 		(at 104.14 99.06 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9533,7 +9720,7 @@
 		)
 		(uuid "8f818374-39d5-4ba4-82a1-7b19f4f2d464")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 114.8414 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9541,12 +9728,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
 	(global_label "ADC_CS1"
 		(shape bidirectional)
 		(at 264.16 151.13 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9555,7 +9744,7 @@
 		)
 		(uuid "92004348-86f5-428b-848c-017fe2cceeb3")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 273.9091 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9563,12 +9752,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
 	(global_label "ADC_PWDN"
 		(shape bidirectional)
 		(at 345.44 151.13 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9577,7 +9768,7 @@
 		)
 		(uuid "986728ed-59fd-4703-b201-16b0fed20173")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 356.4748 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9585,12 +9776,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
 	(global_label "CH9_P"
 		(shape bidirectional)
 		(at 167.64 40.64 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9599,7 +9792,7 @@
 		)
 		(uuid "9879af9a-14df-4954-98bf-b7558fd33efc")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 159.6528 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9607,12 +9800,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "BIAS"
 		(shape bidirectional)
 		(at 121.92 182.88 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9621,7 +9816,7 @@
 		)
 		(uuid "99e87ffa-64fd-46b2-9645-532bfce2dcdd")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 115.409 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9629,12 +9824,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "CH2_N"
 		(shape bidirectional)
 		(at 29.21 50.8 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9643,7 +9840,7 @@
 		)
 		(uuid "9d7412cf-6b81-4250-bb03-3474fd834256")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 21.1752 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9651,12 +9848,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "ADC_RESET"
 		(shape bidirectional)
 		(at 304.8 151.13 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9665,7 +9864,7 @@
 		)
 		(uuid "a47e1297-dd0b-4695-96f5-a58b32ac9b97")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 316.1682 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9673,12 +9872,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
 	(global_label "ADC_START"
 		(shape bidirectional)
 		(at 325.12 151.13 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9687,7 +9888,7 @@
 		)
 		(uuid "a86a8e74-4545-4800-9a19-2c078a13877e")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 336.2976 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9695,12 +9896,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
 	(global_label "CH15_P"
 		(shape bidirectional)
 		(at 167.64 86.36 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9709,7 +9912,7 @@
 		)
 		(uuid "a9887921-20ec-4c26-b609-b299f71f6292")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 158.7004 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9717,12 +9920,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "CH1_N"
 		(shape bidirectional)
 		(at 29.21 43.18 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9731,7 +9936,7 @@
 		)
 		(uuid "a9cb4619-00fc-4855-b828-08b6115f689d")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 21.1752 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9739,12 +9944,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "CH8_P"
 		(shape bidirectional)
 		(at 40.64 93.98 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9753,7 +9960,7 @@
 		)
 		(uuid "acac2219-4651-41f2-a25e-37770d0a0a54")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 32.6528 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9761,12 +9968,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "CH13_N"
 		(shape bidirectional)
 		(at 156.21 73.66 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9775,7 +9984,7 @@
 		)
 		(uuid "b02aba90-962a-4155-ac3f-3b8ae4f6dbb8")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 147.2228 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9783,12 +9992,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "VOUT1"
 		(shape bidirectional)
 		(at 88.9 33.02 90)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9797,7 +10008,7 @@
 		)
 		(uuid "b457f07c-201b-4e11-b713-c80db0bbe743")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 88.9 25.1281 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9805,12 +10016,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
 	(global_label "CH2_P"
 		(shape bidirectional)
 		(at 40.64 48.26 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9819,7 +10032,7 @@
 		)
 		(uuid "b5970385-2eda-4eed-88fe-77dd99329421")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 32.6528 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9827,12 +10040,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "VOUT1"
 		(shape bidirectional)
 		(at 86.36 152.4 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9841,7 +10056,7 @@
 		)
 		(uuid "b8ceadd4-e7de-49c8-8ff8-9fca1846fab1")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 78.4681 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9849,12 +10064,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "CH1_P"
 		(shape bidirectional)
 		(at 40.64 40.64 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9863,7 +10080,7 @@
 		)
 		(uuid "bc33e95d-e45d-4860-ba4d-f26a82addfd1")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 32.6528 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9871,12 +10088,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "CH16_N"
 		(shape bidirectional)
 		(at 156.21 96.52 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9885,7 +10104,7 @@
 		)
 		(uuid "c28e162c-8476-466a-93d7-9dc6d80f352b")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 147.2228 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9893,12 +10112,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "ADC_MISO"
 		(shape bidirectional)
 		(at 104.14 86.36 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9907,7 +10128,7 @@
 		)
 		(uuid "dab63b5a-d253-4c01-932a-7a0f98be6137")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 114.6034 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9915,12 +10136,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
 	(global_label "CH11_N"
 		(shape bidirectional)
 		(at 156.21 58.42 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9929,7 +10152,7 @@
 		)
 		(uuid "dc171c94-81af-4b66-b66f-5661487692e7")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 147.2228 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9937,12 +10160,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "VOUT1"
 		(shape bidirectional)
 		(at 218.49 176.73 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9951,7 +10176,7 @@
 		)
 		(uuid "df54e5bd-26f9-412d-ad4e-e8c46fa8df1c")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 210.5981 176.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9959,12 +10184,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "ADC_CS2"
 		(shape bidirectional)
 		(at 284.48 151.13 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9973,7 +10200,7 @@
 		)
 		(uuid "e6060b57-d541-44d7-b7f2-b89346e6cacb")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 294.2291 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9981,12 +10208,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
 	(global_label "CH15_N"
 		(shape bidirectional)
 		(at 156.21 88.9 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -9995,7 +10224,7 @@
 		)
 		(uuid "e69f253a-e0c8-4e20-85de-60e3cc668d99")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 147.2228 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10003,12 +10232,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "CH14_N"
 		(shape bidirectional)
 		(at 156.21 81.28 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -10017,7 +10248,7 @@
 		)
 		(uuid "e85c3b94-6cab-4f32-9f96-0a231b6f52b0")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 147.2228 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10025,12 +10256,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "VOUT1"
 		(shape bidirectional)
 		(at 264.16 172.72 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -10039,7 +10272,7 @@
 		)
 		(uuid "e878b4dc-a654-4ed3-9e5c-a33b1d6ad044")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 256.2681 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10047,12 +10280,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "CH4_P"
 		(shape bidirectional)
 		(at 40.64 63.5 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -10061,7 +10296,7 @@
 		)
 		(uuid "eab9bb6c-6d08-4cba-bc61-b7506b835e81")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 32.6528 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10069,12 +10304,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "ADC_SCK"
 		(shape bidirectional)
 		(at 104.14 78.74 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -10083,7 +10320,7 @@
 		)
 		(uuid "eeda32c9-ba84-44c0-9c1b-6b9053c4d182")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 113.9367 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10091,12 +10328,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
 	(global_label "CH14_P"
 		(shape bidirectional)
 		(at 167.64 78.74 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -10105,7 +10344,7 @@
 		)
 		(uuid "efae2d65-c63f-45c2-9109-843c1cc0d062")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 158.7004 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10113,12 +10352,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "CH7_N"
 		(shape bidirectional)
 		(at 29.21 88.9 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -10127,7 +10368,7 @@
 		)
 		(uuid "f247819f-a71b-4136-a089-586c79dbbdb1")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 21.1752 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10135,12 +10376,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "CH9_N"
 		(shape bidirectional)
 		(at 156.21 43.18 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -10149,7 +10392,7 @@
 		)
 		(uuid "f3162fc1-e688-4412-adb7-421e6bffbc93")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 148.1752 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10157,12 +10400,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "ADC_PWDN"
 		(shape bidirectional)
 		(at 104.14 101.6 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -10171,7 +10416,7 @@
 		)
 		(uuid "f85b5951-1a12-4733-a19e-07eb9621147f")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 115.1748 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10179,12 +10424,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
 	(global_label "ADC_START"
 		(shape bidirectional)
 		(at 231.14 96.52 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -10193,7 +10440,7 @@
 		)
 		(uuid "fa1ad4fe-1c8f-4bb3-b60e-6e8171385227")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 242.3176 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10201,12 +10448,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
 	(global_label "CH10_N"
 		(shape bidirectional)
 		(at 156.21 50.8 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -10215,7 +10464,7 @@
 		)
 		(uuid "fd11f8f8-f677-4ed5-9322-6488fc6b04a6")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 147.2228 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10223,6 +10472,7 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
@@ -12529,6 +12779,80 @@
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
 					(reference "#PWR052")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 162.56 180.34 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "287a7920-4b7e-42a9-8349-dbaf83dd56a8")
+		(property "Reference" "#FLG011"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 162.56 176.53 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 0.9 0.9)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 162.56 180.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 162.56 180.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 162.56 180.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e382ea3e-410b-4b0d-8f27-58eb2c0a4017")
+		)
+		(instances
+			(project "neurband_d_devkit"
+				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
+					(reference "#FLG011")
 					(unit 1)
 				)
 			)

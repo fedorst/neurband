@@ -134,7 +134,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:Antenna"
+		(symbol "Device:Antenna_Shield"
 			(pin_numbers
 				(hide yes)
 			)
@@ -148,7 +148,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "AE"
-				(at -1.905 1.905 0)
+				(at -1.905 4.445 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -158,8 +158,8 @@
 					(justify right)
 				)
 			)
-			(property "Value" "Antenna"
-				(at -1.905 0 0)
+			(property "Value" "Antenna_Shield"
+				(at -1.905 2.54 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -170,7 +170,7 @@
 				)
 			)
 			(property "Footprint" ""
-				(at 0 0 0)
+				(at 0 2.54 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -181,7 +181,7 @@
 				)
 			)
 			(property "Datasheet" ""
-				(at 0 0 0)
+				(at 0 2.54 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -191,7 +191,7 @@
 					)
 				)
 			)
-			(property "Description" "Antenna"
+			(property "Description" "Antenna with extra pin for shielding"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -213,10 +213,22 @@
 					)
 				)
 			)
-			(symbol "Antenna_0_1"
+			(symbol "Antenna_Shield_0_1"
+				(arc
+					(start 0 -2.667)
+					(mid -0.8485 -2.1032)
+					(end -0.508 -1.143)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
 				(polyline
 					(pts
-						(xy 0 2.54) (xy 0 -3.81)
+						(xy 0 5.08) (xy 0 -3.81)
 					)
 					(stroke
 						(width 0.254)
@@ -228,10 +240,69 @@
 				)
 				(polyline
 					(pts
-						(xy 1.27 2.54) (xy 0 -2.54) (xy -1.27 2.54)
+						(xy 0 -2.54) (xy 0 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0.508 -1.143)
+					(mid 0.8046 -2.0885)
+					(end 0 -2.667)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.905) (xy 2.54 -1.905)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0.762 -1.905)
+					(radius 0.1778)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 5.08) (xy 0 0) (xy -1.27 5.08)
 					)
 					(stroke
 						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 -2.54) (xy 2.54 -1.905)
+					)
+					(stroke
+						(width 0)
 						(type default)
 					)
 					(fill
@@ -239,7 +310,7 @@
 					)
 				)
 			)
-			(symbol "Antenna_1_1"
+			(symbol "Antenna_Shield_1_1"
 				(pin input line
 					(at 0 -5.08 90)
 					(length 2.54)
@@ -251,6 +322,24 @@
 						)
 					)
 					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "Shield"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3369,6 +3458,122 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "power:PWR_FLAG"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#FLG"
+				(at 0 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "PWR_FLAG"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Special symbol for telling ERC where power comes from"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "flag power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_0"
+				(pin power_out line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_1_1")
+			(embedded_fonts no)
+		)
 	)
 	(rectangle
 		(start 165.1 138.43)
@@ -4339,6 +4544,16 @@
 			(type default)
 		)
 		(uuid "722df047-b9f9-4e3d-a225-994eb0b30187")
+	)
+	(wire
+		(pts
+			(xy 157.48 170.18) (xy 157.48 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "732cc1fd-f217-4597-aeb4-c737833731d8")
 	)
 	(polyline
 		(pts
@@ -59091,6 +59306,27 @@
 			)
 		)
 	)
+	(global_label "GND"
+		(shape passive)
+		(at 157.48 172.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "8defc47e-e6fe-49b2-b94d-e8f655ac5321")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(global_label "AUX_MISO"
 		(shape bidirectional)
 		(at 236.22 41.91 180)
@@ -59404,7 +59640,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_CAP")
 		(lib_id "Devkit:Nordic_CAP")
 		(at 154.94 143.51 0)
 		(unit 1)
@@ -59621,7 +59856,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_Rail_GND")
 		(lib_id "Devkit:Nordic_Rail_GND")
 		(at 119.38 115.57 0)
 		(unit 1)
@@ -59697,7 +59931,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_Rail_GND")
 		(lib_id "Devkit:Nordic_Rail_GND")
 		(at 12.7 115.57 0)
 		(unit 1)
@@ -59761,7 +59994,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f76638db-4817-4457-a932-86c03b62b97b")
+			(uuid "f76638db-4817-4457-a932-86c03b62b97c")
 		)
 		(instances
 			(project "neurband_d_devkit"
@@ -59773,7 +60006,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_IND")
 		(lib_id "Devkit:Nordic_IND")
 		(at 144.78 143.51 0)
 		(unit 1)
@@ -59914,7 +60146,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_IND")
 		(lib_id "Devkit:Nordic_IND")
 		(at 99.06 143.51 0)
 		(unit 1)
@@ -60040,10 +60271,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "163e777e-d21c-4088-b2ce-d36bdbae03a0")
+			(uuid "163e777e-d21c-4088-b2ce-d36bdbae03a1")
 		)
 		(pin "2"
-			(uuid "57e81f8d-d36a-4406-b51d-77b3563e6571")
+			(uuid "57e81f8d-d36a-4406-b51d-77b3563e6572")
 		)
 		(instances
 			(project "neurband_d_devkit"
@@ -60055,7 +60286,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_nRF54LM20x_QGAA")
 		(lib_id "Devkit:Nordic_nRF54LM20x_QGAA")
 		(at 55.88 140.97 0)
 		(unit 2)
@@ -60437,7 +60667,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_RES")
 		(lib_id "Devkit:Nordic_RES")
 		(at 129.54 100.33 90)
 		(unit 1)
@@ -60578,7 +60807,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_Rail_GND")
 		(lib_id "Devkit:Nordic_Rail_GND")
 		(at 12.7 67.31 0)
 		(unit 1)
@@ -60642,7 +60870,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f76638db-4817-4457-a932-86c03b62b97b")
+			(uuid "f76638db-4817-4457-a932-86c03b62b97d")
 		)
 		(instances
 			(project "neurband_d_devkit"
@@ -60654,7 +60882,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_CAP")
 		(lib_id "Devkit:Nordic_CAP")
 		(at 38.1 67.31 180)
 		(unit 1)
@@ -60780,10 +61007,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "f9d7893f-0079-4d07-8947-9716c6bba6b4")
+			(uuid "f9d7893f-0079-4d07-8947-9716c6bba6b5")
 		)
 		(pin "2"
-			(uuid "83751d42-1177-44ac-8fbd-b775d2e184ec")
+			(uuid "83751d42-1177-44ac-8fbd-b775d2e184ed")
 		)
 		(instances
 			(project "neurband_d_devkit"
@@ -60795,7 +61022,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_Rail_GND")
 		(lib_id "Devkit:Nordic_Rail_GND")
 		(at 119.38 67.31 0)
 		(unit 1)
@@ -60859,7 +61085,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f76638db-4817-4457-a932-86c03b62b97b")
+			(uuid "f76638db-4817-4457-a932-86c03b62b97e")
 		)
 		(instances
 			(project "neurband_d_devkit"
@@ -60871,7 +61097,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_Rail_GND")
 		(lib_id "Devkit:Nordic_Rail_GND")
 		(at 129.54 115.57 0)
 		(unit 1)
@@ -60935,7 +61160,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f76638db-4817-4457-a932-86c03b62b97b")
+			(uuid "f76638db-4817-4457-a932-86c03b62b97f")
 		)
 		(instances
 			(project "neurband_d_devkit"
@@ -60947,7 +61172,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_CAP")
 		(lib_id "Devkit:Nordic_CAP")
 		(at 137.16 143.51 0)
 		(unit 1)
@@ -61073,10 +61297,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "f9d7893f-0079-4d07-8947-9716c6bba6b4")
+			(uuid "f9d7893f-0079-4d07-8947-9716c6bba6b6")
 		)
 		(pin "2"
-			(uuid "83751d42-1177-44ac-8fbd-b775d2e184ec")
+			(uuid "83751d42-1177-44ac-8fbd-b775d2e184ee")
 		)
 		(instances
 			(project "neurband_d_devkit"
@@ -61333,7 +61557,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_CAP")
 		(lib_id "Devkit:Nordic_CAP")
 		(at 129.54 107.95 0)
 		(unit 1)
@@ -61459,10 +61682,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "f9d7893f-0079-4d07-8947-9716c6bba6b4")
+			(uuid "f9d7893f-0079-4d07-8947-9716c6bba6b7")
 		)
 		(pin "2"
-			(uuid "83751d42-1177-44ac-8fbd-b775d2e184ec")
+			(uuid "83751d42-1177-44ac-8fbd-b775d2e184ef")
 		)
 		(instances
 			(project "neurband_d_devkit"
@@ -61474,7 +61697,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_CAP")
 		(lib_id "Devkit:Nordic_CAP")
 		(at 38.1 107.95 0)
 		(unit 1)
@@ -61600,10 +61822,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "f9d7893f-0079-4d07-8947-9716c6bba6b4")
+			(uuid "f9d7893f-0079-4d07-8947-9716c6bba6b8")
 		)
 		(pin "2"
-			(uuid "83751d42-1177-44ac-8fbd-b775d2e184ec")
+			(uuid "83751d42-1177-44ac-8fbd-b775d2e184f0")
 		)
 		(instances
 			(project "neurband_d_devkit"
@@ -61691,7 +61913,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_CAP")
 		(lib_id "Devkit:Nordic_CAP")
 		(at 38.1 87.63 0)
 		(unit 1)
@@ -61817,10 +62038,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "f9d7893f-0079-4d07-8947-9716c6bba6b4")
+			(uuid "f9d7893f-0079-4d07-8947-9716c6bba6b9")
 		)
 		(pin "2"
-			(uuid "83751d42-1177-44ac-8fbd-b775d2e184ec")
+			(uuid "83751d42-1177-44ac-8fbd-b775d2e184f1")
 		)
 		(instances
 			(project "neurband_d_devkit"
@@ -61832,7 +62053,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_Rail_GND")
 		(lib_id "Devkit:Nordic_Rail_GND")
 		(at 40.64 157.48 0)
 		(unit 1)
@@ -61896,12 +62116,86 @@
 			)
 		)
 		(pin "1"
-			(uuid "f76638db-4817-4457-a932-86c03b62b97b")
+			(uuid "f76638db-4817-4457-a932-86c03b62b980")
 		)
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459"
 					(reference "#PWR038")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 12.7 95.25 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5404f9b9-c4ed-4b84-a724-fd8cfbc6564b")
+		(property "Reference" "#FLG04"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 12.7 91.44 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 0.9 0.9)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 12.7 95.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 12.7 95.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 12.7 95.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "08f683f5-6c64-42f7-a1a5-78bec8b9ace7")
+		)
+		(instances
+			(project "neurband_d_devkit"
+				(path "/4de0b4cf-b237-4a66-96d9-f12080754459"
+					(reference "#FLG04")
 					(unit 1)
 				)
 			)
@@ -61986,7 +62280,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:Antenna")
+		(lib_name "Device:Antenna_Shield")
+		(lib_id "Device:Antenna_Shield")
 		(at 154.94 165.1 0)
 		(unit 1)
 		(body_style 1)
@@ -62018,7 +62313,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "RF_Antenna:Texas_SWRA117D_2.4GHz_Right"
 			(at 154.94 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -62052,7 +62347,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "f25dd178-7c30-47a7-93b2-a9e62206f544")
+			(uuid "b2702c19-4b07-432f-9dd4-9025093c54b5")
+		)
+		(pin "2"
+			(uuid "1c2303f6-1aac-4c03-89ed-1fa334b8569d")
 		)
 		(instances
 			(project "neurband_d_devkit"
@@ -62064,7 +62362,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_Rail_GND")
 		(lib_id "Devkit:Nordic_Rail_GND")
 		(at 48.26 115.57 0)
 		(unit 1)
@@ -62128,7 +62425,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f76638db-4817-4457-a932-86c03b62b97b")
+			(uuid "f76638db-4817-4457-a932-86c03b62b981")
 		)
 		(instances
 			(project "neurband_d_devkit"
@@ -62140,7 +62437,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_CAP")
 		(lib_id "Devkit:Nordic_CAP")
 		(at 114.3 143.51 0)
 		(unit 1)
@@ -62266,10 +62562,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "f9d7893f-0079-4d07-8947-9716c6bba6b4")
+			(uuid "f9d7893f-0079-4d07-8947-9716c6bba6ba")
 		)
 		(pin "2"
-			(uuid "83751d42-1177-44ac-8fbd-b775d2e184ec")
+			(uuid "83751d42-1177-44ac-8fbd-b775d2e184f2")
 		)
 		(instances
 			(project "neurband_d_devkit"
@@ -62281,7 +62577,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_RES")
 		(lib_id "Devkit:Nordic_RES")
 		(at 40.64 157.48 90)
 		(unit 1)
@@ -62407,10 +62702,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "522551f4-125b-4108-a106-f6756ab6b5a3")
+			(uuid "522551f4-125b-4108-a106-f6756ab6b5a4")
 		)
 		(pin "2"
-			(uuid "2b8c660b-a955-43df-bb6c-0c12c6602104")
+			(uuid "2b8c660b-a955-43df-bb6c-0c12c6602105")
 		)
 		(instances
 			(project "neurband_d_devkit"
@@ -62422,7 +62717,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_CAP")
 		(lib_id "Devkit:Nordic_CAP")
 		(at 129.54 67.31 180)
 		(unit 1)
@@ -62548,10 +62842,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "f9d7893f-0079-4d07-8947-9716c6bba6b4")
+			(uuid "f9d7893f-0079-4d07-8947-9716c6bba6bb")
 		)
 		(pin "2"
-			(uuid "83751d42-1177-44ac-8fbd-b775d2e184ec")
+			(uuid "83751d42-1177-44ac-8fbd-b775d2e184f3")
 		)
 		(instances
 			(project "neurband_d_devkit"
@@ -62563,7 +62857,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_Rail_GND")
 		(lib_id "Devkit:Nordic_Rail_GND")
 		(at 38.1 115.57 0)
 		(unit 1)
@@ -62627,7 +62920,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f76638db-4817-4457-a932-86c03b62b97b")
+			(uuid "f76638db-4817-4457-a932-86c03b62b982")
 		)
 		(instances
 			(project "neurband_d_devkit"
@@ -62639,7 +62932,80 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_Rail_GND")
+		(lib_id "power:PWR_FLAG")
+		(at 35.56 83.82 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7292bc24-e857-49c6-8f1c-12c7c1428d92")
+		(property "Reference" "#FLG03"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 35.56 80.01 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 0.9 0.9)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 35.56 83.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 35.56 83.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 35.56 83.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f541efea-726f-4b42-840e-21786b7b09ca")
+		)
+		(instances
+			(project "neurband_d_devkit"
+				(path "/4de0b4cf-b237-4a66-96d9-f12080754459"
+					(reference "#FLG03")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Devkit:Nordic_Rail_GND")
 		(at 154.94 151.13 0)
 		(unit 1)
@@ -62703,7 +63069,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f76638db-4817-4457-a932-86c03b62b97b")
+			(uuid "f76638db-4817-4457-a932-86c03b62b983")
 		)
 		(instances
 			(project "neurband_d_devkit"
@@ -62715,7 +63081,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_Rail_GND")
 		(lib_id "Devkit:Nordic_Rail_GND")
 		(at 129.54 67.31 0)
 		(unit 1)
@@ -62779,7 +63144,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f76638db-4817-4457-a932-86c03b62b97b")
+			(uuid "f76638db-4817-4457-a932-86c03b62b984")
 		)
 		(instances
 			(project "neurband_d_devkit"
@@ -62791,7 +63156,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_CAP")
 		(lib_id "Devkit:Nordic_CAP")
 		(at 12.7 107.95 0)
 		(unit 1)
@@ -62917,10 +63281,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "f9d7893f-0079-4d07-8947-9716c6bba6b4")
+			(uuid "f9d7893f-0079-4d07-8947-9716c6bba6bc")
 		)
 		(pin "2"
-			(uuid "83751d42-1177-44ac-8fbd-b775d2e184ec")
+			(uuid "83751d42-1177-44ac-8fbd-b775d2e184f4")
 		)
 		(instances
 			(project "neurband_d_devkit"
@@ -62932,7 +63296,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_Rail_GND")
 		(lib_id "Devkit:Nordic_Rail_GND")
 		(at 109.22 115.57 0)
 		(unit 1)
@@ -62996,7 +63359,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f76638db-4817-4457-a932-86c03b62b97b")
+			(uuid "f76638db-4817-4457-a932-86c03b62b985")
 		)
 		(instances
 			(project "neurband_d_devkit"
@@ -63008,7 +63371,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_XTAL_2_pin")
 		(lib_id "Devkit:Nordic_XTAL_2_pin")
 		(at 157.48 113.03 90)
 		(unit 1)
@@ -63149,7 +63511,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_Rail_GND")
 		(lib_id "Devkit:Nordic_Rail_GND")
 		(at 38.1 95.25 0)
 		(unit 1)
@@ -63213,7 +63574,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f76638db-4817-4457-a932-86c03b62b97b")
+			(uuid "f76638db-4817-4457-a932-86c03b62b986")
 		)
 		(instances
 			(project "neurband_d_devkit"
@@ -63225,7 +63586,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_nRF54LM20x_QGAA")
 		(lib_id "Devkit:Nordic_nRF54LM20x_QGAA")
 		(at 256.54 29.21 0)
 		(unit 5)
@@ -63363,163 +63723,163 @@
 			)
 		)
 		(pin "6"
-			(uuid "9e7c078a-1944-402a-8bd1-b2f48a1153da")
+			(uuid "9e7c078a-1944-402a-8bd1-b2f48a1153db")
 		)
 		(pin "17"
-			(uuid "18834ccc-a4bd-45b9-b60c-0a46fca3bb75")
+			(uuid "18834ccc-a4bd-45b9-b60c-0a46fca3bb76")
 		)
 		(pin "18"
-			(uuid "22086d3d-6ca0-465c-a3c2-49325e3f7ae9")
+			(uuid "22086d3d-6ca0-465c-a3c2-49325e3f7aea")
 		)
 		(pin "36"
-			(uuid "e97e971f-a570-4117-baf4-48907ac08170")
+			(uuid "e97e971f-a570-4117-baf4-48907ac08171")
 		)
 		(pin "42"
-			(uuid "10896e78-ee71-447c-ba22-3c6ce99534ab")
+			(uuid "10896e78-ee71-447c-ba22-3c6ce99534ac")
 		)
 		(pin "43"
-			(uuid "5380a309-4cde-4044-b4b0-711e330e9b41")
+			(uuid "5380a309-4cde-4044-b4b0-711e330e9b42")
 		)
 		(pin "44"
-			(uuid "1fa4f2c5-38a0-427f-9acc-54226db50491")
+			(uuid "1fa4f2c5-38a0-427f-9acc-54226db50492")
 		)
 		(pin "45"
-			(uuid "9a7099aa-fd15-4e64-af09-9a3fff79b4b4")
+			(uuid "9a7099aa-fd15-4e64-af09-9a3fff79b4b5")
 		)
 		(pin "46"
-			(uuid "1f998c55-0ce7-4601-8522-93215a918915")
+			(uuid "1f998c55-0ce7-4601-8522-93215a918916")
 		)
 		(pin "51"
-			(uuid "59d3bf5e-87ba-4b57-9b9f-d56869ccc35d")
+			(uuid "59d3bf5e-87ba-4b57-9b9f-d56869ccc35e")
 		)
 		(pin "53"
-			(uuid "3713b5b4-14b0-4343-b8a0-5a324ace04af")
+			(uuid "3713b5b4-14b0-4343-b8a0-5a324ace04b0")
 		)
 		(pin "19"
-			(uuid "118fa6c8-718d-41c5-9bc7-7552ef09e693")
+			(uuid "118fa6c8-718d-41c5-9bc7-7552ef09e694")
 		)
 		(pin "20"
-			(uuid "d6e513a8-b45b-4dd3-865e-8a3f5e05d5df")
+			(uuid "d6e513a8-b45b-4dd3-865e-8a3f5e05d5e0")
 		)
 		(pin "21"
-			(uuid "b1e130db-c990-4142-b5ab-4bfc5876d2f0")
+			(uuid "b1e130db-c990-4142-b5ab-4bfc5876d2f1")
 		)
 		(pin "31"
-			(uuid "cbf01b27-ac58-41f3-9e39-298b0a3885c8")
+			(uuid "cbf01b27-ac58-41f3-9e39-298b0a3885c9")
 		)
 		(pin "32"
-			(uuid "d5748f8c-7626-4108-bbe6-87172ee70176")
+			(uuid "d5748f8c-7626-4108-bbe6-87172ee70177")
 		)
 		(pin "33"
-			(uuid "582769d0-8b45-4054-99f9-3e58d6b6ee29")
+			(uuid "582769d0-8b45-4054-99f9-3e58d6b6ee2a")
 		)
 		(pin "34"
-			(uuid "56f14f03-bdf1-46ad-84ab-4798eee49798")
+			(uuid "56f14f03-bdf1-46ad-84ab-4798eee49799")
 		)
 		(pin "35"
-			(uuid "e9696856-05c5-4eba-bff9-874d9b34aa54")
+			(uuid "e9696856-05c5-4eba-bff9-874d9b34aa55")
 		)
 		(pin "37"
-			(uuid "5c7c18fc-7eaf-471a-8ced-9abc2f877ca4")
+			(uuid "5c7c18fc-7eaf-471a-8ced-9abc2f877ca5")
 		)
 		(pin "38"
-			(uuid "29decf1f-7900-46b8-8266-a8959ba05b61")
+			(uuid "29decf1f-7900-46b8-8266-a8959ba05b62")
 		)
 		(pin "25"
-			(uuid "93ad43c2-9738-4168-9e72-72e265bd9f2d")
+			(uuid "93ad43c2-9738-4168-9e72-72e265bd9f2e")
 		)
 		(pin "26"
-			(uuid "93c9a5e9-b4e2-419f-bfd4-20fbee795f63")
+			(uuid "93c9a5e9-b4e2-419f-bfd4-20fbee795f64")
 		)
 		(pin "27"
-			(uuid "8cef8ee2-5685-498a-a473-df72a35e12e5")
+			(uuid "8cef8ee2-5685-498a-a473-df72a35e12e6")
 		)
 		(pin "28"
-			(uuid "6dd86fff-665e-45f0-a538-18bc1637abc5")
+			(uuid "6dd86fff-665e-45f0-a538-18bc1637abc6")
 		)
 		(pin "29"
-			(uuid "3cf52d8d-bfb4-4ab8-83b3-f49a8468f6bf")
+			(uuid "3cf52d8d-bfb4-4ab8-83b3-f49a8468f6c0")
 		)
 		(pin "30"
-			(uuid "1aeecf95-8755-4cd0-85c0-fd46842a5845")
+			(uuid "1aeecf95-8755-4cd0-85c0-fd46842a5846")
 		)
 		(pin "7"
-			(uuid "0cd9b1f0-1d44-48aa-ae47-71608e581ce4")
+			(uuid "0cd9b1f0-1d44-48aa-ae47-71608e581ce5")
 		)
 		(pin "8"
-			(uuid "5b35d996-4330-4b36-9cad-88d43697b9be")
+			(uuid "5b35d996-4330-4b36-9cad-88d43697b9bf")
 		)
 		(pin "9"
-			(uuid "65edb89d-405a-4a0c-be9c-ed9ae5591460")
+			(uuid "65edb89d-405a-4a0c-be9c-ed9ae5591461")
 		)
 		(pin "10"
-			(uuid "5fbdb85b-f540-4e14-8cd2-dda29933fc30")
+			(uuid "5fbdb85b-f540-4e14-8cd2-dda29933fc31")
 		)
 		(pin "11"
-			(uuid "3389e8ab-c173-40c0-af37-06b042b56e04")
+			(uuid "3389e8ab-c173-40c0-af37-06b042b56e05")
 		)
 		(pin "12"
-			(uuid "95d0fb40-dc6f-4585-b44b-e5e4408f1044")
+			(uuid "95d0fb40-dc6f-4585-b44b-e5e4408f1045")
 		)
 		(pin "13"
-			(uuid "5a65d404-388a-4159-af1b-238f57417373")
+			(uuid "5a65d404-388a-4159-af1b-238f57417374")
 		)
 		(pin "14"
-			(uuid "66c7d0a2-678a-442a-ba23-7eca4066719e")
+			(uuid "66c7d0a2-678a-442a-ba23-7eca4066719f")
 		)
 		(pin "15"
-			(uuid "8e987980-2ebe-429b-939d-d2266a163b37")
+			(uuid "8e987980-2ebe-429b-939d-d2266a163b38")
 		)
 		(pin "16"
-			(uuid "339b9106-b82d-4ae8-851d-37a698d29c90")
+			(uuid "339b9106-b82d-4ae8-851d-37a698d29c91")
 		)
 		(pin "22"
-			(uuid "264c6af6-66fb-414a-ad94-5337dbb792eb")
+			(uuid "264c6af6-66fb-414a-ad94-5337dbb792ec")
 		)
 		(pin "23"
-			(uuid "ed3a2b27-e6d2-47c6-8a02-c95d89c58c56")
+			(uuid "ed3a2b27-e6d2-47c6-8a02-c95d89c58c57")
 		)
 		(pin "24"
-			(uuid "05644217-73a1-490c-ba27-a6748ee32571")
+			(uuid "05644217-73a1-490c-ba27-a6748ee32572")
 		)
 		(pin "39"
-			(uuid "d600d5d9-e703-4810-a025-acf548f01e45")
+			(uuid "d600d5d9-e703-4810-a025-acf548f01e46")
 		)
 		(pin "40"
-			(uuid "b0589412-2d8f-4ed5-be0a-184299f33a8f")
+			(uuid "b0589412-2d8f-4ed5-be0a-184299f33a90")
 		)
 		(pin "41"
-			(uuid "b09f265b-f3fe-4ceb-9778-376abf32bd0e")
+			(uuid "b09f265b-f3fe-4ceb-9778-376abf32bd0f")
 		)
 		(pin "47"
-			(uuid "86141014-5939-4025-8f58-0c5f1af7174c")
+			(uuid "86141014-5939-4025-8f58-0c5f1af7174d")
 		)
 		(pin "48"
-			(uuid "06ffd61c-4785-4ddb-85d7-d32a6b187567")
+			(uuid "06ffd61c-4785-4ddb-85d7-d32a6b187568")
 		)
 		(pin "49"
-			(uuid "32deb444-c8ca-4c5e-b0a3-5f97f42f141d")
+			(uuid "32deb444-c8ca-4c5e-b0a3-5f97f42f141e")
 		)
 		(pin "50"
-			(uuid "a2f4cebb-e9f2-4d31-ba56-2f19a7298bd1")
+			(uuid "a2f4cebb-e9f2-4d31-ba56-2f19a7298bd2")
 		)
 		(pin "1"
-			(uuid "658241e3-d6e4-4560-bc2f-dd70dfb2a659")
+			(uuid "658241e3-d6e4-4560-bc2f-dd70dfb2a65a")
 		)
 		(pin "2"
-			(uuid "2cf45065-ecd7-4239-bd14-3f5f099baed6")
+			(uuid "2cf45065-ecd7-4239-bd14-3f5f099baed7")
 		)
 		(pin "3"
-			(uuid "5c0a5082-d890-4eae-905a-3f83877895bf")
+			(uuid "5c0a5082-d890-4eae-905a-3f83877895c0")
 		)
 		(pin "4"
-			(uuid "5024c8b6-d03c-437a-aaf3-5d0f85514b01")
+			(uuid "5024c8b6-d03c-437a-aaf3-5d0f85514b02")
 		)
 		(pin "5"
-			(uuid "98c68a41-fe93-4e7a-8bc4-2dee516b8b32")
+			(uuid "98c68a41-fe93-4e7a-8bc4-2dee516b8b33")
 		)
 		(pin "52"
-			(uuid "9af5a51b-2331-4f34-8da8-176f0ad8c0f0")
+			(uuid "9af5a51b-2331-4f34-8da8-176f0ad8c0f1")
 		)
 		(instances
 			(project "neurband_d_devkit"
@@ -63531,7 +63891,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_nRF54LM20x_QGAA")
 		(lib_id "Devkit:Nordic_nRF54LM20x_QGAA")
 		(at 198.12 64.77 0)
 		(unit 4)
@@ -63669,163 +64028,163 @@
 			)
 		)
 		(pin "6"
-			(uuid "9e7c078a-1944-402a-8bd1-b2f48a1153da")
+			(uuid "9e7c078a-1944-402a-8bd1-b2f48a1153dc")
 		)
 		(pin "17"
-			(uuid "18834ccc-a4bd-45b9-b60c-0a46fca3bb75")
+			(uuid "18834ccc-a4bd-45b9-b60c-0a46fca3bb77")
 		)
 		(pin "18"
-			(uuid "22086d3d-6ca0-465c-a3c2-49325e3f7ae9")
+			(uuid "22086d3d-6ca0-465c-a3c2-49325e3f7aeb")
 		)
 		(pin "36"
-			(uuid "e97e971f-a570-4117-baf4-48907ac08170")
+			(uuid "e97e971f-a570-4117-baf4-48907ac08172")
 		)
 		(pin "42"
-			(uuid "10896e78-ee71-447c-ba22-3c6ce99534ab")
+			(uuid "10896e78-ee71-447c-ba22-3c6ce99534ad")
 		)
 		(pin "43"
-			(uuid "5380a309-4cde-4044-b4b0-711e330e9b41")
+			(uuid "5380a309-4cde-4044-b4b0-711e330e9b43")
 		)
 		(pin "44"
-			(uuid "1fa4f2c5-38a0-427f-9acc-54226db50491")
+			(uuid "1fa4f2c5-38a0-427f-9acc-54226db50493")
 		)
 		(pin "45"
-			(uuid "9a7099aa-fd15-4e64-af09-9a3fff79b4b4")
+			(uuid "9a7099aa-fd15-4e64-af09-9a3fff79b4b6")
 		)
 		(pin "46"
-			(uuid "1f998c55-0ce7-4601-8522-93215a918915")
+			(uuid "1f998c55-0ce7-4601-8522-93215a918917")
 		)
 		(pin "51"
-			(uuid "59d3bf5e-87ba-4b57-9b9f-d56869ccc35d")
+			(uuid "59d3bf5e-87ba-4b57-9b9f-d56869ccc35f")
 		)
 		(pin "53"
-			(uuid "3713b5b4-14b0-4343-b8a0-5a324ace04af")
+			(uuid "3713b5b4-14b0-4343-b8a0-5a324ace04b1")
 		)
 		(pin "19"
-			(uuid "118fa6c8-718d-41c5-9bc7-7552ef09e693")
+			(uuid "118fa6c8-718d-41c5-9bc7-7552ef09e695")
 		)
 		(pin "20"
-			(uuid "d6e513a8-b45b-4dd3-865e-8a3f5e05d5df")
+			(uuid "d6e513a8-b45b-4dd3-865e-8a3f5e05d5e1")
 		)
 		(pin "21"
-			(uuid "b1e130db-c990-4142-b5ab-4bfc5876d2f0")
+			(uuid "b1e130db-c990-4142-b5ab-4bfc5876d2f2")
 		)
 		(pin "31"
-			(uuid "cbf01b27-ac58-41f3-9e39-298b0a3885c8")
+			(uuid "cbf01b27-ac58-41f3-9e39-298b0a3885ca")
 		)
 		(pin "32"
-			(uuid "d5748f8c-7626-4108-bbe6-87172ee70176")
+			(uuid "d5748f8c-7626-4108-bbe6-87172ee70178")
 		)
 		(pin "33"
-			(uuid "582769d0-8b45-4054-99f9-3e58d6b6ee29")
+			(uuid "582769d0-8b45-4054-99f9-3e58d6b6ee2b")
 		)
 		(pin "34"
-			(uuid "56f14f03-bdf1-46ad-84ab-4798eee49798")
+			(uuid "56f14f03-bdf1-46ad-84ab-4798eee4979a")
 		)
 		(pin "35"
-			(uuid "e9696856-05c5-4eba-bff9-874d9b34aa54")
+			(uuid "e9696856-05c5-4eba-bff9-874d9b34aa56")
 		)
 		(pin "37"
-			(uuid "5c7c18fc-7eaf-471a-8ced-9abc2f877ca4")
+			(uuid "5c7c18fc-7eaf-471a-8ced-9abc2f877ca6")
 		)
 		(pin "38"
-			(uuid "29decf1f-7900-46b8-8266-a8959ba05b61")
+			(uuid "29decf1f-7900-46b8-8266-a8959ba05b63")
 		)
 		(pin "25"
-			(uuid "93ad43c2-9738-4168-9e72-72e265bd9f2d")
+			(uuid "93ad43c2-9738-4168-9e72-72e265bd9f2f")
 		)
 		(pin "26"
-			(uuid "93c9a5e9-b4e2-419f-bfd4-20fbee795f63")
+			(uuid "93c9a5e9-b4e2-419f-bfd4-20fbee795f65")
 		)
 		(pin "27"
-			(uuid "8cef8ee2-5685-498a-a473-df72a35e12e5")
+			(uuid "8cef8ee2-5685-498a-a473-df72a35e12e7")
 		)
 		(pin "28"
-			(uuid "6dd86fff-665e-45f0-a538-18bc1637abc5")
+			(uuid "6dd86fff-665e-45f0-a538-18bc1637abc7")
 		)
 		(pin "29"
-			(uuid "3cf52d8d-bfb4-4ab8-83b3-f49a8468f6bf")
+			(uuid "3cf52d8d-bfb4-4ab8-83b3-f49a8468f6c1")
 		)
 		(pin "30"
-			(uuid "1aeecf95-8755-4cd0-85c0-fd46842a5845")
+			(uuid "1aeecf95-8755-4cd0-85c0-fd46842a5847")
 		)
 		(pin "7"
-			(uuid "0cd9b1f0-1d44-48aa-ae47-71608e581ce4")
+			(uuid "0cd9b1f0-1d44-48aa-ae47-71608e581ce6")
 		)
 		(pin "8"
-			(uuid "5b35d996-4330-4b36-9cad-88d43697b9be")
+			(uuid "5b35d996-4330-4b36-9cad-88d43697b9c0")
 		)
 		(pin "9"
-			(uuid "65edb89d-405a-4a0c-be9c-ed9ae5591460")
+			(uuid "65edb89d-405a-4a0c-be9c-ed9ae5591462")
 		)
 		(pin "10"
-			(uuid "5fbdb85b-f540-4e14-8cd2-dda29933fc30")
+			(uuid "5fbdb85b-f540-4e14-8cd2-dda29933fc32")
 		)
 		(pin "11"
-			(uuid "3389e8ab-c173-40c0-af37-06b042b56e04")
+			(uuid "3389e8ab-c173-40c0-af37-06b042b56e06")
 		)
 		(pin "12"
-			(uuid "95d0fb40-dc6f-4585-b44b-e5e4408f1044")
+			(uuid "95d0fb40-dc6f-4585-b44b-e5e4408f1046")
 		)
 		(pin "13"
-			(uuid "5a65d404-388a-4159-af1b-238f57417373")
+			(uuid "5a65d404-388a-4159-af1b-238f57417375")
 		)
 		(pin "14"
-			(uuid "66c7d0a2-678a-442a-ba23-7eca4066719e")
+			(uuid "66c7d0a2-678a-442a-ba23-7eca406671a0")
 		)
 		(pin "15"
-			(uuid "8e987980-2ebe-429b-939d-d2266a163b37")
+			(uuid "8e987980-2ebe-429b-939d-d2266a163b39")
 		)
 		(pin "16"
-			(uuid "339b9106-b82d-4ae8-851d-37a698d29c90")
+			(uuid "339b9106-b82d-4ae8-851d-37a698d29c92")
 		)
 		(pin "22"
-			(uuid "264c6af6-66fb-414a-ad94-5337dbb792eb")
+			(uuid "264c6af6-66fb-414a-ad94-5337dbb792ed")
 		)
 		(pin "23"
-			(uuid "ed3a2b27-e6d2-47c6-8a02-c95d89c58c56")
+			(uuid "ed3a2b27-e6d2-47c6-8a02-c95d89c58c58")
 		)
 		(pin "24"
-			(uuid "05644217-73a1-490c-ba27-a6748ee32571")
+			(uuid "05644217-73a1-490c-ba27-a6748ee32573")
 		)
 		(pin "39"
-			(uuid "d600d5d9-e703-4810-a025-acf548f01e45")
+			(uuid "d600d5d9-e703-4810-a025-acf548f01e47")
 		)
 		(pin "40"
-			(uuid "b0589412-2d8f-4ed5-be0a-184299f33a8f")
+			(uuid "b0589412-2d8f-4ed5-be0a-184299f33a91")
 		)
 		(pin "41"
-			(uuid "b09f265b-f3fe-4ceb-9778-376abf32bd0e")
+			(uuid "b09f265b-f3fe-4ceb-9778-376abf32bd10")
 		)
 		(pin "47"
-			(uuid "86141014-5939-4025-8f58-0c5f1af7174c")
+			(uuid "86141014-5939-4025-8f58-0c5f1af7174e")
 		)
 		(pin "48"
-			(uuid "06ffd61c-4785-4ddb-85d7-d32a6b187567")
+			(uuid "06ffd61c-4785-4ddb-85d7-d32a6b187569")
 		)
 		(pin "49"
-			(uuid "32deb444-c8ca-4c5e-b0a3-5f97f42f141d")
+			(uuid "32deb444-c8ca-4c5e-b0a3-5f97f42f141f")
 		)
 		(pin "50"
-			(uuid "a2f4cebb-e9f2-4d31-ba56-2f19a7298bd1")
+			(uuid "a2f4cebb-e9f2-4d31-ba56-2f19a7298bd3")
 		)
 		(pin "1"
-			(uuid "658241e3-d6e4-4560-bc2f-dd70dfb2a659")
+			(uuid "658241e3-d6e4-4560-bc2f-dd70dfb2a65b")
 		)
 		(pin "2"
-			(uuid "2cf45065-ecd7-4239-bd14-3f5f099baed6")
+			(uuid "2cf45065-ecd7-4239-bd14-3f5f099baed8")
 		)
 		(pin "3"
-			(uuid "5c0a5082-d890-4eae-905a-3f83877895bf")
+			(uuid "5c0a5082-d890-4eae-905a-3f83877895c1")
 		)
 		(pin "4"
-			(uuid "5024c8b6-d03c-437a-aaf3-5d0f85514b01")
+			(uuid "5024c8b6-d03c-437a-aaf3-5d0f85514b03")
 		)
 		(pin "5"
-			(uuid "98c68a41-fe93-4e7a-8bc4-2dee516b8b32")
+			(uuid "98c68a41-fe93-4e7a-8bc4-2dee516b8b34")
 		)
 		(pin "52"
-			(uuid "9af5a51b-2331-4f34-8da8-176f0ad8c0f0")
+			(uuid "9af5a51b-2331-4f34-8da8-176f0ad8c0f2")
 		)
 		(instances
 			(project "neurband_d_devkit"
@@ -63837,7 +64196,80 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_Rail_VOUT1")
+		(lib_id "power:PWR_FLAG")
+		(at 179.07 163.83 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9dc68433-88d3-4f4e-b112-c0c579959db1")
+		(property "Reference" "#FLG01"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 179.07 160.02 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 0.9 0.9)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 179.07 163.83 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 179.07 163.83 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 179.07 163.83 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e444a2e1-3ed5-431f-97bb-dddc1be054c0")
+		)
+		(instances
+			(project "neurband_d_devkit"
+				(path "/4de0b4cf-b237-4a66-96d9-f12080754459"
+					(reference "#FLG01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Devkit:Nordic_Rail_VOUT1")
 		(at 12.7 57.15 180)
 		(unit 1)
@@ -63912,7 +64344,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_IND_F")
 		(lib_id "Devkit:Nordic_IND_F")
 		(at 12.7 87.63 90)
 		(mirror x)
@@ -64054,7 +64485,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_Rail_VBUSIN")
 		(lib_id "Devkit:Nordic_Rail_VBUSIN")
 		(at 129.54 92.71 180)
 		(unit 1)
@@ -64129,7 +64559,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_nRF54LM20x_QGAA")
 		(lib_id "Devkit:Nordic_nRF54LM20x_QGAA")
 		(at 198.12 29.21 0)
 		(unit 3)
@@ -64267,163 +64696,163 @@
 			)
 		)
 		(pin "6"
-			(uuid "9e7c078a-1944-402a-8bd1-b2f48a1153da")
+			(uuid "9e7c078a-1944-402a-8bd1-b2f48a1153dd")
 		)
 		(pin "17"
-			(uuid "18834ccc-a4bd-45b9-b60c-0a46fca3bb75")
+			(uuid "18834ccc-a4bd-45b9-b60c-0a46fca3bb78")
 		)
 		(pin "18"
-			(uuid "22086d3d-6ca0-465c-a3c2-49325e3f7ae9")
+			(uuid "22086d3d-6ca0-465c-a3c2-49325e3f7aec")
 		)
 		(pin "36"
-			(uuid "e97e971f-a570-4117-baf4-48907ac08170")
+			(uuid "e97e971f-a570-4117-baf4-48907ac08173")
 		)
 		(pin "42"
-			(uuid "10896e78-ee71-447c-ba22-3c6ce99534ab")
+			(uuid "10896e78-ee71-447c-ba22-3c6ce99534ae")
 		)
 		(pin "43"
-			(uuid "5380a309-4cde-4044-b4b0-711e330e9b41")
+			(uuid "5380a309-4cde-4044-b4b0-711e330e9b44")
 		)
 		(pin "44"
-			(uuid "1fa4f2c5-38a0-427f-9acc-54226db50491")
+			(uuid "1fa4f2c5-38a0-427f-9acc-54226db50494")
 		)
 		(pin "45"
-			(uuid "9a7099aa-fd15-4e64-af09-9a3fff79b4b4")
+			(uuid "9a7099aa-fd15-4e64-af09-9a3fff79b4b7")
 		)
 		(pin "46"
-			(uuid "1f998c55-0ce7-4601-8522-93215a918915")
+			(uuid "1f998c55-0ce7-4601-8522-93215a918918")
 		)
 		(pin "51"
-			(uuid "59d3bf5e-87ba-4b57-9b9f-d56869ccc35d")
+			(uuid "59d3bf5e-87ba-4b57-9b9f-d56869ccc360")
 		)
 		(pin "53"
-			(uuid "3713b5b4-14b0-4343-b8a0-5a324ace04af")
+			(uuid "3713b5b4-14b0-4343-b8a0-5a324ace04b2")
 		)
 		(pin "19"
-			(uuid "118fa6c8-718d-41c5-9bc7-7552ef09e693")
+			(uuid "118fa6c8-718d-41c5-9bc7-7552ef09e696")
 		)
 		(pin "20"
-			(uuid "d6e513a8-b45b-4dd3-865e-8a3f5e05d5df")
+			(uuid "d6e513a8-b45b-4dd3-865e-8a3f5e05d5e2")
 		)
 		(pin "21"
-			(uuid "b1e130db-c990-4142-b5ab-4bfc5876d2f0")
+			(uuid "b1e130db-c990-4142-b5ab-4bfc5876d2f3")
 		)
 		(pin "31"
-			(uuid "cbf01b27-ac58-41f3-9e39-298b0a3885c8")
+			(uuid "cbf01b27-ac58-41f3-9e39-298b0a3885cb")
 		)
 		(pin "32"
-			(uuid "d5748f8c-7626-4108-bbe6-87172ee70176")
+			(uuid "d5748f8c-7626-4108-bbe6-87172ee70179")
 		)
 		(pin "33"
-			(uuid "582769d0-8b45-4054-99f9-3e58d6b6ee29")
+			(uuid "582769d0-8b45-4054-99f9-3e58d6b6ee2c")
 		)
 		(pin "34"
-			(uuid "56f14f03-bdf1-46ad-84ab-4798eee49798")
+			(uuid "56f14f03-bdf1-46ad-84ab-4798eee4979b")
 		)
 		(pin "35"
-			(uuid "e9696856-05c5-4eba-bff9-874d9b34aa54")
+			(uuid "e9696856-05c5-4eba-bff9-874d9b34aa57")
 		)
 		(pin "37"
-			(uuid "5c7c18fc-7eaf-471a-8ced-9abc2f877ca4")
+			(uuid "5c7c18fc-7eaf-471a-8ced-9abc2f877ca7")
 		)
 		(pin "38"
-			(uuid "29decf1f-7900-46b8-8266-a8959ba05b61")
+			(uuid "29decf1f-7900-46b8-8266-a8959ba05b64")
 		)
 		(pin "25"
-			(uuid "93ad43c2-9738-4168-9e72-72e265bd9f2d")
+			(uuid "93ad43c2-9738-4168-9e72-72e265bd9f30")
 		)
 		(pin "26"
-			(uuid "93c9a5e9-b4e2-419f-bfd4-20fbee795f63")
+			(uuid "93c9a5e9-b4e2-419f-bfd4-20fbee795f66")
 		)
 		(pin "27"
-			(uuid "8cef8ee2-5685-498a-a473-df72a35e12e5")
+			(uuid "8cef8ee2-5685-498a-a473-df72a35e12e8")
 		)
 		(pin "28"
-			(uuid "6dd86fff-665e-45f0-a538-18bc1637abc5")
+			(uuid "6dd86fff-665e-45f0-a538-18bc1637abc8")
 		)
 		(pin "29"
-			(uuid "3cf52d8d-bfb4-4ab8-83b3-f49a8468f6bf")
+			(uuid "3cf52d8d-bfb4-4ab8-83b3-f49a8468f6c2")
 		)
 		(pin "30"
-			(uuid "1aeecf95-8755-4cd0-85c0-fd46842a5845")
+			(uuid "1aeecf95-8755-4cd0-85c0-fd46842a5848")
 		)
 		(pin "7"
-			(uuid "0cd9b1f0-1d44-48aa-ae47-71608e581ce4")
+			(uuid "0cd9b1f0-1d44-48aa-ae47-71608e581ce7")
 		)
 		(pin "8"
-			(uuid "5b35d996-4330-4b36-9cad-88d43697b9be")
+			(uuid "5b35d996-4330-4b36-9cad-88d43697b9c1")
 		)
 		(pin "9"
-			(uuid "65edb89d-405a-4a0c-be9c-ed9ae5591460")
+			(uuid "65edb89d-405a-4a0c-be9c-ed9ae5591463")
 		)
 		(pin "10"
-			(uuid "5fbdb85b-f540-4e14-8cd2-dda29933fc30")
+			(uuid "5fbdb85b-f540-4e14-8cd2-dda29933fc33")
 		)
 		(pin "11"
-			(uuid "3389e8ab-c173-40c0-af37-06b042b56e04")
+			(uuid "3389e8ab-c173-40c0-af37-06b042b56e07")
 		)
 		(pin "12"
-			(uuid "95d0fb40-dc6f-4585-b44b-e5e4408f1044")
+			(uuid "95d0fb40-dc6f-4585-b44b-e5e4408f1047")
 		)
 		(pin "13"
-			(uuid "5a65d404-388a-4159-af1b-238f57417373")
+			(uuid "5a65d404-388a-4159-af1b-238f57417376")
 		)
 		(pin "14"
-			(uuid "66c7d0a2-678a-442a-ba23-7eca4066719e")
+			(uuid "66c7d0a2-678a-442a-ba23-7eca406671a1")
 		)
 		(pin "15"
-			(uuid "8e987980-2ebe-429b-939d-d2266a163b37")
+			(uuid "8e987980-2ebe-429b-939d-d2266a163b3a")
 		)
 		(pin "16"
-			(uuid "339b9106-b82d-4ae8-851d-37a698d29c90")
+			(uuid "339b9106-b82d-4ae8-851d-37a698d29c93")
 		)
 		(pin "22"
-			(uuid "264c6af6-66fb-414a-ad94-5337dbb792eb")
+			(uuid "264c6af6-66fb-414a-ad94-5337dbb792ee")
 		)
 		(pin "23"
-			(uuid "ed3a2b27-e6d2-47c6-8a02-c95d89c58c56")
+			(uuid "ed3a2b27-e6d2-47c6-8a02-c95d89c58c59")
 		)
 		(pin "24"
-			(uuid "05644217-73a1-490c-ba27-a6748ee32571")
+			(uuid "05644217-73a1-490c-ba27-a6748ee32574")
 		)
 		(pin "39"
-			(uuid "d600d5d9-e703-4810-a025-acf548f01e45")
+			(uuid "d600d5d9-e703-4810-a025-acf548f01e48")
 		)
 		(pin "40"
-			(uuid "b0589412-2d8f-4ed5-be0a-184299f33a8f")
+			(uuid "b0589412-2d8f-4ed5-be0a-184299f33a92")
 		)
 		(pin "41"
-			(uuid "b09f265b-f3fe-4ceb-9778-376abf32bd0e")
+			(uuid "b09f265b-f3fe-4ceb-9778-376abf32bd11")
 		)
 		(pin "47"
-			(uuid "86141014-5939-4025-8f58-0c5f1af7174c")
+			(uuid "86141014-5939-4025-8f58-0c5f1af7174f")
 		)
 		(pin "48"
-			(uuid "06ffd61c-4785-4ddb-85d7-d32a6b187567")
+			(uuid "06ffd61c-4785-4ddb-85d7-d32a6b18756a")
 		)
 		(pin "49"
-			(uuid "32deb444-c8ca-4c5e-b0a3-5f97f42f141d")
+			(uuid "32deb444-c8ca-4c5e-b0a3-5f97f42f1420")
 		)
 		(pin "50"
-			(uuid "a2f4cebb-e9f2-4d31-ba56-2f19a7298bd1")
+			(uuid "a2f4cebb-e9f2-4d31-ba56-2f19a7298bd4")
 		)
 		(pin "1"
-			(uuid "658241e3-d6e4-4560-bc2f-dd70dfb2a659")
+			(uuid "658241e3-d6e4-4560-bc2f-dd70dfb2a65c")
 		)
 		(pin "2"
-			(uuid "2cf45065-ecd7-4239-bd14-3f5f099baed6")
+			(uuid "2cf45065-ecd7-4239-bd14-3f5f099baed9")
 		)
 		(pin "3"
-			(uuid "5c0a5082-d890-4eae-905a-3f83877895bf")
+			(uuid "5c0a5082-d890-4eae-905a-3f83877895c2")
 		)
 		(pin "4"
-			(uuid "5024c8b6-d03c-437a-aaf3-5d0f85514b01")
+			(uuid "5024c8b6-d03c-437a-aaf3-5d0f85514b04")
 		)
 		(pin "5"
-			(uuid "98c68a41-fe93-4e7a-8bc4-2dee516b8b32")
+			(uuid "98c68a41-fe93-4e7a-8bc4-2dee516b8b35")
 		)
 		(pin "52"
-			(uuid "9af5a51b-2331-4f34-8da8-176f0ad8c0f0")
+			(uuid "9af5a51b-2331-4f34-8da8-176f0ad8c0f3")
 		)
 		(instances
 			(project "neurband_d_devkit"
@@ -64435,7 +64864,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_IND")
 		(lib_id "Devkit:Nordic_IND")
 		(at 121.92 143.51 0)
 		(unit 1)
@@ -64561,10 +64989,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "163e777e-d21c-4088-b2ce-d36bdbae03a0")
+			(uuid "163e777e-d21c-4088-b2ce-d36bdbae03a2")
 		)
 		(pin "2"
-			(uuid "57e81f8d-d36a-4406-b51d-77b3563e6571")
+			(uuid "57e81f8d-d36a-4406-b51d-77b3563e6573")
 		)
 		(instances
 			(project "neurband_d_devkit"
@@ -64576,7 +65004,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_Rail_GND")
 		(lib_id "Devkit:Nordic_Rail_GND")
 		(at 137.16 151.13 0)
 		(unit 1)
@@ -64640,7 +65067,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f76638db-4817-4457-a932-86c03b62b97b")
+			(uuid "f76638db-4817-4457-a932-86c03b62b987")
 		)
 		(instances
 			(project "neurband_d_devkit"
@@ -64652,7 +65079,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_Rail_VOUT1")
 		(lib_id "Devkit:Nordic_Rail_VOUT1")
 		(at 129.54 57.15 180)
 		(unit 1)
@@ -64715,7 +65141,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "a6269531-a188-438e-b838-170724182db8")
+			(uuid "a6269531-a188-438e-b838-170724182db9")
 		)
 		(instances
 			(project "neurband_d_devkit"
@@ -64727,7 +65153,80 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_Rail_GND")
+		(lib_id "power:PWR_FLAG")
+		(at 129.54 100.33 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c47c82d6-20d0-4fab-9ad2-9b2cc33b018f")
+		(property "Reference" "#FLG05"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 129.54 96.52 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 0.9 0.9)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 129.54 100.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 129.54 100.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 129.54 100.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "61e7a657-80fc-464f-bf67-78f06a0a2f17")
+		)
+		(instances
+			(project "neurband_d_devkit"
+				(path "/4de0b4cf-b237-4a66-96d9-f12080754459"
+					(reference "#FLG05")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Devkit:Nordic_Rail_GND")
 		(at 93.98 151.13 0)
 		(unit 1)
@@ -64791,7 +65290,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f76638db-4817-4457-a932-86c03b62b97b")
+			(uuid "f76638db-4817-4457-a932-86c03b62b988")
 		)
 		(instances
 			(project "neurband_d_devkit"
@@ -64803,7 +65302,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_Rail_GND")
 		(lib_id "Devkit:Nordic_Rail_GND")
 		(at 38.1 67.31 0)
 		(unit 1)
@@ -64867,7 +65365,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f76638db-4817-4457-a932-86c03b62b97b")
+			(uuid "f76638db-4817-4457-a932-86c03b62b989")
 		)
 		(instances
 			(project "neurband_d_devkit"
@@ -64879,7 +65377,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_CAP")
 		(lib_id "Devkit:Nordic_CAP")
 		(at 119.38 107.95 0)
 		(unit 1)
@@ -65005,10 +65502,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "f9d7893f-0079-4d07-8947-9716c6bba6b4")
+			(uuid "f9d7893f-0079-4d07-8947-9716c6bba6bd")
 		)
 		(pin "2"
-			(uuid "83751d42-1177-44ac-8fbd-b775d2e184ec")
+			(uuid "83751d42-1177-44ac-8fbd-b775d2e184f5")
 		)
 		(instances
 			(project "neurband_d_devkit"
@@ -65097,7 +65594,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_nRF54LM20x_QGAA")
 		(lib_id "Devkit:Nordic_nRF54LM20x_QGAA")
 		(at 55.88 57.15 0)
 		(unit 1)
@@ -65235,163 +65731,163 @@
 			)
 		)
 		(pin "6"
-			(uuid "9e7c078a-1944-402a-8bd1-b2f48a1153da")
+			(uuid "9e7c078a-1944-402a-8bd1-b2f48a1153de")
 		)
 		(pin "17"
-			(uuid "18834ccc-a4bd-45b9-b60c-0a46fca3bb75")
+			(uuid "18834ccc-a4bd-45b9-b60c-0a46fca3bb79")
 		)
 		(pin "18"
-			(uuid "22086d3d-6ca0-465c-a3c2-49325e3f7ae9")
+			(uuid "22086d3d-6ca0-465c-a3c2-49325e3f7aed")
 		)
 		(pin "36"
-			(uuid "e97e971f-a570-4117-baf4-48907ac08170")
+			(uuid "e97e971f-a570-4117-baf4-48907ac08174")
 		)
 		(pin "42"
-			(uuid "10896e78-ee71-447c-ba22-3c6ce99534ab")
+			(uuid "10896e78-ee71-447c-ba22-3c6ce99534af")
 		)
 		(pin "43"
-			(uuid "5380a309-4cde-4044-b4b0-711e330e9b41")
+			(uuid "5380a309-4cde-4044-b4b0-711e330e9b45")
 		)
 		(pin "44"
-			(uuid "1fa4f2c5-38a0-427f-9acc-54226db50491")
+			(uuid "1fa4f2c5-38a0-427f-9acc-54226db50495")
 		)
 		(pin "45"
-			(uuid "9a7099aa-fd15-4e64-af09-9a3fff79b4b4")
+			(uuid "9a7099aa-fd15-4e64-af09-9a3fff79b4b8")
 		)
 		(pin "46"
-			(uuid "1f998c55-0ce7-4601-8522-93215a918915")
+			(uuid "1f998c55-0ce7-4601-8522-93215a918919")
 		)
 		(pin "51"
-			(uuid "59d3bf5e-87ba-4b57-9b9f-d56869ccc35d")
+			(uuid "59d3bf5e-87ba-4b57-9b9f-d56869ccc361")
 		)
 		(pin "53"
-			(uuid "3713b5b4-14b0-4343-b8a0-5a324ace04af")
+			(uuid "3713b5b4-14b0-4343-b8a0-5a324ace04b3")
 		)
 		(pin "19"
-			(uuid "118fa6c8-718d-41c5-9bc7-7552ef09e693")
+			(uuid "118fa6c8-718d-41c5-9bc7-7552ef09e697")
 		)
 		(pin "20"
-			(uuid "d6e513a8-b45b-4dd3-865e-8a3f5e05d5df")
+			(uuid "d6e513a8-b45b-4dd3-865e-8a3f5e05d5e3")
 		)
 		(pin "21"
-			(uuid "b1e130db-c990-4142-b5ab-4bfc5876d2f0")
+			(uuid "b1e130db-c990-4142-b5ab-4bfc5876d2f4")
 		)
 		(pin "31"
-			(uuid "cbf01b27-ac58-41f3-9e39-298b0a3885c8")
+			(uuid "cbf01b27-ac58-41f3-9e39-298b0a3885cc")
 		)
 		(pin "32"
-			(uuid "d5748f8c-7626-4108-bbe6-87172ee70176")
+			(uuid "d5748f8c-7626-4108-bbe6-87172ee7017a")
 		)
 		(pin "33"
-			(uuid "582769d0-8b45-4054-99f9-3e58d6b6ee29")
+			(uuid "582769d0-8b45-4054-99f9-3e58d6b6ee2d")
 		)
 		(pin "34"
-			(uuid "56f14f03-bdf1-46ad-84ab-4798eee49798")
+			(uuid "56f14f03-bdf1-46ad-84ab-4798eee4979c")
 		)
 		(pin "35"
-			(uuid "e9696856-05c5-4eba-bff9-874d9b34aa54")
+			(uuid "e9696856-05c5-4eba-bff9-874d9b34aa58")
 		)
 		(pin "37"
-			(uuid "5c7c18fc-7eaf-471a-8ced-9abc2f877ca4")
+			(uuid "5c7c18fc-7eaf-471a-8ced-9abc2f877ca8")
 		)
 		(pin "38"
-			(uuid "29decf1f-7900-46b8-8266-a8959ba05b61")
+			(uuid "29decf1f-7900-46b8-8266-a8959ba05b65")
 		)
 		(pin "25"
-			(uuid "93ad43c2-9738-4168-9e72-72e265bd9f2d")
+			(uuid "93ad43c2-9738-4168-9e72-72e265bd9f31")
 		)
 		(pin "26"
-			(uuid "93c9a5e9-b4e2-419f-bfd4-20fbee795f63")
+			(uuid "93c9a5e9-b4e2-419f-bfd4-20fbee795f67")
 		)
 		(pin "27"
-			(uuid "8cef8ee2-5685-498a-a473-df72a35e12e5")
+			(uuid "8cef8ee2-5685-498a-a473-df72a35e12e9")
 		)
 		(pin "28"
-			(uuid "6dd86fff-665e-45f0-a538-18bc1637abc5")
+			(uuid "6dd86fff-665e-45f0-a538-18bc1637abc9")
 		)
 		(pin "29"
-			(uuid "3cf52d8d-bfb4-4ab8-83b3-f49a8468f6bf")
+			(uuid "3cf52d8d-bfb4-4ab8-83b3-f49a8468f6c3")
 		)
 		(pin "30"
-			(uuid "1aeecf95-8755-4cd0-85c0-fd46842a5845")
+			(uuid "1aeecf95-8755-4cd0-85c0-fd46842a5849")
 		)
 		(pin "7"
-			(uuid "0cd9b1f0-1d44-48aa-ae47-71608e581ce4")
+			(uuid "0cd9b1f0-1d44-48aa-ae47-71608e581ce8")
 		)
 		(pin "8"
-			(uuid "5b35d996-4330-4b36-9cad-88d43697b9be")
+			(uuid "5b35d996-4330-4b36-9cad-88d43697b9c2")
 		)
 		(pin "9"
-			(uuid "65edb89d-405a-4a0c-be9c-ed9ae5591460")
+			(uuid "65edb89d-405a-4a0c-be9c-ed9ae5591464")
 		)
 		(pin "10"
-			(uuid "5fbdb85b-f540-4e14-8cd2-dda29933fc30")
+			(uuid "5fbdb85b-f540-4e14-8cd2-dda29933fc34")
 		)
 		(pin "11"
-			(uuid "3389e8ab-c173-40c0-af37-06b042b56e04")
+			(uuid "3389e8ab-c173-40c0-af37-06b042b56e08")
 		)
 		(pin "12"
-			(uuid "95d0fb40-dc6f-4585-b44b-e5e4408f1044")
+			(uuid "95d0fb40-dc6f-4585-b44b-e5e4408f1048")
 		)
 		(pin "13"
-			(uuid "5a65d404-388a-4159-af1b-238f57417373")
+			(uuid "5a65d404-388a-4159-af1b-238f57417377")
 		)
 		(pin "14"
-			(uuid "66c7d0a2-678a-442a-ba23-7eca4066719e")
+			(uuid "66c7d0a2-678a-442a-ba23-7eca406671a2")
 		)
 		(pin "15"
-			(uuid "8e987980-2ebe-429b-939d-d2266a163b37")
+			(uuid "8e987980-2ebe-429b-939d-d2266a163b3b")
 		)
 		(pin "16"
-			(uuid "339b9106-b82d-4ae8-851d-37a698d29c90")
+			(uuid "339b9106-b82d-4ae8-851d-37a698d29c94")
 		)
 		(pin "22"
-			(uuid "264c6af6-66fb-414a-ad94-5337dbb792eb")
+			(uuid "264c6af6-66fb-414a-ad94-5337dbb792ef")
 		)
 		(pin "23"
-			(uuid "ed3a2b27-e6d2-47c6-8a02-c95d89c58c56")
+			(uuid "ed3a2b27-e6d2-47c6-8a02-c95d89c58c5a")
 		)
 		(pin "24"
-			(uuid "05644217-73a1-490c-ba27-a6748ee32571")
+			(uuid "05644217-73a1-490c-ba27-a6748ee32575")
 		)
 		(pin "39"
-			(uuid "d600d5d9-e703-4810-a025-acf548f01e45")
+			(uuid "d600d5d9-e703-4810-a025-acf548f01e49")
 		)
 		(pin "40"
-			(uuid "b0589412-2d8f-4ed5-be0a-184299f33a8f")
+			(uuid "b0589412-2d8f-4ed5-be0a-184299f33a93")
 		)
 		(pin "41"
-			(uuid "b09f265b-f3fe-4ceb-9778-376abf32bd0e")
+			(uuid "b09f265b-f3fe-4ceb-9778-376abf32bd12")
 		)
 		(pin "47"
-			(uuid "86141014-5939-4025-8f58-0c5f1af7174c")
+			(uuid "86141014-5939-4025-8f58-0c5f1af71750")
 		)
 		(pin "48"
-			(uuid "06ffd61c-4785-4ddb-85d7-d32a6b187567")
+			(uuid "06ffd61c-4785-4ddb-85d7-d32a6b18756b")
 		)
 		(pin "49"
-			(uuid "32deb444-c8ca-4c5e-b0a3-5f97f42f141d")
+			(uuid "32deb444-c8ca-4c5e-b0a3-5f97f42f1421")
 		)
 		(pin "50"
-			(uuid "a2f4cebb-e9f2-4d31-ba56-2f19a7298bd1")
+			(uuid "a2f4cebb-e9f2-4d31-ba56-2f19a7298bd5")
 		)
 		(pin "1"
-			(uuid "658241e3-d6e4-4560-bc2f-dd70dfb2a659")
+			(uuid "658241e3-d6e4-4560-bc2f-dd70dfb2a65d")
 		)
 		(pin "2"
-			(uuid "2cf45065-ecd7-4239-bd14-3f5f099baed6")
+			(uuid "2cf45065-ecd7-4239-bd14-3f5f099baeda")
 		)
 		(pin "3"
-			(uuid "5c0a5082-d890-4eae-905a-3f83877895bf")
+			(uuid "5c0a5082-d890-4eae-905a-3f83877895c3")
 		)
 		(pin "4"
-			(uuid "5024c8b6-d03c-437a-aaf3-5d0f85514b01")
+			(uuid "5024c8b6-d03c-437a-aaf3-5d0f85514b05")
 		)
 		(pin "5"
-			(uuid "98c68a41-fe93-4e7a-8bc4-2dee516b8b32")
+			(uuid "98c68a41-fe93-4e7a-8bc4-2dee516b8b36")
 		)
 		(pin "52"
-			(uuid "9af5a51b-2331-4f34-8da8-176f0ad8c0f0")
+			(uuid "9af5a51b-2331-4f34-8da8-176f0ad8c0f4")
 		)
 		(instances
 			(project "neurband_d_devkit"
@@ -65479,6 +65975,80 @@
 		)
 	)
 	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 240.03 163.83 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "df1a0f1e-8224-441f-af4a-3bd4947dcff2")
+		(property "Reference" "#FLG02"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 240.03 160.02 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 0.9 0.9)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 240.03 163.83 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 240.03 163.83 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 240.03 163.83 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cc76bedb-24ae-4b49-93b8-15adae4b0ba6")
+		)
+		(instances
+			(project "neurband_d_devkit"
+				(path "/4de0b4cf-b237-4a66-96d9-f12080754459"
+					(reference "#FLG02")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector:TestPoint")
 		(at 179.07 177.8 0)
 		(unit 1)
@@ -65555,7 +66125,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_CAP")
 		(lib_id "Devkit:Nordic_CAP")
 		(at 12.7 59.69 0)
 		(unit 1)
@@ -65772,7 +66341,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_CAP")
 		(lib_id "Devkit:Nordic_CAP")
 		(at 119.38 67.31 180)
 		(unit 1)
@@ -65898,10 +66466,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "f9d7893f-0079-4d07-8947-9716c6bba6b4")
+			(uuid "f9d7893f-0079-4d07-8947-9716c6bba6be")
 		)
 		(pin "2"
-			(uuid "83751d42-1177-44ac-8fbd-b775d2e184ec")
+			(uuid "83751d42-1177-44ac-8fbd-b775d2e184f6")
 		)
 		(instances
 			(project "neurband_d_devkit"
@@ -65913,7 +66481,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_IND_075c44")
 		(lib_id "Devkit:Nordic_IND_075c44")
 		(at 35.56 76.2 90)
 		(mirror x)
@@ -66055,7 +66622,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_XTAL_4_pin_grounded")
 		(lib_id "Devkit:Nordic_XTAL_4_pin_grounded")
 		(at 93.98 163.83 270)
 		(unit 1)
