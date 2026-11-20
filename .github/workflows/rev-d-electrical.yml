@@ -1,0 +1,40 @@
+name: Rev D electrical checks
+
+on:
+  push:
+    paths:
+      - 'boards/neurband_d_devkit/**'
+      - '.github/workflows/rev-d-electrical.yml'
+  pull_request:
+    paths:
+      - 'boards/neurband_d_devkit/**'
+      - '.github/workflows/rev-d-electrical.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  schematic:
+    runs-on: ubuntu-24.04
+    env:
+      KICAD_PACKAGE: backplane-kicad-linux-x86_64-10.99.0-bp.4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: kicad
+        with:
+          path: ~/.cache/neurband-kicad
+          key: linux-x64-backplane-kicad-bp4-f60a7181
+      - name: Install the project KiCad runtime and libraries
+        if: steps.kicad.outputs.cache-hit != 'true'
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 -o kicad.tar.gz "https://github.com/BackplaneWorks/Backplane_KiCad/releases/download/backplane-kicad-v10.99.0-bp.4/$KICAD_PACKAGE.tar.gz"
+          echo 'f60a71817d057f9dcf3faef632b2f85d06a613108dee23807c9de81aae97e0b4  kicad.tar.gz' | sha256sum --check
+          mkdir -p "$HOME/.cache/neurband-kicad"
+          tar -xzf kicad.tar.gz --strip-components=1 -C "$HOME/.cache/neurband-kicad"
+      - name: Check schematic and verify detection of a swapped electrode pair
+        run: |
+          export PATH="$HOME/.cache/neurband-kicad/bin:$PATH"
+          python3 boards/neurband_d_devkit/check_design.py

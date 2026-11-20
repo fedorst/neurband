@@ -1,0 +1,9 @@
+{
+  "kind": "pcb",
+  "name": "Rev D devkit main board",
+  "source": "neurband_d_devkit.kicad_pcb",
+  "qty": 5,
+  "options": {"layers": 4, "thickness_mm": 1.0},
+  "features": {"width_mm": 34.4, "height_mm": 31.7, "min_drill_mm": 0.3},
+  "note": "Unrouted floorplan. The enclosure target is a 1.0 mm board. Reconcile the native KiCad stack and measure again before fabrication."
+}

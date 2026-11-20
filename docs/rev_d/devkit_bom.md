@@ -34,14 +34,14 @@ underside carries the pads of the four pods under it. The board parts in it are 
 | Storage, larger option | microSD socket, 11.4 x 12.0 x 1.42 mm, plus a 32 GB card | Molex 104031-0811 | 1 | yes, 45,684 | $0.68 | about 45 h at full rate, but the socket does not fit the compact module |
 | PMIC | charger, two bucks, load switches, fuel gauge | NPM1300-CAAA-R7 (WLCSP) | 1 | yes, 290 | $3.13 | charges the cell from the clip, supplies every chip, switches the pod sensors off. The QFN version is out of stock, and the WLCSP needs Standard assembly |
 | Charge and USB clip | printed clip with 4 spring pins on power, ground, USB D+ and D-, onto pads under the module's proximal end | P50 spring pins, as rev C | 4 | bought | | charges and copies recordings off over USB in one step. It fits only with the band off the wrist. It replaced NFC charging for the devkit |
-| Cell | thin pouch cell, about 1.5 x 30 x 25 mm, about 100 mAh (to be chosen) | to be chosen | 1 | unselected | | the module's battery, runtime depends on actual capacity and measured load |
+| Cell | protected Li-polymer, 80 mAh | DNK 251522 | 1 | supplier sample and stock unconfirmed | | 25 × 15 × 2.5 mm design envelope. Confirm the protected head, leads and thermistor on a sample |
 | Flex connector | 61-contact FPC, 0.3 mm pitch, 1.0 mm tall | CAX-AFE03-61XMB-1.0H | 1 | yes, 4,644 | $0.31 | 32 EMG lines, bias, 10 grounds, the pod sensor bus and power, 3 spare. The pin list is in devkit_interfaces.md |
 
 ## Cost and power
 
 The earlier major-parts subtotal was about $92 with the BMP581 and MAXM86161. The storage translator adds $1.14. That subtotal excludes the MCU, USB clamp, passives, cell, boards and flex. The two ADS1298s account for about $40 and the optical module for $22.
 
-The earlier 12–14 h recording estimate assumes a 100 mAh cell and 22–25 mW consumption. The exact cell and oscillator load still need measurement. The [interfaces document](devkit_interfaces.md) records the assumptions and timing constraints. The CSV lists major functional parts for costing. Use the schematic for individual passives and reference designators.
+At 22–25 mW the 80 mAh candidate gives an estimated 10.1–11.4 h of recording. See the [electrical and mechanical assumptions](devkit_interfaces.md).
 
 ## Open points
 

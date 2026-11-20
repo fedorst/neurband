@@ -1,6 +1,6 @@
 # Rev D devkit main-board interfaces
 
-The [four-sheet schematic](../../boards/neurband_d_devkit/neurband_d_devkit.kicad_sch) captures the nRF54LM20B-QGAA, power supply, two ADS1298s, flex connector, IMU and storage. The [mechanical concept](../../mech/rev_d_devkit/devkit16_fit.step) sets the target dimensions. PCB placement and the electrode flex are still open.
+The [four-sheet schematic](../../boards/neurband_d_devkit/neurband_d_devkit.kicad_sch) captures the nRF54LM20B-QGAA, power supply, two ADS1298s, flex connector, IMU and storage. The [mechanical concept](../../mech/rev_d_devkit/devkit16_fit.step) sets the target dimensions. The main board now locates the protected cell, antenna, clip and flex connector. The remaining component placement, routing and electrode flex are open.
 
 ## 1. Flex connector: what crosses from the electrode flex to the main board
 
@@ -116,34 +116,38 @@ For motion recordings with hardware sync, have the MCU count EMG data-ready edge
 | Board | 34.4 mm across the wrist x 31.7 mm along the arm, 1.0 mm thick, corners rounded |
 | Module | 37 x 34.3 mm, 9.2 mm above the skin at the top, curved underside carrying the pads of pods 3 to 6 |
 | Flex connector | centred on the distal edge (toward the hand), where the flex tail enters between pods 4 and 5 |
-| Cell | one 1.5 x 30 x 25 mm pouch cell above the board, pushed to the distal end |
-| Antenna zone | the proximal 6.2 mm of the board: the nRF54LM20B's antenna sits here, with no cell, no metal and no copper fill above or below it (red marker in the 3D view) |
-| Under the cell | top-side parts no taller than 1.2 mm (the ADS1298s, the main chip, the storage, the IMU) |
+| Cell | DNK 251522, 80 mAh. Reserve 25 × 15 × 2.5 mm on the left side, plus 0.30 mm for swelling and 0.25 mm beneath for retention and insulation. The pack outline includes the folded tabs and protection board. |
+| Antenna zone | TI SWRA117D printed antenna along the proximal right edge. The copper exclusion spans all four layers. Characterize and tune the antenna with the enclosure, flex, cell and a wrist present. |
+| Under the cell | Top-side component exclusion over the entire pack. Locate the two ADCs and other tall parts elsewhere. The earlier full-band concept uses placeholder component positions. |
 | Underside wedge | parts no taller than 0.8 mm on the board's underside wherever the curved floor has dropped far enough, which is everywhere more than 4.4 mm from the centre line: two strips about 12 mm wide. This is where most resistors and capacitors go |
 | Charge and USB clip | four pads on the underside at the proximal end, outside the antenna zone (power, ground, USB D+ and D-). A printed clip with four spring pins snaps onto the module's proximal end, which it can only do with the band off the wrist |
 
-## 4. Earlier power and runtime estimates
+## 4. Battery and fit
 
-The table assumes about 315 mWh usable from a nominal 100 mAh cell. The oscillator family is specified up to 4 mA at 1.8 V and 15 pF, or 7.2 mW alone. Confirm the exact oscillator current, storage write duty cycle and cell capacity before using these runtimes as a specification. [Oscillator datasheet](https://datasheet.lcsc.com/datasheet/pdf/b336a5b52993e15e0134a8f3d7decec7.pdf)
+The battery drawing gives 24 ± 1 mm protected length, 15 mm width and 2 mm thickness. The catalogue gives 2.5 mm thickness for the same part. The fit model uses the larger value. The drawing specifies 100 mm leads. The trial installation uses shortened leads to the three solder holes at J1. Confirm lead gauge, exit direction, bend radius, thermistor availability and maximum protected head thickness on a physical sample. Stock, price and minimum order are unconfirmed. [Pack drawing](https://www.fpbattery.com/wp-content/uploads/2024/06/fpbattery-251522-3.7V-80mAh-Lithium-Polymer-Battery-Specification.pdf) · [Supplier catalogue](https://www.fpbattery.com/ultra-small-lithium-polymer-battery/)
 
-| Use | Power | Runtime on one 1.5 mm cell (about 100 mAh) |
+FreeCAD measured 0.259 mm between the housing and a pack enlarged by 0.30 mm in thickness, 0.50 mm from the pack to the antenna courtyard, and 1.20 mm to the closed flex connector. The two trial insulated leads clear each other by 0.40 mm. These are nominal design clearances. The inner housing comes from the existing full-band STEP. The board outline and connector and clip positions come from KiCad. The mechanical check uses the specified 1.0 mm board and board-top datum. KiCad currently has its default 1.60 mm four-layer stack and exports a 1.51 mm board body. Reconcile the native stack with the target before fabrication. The printed shell still needs openings for the clip contacts and flex, plus latch access and lead strain relief. [Floorplan assembly](../../mech/rev_d_devkit/floorplan.step) · [FreeCAD fit check](../../mech/rev_d_devkit/floorplan.py)
+
+The cell's charge limit is 40 mA at 4.2 V. Its recommended rate is 16 mA. The nPM1300 minimum and default is 32 mA, within the absolute charge-rate limit. Qualify 32 mA with temperature sensing on the cell. J1 pin 1 is ground, pin 2 is the thermistor and pin 3 is protected battery positive. [Battery limits](https://www.fpbattery.com/wp-content/uploads/2024/06/fpbattery-251522-3.7V-80mAh-Lithium-Polymer-Battery-Specification.pdf) · [Nordic charger configuration](https://docs.nordicsemi.com/r/bundle/ps_npm1300/page/chapters/charger.html-charging-current)
+
+At 3.7 V and 80 mAh, 85% usable energy gives 252 mWh. The loads below are estimates. Oscillator current and storage writes are two outstanding measurements. [Clock specification](https://datasheet.lcsc.com/datasheet/pdf/b336a5b52993e15e0134a8f3d7decec7.pdf)
+
+| Use | Estimated load | Estimated runtime |
 |---|---|---|
-| Everything recording at full rate | 22 to 25 mW | about 12 to 14 h |
-| The same, plus streaming EMG to the PC for the full model | 25 to 30 mW | about 10 to 12 h |
-| EMG and IMU only, decoding on the band | about 15 mW | about 20 h |
+| Full recording | 22–25 mW | 10.1–11.4 h |
+| Full recording and streaming | 25–30 mW | 8.4–10.1 h |
+| EMG and IMU, decoding on the band | 15 mW | 16.8 h |
 
-## Schematic checks on 20 November 2026
+## 5. Automated electrical checks
 
-KiCad exported 161 components and 180 nets across four sheets. The exported netlist passed checks of all 32 flex-to-resistor connections, all 32 resistor-to-ADC inputs, the six direct pod selects, 40 control and data nets, and ten power domains. The connections among 97 MCU reference-design pads match Nordic's PCB netlist, including both grounded 32 MHz crystal case pads.
+From the repository root, run `python3 boards/neurband_d_devkit/check_design.py` with Backplane KiCad 10.99.0-bp.4 on PATH. GitHub Actions runs the same command for pushes and pull requests changing this board. The checker exports the current four-sheet schematic and PCB positions on every run. Seven mechanical anchors have fixed positions, orientations and board sides. It checks all 32 electrode leads on both sides of their input resistors, all six pod selects, power domains, ADC and sensor buses, USB polarity, LED colours and regulator programming resistors. It also swaps the first ADC's P and N pins in a disposable netlist and checks that the test fails. [Check script](../../boards/neurband_d_devkit/check_design.py) · [CI workflow](../../.github/workflows/rev-d-electrical.yml)
 
-ERC reports 19 errors, all for power nets without a declared source. They include clip and cell power, filtered rails and internal regulator nodes that the imported symbols model as inputs. Resolve the pin types and identify the source at each rail before layout. The 117 warnings comprise 99 missing source-library links for embedded Nordic symbols, nine off-grid endpoints, five isolated labels on reserved PMIC pins and four footprint links (LD1, J1, L101 and L102). The RF antenna and user switch also need footprints.
+The baseline has zero ERC errors. Its 12 accepted warnings concern two ADS1298s. On each, the four unused GPIOs go to digital ground, and the two unused pace/test pins go to AVDD. The checker allows only those warning endpoints and independently checks their actual rails. Keep the pace output drivers disabled and the GPIOs as inputs in firmware. [TI ADS1298 pin table and GPIO section](https://www.ti.com/lit/ds/symlink/ads1298.pdf)
+
+LD1 pin 1 is the common anode on VSYS. Pins 2, 3 and 4 go to the red, blue and green channels respectively. These match PMIC LED2, LED0 and LED1. Both regulator inductor footprints use the Nordic reference land pattern. AE1 uses the printed TI antenna and SW1 the PTS810 footprint. [LED package and land pattern](https://www.kingbrightusa.com/images/catalog/SPEC/APHF1608LSEEQBDZGKC.pdf) · [TI printed antenna](https://www.ti.com/lit/an/swra117d/swra117d.pdf)
 
 ## Open points
 
-- The exact cell: a 1.5 mm cell of about 30 x 25 mm, chosen from what can be bought.
-- How the pod sensor boards attach: small rigid boards, assembled with the main board order and
-  soldered onto pads on the flex by their edge pads.
-- The BMP581's sealing against the skin through the pod's silicone face.
-- Select the cell, NTC, charge current, cutoff voltage and off-wrist clip current limit as a set.
-- Choose the printed antenna and its board/ground geometry, confirm the wake-switch footprint and verify the connector footprint against a mating flex.
-- Resolve the Nordic reference-library and power-source ERC findings before board placement. Check the regulator passives against the manufacturer's land patterns.
+- Finish placement and routing, then check design rules, plane continuity, grounding and the RF return path.
+- Check a physical protected pack and thermistor, clip current limit, enclosure openings, and the mating flex and latch travel.
+- Design the small pod sensor boards and their attachment, and test the BMP581 seal against the silicone face.
