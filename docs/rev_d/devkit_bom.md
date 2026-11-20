@@ -18,8 +18,8 @@ underside carries the pads of the four pods under it. The board parts in it are 
 | EMG front end | ADS1298 | ADS1298IPAGR | 2 | yes, 2,868 | $19.77 | 16 channels. Lead-off detection gives contact quality per channel | 12 mW for both |
 | EMG clock | 2.048 MHz CMOS oscillator, 3.2 x 2.5 mm | OT2EL89CJI-111YLC-2.048M | 1 | yes, 12,966 | $0.48 | one clock for both ADS1298s. Their data-ready tick paces the IMU too | about 1 mW, check datasheet |
 | IMU | LSM6DSV16X | LSM6DSV16XTR | 1 | yes, 20,119 | $2.86 | arm motion and posture, tap vibration up to 7.68 kHz, ODR-triggered mode for time alignment, and the Qvar input | 0.6 mW (accelerometer, high-performance) to 2 mW (with gyroscope) |
-| Pod pressure | water-resistant pressure sensor, 2.8 x 2.8 mm | ILPS28QSWTR | 4 | yes, 1,083 | $10.86 | strap pressure and tendon movement. Its port can be sealed in silicone against the skin | about 0.1 mW for all four |
-| Pod pressure, cheaper option | barometric sensor, 2 x 2 mm | BMP581 | 4 | yes, 9,111 | $2.32 | same job. Needs its own silicone potting design | about 0.1 mW for all four |
+| Pod pressure | barometric pressure sensor, 2 x 2 mm, SPI or I2C | BMP581 | 4 | yes, 9,111 | $2.32 | strap pressure and tendon movement. It shares the pod sensor SPI bus, and its silicone sealing against the skin needs its own design | about 0.1 mW for all four |
+| Pod pressure, option | water-resistant pressure sensor, 2.8 x 2.8 mm, I2C or I3C only | ILPS28QSWTR | 4 | yes, 1,083 | $10.86 | a sealable port, but four of them cannot share one I2C bus, so it needs extra wiring | about 0.1 mW for all four |
 | Pod accelerometer | 3-axis accelerometer, 2 x 2 mm | LIS2DW12TR | 2 | yes, 1,389 | $0.90 | tap vibration at the skin, to compare with the IMU in the module | about 0.3 mW each at high rate |
 | Optical (PPG) | integrated module with LEDs, photodiode and front end, 2.9 x 4.3 mm | MAXM86161EFD+T | 1 | yes, 57 (low) | $21.88 | optical trace of tendon and blood movement. Behind a window in the module floor | 0.3 to 4 mW depending on rate |
 | Optical, option | PPG front end only (LEDs and photodiodes separate) | MAX86141ENP+T | 1 | yes, 111 | $5.90 | if the module runs out or a custom optical layout is wanted | as above |
@@ -31,25 +31,23 @@ underside carries the pads of the four pods under it. The board parts in it are 
 |---|---|---|---|---|---|---|
 | Storage | SD NAND: an SD card as a soldered 6 x 8 mm chip, 4 Gbit (512 MB) | MKDV4GCL-ABF | 1 | yes, 4,125 | $12.29 | records all sensors at full rate, about 40 min raw or about 1.5 h with lossless compression. Offload over USB with the band off the wrist. It replaced the microSD socket to keep the module compact |
 | Storage, larger option | microSD socket, 11.4 x 12.0 x 1.42 mm, plus a 32 GB card | Molex 104031-0811 | 1 | yes, 45,684 | $0.68 | about 45 h at full rate, but the socket does not fit the compact module |
-| PMIC | charger, two bucks, load switches, fuel gauge | NPM1300-CAAA-R7 (WLCSP) | 1 | yes, 290 | $3.13 | as in the rev D proposal. The QFN version is out of stock, and the WLCSP needs Standard assembly |
-| Wireless charging receiver | NFC wireless charging | ROHM ML7671 | 1 | not in the fab's stock | | as in the rev D proposal. Check availability |
-| Flex connector | 51-contact FPC, 0.3 mm pitch | FH26W-51S-0.3SHW(60) | 1 | yes, 21,107 | $0.38 | 32 EMG lines, bias, shields, the pod sensor bus and power. The exact count follows the flex design |
+| PMIC | charger, two bucks, load switches, fuel gauge | NPM1300-CAAA-R7 (WLCSP) | 1 | yes, 290 | $3.13 | charges the cell from the clip, supplies every chip, switches the pod sensors off. The QFN version is out of stock, and the WLCSP needs Standard assembly |
+| Charge and USB clip | printed clip with 4 spring pins on power, ground, USB D+ and D-, onto pads under the module's proximal end | P50 spring pins, as rev C | 4 | bought | | charges and copies recordings off over USB in one step. It fits only with the band off the wrist. It replaced NFC charging for the devkit |
+| Cell | thin pouch cell, about 1.5 x 30 x 25 mm, about 100 mAh (to be chosen) | to be chosen | 1 | bought | | the module's battery, about 12 to 14 h of full recording |
+| Flex connector | 61-contact FPC, 0.3 mm pitch, 1.0 mm tall | CAX-AFE03-61XMB-1.0H | 1 | yes, 4,644 | $0.31 | 32 EMG lines, bias, 10 grounds, the pod sensor bus and power, 3 spare. The pin list is in devkit_interfaces.md |
 
 ## Cost and power
 
-The parts above cost about $126 per devkit with the ILPS28QSW and the MAXM86161, before the main
-chip, passives, the boards and the flex. The two ADS1298s are $40 of that and the four ILPS28QSWs $43.
-With BMP581 pressure sensors the total drops by about $34.
+The parts above cost about $92 per devkit with the BMP581s and the MAXM86161, before the main
+chip, passives, the cell, the boards and the flex. The two ADS1298s are $40 of that and the optical module $22.
 
-With every sensor running, the band draws an estimated 20 to 25 mW. A 130 mAh cell then lasts
-about 16 to 20 hours, which is enough for recording sessions.
+With every sensor running, the band draws an estimated 22 to 25 mW. The single 1.5 mm cell (about
+100 mAh) then lasts about 12 to 14 hours, which is enough for a day of recording sessions.
 
 ## Open points
 
 - The main chip, after the full-data run.
 - The 16-channel electrode layout, and with it the flex, the pod count and the exact connector size.
-- Whether the ILPS28QSW's port can be sealed in the pod's silicone face as planned, or the BMP581
-  needs its own potting.
+- How the BMP581 is sealed against the skin through the pod's silicone face.
 - The MAXM86161's low stock (57): order it early or design for the MAX86141.
-- Pressure sensors and pod accelerometers on one SPI bus with a chip select per pod. This is likely
-  to need a 4-layer flex, with the digital bus kept apart from the EMG lines.
+- The pod sensor bus runs on the flex next to the EMG lines, which likely needs a 4-layer flex.

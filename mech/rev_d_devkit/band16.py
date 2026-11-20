@@ -10,8 +10,9 @@ The module is a compact rev D housing (37 x 34.3 mm, about 11 mm above the skin)
 is a cylinder across the wrist fitted through pods 3 to 6, and it carries those four pods' pads
 like rev C's module carries two. Inside, a flat board of about 34 x 32 mm sits above the floor's
 highest point, as in rev C. Storage is a soldered
-SD NAND chip (6 x 8 mm) in place of a microSD socket. Two thin cells (2.5 x 15 x 30 mm) sit side by
-side above the board, and short parts fill the wedge under the board's edges. The board parts are
+SD NAND chip (6 x 8 mm) in place of a microSD socket. One thin cell (1.5 x 30 x 25 mm) sits above the
+board, pushed to the distal end so the proximal 6 mm stay free for the Bluetooth antenna (red
+marker). Short parts fill the wedge under the board's edges. The board parts are
 placeholder blocks.
 
 Sensors (pod-local: X across the pod, Y along the arm, Z away from the skin):
@@ -68,11 +69,14 @@ MOD_PODS = (3, 4, 5, 6)     # pods whose pads the module underside carries
 MOD_W, MOD_L = 37.0, 34.3   # outside, across the wrist x along the arm
 MOD_PAD_PROUD = 1.4         # module pads stand prouder (shallower pockets), as rev C
 WALL, FLOOR, LID = 1.0, 1.0, 1.0
-CROWN_R = 150.0             # flatter than rev C's 65 so two side-by-side cells fit under it
+CROWN_R = 150.0             # flatter than rev C's 65 so the 30 mm wide cell fits under it
 Z_PCB, PCB_T = 1.75, 1.0    # above the underside apex, as rev C
 COMP_H = 1.2                # tallest top-side part under the cell (TQFP-64)
-BAT = (14.5, 30.0, 2.5)     # one thin pouch cell (251530 class, about 80-90 mAh); two side by side
-BAT_X = (-7.5, 7.5)
+BAT = (30.0, 25.0, 1.5)     # one thin pouch cell (about 100 mAh, estimate), pushed to the distal end
+BAT_X = (0.0,)
+BAT_Y = -3.35               # cell from y = -15.85 + 0.5 to +9.15: the proximal 6.2 mm stay free for the antenna
+ANT_ZONE = (12.0, 6.2)      # antenna keep-out on the proximal board edge (x by y), no cell or metal above it
+C_ANT = (0.95, 0.35, 0.35)
 BOTTOM_PART_H = 0.8          # underside parts in the wedge between the board edges and the curved floor
 BAT_SWELL, BAT_CLR = 0.3, 0.2
 CORNER_R = 3.4
@@ -201,8 +205,10 @@ try:
              box_c(6, 8, 1.0, 1.0, 8.0, zp),                                            # SD NAND
              box_c(2.5, 3.0, 0.83, 9.5, 5.0, zp),                                       # IMU
              box_c(3.2, 2.5, 1.0, 9.5, 10.0, zp),                                       # 2.048 MHz clock
-             box_c(18.0, 3.9, 1.0, 0.0, -14.2, zp)]                                     # flex connector
-    bat = Part.makeCompound([box_c(BAT[0], BAT[1], BAT[2], x, 0.0, z_bat) for x in BAT_X])
+             box_c(22.5, 3.9, 1.0, 0.0, -13.8, zp)]                                     # 61-contact flex connector
+    bat = Part.makeCompound([box_c(BAT[0], BAT[1], BAT[2], x, BAT_Y, z_bat) for x in BAT_X])
+    board_l = MOD_L - 2 * WALL - 0.6
+    ant = box_c(ANT_ZONE[0], ANT_ZONE[1], 0.3, 8.0, board_l / 2 - ANT_ZONE[1] / 2, Z_PCB + PCB_T)   # antenna zone marker
     # underside parts in the wedge: wherever the floor has dropped far enough below the board
     zf = lambda x: -R_U + math.sqrt(R_U ** 2 - x * x) + FLOOR       # floor top at x (module frame)
     x_in = next(x / 10 for x in range(0, 170) if zf(x / 10) + BOTTOM_PART_H + 0.2 <= Z_PCB)
@@ -225,12 +231,12 @@ try:
     # strap: outside the module only (it enters the module's end faces, as in rev C)
     s_end = next(s_ for s_ in [k * 0.25 for k in range(400)] if scurve.at(s_)[0] >= MOD_W / 2)
     strap = ring(scurve, s_end, scurve.P - s_end, STRAP_T, Y0 - STRAP_W / 2, Y0 + STRAP_W / 2, step=1.0)
-    I = dict(pcb=pcb, parts=Part.makeCompound(parts + bottom), bat=bat)
+    I = dict(pcb=pcb, parts=Part.makeCompound(parts + bottom), bat=bat, ant=ant)
     wrist, hand = W.build(WRIST)
     items = [('wrist', wrist, R.C_SKIN),
              ('module', mput(housing), R.C_HOUSING),
              ('main_board', mput(I['pcb']), R.C_PCB), ('board_parts', mput(I['parts']), (0.15, 0.15, 0.15)),
-             ('lipo', mput(I['bat']), R.C_LIPO),
+             ('lipo', mput(I['bat']), R.C_LIPO), ('antenna_zone', mput(I['ant']), C_ANT),
              ('pod_shells', Part.makeCompound(shells), R.C_POD),
              ('flex', Part.makeCompound(flexes + [spine]), R.C_FLEX),
              ('pads', Part.makeCompound(pads), R.C_GOLD),
