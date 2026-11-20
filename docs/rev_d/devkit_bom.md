@@ -6,9 +6,9 @@ it waits on the full-data run in `experiments/meta_gestures` (see the decision r
 RESULTS.md). Stock and prices are from the fab's stock on 19 to 20 Nov 2026, for one unit. Power
 figures are engineering estimates from datasheets and have not been measured.
 
-The 3D concept is `mech/rev_d_devkit/devkit_concept.step`. It shows where the pod sensors, the
-optical sensor and the Qvar pads sit on the rev C band. The 16-channel electrode layout, the
-second ADS1298, the microSD socket and the module growth they need are not modelled yet.
+The 3D concept is `mech/rev_d_devkit/devkit16_fit.step` (built by `band16.py`): 16 pods 7.0 mm wide at
+the size M pitch of 9.5 mm, and a compact module (37 x 34.3 mm, about 11 mm above the skin) whose curved
+underside carries the pads of the four pods under it. The board parts in it are placeholder blocks.
 
 ## Sensors and the chips around them
 
@@ -29,16 +29,15 @@ second ADS1298, the microSD socket and the module growth they need are not model
 
 | Block | Part | MPN | Qty | In the fab's stock | Unit price | Why |
 |---|---|---|---|---|---|---|
-| Storage | microSD socket, 11.4 x 12.0 x 1.42 mm | Molex 104031-0811 | 1 | yes, 45,684 | $0.68 | full-rate recording of about 200 KB/s. Offload over USB with the band off the wrist |
-| Storage, larger socket | microSD push-push socket, 14.5 x 14.8 x 1.85 mm | TF-01A | 1 | yes, 127,171 | $0.19 | if board space allows. Easier card handling |
-| Storage card | microSD card, 32 GB | bought | 1 | | | about 45 h at full rate |
+| Storage | SD NAND: an SD card as a soldered 6 x 8 mm chip, 4 Gbit (512 MB) | MKDV4GCL-ABF | 1 | yes, 4,125 | $12.29 | records all sensors at full rate, about 40 min raw or about 1.5 h with lossless compression. Offload over USB with the band off the wrist. It replaced the microSD socket to keep the module compact |
+| Storage, larger option | microSD socket, 11.4 x 12.0 x 1.42 mm, plus a 32 GB card | Molex 104031-0811 | 1 | yes, 45,684 | $0.68 | about 45 h at full rate, but the socket does not fit the compact module |
 | PMIC | charger, two bucks, load switches, fuel gauge | NPM1300-CAAA-R7 (WLCSP) | 1 | yes, 290 | $3.13 | as in the rev D proposal. The QFN version is out of stock, and the WLCSP needs Standard assembly |
 | Wireless charging receiver | NFC wireless charging | ROHM ML7671 | 1 | not in the fab's stock | | as in the rev D proposal. Check availability |
 | Flex connector | 51-contact FPC, 0.3 mm pitch | FH26W-51S-0.3SHW(60) | 1 | yes, 21,107 | $0.38 | 32 EMG lines, bias, shields, the pod sensor bus and power. The exact count follows the flex design |
 
 ## Cost and power
 
-The parts above cost about $114 per devkit with the ILPS28QSW and the MAXM86161, before the main
+The parts above cost about $126 per devkit with the ILPS28QSW and the MAXM86161, before the main
 chip, passives, the boards and the flex. The two ADS1298s are $40 of that and the four ILPS28QSWs $43.
 With BMP581 pressure sensors the total drops by about $34.
 

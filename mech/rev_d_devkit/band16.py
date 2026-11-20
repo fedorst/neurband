@@ -6,8 +6,11 @@ y = -10 / 0 / +10 (P, bias, N). The rigid width is what keeps the flex links at 
 3 mm or more. The chain is centred so the tail leaves between pods 4 and 5 at the dorsal centre and
 the gap falls on the ulnar side.
 
-The module is rev C's (31.9 x 34.3 x 9.9 mm), resting on the pod tops over the dorsal pods. It is
-NOT grown yet for the second ADS1298 and the microSD socket, which waits for the board layout.
+The module is a compact rev D housing (37 x 34.3 mm, about 11 mm above the skin). Its underside
+is a cylinder across the wrist fitted through pods 3 to 6, and it carries those four pods' pads
+like rev C's module carries two. Inside, a flat board of about 34 x 32 mm sits above the floor's
+highest point and the 130 mAh cell sits on the board's parts, as in rev C. Storage is a soldered
+SD NAND chip (6 x 8 mm) in place of a microSD socket. The board parts are placeholder blocks.
 
 Sensors (pod-local: X across the pod, Y along the arm, Z away from the skin):
   - pressure sensor ILPS28QSW (2.8 x 2.8 mm) between the P and bias pads (y = -5) in pods 2, 7, 11, 14;
@@ -59,6 +62,17 @@ PPG = (4.3, 2.9, 1.4)       # across x along the arm x height
 QVAR = (4.0, 14.0, 0.1)
 QVAR_X = 5.0
 LID_CROWN_R = 65.0
+
+MOD_PODS = (3, 4, 5, 6)     # pods whose pads the module underside carries
+MOD_W, MOD_L = 37.0, 34.3   # outside, across the wrist x along the arm
+MOD_PAD_PROUD = 1.4         # module pads stand prouder (shallower pockets), as rev C
+WALL, FLOOR, LID = 1.0, 1.0, 1.0
+CROWN_R = 65.0
+Z_PCB, PCB_T = 1.75, 1.0    # above the underside apex, as rev C
+COMP_H = 1.2                # tallest top-side part under the cell (TQFP-64)
+BAT = (12.0, 25.0, 4.0)     # 401223 class, 130 mAh
+BAT_SWELL, BAT_CLR = 0.3, 0.2
+CORNER_R = 3.4
 
 C_PRESS = (0.16, 0.47, 0.84)
 C_ACC = (0.91, 0.48, 0.64)
@@ -146,24 +160,65 @@ try:
     # strap: a closed loop over the pod tops
     scurve = G.Curve(a, b, TOP + 0.1)
     strap = ring(scurve, 0.0, scurve.P, STRAP_T, Y0 - STRAP_W / 2, Y0 + STRAP_W / 2, step=1.0)
-    # module: rev C's, its underside apex resting on the strap over the dorsal pods
-    zt = b + TOP + 0.1 + STRAP_T
-    base, lid = M.build_base(), M.build_lid()
-    lid_top = lid.BoundBox.ZMax
-    I = M.internals()
+    # ---- compact module: underside cylinder fitted through the pads of pods 4 and 3 (1.4 mm proud) ----
+    def pad_point(i):
+        x, z, ang = skin.at(G.pod_s(i, PITCH))
+        return x - math.sin(ang) * MOD_PAD_PROUD, z + math.cos(ang) * MOD_PAD_PROUD
+    (x4, z4), (x3, z3) = pad_point(4), pad_point(3)
+    # circle centred on the Z axis through both points
+    zc = (x3 ** 2 + z3 ** 2 - x4 ** 2 - z4 ** 2) / (2 * (z3 - z4))
+    R_U = math.hypot(x4, z4 - zc)
+    z_apex = zc + R_U                                    # underside apex in the wrist frame
+    log(f"module seat radius {R_U:.1f} mm, apex {z_apex - b:.2f} mm above the dorsal skin")
+    z_bat = Z_PCB + PCB_T + COMP_H + 0.1
+    z_top = z_bat + BAT[2] + BAT_SWELL + BAT_CLR + LID   # module top above the underside apex
+    H = z_top - (-R_U + math.sqrt(R_U ** 2 - (MOD_W / 2) ** 2)) + 1
+
+    def ycyl(r, zc_):
+        return Part.makeCylinder(r, MOD_L + 20, V(0, -MOD_L / 2 - 10, zc_), V(0, 1, 0))
+
+    def body(w, l, r_under, r_crown, top):
+        bx = box_c(w, l, H + 2, 0, 0, top - H - 1)
+        bx = bx.common(ycyl(r_crown, top - r_crown))
+        return bx.cut(ycyl(r_under, -R_U))
+    outer = body(MOD_W, MOD_L, R_U, CROWN_R, z_top)
+    try:
+        vert = [e for e in outer.Edges if abs(e.BoundBox.XLength) < 1e-6 and abs(e.BoundBox.YLength) < 1e-6]
+        outer = outer.makeFillet(CORNER_R, vert)
+    except Exception as ex:
+        log("corner fillet skipped:", ex)
+    cavity = body(MOD_W - 2 * WALL, MOD_L - 2 * WALL, R_U + FLOOR, CROWN_R - LID, z_top - LID)
+    housing = outer.cut(cavity)
+    pcb = box_c(MOD_W - 2 * WALL - 0.6, MOD_L - 2 * WALL - 0.6, PCB_T, 0, 0, Z_PCB)
+    zp = Z_PCB + PCB_T
+    parts = [box_c(12, 12, 1.2, -8.3, -7.5, zp), box_c(12, 12, 1.2, 8.3, -7.5, zp),   # 2 x ADS1298 TQFP-64
+             box_c(6, 6, 0.85, -9.0, 7.5, zp),                                         # nRF54LM20B QFN52
+             box_c(6, 8, 1.0, 1.0, 8.0, zp),                                            # SD NAND
+             box_c(2.5, 3.0, 0.83, 9.5, 5.0, zp),                                       # IMU
+             box_c(3.2, 2.5, 1.0, 9.5, 10.0, zp),                                       # 2.048 MHz clock
+             box_c(18.0, 3.9, 1.0, 0.0, -14.2, zp)]                                     # flex connector
+    bat = box_c(BAT[0], BAT[1], BAT[2], 0.0, 0.5, z_bat)
+    lid_top = z_top
 
     def mput(sh):
         c = sh.copy()
-        c.translate(V(0, Y0, zt))
+        c.translate(V(0, Y0, z_apex))
         return c
     qv = []
     for sx in (-1, 1):
         x = sx * QVAR_X
-        qv.append(mput(box_c(*QVAR, x, 0, lid_top - x * x / (2 * LID_CROWN_R) - 0.08)))
+        qv.append(mput(box_c(*QVAR, x, 0, lid_top - x * x / (2 * CROWN_R) - 0.08)))
+    # pods under the module lose their shells (the module carries their pads)
+    shells = [sh for i, sh in enumerate(shells, start=1) if i not in MOD_PODS]
+    # strap: outside the module only (it enters the module's end faces, as in rev C)
+    s_end = next(s_ for s_ in [k * 0.25 for k in range(400)] if scurve.at(s_)[0] >= MOD_W / 2)
+    strap = ring(scurve, s_end, scurve.P - s_end, STRAP_T, Y0 - STRAP_W / 2, Y0 + STRAP_W / 2, step=1.0)
+    I = dict(pcb=pcb, parts=Part.makeCompound(parts), bat=bat)
     wrist, hand = W.build(WRIST)
     items = [('wrist', wrist, R.C_SKIN),
-             ('module_base', mput(base), R.C_HOUSING), ('module_lid', mput(lid), R.C_HOUSING),
-             ('main_board', mput(I['pcb']), R.C_PCB), ('lipo', mput(I['bat']), R.C_LIPO),
+             ('module', mput(housing), R.C_HOUSING),
+             ('main_board', mput(I['pcb']), R.C_PCB), ('board_parts', mput(I['parts']), (0.15, 0.15, 0.15)),
+             ('lipo', mput(I['bat']), R.C_LIPO),
              ('pod_shells', Part.makeCompound(shells), R.C_POD),
              ('flex', Part.makeCompound(flexes + [spine]), R.C_FLEX),
              ('pads', Part.makeCompound(pads), R.C_GOLD),
@@ -175,13 +230,25 @@ try:
              ('qvar_pads', Part.makeCompound(qv), C_QVAR)]
     for name, sh, _ in items:
         log(f"{name}: valid={sh.isValid()}")
-    dorsal_height = zt + lid_top - b
+    byname = {n: sh for n, sh, _ in items}
+    inter = {}
+    for p1, p2 in (('module', 'main_board'), ('module', 'lipo'), ('module', 'board_parts'), ('lipo', 'board_parts'),
+                   ('module', 'pod_shells'), ('module', 'wrist'), ('pod_shells', 'wrist'), ('module', 'strap'),
+                   ('strap', 'pod_shells')):
+        inter[f"{p1}_vs_{p2}"] = round(byname[p1].common(byname[p2]).Volume, 3)
+    log("interference mm3:", json.dumps(inter))
+    dorsal_height = z_apex + lid_top - b
     log(f"module apex above the dorsal skin: {dorsal_height:.1f} mm (rev C: about 10.5 mm)")
     out = dict(fit=res, dorsal_height_mm=round(dorsal_height, 1))
     json.dump({k: v for k, v in out['fit'].items() if not isinstance(v, list)} | {'dorsal_height_mm': out['dorsal_height_mm']},
               open(os.path.join(HERE, 'band16_fit.json'), 'w'), indent=1, default=float)
     U.save('devkit16_fit', items, log, folder=HERE)
     U.save('devkit16', items[1:], log, folder=HERE)
+    # cut-away at the band centre line (proximal half kept) to show the stack inside the module
+    half = Part.makeBox(400, 200, 400, V(-200, Y0, -200))   # proximal half: the front view looks at the cut
+    sec = [(n, sh.common(half), c) for n, sh, c in items[1:]]
+    U.save('devkit16_section', [(n, sh, c) for n, sh, c in sec if sh.Volume > 1e-6], log, folder=HERE)
+    log(f"module {MOD_W} x {MOD_L} mm, board {MOD_W - 2 * WALL - 0.6:.1f} x {MOD_L - 2 * WALL - 0.6:.1f} mm")
     log("done")
 except Exception as e:
     import traceback
