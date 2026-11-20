@@ -1,0 +1,72 @@
+{
+ "row": "gate",
+ "k": 8.0,
+ "hang_s": 1.0,
+ "preroll_ms": 400,
+ "gate_ops_per_s": 32000,
+ "macs_per_token": 292704,
+ "awake_frac_gesture": 0.4811486284075833,
+ "awake_frac_null": 0.6073769581157649,
+ "awake_frac_all": 0.486506452780123,
+ "wakes_per_min": 7.978530937160777,
+ "cler": 0.21857579554947976,
+ "cler_ci95": [
+  0.15470068818657684,
+  0.28700677409010744
+ ],
+ "n_events": 468,
+ "missed": 317,
+ "missed_frac": 0.6773504273504274,
+ "wrong_class": 28,
+ "false": 124,
+ "null_min": 6.000831186771393,
+ "false_per_min": 20.6638040865661,
+ "median_latency_ms": 94.52176094055176,
+ "per_class": {
+  "index_press": {
+   "n": 72,
+   "err": 0.21052631578947367,
+   "missed": 53
+  },
+  "index_release": {
+   "n": 72,
+   "err": 0.0,
+   "missed": 45
+  },
+  "middle_press": {
+   "n": 72,
+   "err": 0.0,
+   "missed": 56
+  },
+  "middle_release": {
+   "n": 72,
+   "err": 0.1071428571428571,
+   "missed": 44
+  },
+  "thumb_click": {
+   "n": 36,
+   "err": 0.4,
+   "missed": 26
+  },
+  "thumb_down": {
+   "n": 36,
+   "err": 0.2142857142857143,
+   "missed": 22
+  },
+  "thumb_in": {
+   "n": 36,
+   "err": 0.2727272727272727,
+   "missed": 25
+  },
+  "thumb_out": {
+   "n": 36,
+   "err": 0.19999999999999996,
+   "missed": 26
+  },
+  "thumb_up": {
+   "n": 36,
+   "err": 0.5625,
+   "missed": 20
+  }
+ }
+}

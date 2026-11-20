@@ -1,0 +1,32 @@
+{
+ "per_dataset": {
+  "discrete_gestures_user_000_dataset_000.hdf5": {
+   "cler": 0.13297878791922013,
+   "false": 513,
+   "null_min": 5.815549536546071,
+   "minutes": 39.60028333333333,
+   "n_prompts": 1900,
+   "median_latency_ms": 79.99634742736816,
+   "missed": 0.11368421052631579
+  },
+  "discrete_gestures_user_001_dataset_000.hdf5": {
+   "cler": 0.11055607428156448,
+   "false": 463,
+   "null_min": 5.66285088857015,
+   "minutes": 28.628325,
+   "n_prompts": 1181,
+   "median_latency_ms": 88.99843692779541,
+   "missed": 0.4191363251481795
+  },
+  "discrete_gestures_user_002_dataset_000.hdf5": {
+   "cler": 0.11559512435035064,
+   "false": 448,
+   "null_min": 9.865950270493824,
+   "minutes": 42.318725,
+   "n_prompts": 1900,
+   "median_latency_ms": 88.99855613708496,
+   "missed": 0.31
+  }
+ },
+ "mean_cler": 0.11970999551704509
+}

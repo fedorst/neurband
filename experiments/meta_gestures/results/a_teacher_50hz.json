@@ -1,0 +1,69 @@
+{
+ "row": "a_teacher",
+ "cler": 0.14203955993171682,
+ "cler_ci95": [
+  0.10297157184147689,
+  0.1821423736256664
+ ],
+ "n_events": 468,
+ "missed": 152,
+ "missed_frac": 0.3247863247863248,
+ "wrong_class": 31,
+ "false": 6,
+ "null_min": 6.000831186771393,
+ "false_per_min": 0.9998614880596499,
+ "median_latency_ms": 98.45995903015137,
+ "per_class": {
+  "index_press": {
+   "n": 72,
+   "err": 0.02083333333333337,
+   "missed": 24
+  },
+  "index_release": {
+   "n": 72,
+   "err": 0.0,
+   "missed": 16
+  },
+  "middle_press": {
+   "n": 72,
+   "err": 0.019607843137254943,
+   "missed": 21
+  },
+  "middle_release": {
+   "n": 72,
+   "err": 0.09523809523809523,
+   "missed": 30
+  },
+  "thumb_click": {
+   "n": 36,
+   "err": 0.6111111111111112,
+   "missed": 18
+  },
+  "thumb_down": {
+   "n": 36,
+   "err": 0.045454545454545414,
+   "missed": 14
+  },
+  "thumb_in": {
+   "n": 36,
+   "err": 0.125,
+   "missed": 12
+  },
+  "thumb_out": {
+   "n": 36,
+   "err": 0.25,
+   "missed": 8
+  },
+  "thumb_up": {
+   "n": 36,
+   "err": 0.11111111111111116,
+   "missed": 9
+  }
+ },
+ "cler_per_dataset": [
+  0.11734006734006736,
+  0.2314814814814815,
+  0.18333333333333332
+ ],
+ "cler_dataset_mean": 0.17738496071829404
+}

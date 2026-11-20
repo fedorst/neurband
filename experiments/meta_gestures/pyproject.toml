@@ -1,0 +1,23 @@
+[project]
+name = "meta-gestures-experiment"
+version = "0.1.0"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "torch>=2.4",
+  "numpy<2.1",
+  "pandas>=2.2",
+  "h5py>=3.11",
+  "tables>=3.10",
+  "numba>=0.60",
+  "omegaconf>=2.3",
+  "tqdm",
+  "typing_extensions",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

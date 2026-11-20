@@ -1,0 +1,138 @@
+{
+ "row": "f_gru_8ch",
+ "kind": "gru",
+ "alpha": 0.5,
+ "channels": 8,
+ "params": 264873,
+ "macs_per_token": 261984,
+ "macs_per_s": 13099200,
+ "log": [
+  "train windows available: 286080 starts, 96.0 min of tokens",
+  "epoch 1/60 loss 0.2076 39s",
+  "epoch 2/60 loss 0.0779 78s",
+  "epoch 3/60 loss 0.0623 115s",
+  "epoch 4/60 loss 0.0605 151s",
+  "epoch 5/60 loss 0.0572 189s",
+  "epoch 6/60 loss 0.0516 227s",
+  "epoch 7/60 loss 0.0459 265s",
+  "epoch 8/60 loss 0.0445 305s",
+  "epoch 9/60 loss 0.0423 342s",
+  "epoch 10/60 loss 0.0415 382s",
+  "epoch 11/60 loss 0.0405 417s",
+  "epoch 12/60 loss 0.0397 455s",
+  "epoch 13/60 loss 0.0390 493s",
+  "epoch 14/60 loss 0.0381 529s",
+  "epoch 15/60 loss 0.0374 566s",
+  "epoch 16/60 loss 0.0373 605s",
+  "epoch 17/60 loss 0.0359 644s",
+  "epoch 18/60 loss 0.0367 683s",
+  "epoch 19/60 loss 0.0359 721s",
+  "epoch 20/60 loss 0.0354 761s",
+  "epoch 21/60 loss 0.0358 798s",
+  "epoch 22/60 loss 0.0356 835s",
+  "epoch 23/60 loss 0.0352 878s",
+  "epoch 24/60 loss 0.0355 917s",
+  "epoch 25/60 loss 0.0348 954s",
+  "epoch 26/60 loss 0.0346 992s",
+  "epoch 27/60 loss 0.0341 1030s",
+  "epoch 28/60 loss 0.0345 1068s",
+  "epoch 29/60 loss 0.0339 1107s",
+  "epoch 30/60 loss 0.0339 1145s",
+  "epoch 31/60 loss 0.0341 1185s",
+  "epoch 32/60 loss 0.0332 1224s",
+  "epoch 33/60 loss 0.0336 1261s",
+  "epoch 34/60 loss 0.0332 1300s",
+  "epoch 35/60 loss 0.0330 1338s",
+  "epoch 36/60 loss 0.0328 1378s",
+  "epoch 37/60 loss 0.0333 1417s",
+  "epoch 38/60 loss 0.0326 1454s",
+  "epoch 39/60 loss 0.0333 1495s",
+  "epoch 40/60 loss 0.0329 1532s",
+  "epoch 41/60 loss 0.0326 1570s",
+  "epoch 42/60 loss 0.0328 1608s",
+  "epoch 43/60 loss 0.0319 1646s",
+  "epoch 44/60 loss 0.0327 1684s",
+  "epoch 45/60 loss 0.0321 1722s",
+  "epoch 46/60 loss 0.0320 1765s",
+  "epoch 47/60 loss 0.0324 1805s",
+  "epoch 48/60 loss 0.0326 1842s",
+  "epoch 49/60 loss 0.0326 1880s",
+  "epoch 50/60 loss 0.0326 1918s",
+  "epoch 51/60 loss 0.0320 1958s",
+  "epoch 52/60 loss 0.0326 1995s",
+  "epoch 53/60 loss 0.0315 2037s",
+  "epoch 54/60 loss 0.0323 2077s",
+  "epoch 55/60 loss 0.0322 2114s",
+  "epoch 56/60 loss 0.0317 2153s",
+  "epoch 57/60 loss 0.0319 2193s",
+  "epoch 58/60 loss 0.0319 2232s",
+  "epoch 59/60 loss 0.0315 2270s",
+  "epoch 60/60 loss 0.0315 2291s"
+ ],
+ "cler": 0.20660375137572023,
+ "cler_ci95": [
+  0.15504857668295702,
+  0.25749304410467777
+ ],
+ "n_events": 468,
+ "missed": 215,
+ "missed_frac": 0.4594017094017094,
+ "wrong_class": 42,
+ "false": 135,
+ "null_min": 6.000831186771393,
+ "false_per_min": 22.496883481342124,
+ "median_latency_ms": 98.4961986541748,
+ "per_class": {
+  "index_press": {
+   "n": 72,
+   "err": 0.1724137931034483,
+   "missed": 43
+  },
+  "index_release": {
+   "n": 72,
+   "err": 0.0,
+   "missed": 27
+  },
+  "middle_press": {
+   "n": 72,
+   "err": 0.032258064516129004,
+   "missed": 41
+  },
+  "middle_release": {
+   "n": 72,
+   "err": 0.1428571428571429,
+   "missed": 23
+  },
+  "thumb_click": {
+   "n": 36,
+   "err": 0.5833333333333333,
+   "missed": 24
+  },
+  "thumb_down": {
+   "n": 36,
+   "err": 0.0,
+   "missed": 18
+  },
+  "thumb_in": {
+   "n": 36,
+   "err": 0.09523809523809523,
+   "missed": 15
+  },
+  "thumb_out": {
+   "n": 36,
+   "err": 0.25,
+   "missed": 12
+  },
+  "thumb_up": {
+   "n": 36,
+   "err": 0.5833333333333333,
+   "missed": 12
+  }
+ },
+ "cler_per_dataset": [
+  0.26717171717171717,
+  0.0946969696969697,
+  0.0875
+ ],
+ "cler_dataset_mean": 0.1497895622895623
+}

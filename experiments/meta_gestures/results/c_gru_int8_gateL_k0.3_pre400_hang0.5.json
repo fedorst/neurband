@@ -1,0 +1,78 @@
+{
+ "row": "gate",
+ "k": 0.3,
+ "hang_s": 0.5,
+ "preroll_ms": 400,
+ "gate_ops_per_s": 32000,
+ "macs_per_token": 292704,
+ "awake_frac_gesture": 0.9919972610947062,
+ "awake_frac_null": 0.9929452283079658,
+ "awake_frac_all": 0.9177180074779882,
+ "wakes_per_min": 2.1800747798817994,
+ "cler": 0.20395069787652909,
+ "cler_ci95": [
+  0.14891210747059747,
+  0.26093576680162206
+ ],
+ "n_events": 468,
+ "missed": 226,
+ "missed_frac": 0.4829059829059829,
+ "wrong_class": 34,
+ "false": 127,
+ "null_min": 6.000831186771393,
+ "false_per_min": 21.163734830595924,
+ "median_latency_ms": 96.47274017333984,
+ "per_class": {
+  "index_press": {
+   "n": 72,
+   "err": 0.09090909090909094,
+   "missed": 39
+  },
+  "index_release": {
+   "n": 72,
+   "err": 0.0,
+   "missed": 24
+  },
+  "middle_press": {
+   "n": 72,
+   "err": 0.11538461538461542,
+   "missed": 46
+  },
+  "middle_release": {
+   "n": 72,
+   "err": 0.04347826086956519,
+   "missed": 26
+  },
+  "thumb_click": {
+   "n": 36,
+   "err": 0.6666666666666667,
+   "missed": 24
+  },
+  "thumb_down": {
+   "n": 36,
+   "err": 0.05555555555555558,
+   "missed": 18
+  },
+  "thumb_in": {
+   "n": 36,
+   "err": 0.2941176470588235,
+   "missed": 19
+  },
+  "thumb_out": {
+   "n": 36,
+   "err": 0.2777777777777778,
+   "missed": 18
+  },
+  "thumb_up": {
+   "n": 36,
+   "err": 0.29166666666666663,
+   "missed": 12
+  }
+ },
+ "cler_per_dataset": [
+  0.3233198737584702,
+  0.07386363636363637,
+  0.036363636363636355
+ ],
+ "cler_dataset_mean": 0.14451571549524764
+}

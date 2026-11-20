@@ -1,0 +1,83 @@
+{
+ "row": "f_tcn_8ch_int8",
+ "params": 263529,
+ "macs_per_token": 261984,
+ "macs_per_s": 13099200,
+ "weight_bytes": {
+  "int8_weights": 261984,
+  "int32_bias": 5412,
+  "float_layernorm": 768,
+  "total": 268164
+ },
+ "state_bytes": {
+  "model_state_int8": 12096,
+  "sample_buffer_int16": 32000,
+  "activations_scratch": 6144
+ },
+ "cler": 0.23954073521076136,
+ "cler_ci95": [
+  0.17599276846737014,
+  0.2917415778232643
+ ],
+ "n_events": 468,
+ "missed": 195,
+ "missed_frac": 0.4166666666666667,
+ "wrong_class": 44,
+ "false": 164,
+ "null_min": 6.000831186771393,
+ "false_per_min": 27.329547340297097,
+ "median_latency_ms": 98.40583801269531,
+ "per_class": {
+  "index_press": {
+   "n": 72,
+   "err": 0.22499999999999998,
+   "missed": 32
+  },
+  "index_release": {
+   "n": 72,
+   "err": 0.0,
+   "missed": 19
+  },
+  "middle_press": {
+   "n": 72,
+   "err": 0.052631578947368474,
+   "missed": 34
+  },
+  "middle_release": {
+   "n": 72,
+   "err": 0.08510638297872342,
+   "missed": 25
+  },
+  "thumb_click": {
+   "n": 36,
+   "err": 0.7777777777777778,
+   "missed": 27
+  },
+  "thumb_down": {
+   "n": 36,
+   "err": 0.3157894736842105,
+   "missed": 17
+  },
+  "thumb_in": {
+   "n": 36,
+   "err": 0.1578947368421053,
+   "missed": 17
+  },
+  "thumb_out": {
+   "n": 36,
+   "err": 0.25,
+   "missed": 12
+  },
+  "thumb_up": {
+   "n": 36,
+   "err": 0.29166666666666663,
+   "missed": 12
+  }
+ },
+ "cler_per_dataset": [
+  0.3058064774731441,
+  0.038095238095238085,
+  0.23443223443223443
+ ],
+ "cler_dataset_mean": 0.19277798333353888
+}
