@@ -2743,6 +2743,30 @@
 			(embedded_fonts no)
 		)
 	)
+	(no_connect
+		(at 142.24 49.53)
+		(uuid "25d41572-15c0-4f39-b8c1-91062fcc52f1")
+	)
+	(no_connect
+		(at 58.42 76.2)
+		(uuid "586e2ebc-2012-44c1-89db-8c59ddba9ab2")
+	)
+	(no_connect
+		(at 58.42 81.28)
+		(uuid "6bd841d0-a152-47a6-8fdc-fdfc4b4e2a5e")
+	)
+	(no_connect
+		(at 58.42 73.66)
+		(uuid "cddbac0f-aa78-4103-bd55-0e59d41ca492")
+	)
+	(no_connect
+		(at 142.24 52.07)
+		(uuid "cf5ee548-a262-47d5-a35a-6b26aa406a39")
+	)
+	(no_connect
+		(at 58.42 78.74)
+		(uuid "d34f23ce-230e-4e1f-9de6-e4365654771f")
+	)
 	(wire
 		(pts
 			(xy 241.3 132.08) (xy 241.3 129.54)

@@ -5585,6 +5585,26 @@
 			(embedded_fonts no)
 		)
 	)
+	(no_connect
+		(at 228.6 43.18)
+		(uuid "5be1bc0d-ee21-43e3-94e7-ecfee2bf6f19")
+	)
+	(no_connect
+		(at 228.6 45.72)
+		(uuid "897c0e25-4005-48e4-820d-7f24f96c6b0e")
+	)
+	(no_connect
+		(at 228.6 48.26)
+		(uuid "926955a5-65bd-42cb-9f41-ef32e862c8bf")
+	)
+	(no_connect
+		(at 228.6 99.06)
+		(uuid "a0e9d15a-3fcb-454b-af0a-e4cdaa652515")
+	)
+	(no_connect
+		(at 228.6 50.8)
+		(uuid "e3406aba-c2a8-4d49-8c6e-81cc54859968")
+	)
 	(wire
 		(pts
 			(xy 31.75 66.04) (xy 29.21 66.04)
