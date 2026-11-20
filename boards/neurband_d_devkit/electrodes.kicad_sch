@@ -5955,6 +5955,17 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "R201–R232    10 kΩ per electrode lead"
+		(exclude_from_sim no)
+		(at 24 29.1 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left bottom)
+		)
+		(uuid "26ccbd38-ea2a-4716-9183-d26b393cd89b")
+	)
 	(no_connect
 		(at 228.6 43.18)
 		(uuid "5be1bc0d-ee21-43e3-94e7-ecfee2bf6f19")
@@ -10160,20 +10171,20 @@
 		(dnp no)
 		(uuid "00ccc933-b95f-4a51-9eae-e1f99e964df8")
 		(property "Reference" "R206"
-			(at 33.782 57.658 0)
+			(at 34.29 57.22 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.85 0.85)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10 kR"
 			(at 35.306 57.658 0)
+			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10324,20 +10335,20 @@
 		(dnp no)
 		(uuid "029f2767-81c3-486a-b2cc-663591a290c9")
 		(property "Reference" "R219"
-			(at 172.212 47.498 0)
+			(at 172.72 47.06 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.85 0.85)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10 kR"
 			(at 173.736 47.498 0)
+			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10895,20 +10906,20 @@
 		(dnp no)
 		(uuid "0de73bc7-a0c8-4d36-9359-1eff638edbd3")
 		(property "Reference" "R220"
-			(at 160.782 50.038 0)
+			(at 161.29 49.6 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.85 0.85)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10 kR"
 			(at 162.306 50.038 0)
+			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10982,20 +10993,20 @@
 		(dnp no)
 		(uuid "0f108e17-24d8-4ee4-9001-b58023eba3b0")
 		(property "Reference" "R202"
-			(at 33.782 42.418 0)
+			(at 34.29 41.98 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.85 0.85)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10 kR"
 			(at 35.306 42.418 0)
+			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11069,20 +11080,20 @@
 		(dnp no)
 		(uuid "11de157b-747f-41a0-b89a-84f73ebcfcda")
 		(property "Reference" "R210"
-			(at 33.782 72.898 0)
+			(at 34.29 72.46 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.85 0.85)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10 kR"
 			(at 35.306 72.898 0)
+			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11572,20 +11583,20 @@
 		(dnp no)
 		(uuid "1b3f6548-15fa-44c2-9d3d-5e07bb98faee")
 		(property "Reference" "R222"
-			(at 160.782 57.658 0)
+			(at 161.29 57.22 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.85 0.85)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10 kR"
 			(at 162.306 57.658 0)
+			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12947,20 +12958,20 @@
 		(dnp no)
 		(uuid "3fbbd231-0bd8-4c37-9448-a27227df8daf")
 		(property "Reference" "R232"
-			(at 160.782 95.758 0)
+			(at 161.29 95.32 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.85 0.85)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10 kR"
 			(at 162.306 95.758 0)
+			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13267,20 +13278,20 @@
 		(dnp no)
 		(uuid "47fe8db1-aec8-421d-8243-cf93a0696a22")
 		(property "Reference" "R226"
-			(at 160.782 72.898 0)
+			(at 161.29 72.46 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.85 0.85)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10 kR"
 			(at 162.306 72.898 0)
+			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13721,20 +13732,20 @@
 		(dnp no)
 		(uuid "4dc07f9c-b59b-4b77-aad9-9b6a10f0c030")
 		(property "Reference" "R230"
-			(at 160.782 88.138 0)
+			(at 161.29 87.7 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.85 0.85)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10 kR"
 			(at 162.306 88.138 0)
+			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13808,20 +13819,20 @@
 		(dnp no)
 		(uuid "50a6528f-383e-4217-8536-6b4302b3801c")
 		(property "Reference" "R231"
-			(at 172.212 93.218 0)
+			(at 172.72 92.78 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.85 0.85)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10 kR"
 			(at 173.736 93.218 0)
+			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13980,20 +13991,20 @@
 		(dnp no)
 		(uuid "553d241c-63de-451e-bff2-b4fff801be96")
 		(property "Reference" "R221"
-			(at 172.212 55.118 0)
+			(at 172.72 54.68 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.85 0.85)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10 kR"
 			(at 173.736 55.118 0)
+			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14067,20 +14078,20 @@
 		(dnp no)
 		(uuid "5572f5a9-6251-4fcd-af0d-0cfdc8b646ff")
 		(property "Reference" "R211"
-			(at 45.212 77.978 0)
+			(at 45.72 77.54 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.85 0.85)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10 kR"
 			(at 46.736 77.978 0)
+			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14154,20 +14165,20 @@
 		(dnp no)
 		(uuid "55aa31a0-6e56-45c5-a50c-8dc260341d5c")
 		(property "Reference" "R214"
-			(at 33.782 88.138 0)
+			(at 34.29 87.7 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.85 0.85)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10 kR"
 			(at 35.306 88.138 0)
+			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14406,20 +14417,20 @@
 		(dnp no)
 		(uuid "57c04c10-7209-49c2-8bff-b4a024d08a45")
 		(property "Reference" "R217"
-			(at 172.212 39.878 0)
+			(at 172.72 39.44 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.85 0.85)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10 kR"
 			(at 173.736 39.878 0)
+			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14493,20 +14504,20 @@
 		(dnp no)
 		(uuid "5a2f85ba-8008-44ed-b704-8e12d4077f6a")
 		(property "Reference" "R227"
-			(at 172.212 77.978 0)
+			(at 172.72 77.54 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.85 0.85)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10 kR"
 			(at 173.736 77.978 0)
+			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14945,20 +14956,20 @@
 		(dnp no)
 		(uuid "5f6ba808-9f0d-4f7e-a385-3d402b1a4cf0")
 		(property "Reference" "R223"
-			(at 172.212 62.738 0)
+			(at 172.72 62.3 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.85 0.85)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10 kR"
 			(at 173.736 62.738 0)
+			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15507,20 +15518,20 @@
 		(dnp no)
 		(uuid "6b6b6567-4972-46d2-bdee-1a6b528980b7")
 		(property "Reference" "R213"
-			(at 45.212 85.598 0)
+			(at 45.72 85.16 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.85 0.85)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10 kR"
 			(at 46.736 85.598 0)
+			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15594,20 +15605,20 @@
 		(dnp no)
 		(uuid "6dc96d31-8c92-4587-903f-fde7b82c6aca")
 		(property "Reference" "R215"
-			(at 45.212 93.218 0)
+			(at 45.72 92.78 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.85 0.85)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10 kR"
 			(at 46.736 93.218 0)
+			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15932,20 +15943,20 @@
 		(dnp no)
 		(uuid "745c2e33-ff7c-4392-92de-3843d66290e5")
 		(property "Reference" "R225"
-			(at 172.212 70.358 0)
+			(at 172.72 69.92 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.85 0.85)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10 kR"
 			(at 173.736 70.358 0)
+			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16589,20 +16600,20 @@
 		(dnp no)
 		(uuid "87883b0a-d7a8-4fe9-9e27-3d6ac6f609e6")
 		(property "Reference" "R204"
-			(at 33.782 50.038 0)
+			(at 34.29 49.6 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.85 0.85)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10 kR"
 			(at 35.306 50.038 0)
+			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18605,20 +18616,20 @@
 		(dnp no)
 		(uuid "bbb2230e-6822-48df-a89e-020b77bb4adf")
 		(property "Reference" "R207"
-			(at 45.212 62.738 0)
+			(at 45.72 62.3 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.85 0.85)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10 kR"
 			(at 46.736 62.738 0)
+			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -19193,20 +19204,20 @@
 		(dnp no)
 		(uuid "cebeec2f-f3fb-4a2c-8673-6729c97879af")
 		(property "Reference" "R203"
-			(at 45.212 47.498 0)
+			(at 45.72 47.06 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.85 0.85)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10 kR"
 			(at 46.736 47.498 0)
+			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -19445,20 +19456,20 @@
 		(dnp no)
 		(uuid "d32f18ff-d9b5-48de-9012-55e34fee84a6")
 		(property "Reference" "R228"
-			(at 160.782 80.518 0)
+			(at 161.29 80.08 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.85 0.85)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10 kR"
 			(at 162.306 80.518 0)
+			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -19696,20 +19707,20 @@
 		(dnp no)
 		(uuid "d6367389-9cec-440e-a81f-965a6683de4d")
 		(property "Reference" "R208"
-			(at 33.782 65.278 0)
+			(at 34.29 64.84 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.85 0.85)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10 kR"
 			(at 35.306 65.278 0)
+			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -19783,20 +19794,20 @@
 		(dnp no)
 		(uuid "d675a95b-b4a7-4ad7-9076-a434f879adb0")
 		(property "Reference" "R205"
-			(at 45.212 55.118 0)
+			(at 45.72 54.68 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.85 0.85)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10 kR"
 			(at 46.736 55.118 0)
+			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20268,20 +20279,20 @@
 		(dnp no)
 		(uuid "e1741ff6-311c-413c-93ba-9c0b1305e27b")
 		(property "Reference" "R212"
-			(at 33.782 80.518 0)
+			(at 34.29 80.08 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.85 0.85)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10 kR"
 			(at 35.306 80.518 0)
+			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20355,20 +20366,20 @@
 		(dnp no)
 		(uuid "e22757b7-2e97-47f6-b1f9-fcc3254fee5a")
 		(property "Reference" "R229"
-			(at 172.212 85.598 0)
+			(at 172.72 85.16 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.85 0.85)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10 kR"
 			(at 173.736 85.598 0)
+			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21004,20 +21015,20 @@
 		(dnp no)
 		(uuid "f3f4d700-7bf3-4349-bd8f-fb52459ba515")
 		(property "Reference" "R218"
-			(at 160.782 42.418 0)
+			(at 161.29 41.98 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.85 0.85)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10 kR"
 			(at 162.306 42.418 0)
+			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21091,20 +21102,20 @@
 		(dnp no)
 		(uuid "f5fe0641-99b9-4702-b791-6810f650dda2")
 		(property "Reference" "R216"
-			(at 33.782 95.758 0)
+			(at 34.29 95.32 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.85 0.85)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10 kR"
 			(at 35.306 95.758 0)
+			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21178,20 +21189,20 @@
 		(dnp no)
 		(uuid "f87b1e95-d9b3-498e-86da-13a00fb59a28")
 		(property "Reference" "R209"
-			(at 45.212 70.358 0)
+			(at 45.72 69.92 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.85 0.85)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10 kR"
 			(at 46.736 70.358 0)
+			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21265,20 +21276,20 @@
 		(dnp no)
 		(uuid "f8ec753b-1b98-4c74-a9cb-5a7de0628991")
 		(property "Reference" "R224"
-			(at 160.782 65.278 0)
+			(at 161.29 64.84 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.85 0.85)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10 kR"
 			(at 162.306 65.278 0)
+			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21439,20 +21450,20 @@
 		(dnp no)
 		(uuid "fcab1503-b623-424f-a6ee-fa55d7f23773")
 		(property "Reference" "R201"
-			(at 45.212 39.878 0)
+			(at 45.72 39.44 90)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.85 0.85)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10 kR"
 			(at 46.736 39.878 0)
+			(hide yes)
 			(show_name no)
-			(do_not_autoplace no)
+			(do_not_autoplace yes)
 			(effects
 				(font
 					(size 1.27 1.27)

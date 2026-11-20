@@ -27303,7 +27303,7 @@
 				(justify right bottom)
 			)
 		)
-		(property "Footprint" "2 PIN STARPOINT"
+		(property "Footprint" "NetTie:NetTie-2_SMD_Pad0.5mm"
 			(at 199.39 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -28370,7 +28370,7 @@
 				(justify right bottom)
 			)
 		)
-		(property "Footprint" "2 PIN STARPOINT"
+		(property "Footprint" "NetTie:NetTie-2_SMD_Pad0.5mm"
 			(at 199.39 95.25 0)
 			(hide yes)
 			(show_name no)

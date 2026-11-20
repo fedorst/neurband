@@ -62981,16 +62981,6 @@
 		)
 		(uuid "2194adf8-f36c-4a06-9ca5-9f158a5b9be8")
 	)
-	(label "P0.09"
-		(at 177.8 44.45 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "22b55d6d-d30f-4ef6-b4ab-4d38c8bfdbe6")
-	)
 	(label "DECD"
 		(at 43.18 85.09 0)
 		(effects
@@ -63190,6 +63180,27 @@
 			(justify left bottom)
 		)
 		(uuid "f51a7d5e-46e3-4236-ba60-3e710b42ac5a")
+	)
+	(global_label "IMU_SYNC_REF"
+		(shape bidirectional)
+		(at 177.8 44.45 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "0633e6e0-1281-496b-b718-f9f81cfa8a12")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(global_label "AUX_MOSI"
 		(shape bidirectional)

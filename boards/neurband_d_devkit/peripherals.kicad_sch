@@ -5092,7 +5092,7 @@
 			)
 		)
 	)
-	(global_label "ADC_DRDY"
+	(global_label "IMU_SYNC_REF"
 		(shape bidirectional)
 		(at 162.56 43.18 180)
 		(effects
