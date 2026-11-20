@@ -7747,6 +7747,16 @@
 	)
 	(wire
 		(pts
+			(xy 86.868 168.91) (xy 86.868 171.196)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3127bbb6-a1ae-4a4b-a01d-328691d1dca8")
+	)
+	(wire
+		(pts
 			(xy 190.5 67.31) (xy 177.8 67.31)
 		)
 		(stroke
@@ -8069,6 +8079,16 @@
 			(color 0 0 0 1)
 		)
 		(uuid "80fd9220-de8a-4908-9d6e-0b9b660a82d2")
+	)
+	(wire
+		(pts
+			(xy 86.868 171.196) (xy 107.95 171.196)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8259a387-02c9-486d-89e1-051afdcbe3c2")
 	)
 	(polyline
 		(pts
@@ -62409,6 +62429,27 @@
 		)
 		(uuid "f51a7d5e-46e3-4236-ba60-3e710b42ac5a")
 	)
+	(global_label "GND"
+		(shape passive)
+		(at 107.95 171.196 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "66a93a18-ebc0-4f93-a45e-66a2add31129")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_name "CAP_11")
 		(lib_id "AltiumLib:CAP")
@@ -62443,7 +62484,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "CAPC0603X03L_C"
+		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
 			(at 154.94 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -62734,7 +62775,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "INDC0603X03L_C"
+		(property "Footprint" "Inductor_SMD:L_0201_0603Metric"
 			(at 144.78 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -62875,7 +62916,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "INDC0603X03L_C"
+		(property "Footprint" "Inductor_SMD:L_0201_0603Metric"
 			(at 99.06 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -63015,7 +63056,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "QFN53P40_600x600x90L35x20T470N"
+		(property "Footprint" "Package_DFN_QFN:VQFN-52-1EP_6x6mm_P0.4mm_EP4.7x4.7mm"
 			(at 55.88 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -63315,7 +63356,7 @@
 				(justify right bottom)
 			)
 		)
-		(property "Footprint" "RESC1608X06L"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 129.54 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -63531,7 +63572,7 @@
 				(justify right bottom)
 			)
 		)
-		(property "Footprint" "CAPC0603X03L_C"
+		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
 			(at 38.1 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -63822,7 +63863,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "CAPC0603X03L_C"
+		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
 			(at 137.16 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -63963,7 +64004,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "CAPC1005X04L"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 129.54 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -64104,7 +64145,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "CAPC0603X03L_C"
+		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
 			(at 38.1 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -64245,7 +64286,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "CAPC0603X03L_C"
+		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
 			(at 38.1 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -64536,7 +64577,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "CAPC0603X03L_C"
+		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
 			(at 114.3 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -64677,7 +64718,7 @@
 				(justify right bottom)
 			)
 		)
-		(property "Footprint" "RESC0603X03L_C"
+		(property "Footprint" "Resistor_SMD:R_0201_0603Metric"
 			(at 40.64 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -64818,7 +64859,7 @@
 				(justify right bottom)
 			)
 		)
-		(property "Footprint" "CAPC0603X03L_C"
+		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
 			(at 129.54 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -65184,7 +65225,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "CAPC0603X03L_C"
+		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
 			(at 12.7 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -65399,7 +65440,7 @@
 				(justify right bottom)
 			)
 		)
-		(property "Footprint" "XTAL_2012"
+		(property "Footprint" "Crystal:Crystal_SMD_2012-2Pin_2.0x1.2mm"
 			(at 157.48 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -65614,7 +65655,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "QFN53P40_600x600x90L35x20T470N"
+		(property "Footprint" "Package_DFN_QFN:VQFN-52-1EP_6x6mm_P0.4mm_EP4.7x4.7mm"
 			(at 256.54 29.21 0)
 			(hide yes)
 			(show_name no)
@@ -65914,7 +65955,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "QFN53P40_600x600x90L35x20T470N"
+		(property "Footprint" "Package_DFN_QFN:VQFN-52-1EP_6x6mm_P0.4mm_EP4.7x4.7mm"
 			(at 198.12 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -66289,7 +66330,7 @@
 				(justify right bottom)
 			)
 		)
-		(property "Footprint" "INDC0603X03L_C"
+		(property "Footprint" "Inductor_SMD:L_0201_0603Metric"
 			(at 12.7 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -66503,7 +66544,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "QFN53P40_600x600x90L35x20T470N"
+		(property "Footprint" "Package_DFN_QFN:VQFN-52-1EP_6x6mm_P0.4mm_EP4.7x4.7mm"
 			(at 198.12 29.21 0)
 			(hide yes)
 			(show_name no)
@@ -66804,7 +66845,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "INDC0603X03L_C"
+		(property "Footprint" "Inductor_SMD:L_0201_0603Metric"
 			(at 121.92 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -67244,7 +67285,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "CAPC0603X03L_C"
+		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
 			(at 119.38 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -67384,7 +67425,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "QFN53P40_600x600x90L35x20T470N"
+		(property "Footprint" "Package_DFN_QFN:VQFN-52-1EP_6x6mm_P0.4mm_EP4.7x4.7mm"
 			(at 55.88 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -67684,7 +67725,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "CAPC1005X04L"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 12.7 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -67825,7 +67866,7 @@
 				(justify right bottom)
 			)
 		)
-		(property "Footprint" "CAPC0603X03L_C"
+		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
 			(at 119.38 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -67966,7 +68007,7 @@
 				(justify right bottom)
 			)
 		)
-		(property "Footprint" "INDC1608X06L"
+		(property "Footprint" "Inductor_SMD:L_0603_1608Metric"
 			(at 35.56 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -68106,7 +68147,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "BT-XTAL_2016"
+		(property "Footprint" "Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm"
 			(at 93.98 163.83 0)
 			(hide yes)
 			(show_name no)
