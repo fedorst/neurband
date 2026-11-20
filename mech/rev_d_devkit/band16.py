@@ -9,8 +9,10 @@ the gap falls on the ulnar side.
 The module is a compact rev D housing (37 x 34.3 mm, about 11 mm above the skin). Its underside
 is a cylinder across the wrist fitted through pods 3 to 6, and it carries those four pods' pads
 like rev C's module carries two. Inside, a flat board of about 34 x 32 mm sits above the floor's
-highest point and the 130 mAh cell sits on the board's parts, as in rev C. Storage is a soldered
-SD NAND chip (6 x 8 mm) in place of a microSD socket. The board parts are placeholder blocks.
+highest point, as in rev C. Storage is a soldered
+SD NAND chip (6 x 8 mm) in place of a microSD socket. Two thin cells (2.5 x 15 x 30 mm) sit side by
+side above the board, and short parts fill the wedge under the board's edges. The board parts are
+placeholder blocks.
 
 Sensors (pod-local: X across the pod, Y along the arm, Z away from the skin):
   - pressure sensor ILPS28QSW (2.8 x 2.8 mm) between the P and bias pads (y = -5) in pods 2, 7, 11, 14;
@@ -61,16 +63,17 @@ ACC = (2.0, 2.0, 0.7)
 PPG = (4.3, 2.9, 1.4)       # across x along the arm x height
 QVAR = (4.0, 14.0, 0.1)
 QVAR_X = 5.0
-LID_CROWN_R = 65.0
 
 MOD_PODS = (3, 4, 5, 6)     # pods whose pads the module underside carries
 MOD_W, MOD_L = 37.0, 34.3   # outside, across the wrist x along the arm
 MOD_PAD_PROUD = 1.4         # module pads stand prouder (shallower pockets), as rev C
 WALL, FLOOR, LID = 1.0, 1.0, 1.0
-CROWN_R = 65.0
+CROWN_R = 150.0             # flatter than rev C's 65 so two side-by-side cells fit under it
 Z_PCB, PCB_T = 1.75, 1.0    # above the underside apex, as rev C
 COMP_H = 1.2                # tallest top-side part under the cell (TQFP-64)
-BAT = (12.0, 25.0, 4.0)     # 401223 class, 130 mAh
+BAT = (14.5, 30.0, 2.5)     # one thin pouch cell (251530 class, about 80-90 mAh); two side by side
+BAT_X = (-7.5, 7.5)
+BOTTOM_PART_H = 0.8          # underside parts in the wedge between the board edges and the curved floor
 BAT_SWELL, BAT_CLR = 0.3, 0.2
 CORNER_R = 3.4
 
@@ -171,7 +174,9 @@ try:
     z_apex = zc + R_U                                    # underside apex in the wrist frame
     log(f"module seat radius {R_U:.1f} mm, apex {z_apex - b:.2f} mm above the dorsal skin")
     z_bat = Z_PCB + PCB_T + COMP_H + 0.1
-    z_top = z_bat + BAT[2] + BAT_SWELL + BAT_CLR + LID   # module top above the underside apex
+    x_cell = max(abs(x) for x in BAT_X) + BAT[0] / 2         # outer edge of the cells
+    drop = (CROWN_R - LID) - math.sqrt((CROWN_R - LID) ** 2 - x_cell ** 2)   # inner crown falls this much there
+    z_top = z_bat + BAT[2] + BAT_SWELL + BAT_CLR + LID + drop   # module top above the underside apex
     H = z_top - (-R_U + math.sqrt(R_U ** 2 - (MOD_W / 2) ** 2)) + 1
 
     def ycyl(r, zc_):
@@ -197,7 +202,14 @@ try:
              box_c(2.5, 3.0, 0.83, 9.5, 5.0, zp),                                       # IMU
              box_c(3.2, 2.5, 1.0, 9.5, 10.0, zp),                                       # 2.048 MHz clock
              box_c(18.0, 3.9, 1.0, 0.0, -14.2, zp)]                                     # flex connector
-    bat = box_c(BAT[0], BAT[1], BAT[2], 0.0, 0.5, z_bat)
+    bat = Part.makeCompound([box_c(BAT[0], BAT[1], BAT[2], x, 0.0, z_bat) for x in BAT_X])
+    # underside parts in the wedge: wherever the floor has dropped far enough below the board
+    zf = lambda x: -R_U + math.sqrt(R_U ** 2 - x * x) + FLOOR       # floor top at x (module frame)
+    x_in = next(x / 10 for x in range(0, 170) if zf(x / 10) + BOTTOM_PART_H + 0.2 <= Z_PCB)
+    w_edge = (MOD_W - 2 * WALL - 0.6) / 2 - 0.5
+    bottom = [box_c(w_edge - x_in, MOD_L - 2 * WALL - 1.6, BOTTOM_PART_H, sx * (x_in + w_edge) / 2, 0.0, Z_PCB - BOTTOM_PART_H)
+              for sx in (-1, 1)]
+    log(f"underside parts fit where |x| >= {x_in:.1f} mm: two strips {w_edge - x_in:.1f} mm wide")
     lid_top = z_top
 
     def mput(sh):
@@ -213,7 +225,7 @@ try:
     # strap: outside the module only (it enters the module's end faces, as in rev C)
     s_end = next(s_ for s_ in [k * 0.25 for k in range(400)] if scurve.at(s_)[0] >= MOD_W / 2)
     strap = ring(scurve, s_end, scurve.P - s_end, STRAP_T, Y0 - STRAP_W / 2, Y0 + STRAP_W / 2, step=1.0)
-    I = dict(pcb=pcb, parts=Part.makeCompound(parts), bat=bat)
+    I = dict(pcb=pcb, parts=Part.makeCompound(parts + bottom), bat=bat)
     wrist, hand = W.build(WRIST)
     items = [('wrist', wrist, R.C_SKIN),
              ('module', mput(housing), R.C_HOUSING),
