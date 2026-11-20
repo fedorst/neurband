@@ -30505,14 +30505,14 @@
 		(layer "F.Cu")
 		(uuid "b2dbb227-fbe8-4e45-9b6b-dc573ef7ed46")
 		(transform
-			(translate 100 113.4)
+			(translate 100 113.05)
 			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "CAX 61-contact lower-contact FPC, 0.30 mm pitch. CAX PCB pattern, drawing 2017/10/13. Adapted from KiCad FH26-61S.")
 		(tags "CAX FPC 61 horizontal 0.30mm")
 		(property "Reference" "J2"
-			(at 114.075 -63.777868 90)
+			(at 113.725 -63.777868 90)
 			(layer "F.SilkS")
 			(uuid "ba885944-efdc-4ac8-a54e-00b2b025feae")
 			(effects
@@ -30523,7 +30523,7 @@
 			)
 		)
 		(property "Value" "CAX-AFE03-61XMB-1.0H"
-			(at 91.875 -63.777868 90)
+			(at 91.525 -63.777868 90)
 			(layer "F.Fab")
 			(uuid "df52f87c-33e0-448c-9843-3f1a7f4e195a")
 			(effects
@@ -30534,7 +30534,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 102.975 -63.507868 90)
+			(at 102.625 -63.507868 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "904805b0-2f56-4489-8e2a-50a33d647a21")
@@ -30545,7 +30545,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 102.975 -63.507868 90)
+			(at 102.625 -63.507868 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "04bfffc7-4db4-434a-8a10-2cf1c823a789")
@@ -30559,7 +30559,7 @@
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "61dbdb6c-00c8-42fa-a517-ba8515efdcac")
+			(uuid "075c7fff-ca51-4f95-9321-398ed263c2de")
 			(effects
 				(font
 					(size 1 1)
@@ -30572,7 +30572,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "0e3875d9-9d8b-48be-b84b-619cc7efdebc")
+			(uuid "33976839-7f6e-4e8d-a420-2dbaa825c3c8")
 			(effects
 				(font
 					(size 1 1)
