@@ -27701,557 +27701,6 @@
 			)
 		)
 	)
-	(footprint "Connector_Wire:SolderWire-0.1sqmm_1x03_P3.6mm_D0.4mm_OD1mm"
-		(layer "F.Cu")
-		(uuid "9ac082eb-bc1a-4288-8754-e2c872a1aff0")
-		(transform
-			(translate 25.895 44.615)
-			(rotate 0)
-			(scale 1 1)
-		)
-		(descr "Soldered wire connection, for 3 times 0.1 mm² wires, basic insulation, conductor diameter 0.4mm, outer diameter 1mm, size source Multi-Contact FLEXI-E 0.10 (https://www.staubli.com/content/dam/ecs/catalogs-brochures/TM/CAB-Main-11014119-en.pdf#page=9), bend radius 3 times outer diameter")
-		(tags "connector wire 0.1sqmm")
-		(property "Reference" "J1"
-			(at 3.6 -2 0)
-			(layer "F.SilkS")
-			(uuid "cb9545eb-4cea-4197-94ad-5f05808a4498")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "Battery pack"
-			(at 3.6 2 0)
-			(layer "F.Fab")
-			(uuid "e5394df2-ed49-441b-bec2-775d5079f071")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d15999ae-7131-4879-8591-11c77d820c3e")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Battery pack with NTC"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "805ef42f-bb3d-4712-8df3-17128c2d7ce1")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "KiLib_Generator" "connector/wire"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "b806bd2b-94de-4232-8603-2da22f8be052")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "FOOTPRINT DOC" "TP_3x1mm_TH"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "27de5149-23c2-42a3-af4b-a00054cd54f4")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "ALTIUM_VALUE" "Battery pack"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "534f6399-6a24-4627-a10d-45ea9d288a83")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "COMPONENT CLASS" "Batteries"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6eedae84-baa4-4eb1-9e39-ad8ddca40e71")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "AUTHOR" "rsk"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "8566a4e6-6764-41c1-953f-5bcf7477e221")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PAD COUNT" "3"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "813b954d-5538-4f7d-a5a6-6b17bfb31c4c")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "ASSEMBLY" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "4c73ab05-6f0c-4c5d-b030-c79358e49006")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PART NUMBER" "Battery_w/NTC_TP"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "664eba9c-2708-434b-8f7d-600686ccee16")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARTID" "101800005"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d7e674a0-a171-4a77-8a1c-110382548f84")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "MANUFACTURER" "N.A."
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "0a24d314-b6db-4a19-a142-9a18fea695ce")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "MANUFACTURER PART NUMBER" "N.A."
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "da36ef00-1d6a-4b9a-b33c-ae8aa082775e")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "COMPONENTLINK1URL" "N.A."
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "00bfa1df-fef5-4963-9107-86b9ac574c11")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "COMPONENTLINK1DESCRIPTION" "Datasheet"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6cde0bf1-076a-40db-b976-cfb7f17ca8eb")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "COMPONENTLINK2URL" "N.A."
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "bae9e854-6934-4e50-b1d4-3a9ebbdcb67e")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "COMPONENTLINK2DESCRIPTION" "Supplier link"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "88768ba4-cb51-4095-8995-57fcd62472ee")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "HELPURL" "N.A."
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c6123d73-82ce-4b84-998e-3432c99842e6")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "LATESTREVISIONDATE" "2020-09-21"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b2e2925d-b92a-4dfd-abf9-21a95035c5f8")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PUBLISHED" "2020-09-21"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "91733b04-9ee4-4527-8e98-dc3530015095")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "NOTE" "N.A."
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6c017e97-a289-4e83-80cf-b9a8e26989b2")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "SUPPLIER 1" "N.A."
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3cce2008-927a-4542-b4fb-60c98c7e34b2")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "SUPPLIER PART NUMBER 1" "N.A."
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "0e45bfc0-8aad-4489-b4c9-08edcd3d09e5")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "SUPPLIER 2" "N.A."
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "062e8a6e-7d5b-4c4c-82bc-e7a37f86d0dc")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "SUPPLIER PART NUMBER 2" "N.A."
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "a45e4949-3150-46a6-a08d-660af12f7b30")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "ARTIKKELNR NOCA" "N.A."
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d5f261a9-82c5-4bd7-baa9-100da7da07b9")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PART NUMBER IPS" "N.A."
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "4f703bd5-e7d6-4aef-8984-3effd59e6948")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PART NUMBER NORAUTRON" "N.A."
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f51d189f-b645-4a00-a887-d291f4a90bb6")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "COMPONENT STATUS" "Active"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "22655c77-7d91-466f-b8e2-0d5911fc990b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PART NUMBER NEMS" "101800005"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "bd2f99ac-c00a-460b-833c-2f040707cd48")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/312e6b07-f95d-4c67-bc08-1a07500823c1/9471e228-b9ee-425b-b0e0-efae833b1396")
-		(sheetname "/Battery and regulators/")
-		(sheetfile "power.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "3" "1" "2")
-			)
-		)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_rect
-			(start -1.3 -1.3)
-			(end 1.3 1.3)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "b53c9ec6-c0d1-4742-bd7c-e596f3685f5c")
-		)
-		(fp_rect
-			(start 2.3 -1.3)
-			(end 4.9 1.3)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "d2457abc-27b5-4125-9f20-bd5bc441ff8f")
-		)
-		(fp_rect
-			(start 5.9 -1.3)
-			(end 8.5 1.3)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "be130bc3-f63f-49d3-b3df-d6cb7668ba73")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 0.5 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "db4444a6-7c43-45ab-ab81-e15554988162")
-		)
-		(fp_circle
-			(center 3.6 0)
-			(end 4.1 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "52ef9d54-10ef-4128-b8ac-15d27915b31d")
-		)
-		(fp_circle
-			(center 7.2 0)
-			(end 7.7 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "5fb2d3bd-9f0e-4220-8529-ad9b14723faf")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 3.6 0 90)
-			(layer "F.Fab")
-			(uuid "862793ba-cd17-4132-927a-754c051810dc")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
-		(pad "1" thru_hole roundrect
-			(at 0 0)
-			(size 1.6 1.6)
-			(drill 0.6)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(roundrect_rratio 0.15625)
-			(net "GND")
-			(pinfunction "GND_1")
-			(pintype "passive")
-			(uuid "3b10fe5b-1367-4518-8075-353b6f697b83")
-		)
-		(pad "2" thru_hole circle
-			(at 3.6 0)
-			(size 1.6 1.6)
-			(drill 0.6)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "/Battery and regulators/NTC")
-			(pinfunction "NTC_2")
-			(pintype "passive")
-			(uuid "cce19af6-9aaa-4af7-9b30-74a5c8cfa2e1")
-		)
-		(pad "3" thru_hole circle
-			(at 7.2 0)
-			(size 1.6 1.6)
-			(drill 0.6)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "VBAT")
-			(pinfunction "V+_3")
-			(pintype "passive")
-			(uuid "9c97b6b0-ad3b-4bca-acf5-54c33213f1bb")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Wire.3dshapes/SolderWire-0.1sqmm_1x03_P3.6mm_D0.4mm_OD1mm.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "9c174e59-193b-46d8-b5bf-73eaf8250f9a")
@@ -42505,6 +41954,584 @@
 			(uuid "4615aa28-668e-4abf-b921-8e4228cbdde6")
 		)
 		(embedded_fonts no)
+	)
+	(footprint "Connector_Wire:SolderWire-0.1sqmm_1x03_P3.6mm_D0.4mm_OD1mm"
+		(layer "B.Cu")
+		(uuid "9ac082eb-bc1a-4288-8754-e2c872a1aff0")
+		(transform
+			(translate 84.35 105.9)
+			(rotate -90)
+			(scale 1 1)
+		)
+		(descr "Soldered wire connection, for 3 times 0.1 mm² wires, basic insulation, conductor diameter 0.4mm, outer diameter 1mm, size source Multi-Contact FLEXI-E 0.10 (https://www.staubli.com/content/dam/ecs/catalogs-brochures/TM/CAB-Main-11014119-en.pdf#page=9), bend radius 3 times outer diameter")
+		(tags "connector wire 0.1sqmm")
+		(property "Reference" "J1"
+			(at -59.285 54.855 90)
+			(layer "B.SilkS")
+			(uuid "cb9545eb-4cea-4197-94ad-5f05808a4498")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "Battery pack"
+			(at -63.285 54.855 90)
+			(layer "B.Fab")
+			(uuid "e5394df2-ed49-441b-bec2-775d5079f071")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at -61.285 58.455 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d15999ae-7131-4879-8591-11c77d820c3e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Battery pack with NTC"
+			(at -61.285 58.455 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "805ef42f-bb3d-4712-8df3-17128c2d7ce1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "KiLib_Generator" "connector/wire"
+			(at 0 0 90)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "159ab238-948f-4d40-ad4d-615c69119e88")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "FOOTPRINT DOC" "TP_3x1mm_TH"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a93048e8-0cc2-4316-a307-5916b7d8eb2b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "ALTIUM_VALUE" "Battery pack"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "9affeeb6-52e9-4b8d-88b8-e2fbce5e46b4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "COMPONENT CLASS" "Batteries"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c73a083c-2a00-4512-ad34-68399668048e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "AUTHOR" "rsk"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "186406b6-e8df-4200-9dba-9043db7790c4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "PAD COUNT" "3"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "703fcb17-dbcb-420e-83b7-73eb0b79e58f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "ASSEMBLY" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "5d3bfa99-3108-4e69-858a-cec01e046cc2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "PART NUMBER" "Battery_w/NTC_TP"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1ae5b05c-258c-4c27-9ccf-0a883da5a32d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "PARTID" "101800005"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "0c07fedb-5e57-461b-a93f-8405538811b3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MANUFACTURER" "N.A."
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d483348d-5175-41c9-b284-5dec0eecf8f7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MANUFACTURER PART NUMBER" "N.A."
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c69fe842-0e1e-4629-b2f2-4eec59d87e5b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "COMPONENTLINK1URL" "N.A."
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "246a0709-9d7a-4b7d-be5f-d77014e358fe")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "COMPONENTLINK1DESCRIPTION" "Datasheet"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "429a3990-70ca-40d4-a6a2-3af37788fa40")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "COMPONENTLINK2URL" "N.A."
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "329050c2-abc4-4903-8eea-737506a27bcb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "COMPONENTLINK2DESCRIPTION" "Supplier link"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "60e94df0-1c75-4470-bfc9-605baf1a6b8a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "HELPURL" "N.A."
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2d72bead-e77c-4c6a-9c5f-355491f93037")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LATESTREVISIONDATE" "2020-09-21"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f9bf9e1c-ced8-4ee1-a0cf-13cadbbe7253")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "PUBLISHED" "2020-09-21"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "4e7561a4-0a9c-48b3-a093-44b85e1a1d66")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "NOTE" "N.A."
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "48bcb5b3-1877-4ae1-86bb-4e2b68a5437f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "SUPPLIER 1" "N.A."
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e1146991-f466-4614-abc6-c404f644d7b3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "SUPPLIER PART NUMBER 1" "N.A."
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d4ec10d2-0201-47c6-9232-66a9550bc3a5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "SUPPLIER 2" "N.A."
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "77bb07d9-8fb5-451c-a5e9-3f9111d29d72")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "SUPPLIER PART NUMBER 2" "N.A."
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "8a515023-7015-489c-be11-bae721c9a38a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "ARTIKKELNR NOCA" "N.A."
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "bfedbc2e-a7d7-4962-a3a2-a527c1cd73bc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "PART NUMBER IPS" "N.A."
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "954be5d9-87b1-4176-861b-94d37956339e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "PART NUMBER NORAUTRON" "N.A."
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "bc8cb2ea-a955-4b11-a850-426dd0db7006")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "COMPONENT STATUS" "Active"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "4ebd7941-49e0-41e1-8fec-e33550e28eeb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "PART NUMBER NEMS" "101800005"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "030439d9-0a47-46c6-82ee-8d9b6c0b6ed4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/312e6b07-f95d-4c67-bc08-1a07500823c1/9471e228-b9ee-425b-b0e0-efae833b1396")
+		(sheetname "/Battery and regulators/")
+		(sheetfile "power.kicad_sch")
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1.3 1.3)
+			(end 1.3 -1.3)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "b53c9ec6-c0d1-4742-bd7c-e596f3685f5c")
+		)
+		(fp_rect
+			(start 2.3 1.3)
+			(end 4.9 -1.3)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "d2457abc-27b5-4125-9f20-bd5bc441ff8f")
+		)
+		(fp_rect
+			(start 5.9 1.3)
+			(end 8.5 -1.3)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "be130bc3-f63f-49d3-b3df-d6cb7668ba73")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 0.5 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "db4444a6-7c43-45ab-ab81-e15554988162")
+		)
+		(fp_circle
+			(center 3.6 0)
+			(end 4.1 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "52ef9d54-10ef-4128-b8ac-15d27915b31d")
+		)
+		(fp_circle
+			(center 7.2 0)
+			(end 7.7 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "5fb2d3bd-9f0e-4220-8529-ad9b14723faf")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 3.6 0 0)
+			(layer "B.Fab")
+			(uuid "862793ba-cd17-4132-927a-754c051810dc")
+			(effects
+				(font
+					(size 0.25 0.25)
+					(thickness 0.04)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" thru_hole roundrect
+			(at 0 0 270)
+			(size 1.6 1.6)
+			(drill 0.6)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(roundrect_rratio 0.15625)
+			(net "GND")
+			(pinfunction "GND_1")
+			(pintype "passive")
+			(uuid "3b10fe5b-1367-4518-8075-353b6f697b83")
+		)
+		(pad "2" thru_hole circle
+			(at 3.6 0 270)
+			(size 1.6 1.6)
+			(drill 0.6)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "/Battery and regulators/NTC")
+			(pinfunction "NTC_2")
+			(pintype "passive")
+			(uuid "cce19af6-9aaa-4af7-9b30-74a5c8cfa2e1")
+		)
+		(pad "3" thru_hole circle
+			(at 7.2 0 270)
+			(size 1.6 1.6)
+			(drill 0.6)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "VBAT")
+			(pinfunction "V+_3")
+			(pintype "passive")
+			(uuid "9c97b6b0-ad3b-4bca-acf5-54c33213f1bb")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_Wire.3dshapes/SolderWire-0.1sqmm_1x03_P3.6mm_D0.4mm_OD1mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "TestPoint:TestPoint_Pad_D1.5mm"
 		(layer "B.Cu")
