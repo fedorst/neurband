@@ -43,6 +43,7 @@ SPLIT = "stages"  # or "meta"
 DEVICE = "cpu"
 G = C.GESTURES
 RELEASE = {"index_release": "index_press", "middle_release": "middle_press"}
+REL_IDX = [G.index(r) for r in RELEASE]
 
 
 # ---------------------------------------------------------------- split and targets
@@ -157,8 +158,11 @@ def channel_idx(n_ch: int) -> list[int]:
 
 def train(kind: str, alpha: float, n_ch: int, train_sets: list[str], use_test_users_fully: bool,
           epochs: int, steps: int, seed: int = 0, log=print, bs: int = 32, d: int | None = None,
-          extra_ok: dict | None = None) -> torch.nn.Module:
-    """extra_ok[dataset] = token mask added to that dataset's allowed training tokens."""
+          extra_ok: dict | None = None, mask_soft_release: bool = False) -> torch.nn.Module:
+    """extra_ok[dataset] = token mask added to that dataset's allowed training tokens.
+    mask_soft_release: the teacher loss on the two release channels counts only while that
+    finger is pressed (the same mask as the labels). Meta's release outputs are untrained
+    outside that state, and they dominate the teacher loss otherwise."""
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     data = [get(d) for d in train_sets]
@@ -196,7 +200,12 @@ def train(kind: str, alpha: float, n_ch: int, train_sets: list[str], use_test_us
             x, y, m, sft = (torch.stack(v).to(DEVICE) for v in (xs, ys, ms, ss))
             out = model(x)
             hard = (F.binary_cross_entropy_with_logits(out, y, reduction="none") * m).sum() / m.sum().clamp(min=1)
-            soft = F.binary_cross_entropy_with_logits(out, sft)
+            if mask_soft_release:
+                sm = torch.ones_like(m)
+                sm[:, REL_IDX] = m[:, REL_IDX]
+                soft = (F.binary_cross_entropy_with_logits(out, sft, reduction="none") * sm).sum() / sm.sum().clamp(min=1)
+            else:
+                soft = F.binary_cross_entropy_with_logits(out, sft)
             loss = (1 - alpha) * hard + alpha * soft
             opt.zero_grad()
             loss.backward()
@@ -334,6 +343,8 @@ def main():
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--batch", type=int, default=32)
     ap.add_argument("--d", type=int, default=None, help="student width (default 96)")
+    ap.add_argument("--mask-soft-release", action="store_true",
+                    help="teacher loss on release channels only while the finger is pressed")
     ap.add_argument("--null-rotation", action="store_true",
                     help="one model per person, also trained on the other people's held-out null stages")
     a = ap.parse_args()
@@ -362,7 +373,8 @@ def main():
             torch.save(model.state_dict(), CKPT_DIR / f"{a.name}_{held[:28]}.pt")
             outs.update(student_outputs(model, [held], a.channels))
     elif not a.louo:
-        model = train(a.kind, a.alpha, a.channels, train_sets, False, a.epochs, a.steps, log=log, bs=a.batch, d=a.d)
+        model = train(a.kind, a.alpha, a.channels, train_sets, False, a.epochs, a.steps, log=log, bs=a.batch, d=a.d,
+                      mask_soft_release=a.mask_soft_release)
         torch.save(model.state_dict(), CKPT_DIR / f"{a.name}.pt")
         outs = student_outputs(model, sets, a.channels)
     else:
@@ -372,7 +384,7 @@ def main():
             torch.save(model.state_dict(), CKPT_DIR / f"{a.name}_{held[:28]}.pt")
             outs.update(student_outputs(model, [held], a.channels))
     r = score(outs, sets)
-    save(a.name, dict(row=a.name, kind=a.kind, alpha=a.alpha, channels=a.channels, d=a.d, params=M.n_params(model),
+    save(a.name, dict(row=a.name, kind=a.kind, alpha=a.alpha, channels=a.channels, d=a.d, mask_soft_release=a.mask_soft_release, params=M.n_params(model),
                       macs_per_token=model.macs_per_token(), macs_per_s=model.macs_per_token() * 50, log=log_lines, **r))
 
 

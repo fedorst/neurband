@@ -1,0 +1,301 @@
+{
+ "fit": {
+  "teacher": {
+   "misses_at_1_per_min": 258,
+   "n": 468,
+   "phantoms_at_18pct": 9.325827454324623,
+   "default_035": {
+    "threshold": 0.35,
+    "missed": 146,
+    "wrong": 48,
+    "n": 468,
+    "phantoms": 30,
+    "phantoms_per_min": 3.330652662258794,
+    "cler": 0.2353913126204148,
+    "per_class": {
+     "index_press": {
+      "n": 72,
+      "missed": 21,
+      "wrong": 1
+     },
+     "index_release": {
+      "n": 72,
+      "missed": 3,
+      "wrong": 0
+     },
+     "middle_press": {
+      "n": 72,
+      "missed": 20,
+      "wrong": 8
+     },
+     "middle_release": {
+      "n": 72,
+      "missed": 28,
+      "wrong": 0
+     },
+     "thumb_click": {
+      "n": 36,
+      "missed": 19,
+      "wrong": 12
+     },
+     "thumb_down": {
+      "n": 36,
+      "missed": 12,
+      "wrong": 3
+     },
+     "thumb_in": {
+      "n": 36,
+      "missed": 17,
+      "wrong": 11
+     },
+     "thumb_out": {
+      "n": 36,
+      "missed": 11,
+      "wrong": 11
+     },
+     "thumb_up": {
+      "n": 36,
+      "missed": 15,
+      "wrong": 2
+     }
+    }
+   }
+  },
+  "tcn_d96": {
+   "misses_at_1_per_min": 25,
+   "n": 468,
+   "phantoms_at_18pct": 0.22204351081725293,
+   "default_035": {
+    "threshold": 0.35,
+    "missed": 21,
+    "wrong": 15,
+    "n": 468,
+    "phantoms": 10,
+    "phantoms_per_min": 1.1102175540862647,
+    "cler": 0.03661168170972093,
+    "per_class": {
+     "index_press": {
+      "n": 72,
+      "missed": 2,
+      "wrong": 1
+     },
+     "index_release": {
+      "n": 72,
+      "missed": 1,
+      "wrong": 0
+     },
+     "middle_press": {
+      "n": 72,
+      "missed": 4,
+      "wrong": 6
+     },
+     "middle_release": {
+      "n": 72,
+      "missed": 12,
+      "wrong": 0
+     },
+     "thumb_click": {
+      "n": 36,
+      "missed": 0,
+      "wrong": 0
+     },
+     "thumb_down": {
+      "n": 36,
+      "missed": 0,
+      "wrong": 2
+     },
+     "thumb_in": {
+      "n": 36,
+      "missed": 1,
+      "wrong": 5
+     },
+     "thumb_out": {
+      "n": 36,
+      "missed": 1,
+      "wrong": 1
+     },
+     "thumb_up": {
+      "n": 36,
+      "missed": 0,
+      "wrong": 0
+     }
+    }
+   }
+  },
+  "tcn_d192": {
+   "misses_at_1_per_min": 1,
+   "n": 468,
+   "phantoms_at_18pct": 0.0,
+   "default_035": {
+    "threshold": 0.35,
+    "missed": 2,
+    "wrong": 2,
+    "n": 468,
+    "phantoms": 6,
+    "phantoms_per_min": 0.6661305324517588,
+    "cler": 0.004629629629629626,
+    "per_class": {
+     "index_press": {
+      "n": 72,
+      "missed": 0,
+      "wrong": 0
+     },
+     "index_release": {
+      "n": 72,
+      "missed": 0,
+      "wrong": 0
+     },
+     "middle_press": {
+      "n": 72,
+      "missed": 0,
+      "wrong": 1
+     },
+     "middle_release": {
+      "n": 72,
+      "missed": 2,
+      "wrong": 0
+     },
+     "thumb_click": {
+      "n": 36,
+      "missed": 0,
+      "wrong": 0
+     },
+     "thumb_down": {
+      "n": 36,
+      "missed": 0,
+      "wrong": 0
+     },
+     "thumb_in": {
+      "n": 36,
+      "missed": 0,
+      "wrong": 1
+     },
+     "thumb_out": {
+      "n": 36,
+      "missed": 0,
+      "wrong": 0
+     },
+     "thumb_up": {
+      "n": 36,
+      "missed": 0,
+      "wrong": 0
+     }
+    }
+   }
+  }
+ },
+ "loss": {
+  "tcn_d96": {
+   "index_press": {
+    "soft": 0.018465944807078843,
+    "floor": 0.013280376763743027,
+    "excess": 0.005185568043335817,
+    "hard": 0.006471253926609744
+   },
+   "index_release": {
+    "soft": 0.20364525256104296,
+    "floor": 0.18161434098302712,
+    "excess": 0.022030911578015847,
+    "hard": 0.08200113615862387
+   },
+   "middle_press": {
+    "soft": 0.023729283798124855,
+    "floor": 0.01689265425637699,
+    "excess": 0.0068366295417478665,
+    "hard": 0.00911662064012368
+   },
+   "middle_release": {
+    "soft": 0.20319676880008755,
+    "floor": 0.1831607082686342,
+    "excess": 0.020036060531453324,
+    "hard": 0.1300827385690502
+   },
+   "thumb_click": {
+    "soft": 0.005966506094492791,
+    "floor": 0.0035767211975549053,
+    "excess": 0.002389784896937886,
+    "hard": 0.001455516483838016
+   },
+   "thumb_down": {
+    "soft": 0.008431246809144765,
+    "floor": 0.00611837862088455,
+    "excess": 0.0023128681882602148,
+    "hard": 0.002282066945969391
+   },
+   "thumb_in": {
+    "soft": 0.009080305640509333,
+    "floor": 0.006699955749018766,
+    "excess": 0.002380349891490568,
+    "hard": 0.002579196517513901
+   },
+   "thumb_out": {
+    "soft": 0.007614720765530882,
+    "floor": 0.005497641555646887,
+    "excess": 0.002117079209883995,
+    "hard": 0.00226215919619913
+   },
+   "thumb_up": {
+    "soft": 0.00838354087733199,
+    "floor": 0.005935525034976604,
+    "excess": 0.0024480158423553864,
+    "hard": 0.002506213207142808
+   }
+  },
+  "tcn_d192": {
+   "index_press": {
+    "soft": 0.01870214794221522,
+    "floor": 0.013280376763743027,
+    "excess": 0.005421771178472193,
+    "hard": 0.0037077926603095086
+   },
+   "index_release": {
+    "soft": 0.19663932721818106,
+    "floor": 0.18161434098302712,
+    "excess": 0.01502498623515394,
+    "hard": 0.04306559183049368
+   },
+   "middle_press": {
+    "soft": 0.02405854640620278,
+    "floor": 0.01689265425637699,
+    "excess": 0.00716589214982579,
+    "hard": 0.004646973135895442
+   },
+   "middle_release": {
+    "soft": 0.1976796152291304,
+    "floor": 0.1831607082686342,
+    "excess": 0.014518906960496195,
+    "hard": 0.058402808436871574
+   },
+   "thumb_click": {
+    "soft": 0.005629789938122783,
+    "floor": 0.0035767211975549053,
+    "excess": 0.002053068740567878,
+    "hard": 0.0010678525860611829
+   },
+   "thumb_down": {
+    "soft": 0.008271670759822216,
+    "floor": 0.00611837862088455,
+    "excess": 0.0021532921389376667,
+    "hard": 0.0014612614665484845
+   },
+   "thumb_in": {
+    "soft": 0.009001897988948392,
+    "floor": 0.006699955749018766,
+    "excess": 0.0023019422399296256,
+    "hard": 0.0015221340717247863
+   },
+   "thumb_out": {
+    "soft": 0.007571007961248268,
+    "floor": 0.005497641555646887,
+    "excess": 0.0020733664056013803,
+    "hard": 0.0013772432139883342
+   },
+   "thumb_up": {
+    "soft": 0.008331813088927527,
+    "floor": 0.005935525034976604,
+    "excess": 0.0023962880539509235,
+    "hard": 0.0015178407043237195
+   }
+  }
+ }
+}

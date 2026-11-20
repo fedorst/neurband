@@ -318,9 +318,14 @@ CMSIS-NN on an nRF54L15 development kit would replace this range with a measured
 
 ## Chip recommendation
 
-The nRF54L15 CPU is enough. The final model is the distilled int8 TCN (or the GRU, which
-performs equally well). It needs 14.6 M multiply-adds per second while active, under the
-50 M budget, and its int8 weights take 299 KB, under the 500 KB budget. Its RAM use is about 50 KB
+The chip choice is not settled. The distilled int8 TCN fits the nRF54L15 (the GRU performs
+equally well). It needs 14.6 M multiply-adds per second while active, under the 50 M budget, and
+its int8 weights take 299 KB, under the 500 KB budget. On 3 people, though, it is not usable: it
+misses 84 % of gestures at 1 phantom per minute, against 24 % for the teacher (see the threshold
+sweep). Up to 3.6 times the capacity did not change that. The full-data run decides whether the
+small student gets close to the teacher; the rule is in "Full-data run on Modal". Meta's teacher
+itself needs 6.5 MB of int8 weights read 200 times a second, which no nRF can hold; it would need a
+Cortex-M55 with an Ethos-U NPU and several MB of on-chip SRAM. Its RAM use is about 50 KB
 (state, a 500 ms buffer and scratch) of 256 KB. A student up to about 1.6 times larger would still fit both
 limits, which leaves room if the full-data run asks for a wider model.
 
@@ -353,36 +358,85 @@ These conclusions should hold on more data: distillation helps, int8 is free for
 transformer, the 20 ms grid costs nothing, and the costs and sizes are fixed by the
 architectures.
 
-## Full-data run on Modal (not launched)
+## Fit check before the full-data run
 
-`modal_ladder.py` runs the same code (`ladder.py --split meta`, `deploy_eval.py --split meta`) on
-the full 33 GB set. Students train on Meta's 80 train participants (51 h) and are scored on the 10
-test participants with Meta's protocol, so every row becomes a cross-person number. It runs the
-teacher, then rows b, c, d and e for the GRU, transformer and TCN, then row f for the TCN and GRU,
-with one L4 GPU container per row. Its commands are:
+`fit_check.py` scores the teacher and the float students on stages the students trained on: one
+stage per person with all 9 gestures (468 prompts) and that person's 180 s null stage.
+
+| Model | Misses at 1 phantom per minute (of 468) | Phantoms per minute at 18 % misses |
+|---|---|---|
+| Teacher | 258 | 9.3 |
+| TCN d = 96 | 25 | 0.2 |
+| TCN d = 192 | 1 | 0.0 |
+
+On data they trained on, the students beat the teacher by a wide margin. The tokenization and
+training recipe can represent the task, and the students memorize these 3 people instead of
+generalizing. The gap on held-out stages therefore comes from the training data. The full-data run
+tests whether 80 people close it.
+
+The same script splits the distillation loss by output channel on training tokens. The two release
+channels account for most of it: about 0.20 each against 0.004 to 0.024 for the other seven. Most of
+that is the floor set by the teacher's own uncertainty (0.18). Meta trained the release outputs only
+while a finger is pressed, so outside that state they are noise, and the students spent capacity
+copying it. The full-data run masks the teacher loss on the release channels with the same mask as
+the labels (`fulltrain.loss_fn`).
+
+## Full-data run on Modal: plan and decision rule (not launched)
+
+`modal_ladder.py` with `fulltrain.py` trains on Meta's 80 train participants, chooses the detection
+threshold and the checkpoint on the 10 validation participants, and reports on the 10 test
+participants. Every row is a cross-person number. Only TCNs are trained: the GRU and transformer
+tied with the TCN locally, and the TCN is the one Axon can run. The activity gate is dropped,
+because it saves at most 1 to 2 mW while the AFE draws about 12 mW.
+
+The primary metric is the int8 student's misses on the test participants at the threshold chosen on
+validation for at most 1 phantom per minute. The secondary metrics are phantoms per minute on all
+null stages of the test participants and Meta's CLER at 0.35 (mean over participants).
+
+The rule for reading the result is fixed before launch. "Near" means misses within 1.5 times the teacher's.
+
+| Outcome | Conclusion |
+|---|---|
+| d = 96 near the teacher | the nRF54L15 is enough |
+| only d = 192 near the teacher | a bigger chip (an nRF54LM20B with a TCN on Axon, or an M55-class part) |
+| both far, learning curve (10, 20, 40, 80 people) still falling | more people's data is needed, which the devkit has to collect |
+| both far, learning curve flat | the student architecture or tokenization is the limit |
+
+The rows run in priority order. Each one is resumable, so a budget stop keeps the earlier ones.
+
+| Priority | Row | What it answers |
+|---|---|---|
+| 0 | Teacher on val and test | reproduction of the published CLER; stop if it is far off |
+| 1 | TCN d = 96, 80 people | the main question |
+| 2 to 4 | TCN d = 96 on nested subsets of 10, 20 and 40 people | the learning curve, and how many people the devkit should record |
+| 5 | TCN d = 192, 80 people | whether capacity helps once data is plentiful |
+| 6 | TCN d = 96, labels only | whether the teacher is still needed with 80 people |
+| 7 | TCN d = 96, 8 channels | what 16 channels add, with about 10 times more thumb events |
+| 8 | TCN d = 96, 80 people, second seed | how much a rerun moves the numbers |
+
+The run happens in steps, cheapest first:
 
 ```
-modal run modal_ladder.py::download   # CPU only, about 1 to 2 h, fills the volume
-modal run modal_ladder.py::teacher    # teacher cache for 100 people and row a
-modal run modal_ladder.py::ladder     # 8 rows in parallel
+modal run modal_ladder.py::download            # CPU only, fills the volume (about 33 GB)
+modal run modal_ladder.py::prepare             # GPU: teacher outputs and one compact file per person
+modal run modal_ladder.py::probe               # GPU, well under $1: times each model size end to end
+modal run modal_ladder.py::teacher             # CPU: row 0
+modal run modal_ladder.py::ladder --budget 25  # rows 1 to 8 in order until the budget is reached
 ```
 
-Nothing has been timed on a GPU, so these figures are estimates. They assume about 1 to 1.5 container-hours per row: about 15 minutes to load the data,
-30 to 45 minutes to train for 10,800 steps of 256 windows (60 passes over the training data),
-and 15 to 30 minutes for the int8 evaluation and a 6-setting gate sweep on the CPU. Eight rows and the teacher come to
-about 10 to 13 L4 GPU-hours. At Modal's list prices of about $0.80 per hour for an L4, plus about $0.89 per hour
-for 8 cores and 64 GiB, that is about $17 to $22. A budget of $35 covers one rerun of a row.
-The volume holds about 35 GB.
+The probe prints seconds per step and a projected cost for every row before any real spend. The
+`--budget` guard stops before a row whose projection would pass the budget. A workspace budget set in
+Modal is the hard cap. Training batches are assembled on the GPU, and the training EMG (about 14 GB
+as float16) stays on the GPU when it fits, so data loading does not dominate the cost. Each row stops
+early when its validation loss has not improved for 8 epochs, and a row still improving at its last
+epoch is marked inconclusive.
 
-The full-data run should add:
-- cross-person CLER, missed events and false detections for each student, against the teacher
-  on the same 10 people, which shows whether a 0.3 M-parameter student can generalize;
-- false detections on all null stages of 10 test people, with every kind of null activity
-  seen in training;
-- whether the 8-channel model falls behind the 16-channel one by more than the noise,
-  with about 10 times more thumb events;
-- whether the students need more capacity, which is the one result that could move the chip
-  choice to the LM20B (and then to a TCN on Axon).
+Earlier estimates of 10 to 13 GPU-hours assumed CPU-side batch assembly. The new pipeline should be
+much cheaper, but the probe gives the real figure.
+
+Personalization can be tested afterwards on the local CPU for free. The 3 subset participants are in
+Meta's test split, so the full-data students have never seen them, and they can be fine-tuned on a
+few minutes of each person and scored on held-out stages as before.
 
 ## Files
 
@@ -393,6 +447,8 @@ The full-data run should add:
 - `eval_teacher.py`: step 1.
 - `test_models.py`: short checks for causality, streaming and the int8 GRU.
 - `rescore.py`: rescores every saved student with the final scorer.
+- `fit_check.py`: the fit check and the per-channel loss split.
+- `fulltrain.py`: the full-data pipeline (prepare, probe, rows, scoring), run by `modal_ladder.py`.
 - `sweep.py`: the detection threshold sweep, writing `results/sweep.json` and `results/sweep.png`.
 - `sweep_capacity.py` and `run_capacity_vs_data.sh`: the data-or-capacity test, writing `results/sweep_capacity.json` and `results/sweep_capacity.png`.
 - `run_stage1.sh` and `run_stage2.sh`: the local ladder runs, about 3.5 h on 8 CPU cores.

@@ -1,21 +1,23 @@
-"""Run the same ladder on Meta's full discrete_gestures set (33 GB, 100 participants) on Modal.
+"""Full-data run on Modal: Meta's 80 train / 10 val / 10 test participants.
 
-Not launched. Ask Fedor before running: it spends GPU money (estimate in RESULTS.md).
+Not launched. Fedor runs it, or asks for it to be run. Steps, cheapest first; each
+step is resumable and writes to the volume, so a stop loses nothing finished.
 
-Split: Meta's own corpus split. Students train on the 80 train participants and are
-scored on the 10 test participants (whole pooled test partitions, as in Meta's
-test step), so every row is cross-participant. Distillation targets come from the
-released checkpoint, which was trained on the same 80 participants.
-
-Usage (from this folder):
-    modal run modal_ladder.py::download          # once, about 33 GB into the volume (CPU only)
-    modal run modal_ladder.py::teacher           # step a and the teacher cache (1 GPU)
-    modal run modal_ladder.py::ladder            # steps b to f in parallel GPU containers
+    modal run modal_ladder.py::download            # CPU, about 33 GB into the volume
+    modal run modal_ladder.py::prepare             # GPU, teacher outputs + compact training files
+    modal run modal_ladder.py::probe               # GPU, well under $1: times every model size,
+                                                   #   prints the projected cost of each row
+    modal run modal_ladder.py::teacher             # CPU, teacher row (stop if far from published CLER)
+    modal run modal_ladder.py::ladder --budget 25  # rows of fulltrain.PLAN in priority order, one at
+                                                   #   a time, until the next would pass the budget
     modal volume get neurband-emg results ./results_full
+
+Set a workspace budget in Modal as well; --budget only uses the probe's projections.
 """
 
 from __future__ import annotations
 
+import json
 import subprocess
 from pathlib import Path
 
@@ -24,66 +26,124 @@ import modal
 HERE = Path(__file__).parent
 META_COMMIT = "b6bf250e2be5a67b23488104335373cdb87a15c9"
 S3 = "https://fb-ctrl-oss.s3.amazonaws.com/neuromotor-data"
-GPU = "L4"  # small models; an L4 is enough and costs about $0.80 per hour on Modal
-EPOCHS = 60  # 180 steps x 256 windows x 4 s is one pass over the 51 h of training EMG
+GPU = "L4"
+GPU_KW = dict(gpu=GPU, cpu=8, memory=32768)  # about $1.24 per hour on Modal's list prices
 
 vol = modal.Volume.from_name("neurband-emg", create_if_missing=True)
 image = (
     modal.Image.debian_slim(python_version="3.12")
     .apt_install("git", "curl")
     .pip_install("torch==2.5.1", "numpy<2.1", "pandas>=2.2", "h5py>=3.11", "tables>=3.10",
-                 "numba>=0.60", "omegaconf>=2.3", "tqdm", "typing_extensions")
+                 "numba>=0.60", "omegaconf>=2.3", "tqdm", "typing_extensions", "matplotlib")
     .run_commands(f"git clone https://github.com/facebookresearch/generic-neuromotor-interface /root/gni "
                   f"&& cd /root/gni && git checkout {META_COMMIT}")
     .env({"META_REPO": "/root/gni", "EMG_DATA": "/vol/emg_data", "EMG_MODELS": "/vol/emg_models",
-          "EMG_CACHE": "/vol/cache", "RESULTS": "/vol/results", "THREADS": "8"})
-    .add_local_file(HERE / "common.py", "/root/exp/common.py")
-    .add_local_file(HERE / "models.py", "/root/exp/models.py")
-    .add_local_file(HERE / "ladder.py", "/root/exp/ladder.py")
-    .add_local_file(HERE / "deploy_eval.py", "/root/exp/deploy_eval.py")
+          "EMG_CACHE": "/vol/cache", "PREP_DIR": "/vol/prep", "RESULTS": "/vol/results", "THREADS": "8"})
 )
+for f in ("common.py", "models.py", "ladder.py", "deploy_eval.py", "sweep.py", "fulltrain.py"):
+    image = image.add_local_file(HERE / f, f"/root/exp/{f}")
 app = modal.App("neurband-meta-gestures", image=image)
 
 
-def sh(cmd: str):
-    print("+", cmd, flush=True)
-    subprocess.run(cmd, shell=True, check=True, cwd="/root/exp")
+def _in_exp():
+    import os
+    import sys
+
+    os.chdir("/root/exp")
+    sys.path.insert(0, "/root/exp")
+
+
+def _log(s):
+    print(s, flush=True)
+
+
+@app.function(volumes={"/vol": vol}, timeout=6 * 3600, cpu=2, memory=4096, ephemeral_disk=80_000)
+def download():
+    if Path("/vol/emg_data/discrete_gestures_corpus.csv").exists() and len(list(Path("/vol/emg_data").glob("*.hdf5"))) >= 100:
+        return _log("data already in the volume")
+    subprocess.run(
+        "mkdir -p /vol/emg_data /vol/emg_models /vol/results && cd /vol/emg_data "
+        f"&& curl -sSfo discrete_gestures_corpus.csv {S3}/data/discrete_gestures/discrete_gestures_corpus.csv "
+        f"&& curl -sSf {S3}/data/discrete_gestures/full_data.tar | tar x "
+        f"&& cd /vol/emg_models && curl -sSf {S3}/checkpoints/discrete_gestures/discrete_gestures.tar | tar x "
+        "&& ls /vol/emg_data/*.hdf5 | wc -l && du -sh /vol/emg_data", shell=True, check=True)
     vol.commit()
 
 
-@app.function(volumes={"/vol": vol}, timeout=6 * 3600, cpu=4, memory=8192, ephemeral_disk=80_000)
-def download():
-    sh("mkdir -p /vol/emg_data /vol/emg_models /vol/results && cd /vol/emg_data "
-       f"&& curl -sSfo discrete_gestures_corpus.csv {S3}/data/discrete_gestures/discrete_gestures_corpus.csv "
-       f"&& curl -sSf {S3}/data/discrete_gestures/full_data.tar | tar x "
-       f"&& cd /vol/emg_models && curl -sSf {S3}/checkpoints/discrete_gestures/discrete_gestures.tar | tar x "
-       "&& ls /vol/emg_data | wc -l && du -sh /vol/emg_data")
+@app.function(volumes={"/vol": vol}, timeout=4 * 3600, **GPU_KW)
+def prepare():
+    _in_exp()
+    import fulltrain as T
+
+    stats = T.prepare_all("cuda", log=_log)
+    vol.commit()
+    return stats
 
 
-@app.function(volumes={"/vol": vol}, gpu=GPU, timeout=4 * 3600, cpu=8, memory=65536)
-def teacher():
-    # Teacher logits for all 100 participants are cached on the volume, then step a is scored
-    # on the 10 test participants with Meta's protocol and on the null stages.
-    sh("python ladder.py teacher --split meta --device cuda --name a_teacher")
+@app.function(volumes={"/vol": vol}, timeout=3600, **GPU_KW)
+def probe_fn():
+    _in_exp()
+    import fulltrain as T
+
+    res = T.probe("cuda", log=_log)
+    vol.commit()
+    return res
 
 
-ROWS = [
-    # name, kind, alpha (teacher-loss weight), channels
-    ("b_gru", "gru", 0.0, 16), ("b_tf", "tf", 0.0, 16), ("b_tcn", "tcn", 0.0, 16),
-    ("c_gru", "gru", 0.5, 16), ("c_tf", "tf", 0.5, 16), ("c_tcn", "tcn", 0.5, 16),
-    ("f_gru_8ch", "gru", 0.5, 8), ("f_tcn_8ch", "tcn", 0.5, 8),
-]
+@app.function(volumes={"/vol": vol}, timeout=2 * 3600, cpu=8, memory=16384)
+def teacher_fn():
+    _in_exp()
+    import fulltrain as T
+
+    res = T.run_teacher(log=_log)
+    vol.commit()
+    return res["operating_point"], res["test_at_035"]["cler_dataset_mean"]
 
 
-@app.function(volumes={"/vol": vol}, gpu=GPU, timeout=10 * 3600, cpu=8, memory=65536)
-def train_row(name: str, kind: str, alpha: float, channels: int):
-    sh(f"python ladder.py student --split meta --device cuda --kind {kind} --alpha {alpha} "
-       f"--channels {channels} --epochs {EPOCHS} --steps 180 --batch 256 --name {name}")
-    sh(f"python deploy_eval.py int8 --split meta --kind {kind} --channels {channels} --name {name}")
-    sh(f"python deploy_eval.py gate --split meta --int8 --kind {kind} --channels {channels} --name {name} "
-       "--k 0.3 0.5 0.7 4 6 8 --preroll 400 --hang 0.5")
+@app.function(volumes={"/vol": vol}, timeout=10 * 3600, **GPU_KW)
+def row_fn(name: str, steps_per_epoch: int):
+    _in_exp()
+    import fulltrain as T
+
+    row = next(r for r in T.PLAN if r.name == name)
+    res = T.run_row(row, "cuda", steps_per_epoch=max(1, int(steps_per_epoch * row.n_train / 80)), log=_log)
+    vol.commit()
+    return res["int8"]["operating_point"]["test"]
 
 
 @app.local_entrypoint()
-def ladder():
-    list(train_row.starmap(ROWS))
+def probe():
+    res = probe_fn.remote()
+    print(json.dumps({k: v for k, v in res.items() if k != "plan"}, indent=1))
+
+
+@app.local_entrypoint()
+def teacher():
+    print(teacher_fn.remote())
+
+
+@app.local_entrypoint()
+def ladder(budget: float = 25.0):
+    """Rows in priority order, one at a time, while spend so far plus the probe's projection
+    for the next row stays inside the budget. Spend is wall time of each call (start-up,
+    loading, training and scoring) at the probe's price per hour, so it is an overestimate."""
+    import time
+
+    probe_res = json.loads(b"".join(vol.read_file("results/full_probe.json")))
+    spe, price = probe_res["steps_per_epoch_full"], probe_res["price_per_hour"]
+    done = {e.path.split("/")[-1] for e in vol.listdir("results")}
+    spent = 0.0
+    for p in probe_res["plan"]:  # already in priority order
+        name = p["row"]
+        if f"full_{name}.json" in done:
+            print(f"{name}: already done")
+            continue
+        if spent + p["max_usd"] > budget:
+            print(f"stop before {name}: ${spent:.2f} spent + ${p['max_usd']:.2f} projected > ${budget}")
+            break
+        print(f"running {name} (projected at most ${p['max_usd']:.2f})")
+        t0 = time.time()
+        test = row_fn.remote(name, spe)
+        spent += (time.time() - t0) / 3600 * price
+        print(f"{name}: test misses {test['missed']}/{test['n']} at {test['phantoms_per_min']:.2f} phantoms/min; "
+              f"about ${spent:.2f} spent so far")

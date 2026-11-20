@@ -12,6 +12,7 @@ dependencies = [
   "omegaconf>=2.3",
   "tqdm",
   "typing_extensions",
+  "matplotlib>=3.11.2",
 ]
 
 [tool.uv.sources]
