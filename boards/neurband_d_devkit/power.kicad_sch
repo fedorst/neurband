@@ -3,10 +3,12 @@
 	(generator "eeschema")
 	(generator_version "10.99")
 	(uuid "a07e34ca-e448-4476-ac1f-5e58f4e83b69")
-	(paper "A4")
+	(paper "A3")
 	(title_block
-		(title "nPM1300-CAAA Ref. Layout Config. 1")
-		(rev "1.1")
+		(title "Battery and power supplies")
+		(rev "D devkit - draft")
+		(company "Neurband")
+		(comment 1 "Engineering prototype")
 	)
 	(lib_symbols
 		(symbol "AltiumLib:2 pin starpoint"

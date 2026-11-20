@@ -3,7 +3,13 @@
 	(generator "eeschema")
 	(generator_version "10.99")
 	(uuid "4de0b4cf-b237-4a66-96d9-f12080754459")
-	(paper "A4")
+	(paper "A3")
+	(title_block
+		(title "Processor, radio and USB")
+		(rev "D devkit - draft")
+		(company "Neurband")
+		(comment 1 "Engineering prototype")
+	)
 	(lib_symbols
 		(symbol "AltiumLib:CAP"
 			(pin_numbers
@@ -62524,16 +62530,6 @@
 		)
 		(uuid "3c03f247-452c-4bc8-b83e-1cd39ed985d4")
 	)
-	(label "VBUSIN"
-		(at 179.07 166.37 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "44444fe2-1d0b-4620-8cd4-a93e39ce5e1e")
-	)
 	(label "USB:D_N"
 		(at 17.78 143.51 0)
 		(effects
@@ -62573,16 +62569,6 @@
 			(justify right bottom)
 		)
 		(uuid "5f8fc9aa-c7cb-4d0a-a897-9cf62ab7ba58")
-	)
-	(label "VOUT1"
-		(at 240.03 180.34 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "60b2a4d5-5a64-4564-a629-480ebc1f17ec")
 	)
 	(label "ANT"
 		(at 88.9 143.51 0)
@@ -62791,6 +62777,27 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+	)
+	(global_label "VBUSIN"
+		(shape bidirectional)
+		(at 179.07 166.37 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right)
+		)
+		(uuid "3e0230b4-67e6-4dad-bcf9-6b1aee510292")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 	)
@@ -63247,6 +63254,27 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+	)
+	(global_label "VOUT1"
+		(shape bidirectional)
+		(at 240.03 180.34 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right)
+		)
+		(uuid "c02fb823-76ed-4a1a-b00c-c3ae3f85e809")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 	)
