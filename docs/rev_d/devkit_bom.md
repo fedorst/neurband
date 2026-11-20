@@ -1,0 +1,56 @@
+# Rev D sensor devkit: bill of materials (draft)
+
+Written on 20 Nov 2026. The devkit carries every sensor that might earn a place in the product,
+so that recordings can show which ones help the gesture decoder. The main chip is not chosen:
+it waits on the full-data run in `experiments/meta_gestures` (see the decision rule in its
+RESULTS.md). Stock and prices are from the fab's stock on 19 to 20 Nov 2026, for one unit. Power
+figures are engineering estimates from datasheets and have not been measured.
+
+The 3D concept is `mech/rev_d_devkit/devkit_concept.step`. It shows where the pod sensors, the
+optical sensor and the Qvar pads sit on the rev C band. The 16-channel electrode layout, the
+second ADS1298, the microSD socket and the module growth they need are not modelled yet.
+
+## Sensors and the chips around them
+
+| Block | Part | MPN | Qty | In the fab's stock | Unit price | Why | Power (estimate) |
+|---|---|---|---|---|---|---|---|
+| Main chip | pending | nRF54L15, nRF54LM20B, or a Cortex-M55 with an Ethos-U NPU | 1 | | | runs the decoder. The full-data run decides how big it must be | 1 to 3 mW for a small model |
+| EMG front end | ADS1298 | ADS1298IPAGR | 2 | yes, 2,868 | $19.77 | 16 channels. Lead-off detection gives contact quality per channel | 12 mW for both |
+| EMG clock | 2.048 MHz CMOS oscillator, 3.2 x 2.5 mm | OT2EL89CJI-111YLC-2.048M | 1 | yes, 12,966 | $0.48 | one clock for both ADS1298s. Their data-ready tick paces the IMU too | about 1 mW, check datasheet |
+| IMU | LSM6DSV16X | LSM6DSV16XTR | 1 | yes, 20,119 | $2.86 | arm motion and posture, tap vibration up to 7.68 kHz, ODR-triggered mode for time alignment, and the Qvar input | 0.6 mW (accelerometer, high-performance) to 2 mW (with gyroscope) |
+| Pod pressure | water-resistant pressure sensor, 2.8 x 2.8 mm | ILPS28QSWTR | 4 | yes, 1,083 | $10.86 | strap pressure and tendon movement. Its port can be sealed in silicone against the skin | about 0.1 mW for all four |
+| Pod pressure, cheaper option | barometric sensor, 2 x 2 mm | BMP581 | 4 | yes, 9,111 | $2.32 | same job. Needs its own silicone potting design | about 0.1 mW for all four |
+| Pod accelerometer | 3-axis accelerometer, 2 x 2 mm | LIS2DW12TR | 2 | yes, 1,389 | $0.90 | tap vibration at the skin, to compare with the IMU in the module | about 0.3 mW each at high rate |
+| Optical (PPG) | integrated module with LEDs, photodiode and front end, 2.9 x 4.3 mm | MAXM86161EFD+T | 1 | yes, 57 (low) | $21.88 | optical trace of tendon and blood movement. Behind a window in the module floor | 0.3 to 4 mW depending on rate |
+| Optical, option | PPG front end only (LEDs and photodiodes separate) | MAX86141ENP+T | 1 | yes, 111 | $5.90 | if the module runs out or a custom optical layout is wanted | as above |
+| Qvar pads | two plated pads on the module lid | no part | 2 | | | touch, tap and swipe with the other hand, read by the IMU's Qvar input | about 0 |
+
+## Recording, power and connections
+
+| Block | Part | MPN | Qty | In the fab's stock | Unit price | Why |
+|---|---|---|---|---|---|---|
+| Storage | microSD socket, 11.4 x 12.0 x 1.42 mm | Molex 104031-0811 | 1 | yes, 45,684 | $0.68 | full-rate recording of about 200 KB/s. Offload over USB with the band off the wrist |
+| Storage, larger socket | microSD push-push socket, 14.5 x 14.8 x 1.85 mm | TF-01A | 1 | yes, 127,171 | $0.19 | if board space allows. Easier card handling |
+| Storage card | microSD card, 32 GB | bought | 1 | | | about 45 h at full rate |
+| PMIC | charger, two bucks, load switches, fuel gauge | NPM1300-CAAA-R7 (WLCSP) | 1 | yes, 290 | $3.13 | as in the rev D proposal. The QFN version is out of stock, and the WLCSP needs Standard assembly |
+| Wireless charging receiver | NFC wireless charging | ROHM ML7671 | 1 | not in the fab's stock | | as in the rev D proposal. Check availability |
+| Flex connector | 51-contact FPC, 0.3 mm pitch | FH26W-51S-0.3SHW(60) | 1 | yes, 21,107 | $0.38 | 32 EMG lines, bias, shields, the pod sensor bus and power. The exact count follows the flex design |
+
+## Cost and power
+
+The parts above cost about $114 per devkit with the ILPS28QSW and the MAXM86161, before the main
+chip, passives, the boards and the flex. The two ADS1298s are $40 of that and the four ILPS28QSWs $43.
+With BMP581 pressure sensors the total drops by about $34.
+
+With every sensor running, the band draws an estimated 20 to 25 mW. A 130 mAh cell then lasts
+about 16 to 20 hours, which is enough for recording sessions.
+
+## Open points
+
+- The main chip, after the full-data run.
+- The 16-channel electrode layout, and with it the flex, the pod count and the exact connector size.
+- Whether the ILPS28QSW's port can be sealed in the pod's silicone face as planned, or the BMP581
+  needs its own potting.
+- The MAXM86161's low stock (57): order it early or design for the MAX86141.
+- Pressure sensors and pod accelerometers on one SPI bus with a chip select per pod. This is likely
+  to need a 4-layer flex, with the digital bus kept apart from the EMG lines.
