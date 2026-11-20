@@ -2730,6 +2730,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "7"
 			(uuid "7b76d9de-a6a9-4275-a255-37a2336feaf7")
@@ -3466,6 +3471,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "20"
 			(uuid "da29d9f4-9a14-46ad-b4c5-d694fa3e8b0a")
