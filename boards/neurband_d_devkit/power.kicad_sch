@@ -26715,6 +26715,7 @@
 	(global_label "I2C_SDA"
 		(shape bidirectional)
 		(at 88.9 146.05 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -26723,7 +26724,7 @@
 		)
 		(uuid "0f18d39a-02e3-4a2a-a190-cc199b8a101a")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 77.1835 146.05 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26731,12 +26732,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "INT_PMIC"
 		(shape bidirectional)
 		(at 96.52 102.87 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -26745,7 +26748,7 @@
 		)
 		(uuid "3115e510-77bd-4e08-ba19-cc899f9df1ea")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 83.9568 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26753,12 +26756,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
 	(global_label "I2C_SCL"
 		(shape bidirectional)
 		(at 88.9 143.51 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -26767,7 +26772,7 @@
 		)
 		(uuid "6927b8d2-4b9a-4205-b286-8d6dec470fc6")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 77.244 143.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26775,6 +26780,7 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
@@ -34068,6 +34074,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "3"
 			(uuid "1c6c38c5-4c3e-48b7-bbfb-07bb2fea8871")

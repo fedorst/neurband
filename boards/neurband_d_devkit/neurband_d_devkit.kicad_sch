@@ -11,175 +11,6 @@
 		(comment 1 "Engineering prototype")
 	)
 	(lib_symbols
-		(symbol "AltiumLib:CAP"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Capacitor, X6S, ±20%, 6.3V"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "*CAPC1005X04L*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "CAP_1_0"
-				(polyline
-					(pts
-						(xy 0 -3.302) (xy 0 -2.794)
-					)
-					(stroke
-						(width 0)
-						(type solid)
-						(color 0 119 200 1)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 -4.318) (xy 0 -4.826)
-					)
-					(stroke
-						(width 0)
-						(type solid)
-						(color 0 119 200 1)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.778 -3.302) (xy -1.778 -3.302)
-					)
-					(stroke
-						(width 0)
-						(type solid)
-						(color 0 119 200 1)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.778 -4.318) (xy -1.778 -4.318)
-					)
-					(stroke
-						(width 0)
-						(type solid)
-						(color 0 119 200 1)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at 0 -7.62 90)
-					(length 2.794)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 0 270)
-					(length 2.794)
-					(name "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(symbol "CAP_1_1")
-			(embedded_fonts no)
-		)
 		(symbol "AltiumLib:IND"
 			(pin_numbers
 				(hide yes)
@@ -6300,6 +6131,159 @@
 						)
 					)
 					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Devkit:Nordic_CAP"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "CAP"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Nordic_CAP_1_1"
+				(polyline
+					(pts
+						(xy 0 -3.302) (xy 0 -2.794)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -4.318) (xy 0 -4.826)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.778 -3.302) (xy -1.778 -3.302)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.778 -4.318) (xy -1.778 -4.318)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at 0 -7.62 90)
+					(length 2.794)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 0 270)
+					(length 2.794)
+					(name "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -63184,6 +63168,7 @@
 	(global_label "IMU_SYNC_REF"
 		(shape bidirectional)
 		(at 177.8 44.45 0)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -63192,13 +63177,15 @@
 		)
 		(uuid "0633e6e0-1281-496b-b718-f9f81cfa8a12")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 191.8348 44.45 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 	)
@@ -63325,6 +63312,7 @@
 	(global_label "VBUSIN"
 		(shape bidirectional)
 		(at 179.07 166.37 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -63333,13 +63321,15 @@
 		)
 		(uuid "3e0230b4-67e6-4dad-bcf9-6b1aee510292")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 170.4638 166.37 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
@@ -63802,6 +63792,7 @@
 	(global_label "VOUT1"
 		(shape bidirectional)
 		(at 240.03 180.34 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1 1)
@@ -63810,13 +63801,15 @@
 		)
 		(uuid "c02fb823-76ed-4a1a-b00c-c3ae3f85e809")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 232.1381 180.34 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
@@ -65710,6 +65703,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "3"
 			(uuid "e0751a02-2467-410e-aadc-b35f82093f5e")
@@ -70085,83 +70083,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 179.07 163.83 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ee9477c7-52c5-428a-bc74-3b923623514c")
-		(property "Reference" "TP1"
-			(at 179.07 156.972 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VBUSIN"
-			(at 179.07 158.75 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 184.15 163.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 184.15 163.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 179.07 163.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a1a633cc-f7d6-46e8-b1e8-e86adc7e3cc6")
-		)
-		(instances
-			(project "neurband_d_devkit"
-				(path "/4de0b4cf-b237-4a66-96d9-f12080754459"
-					(reference "TP1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "AltiumLib:CAP")
+		(lib_name "Devkit:Nordic_CAP")
+		(lib_id "Devkit:Nordic_CAP")
 		(at 12.7 59.69 0)
 		(unit 1)
 		(body_style 1)
@@ -70170,7 +70093,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "f2980e7e-d733-4eee-ac91-063ff293147f")
+		(uuid "e79fd306-eb3d-4827-8320-8496fcd96a74")
 		(property "Reference" "C1"
 			(at 14.732 64.77 0)
 			(show_name no)
@@ -70286,15 +70209,91 @@
 			)
 		)
 		(pin "1"
-			(uuid "2dcb42fa-b124-4375-8c3d-80debcf75409")
+			(uuid "2c8eee0f-985b-4266-8e90-4a1f90042c20")
 		)
 		(pin "2"
-			(uuid "cfaa1f0c-4e44-4249-8250-6589dceb5452")
+			(uuid "1ed528d9-8e9c-4ea0-ae57-6ef274a402ed")
 		)
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459"
 					(reference "C1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 179.07 163.83 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ee9477c7-52c5-428a-bc74-3b923623514c")
+		(property "Reference" "TP1"
+			(at 179.07 156.972 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VBUSIN"
+			(at 179.07 158.75 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 184.15 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 184.15 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 179.07 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a1a633cc-f7d6-46e8-b1e8-e86adc7e3cc6")
+		)
+		(instances
+			(project "neurband_d_devkit"
+				(path "/4de0b4cf-b237-4a66-96d9-f12080754459"
+					(reference "TP1")
 					(unit 1)
 				)
 			)

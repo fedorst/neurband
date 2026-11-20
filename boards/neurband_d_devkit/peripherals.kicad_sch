@@ -4369,6 +4369,7 @@
 		(uuid "062b10b7-7d2d-4bdb-adb6-1ccfc6e97cf7")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4390,6 +4391,7 @@
 		(uuid "0b5c7f3b-0c8d-497b-a6f9-243bc882fb6f")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4411,6 +4413,7 @@
 		(uuid "0b7d04d0-dd65-452d-b694-421973aad952")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4432,6 +4435,7 @@
 		(uuid "0f153bdc-adec-45ff-864c-35a96611b1ae")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4453,6 +4457,7 @@
 		(uuid "10eafa9a-5d73-4e25-88cf-36ec565ab6a6")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4474,6 +4479,7 @@
 		(uuid "10ed2abb-82da-4ac1-87ba-5da6c0daa925")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4495,6 +4501,7 @@
 		(uuid "1338c8a7-3bb8-48df-894f-b534fc9f190c")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4516,6 +4523,7 @@
 		(uuid "16e87e01-e413-4df2-87b1-c346f79e7111")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4537,6 +4545,7 @@
 		(uuid "1b1b91a5-5027-4f03-9369-76b741b0f61c")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4558,6 +4567,7 @@
 		(uuid "1eb3fa4f-0c48-45f1-a90a-02f6b76bf309")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4579,6 +4589,7 @@
 		(uuid "22b74349-3f16-494e-8052-cab5c4411621")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4600,6 +4611,7 @@
 		(uuid "25d7ee78-6797-4010-aea0-46724519d9f1")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4621,6 +4633,7 @@
 		(uuid "26366a00-2b74-499d-a78c-13c52374f728")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4642,6 +4655,7 @@
 		(uuid "2bb127d7-3501-45ab-bca9-3208bb3c88cf")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4663,6 +4677,7 @@
 		(uuid "2f9ff118-5a19-442b-8143-03120f011cc6")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4684,6 +4699,7 @@
 		(uuid "386511ae-82da-463a-827f-570a76951a62")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4705,6 +4721,7 @@
 		(uuid "39fe4cc0-036a-4a47-b12d-1bb30173d252")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4726,6 +4743,7 @@
 		(uuid "3a4c4c49-dd3c-4a5e-886a-3ee36c3aa834")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4747,6 +4765,7 @@
 		(uuid "3cb5fc15-aeb2-4dc7-ac2d-c95985f4f694")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4768,6 +4787,7 @@
 		(uuid "40dfec60-ca87-4871-b490-d26ce543f983")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4789,6 +4809,7 @@
 		(uuid "445e1903-f119-44d8-837d-e2cd9c74bc0f")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4810,6 +4831,7 @@
 		(uuid "47c94da8-523a-4817-b86a-0c846002bd3a")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4831,6 +4853,7 @@
 		(uuid "4a09e59c-a985-4837-afbe-073f4523d5ef")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4852,6 +4875,7 @@
 		(uuid "4ba7dfff-83c0-4183-90f9-ca8b2db1f846")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4873,6 +4897,7 @@
 		(uuid "4ca66b3a-548c-4c82-a635-40a2596bb74c")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4894,6 +4919,7 @@
 		(uuid "4fda33d5-7e14-4b95-b70b-a9925a735039")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4915,6 +4941,7 @@
 		(uuid "5177f19c-fb41-46f3-8925-c2be16f12250")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4936,6 +4963,7 @@
 		(uuid "52cc867d-6211-4c1a-9173-93f511aaacb5")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4957,6 +4985,7 @@
 		(uuid "5313e732-d3be-4fe9-a137-5c586ac69994")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4978,6 +5007,7 @@
 		(uuid "554cc898-22b2-44ca-b8a4-c8bbaba11ebe")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4999,6 +5029,7 @@
 		(uuid "556aafbc-f0a8-44af-881d-2a1a8684661a")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5020,6 +5051,7 @@
 		(uuid "576ebfe0-9309-4e73-a8b7-e7f74373c7d4")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5041,6 +5073,7 @@
 		(uuid "5ae4c2c7-9ffe-43f3-bda2-803fbdb85a6a")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5062,6 +5095,7 @@
 		(uuid "664ff0a3-bdb0-47dc-ab63-87f01fa37435")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5083,6 +5117,7 @@
 		(uuid "68a6575d-23c7-4c48-8659-1593d188c81e")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5104,6 +5139,7 @@
 		(uuid "68cdc408-809a-4b4f-af12-eac064b5c600")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5125,6 +5161,7 @@
 		(uuid "6a1ad6fb-cd13-4a4b-a771-07803a91c735")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5146,6 +5183,7 @@
 		(uuid "6b15db1a-9a08-4473-81f5-ece50d199084")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5167,6 +5205,7 @@
 		(uuid "7581b662-2418-49bd-a612-61337a4efba3")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5188,6 +5227,7 @@
 		(uuid "76620488-610c-45a8-b795-c486b0ec8aa8")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5209,6 +5249,7 @@
 		(uuid "79999915-c8b5-4f74-83f2-b59d05d706d6")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5230,6 +5271,7 @@
 		(uuid "79e5c5f8-a9db-4c8d-ba8a-75c5fa5bfd5a")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5251,6 +5293,7 @@
 		(uuid "79ed78d2-7339-4b1b-9899-d50d1e7da437")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5272,6 +5315,7 @@
 		(uuid "849f2b71-7de8-4a65-bee2-464d0191d185")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5293,6 +5337,7 @@
 		(uuid "87d708dc-aa33-40a5-a23c-e0d13466c441")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5314,6 +5359,7 @@
 		(uuid "8a1d366e-441a-4956-bed5-c786adf8bd4b")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5335,6 +5381,7 @@
 		(uuid "8aa9a00c-c2c7-47fd-b75d-e0d92a057959")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5356,6 +5403,7 @@
 		(uuid "8d9283fa-c294-4906-b5ae-04d07fa559df")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5377,6 +5425,7 @@
 		(uuid "8e167c76-dfe2-413b-a141-20e365df124e")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5398,6 +5447,7 @@
 		(uuid "8f230236-9374-4dd3-ab7a-6c3d814b8d84")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5419,6 +5469,7 @@
 		(uuid "90c77779-d665-4f6e-96df-5fdb5bbe912f")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5440,6 +5491,7 @@
 		(uuid "9235afb9-1975-445b-bfac-d997547a146f")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5461,6 +5513,7 @@
 		(uuid "93eb16fc-7348-4818-a9c3-d3db5481070b")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5482,6 +5535,7 @@
 		(uuid "98d1b003-50c7-48ac-9030-90b8006ba52c")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5503,6 +5557,7 @@
 		(uuid "9952c7ce-c465-4a4d-a808-e555bc1ff676")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5524,6 +5579,7 @@
 		(uuid "a3810a50-e659-4e65-a047-67dbe656278b")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5545,6 +5601,7 @@
 		(uuid "a5b75dc1-0fe3-4663-a294-7f08901cf5da")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5566,6 +5623,7 @@
 		(uuid "a74a4681-426d-492b-82dc-3ca79492e731")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5587,6 +5645,7 @@
 		(uuid "af1edddf-ff1e-4077-8240-2200498c4304")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5608,6 +5667,7 @@
 		(uuid "af6b9eec-0217-49e9-8a9c-1a2e6ff78428")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5629,6 +5689,7 @@
 		(uuid "b1c97213-c779-48f2-9719-015432f36006")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5650,6 +5711,7 @@
 		(uuid "b2befcd2-2594-4a01-8cea-884c48ecaeb2")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5671,6 +5733,7 @@
 		(uuid "b55fb7be-7b6a-45b6-926b-22fce14be20f")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5692,6 +5755,7 @@
 		(uuid "ba731953-0a9e-45cc-aa48-3a37e270e645")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5713,6 +5777,7 @@
 		(uuid "bc39d3e7-a455-45e7-b32c-f46162c6a6dc")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5734,6 +5799,7 @@
 		(uuid "bfda9b4c-4c76-4f14-ac61-894089bde8e9")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5755,6 +5821,7 @@
 		(uuid "c1630501-df39-470f-afd7-5873e8123699")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5776,6 +5843,7 @@
 		(uuid "c181cfe3-2316-4354-ab23-ad46b8dffa60")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5797,6 +5865,7 @@
 		(uuid "c2ad0c85-d487-4621-8eba-40c75ffd19e4")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5818,6 +5887,7 @@
 		(uuid "c4b4c0ad-48b5-4242-964f-d4f410d3f8eb")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5839,6 +5909,7 @@
 		(uuid "c866c2e8-96a7-40e7-a063-98422f2f9ebd")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5860,6 +5931,7 @@
 		(uuid "cb334d7b-0560-46c0-9051-d5145e9c2b1f")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5881,6 +5953,7 @@
 		(uuid "cd953674-8094-4d24-99fc-d3f01fcdda10")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5902,6 +5975,7 @@
 		(uuid "cfe68d79-2bbe-4e3e-8741-a41062067529")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5923,6 +5997,7 @@
 		(uuid "d0f6d441-bcfb-4170-9488-44f88cebaa58")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5944,6 +6019,7 @@
 		(uuid "d2896754-4360-4b46-bc74-7fbf5cbd69d1")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5965,6 +6041,7 @@
 		(uuid "d5168764-6f1a-45e0-9cca-34cbe9ce4998")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5986,6 +6063,7 @@
 		(uuid "d6c68843-fa5d-4f49-a0a8-46749a883768")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6007,6 +6085,7 @@
 		(uuid "d95a5862-4b93-4dc0-a77f-4325a967ecbe")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6028,6 +6107,7 @@
 		(uuid "db3773c8-18dc-44f9-8241-33e2eb017b1b")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6049,6 +6129,7 @@
 		(uuid "dcc0f354-553d-469e-9c2e-da0e76d8721a")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6070,6 +6151,7 @@
 		(uuid "de3f03da-8520-4543-bff7-6abec80744a3")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6091,6 +6173,7 @@
 		(uuid "e038b4ee-2fe3-41ef-9a5b-5cf596d88e06")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6112,6 +6195,7 @@
 		(uuid "e2b28978-bf06-429f-a5f9-7b78558eb153")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6133,6 +6217,7 @@
 		(uuid "e5555073-913c-47f0-8873-6c65c0fdee2e")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6154,6 +6239,7 @@
 		(uuid "e572f32a-a73d-46ce-a408-fbaed0cfe422")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6175,6 +6261,7 @@
 		(uuid "e62079a3-b5a0-401e-8dc9-d3177dd9d32a")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6196,6 +6283,7 @@
 		(uuid "ec3bd084-6fda-4096-8060-a2c2fddf038f")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6217,6 +6305,7 @@
 		(uuid "ed109429-9168-4df0-b460-26fed14371db")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6238,6 +6327,7 @@
 		(uuid "f35f4d2c-6311-48b2-9378-0d6dabd5299a")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6259,6 +6349,7 @@
 		(uuid "f532225b-4677-4899-a21a-54cbd625826e")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6280,6 +6371,7 @@
 		(uuid "f5eb1426-f8c0-4c0a-a132-6af7c7654700")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6301,6 +6393,7 @@
 		(uuid "f83d080c-5315-44f0-8617-3508eb2c21be")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6322,6 +6415,7 @@
 		(uuid "fbb8b5ba-2240-4eef-9355-cf44b222d120")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6332,7 +6426,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:MKDV4GCL-ABF")
 		(lib_id "Devkit:MKDV4GCL-ABF")
 		(at 217.17 90.17 0)
 		(unit 1)
@@ -6610,6 +6703,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "2"
 			(uuid "b5258f27-cd53-4808-9deb-cb5d58941b80")
@@ -6697,6 +6795,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "1"
 			(uuid "6adbe2a7-033d-4298-9b65-8b2cf7eb871e")
@@ -6938,6 +7041,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "1"
 			(uuid "57328e65-cb64-403f-973f-ca6e623bd1a1")
@@ -7025,6 +7133,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "1"
 			(uuid "294bd7ec-2a83-42da-8248-cde548ddad6b")
@@ -7189,6 +7302,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "2"
 			(uuid "a0d0041a-5767-4e43-8307-9824bb4c7441")
@@ -7276,6 +7394,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "2"
 			(uuid "f788b647-0519-426f-b7e0-c244cc688e7c")
@@ -7363,6 +7486,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "2"
 			(uuid "8f5d048d-646c-47a9-930f-a50742df5d3f")
@@ -7450,6 +7578,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "1"
 			(uuid "0e599a70-1a8e-4660-a6b9-ab85f5da3c87")
@@ -7767,6 +7900,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "2"
 			(uuid "70e2261a-759c-41bd-8066-bd8fe3fdff05")
@@ -7854,6 +7992,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "1"
 			(uuid "1a702501-ecb5-4fe7-8703-6826d457fa07")
@@ -7941,6 +8084,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "2"
 			(uuid "887fb819-68a0-41c2-98c5-04e0948e4594")
@@ -8105,6 +8253,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "2"
 			(uuid "5311a9c2-ab59-4397-b97d-4045925af889")
@@ -8192,6 +8345,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "1"
 			(uuid "4619318a-81dc-466f-a9a9-667843a66e08")
@@ -8279,6 +8437,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "2"
 			(uuid "244395dd-c1cd-403c-9a53-c312b5f1bb52")
@@ -8674,6 +8837,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "2"
 			(uuid "764e02eb-0230-4bf5-8141-b0795976c353")
@@ -8915,6 +9083,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "1"
 			(uuid "d2827f21-4ea8-4b8e-949c-b68cb5fd6571")
@@ -9009,7 +9182,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:TXU0304RUTR")
 		(lib_id "Devkit:TXU0304RUTR")
 		(at 125.73 90.17 0)
 		(unit 1)
@@ -9222,6 +9394,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "1"
 			(uuid "d5455297-642f-41b2-b208-be6cc775959f")
@@ -9386,6 +9563,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "1"
 			(uuid "e7f5ed8a-996a-4a55-ab7d-86bdad8dc26d")
@@ -9626,6 +9808,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "1"
 			(uuid "2ccba83c-885f-4f01-9dc0-8552bbdb13ed")
@@ -9643,7 +9830,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:LSM6DSV16XTR")
 		(lib_id "Devkit:LSM6DSV16XTR")
 		(at 120.65 49.53 0)
 		(unit 1)
@@ -9862,6 +10048,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "2"
 			(uuid "9023057f-acf7-4a1f-af63-ea465f76f809")
@@ -9949,6 +10140,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "1"
 			(uuid "1b8de218-3b5d-4dc1-830d-4c19113b1d15")
@@ -10188,6 +10384,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "53"
 			(uuid "fa260c70-af93-40a7-bd0b-a776d9ae15fc")
@@ -10455,6 +10656,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "1"
 			(uuid "b7bf5079-0594-4a12-9b82-54820e1db6d4")
