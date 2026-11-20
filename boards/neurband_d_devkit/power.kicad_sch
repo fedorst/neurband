@@ -26290,16 +26290,6 @@
 		)
 		(uuid "12659df1-1c56-43eb-9a5b-dda49480a38b")
 	)
-	(label "SCL"
-		(at 88.9 143.51 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "20212620-eecb-4e4a-b71a-586ae524b0c9")
-	)
 	(label "GPIO3"
 		(at 96.52 107.95 0)
 		(effects
@@ -26380,16 +26370,6 @@
 		)
 		(uuid "c3ec34eb-5040-4bb7-bcb7-10c84329922c")
 	)
-	(label "SDA"
-		(at 88.9 146.05 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c4356568-163a-4aff-b6cc-20124b7036ab")
-	)
 	(label "SW1"
 		(at 175.26 92.71 0)
 		(effects
@@ -26399,16 +26379,6 @@
 			(justify left bottom)
 		)
 		(uuid "ed7be3f0-e0fc-4157-b439-ad0d5951c41d")
-	)
-	(label "GPIO1"
-		(at 96.52 102.87 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "edec0dd1-4737-46fb-bb0e-ab6618df892f")
 	)
 	(label "CC2"
 		(at 96.52 67.31 0)
@@ -26430,6 +26400,69 @@
 		)
 		(uuid "fdaa9543-9bb4-4241-8e61-13ed3e9d997c")
 	)
+	(global_label "I2C_SDA"
+		(shape bidirectional)
+		(at 88.9 146.05 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "0f18d39a-02e3-4a2a-a190-cc199b8a101a")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "INT_PMIC"
+		(shape bidirectional)
+		(at 96.52 102.87 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "3115e510-77bd-4e08-ba19-cc899f9df1ea")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "I2C_SCL"
+		(shape bidirectional)
+		(at 88.9 143.51 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6927b8d2-4b9a-4205-b286-8d6dec470fc6")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_name "CAP_9")
 		(lib_id "AltiumLib:CAP")
@@ -26442,7 +26475,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "09255d29-a716-4236-80fb-e74aabff7c61")
-		(property "Reference" "C10"
+		(property "Reference" "C110"
 			(at 195.58 154.94 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26464,7 +26497,7 @@
 				(justify right bottom)
 			)
 		)
-		(property "Footprint" "CAPC1608X06L"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 193.04 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -26829,7 +26862,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "C10")
+					(reference "C110")
 					(unit 1)
 				)
 			)
@@ -26852,7 +26885,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0b406143-23cf-4a37-8082-2242ba02f68b")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR02"
 			(at 76.2 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -26910,7 +26943,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "#PWR?")
+					(reference "#PWR02")
 					(unit 1)
 				)
 			)
@@ -27355,7 +27388,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "109a3820-239c-46bc-a146-a81475e88186")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR09"
 			(at 203.2 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -27413,7 +27446,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "#PWR?")
+					(reference "#PWR09")
 					(unit 1)
 				)
 			)
@@ -27436,7 +27469,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "161b5004-e8f3-4226-9896-ee7685a544b1")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR011"
 			(at 205.74 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -27494,7 +27527,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "#PWR?")
+					(reference "#PWR011")
 					(unit 1)
 				)
 			)
@@ -27517,7 +27550,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "18293243-ff45-44d5-a0b7-ca9217fcfab8")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR029"
 			(at 76.2 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -27528,7 +27561,7 @@
 				)
 			)
 		)
-		(property "Value" "VDDIO"
+		(property "Value" "VOUT1"
 			(at 76.2 152.4 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27574,7 +27607,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "#PWR?")
+					(reference "#PWR029")
 					(unit 1)
 				)
 			)
@@ -27597,7 +27630,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1a204d90-dc77-4908-a23f-2bf251b13af4")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR06"
 			(at 91.44 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -27655,7 +27688,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "#PWR?")
+					(reference "#PWR06")
 					(unit 1)
 				)
 			)
@@ -27678,7 +27711,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1b8178a2-991d-4347-b0f3-38368d7c4ac4")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR014"
 			(at 193.04 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -27735,7 +27768,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "#PWR?")
+					(reference "#PWR014")
 					(unit 1)
 				)
 			)
@@ -27758,7 +27791,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1ec7b092-f21d-431b-bc47-3e3881f1b737")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR031"
 			(at 83.82 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -27816,7 +27849,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "#PWR?")
+					(reference "#PWR031")
 					(unit 1)
 				)
 			)
@@ -27839,7 +27872,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "22e268f0-978a-4a9a-944e-76fe0cf3e7b6")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR030"
 			(at 76.2 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -27897,7 +27930,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "#PWR?")
+					(reference "#PWR030")
 					(unit 1)
 				)
 			)
@@ -27920,7 +27953,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "23177216-7773-45c8-84d3-0bb987234479")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR05"
 			(at 76.2 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -27977,7 +28010,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "#PWR?")
+					(reference "#PWR05")
 					(unit 1)
 				)
 			)
@@ -28422,7 +28455,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "34512bb1-bb8e-4002-a4ed-1bac17044e5d")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR07"
 			(at 193.04 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -28479,7 +28512,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "#PWR?")
+					(reference "#PWR07")
 					(unit 1)
 				)
 			)
@@ -28503,7 +28536,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3aa1e3b4-f793-411c-a58a-2a3fbd10382d")
-		(property "Reference" "C13"
+		(property "Reference" "C113"
 			(at 78.74 160.02 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28525,7 +28558,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "CAPC0603X03L_C"
+		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
 			(at 76.2 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -28891,7 +28924,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "C13")
+					(reference "C113")
 					(unit 1)
 				)
 			)
@@ -28914,7 +28947,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4012af8a-84fc-4ee3-a1cd-964294814136")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR017"
 			(at 205.74 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -28972,7 +29005,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "#PWR?")
+					(reference "#PWR017")
 					(unit 1)
 				)
 			)
@@ -28996,7 +29029,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "40d4ff45-79de-46f9-b42a-579cb1ab9c23")
-		(property "Reference" "C8"
+		(property "Reference" "C108"
 			(at 195.58 114.3 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29018,7 +29051,7 @@
 				(justify right bottom)
 			)
 		)
-		(property "Footprint" "CAPC1608X06L"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 193.04 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -29383,7 +29416,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "C8")
+					(reference "C108")
 					(unit 1)
 				)
 			)
@@ -29407,7 +29440,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "427e2c3c-5817-48c2-bb08-d905344bbee3")
-		(property "Reference" "C1"
+		(property "Reference" "C101"
 			(at 78.74 63.5 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29429,7 +29462,7 @@
 				(justify right bottom)
 			)
 		)
-		(property "Footprint" "CAPC1608X06L"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 76.2 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -29794,7 +29827,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "C1")
+					(reference "C101")
 					(unit 1)
 				)
 			)
@@ -29817,7 +29850,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "495d6bcb-87f1-4aa9-be1d-4b28fd55dc37")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR03"
 			(at 76.2 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -29875,7 +29908,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "#PWR?")
+					(reference "#PWR03")
 					(unit 1)
 				)
 			)
@@ -29899,7 +29932,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "54195a1f-1234-48c9-8771-c65dc06f2254")
-		(property "Reference" "C2"
+		(property "Reference" "C102"
 			(at 185.42 68.58 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29921,7 +29954,7 @@
 				(justify right bottom)
 			)
 		)
-		(property "Footprint" "CAPC1608X06L"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 182.88 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -30286,7 +30319,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "C2")
+					(reference "C102")
 					(unit 1)
 				)
 			)
@@ -30309,7 +30342,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "63067340-4570-4a13-89b5-0eae86ce2803")
-		(property "Reference" "R2"
+		(property "Reference" "R102"
 			(at 100.33 151.13 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30331,7 +30364,7 @@
 				(justify right bottom)
 			)
 		)
-		(property "Footprint" "RESC0603X03L_C"
+		(property "Footprint" "Resistor_SMD:R_0201_0603Metric"
 			(at 104.14 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -30697,7 +30730,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "R2")
+					(reference "R102")
 					(unit 1)
 				)
 			)
@@ -30720,7 +30753,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "661e3a96-e9cf-41bc-9732-da2909924fac")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR015"
 			(at 213.36 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -30777,7 +30810,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "#PWR?")
+					(reference "#PWR015")
 					(unit 1)
 				)
 			)
@@ -30800,7 +30833,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "66d2557a-081f-4534-b94c-e6eb8afb8485")
-		(property "Reference" "R1"
+		(property "Reference" "R101"
 			(at 92.71 151.13 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30822,7 +30855,7 @@
 				(justify right bottom)
 			)
 		)
-		(property "Footprint" "RESC0603X03L_C"
+		(property "Footprint" "Resistor_SMD:R_0201_0603Metric"
 			(at 96.52 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -31188,7 +31221,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "R1")
+					(reference "R101")
 					(unit 1)
 				)
 			)
@@ -31211,7 +31244,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "68058973-9cf9-424d-80bb-a5990a83e3f5")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR025"
 			(at 213.36 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -31268,7 +31301,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "#PWR?")
+					(reference "#PWR025")
 					(unit 1)
 				)
 			)
@@ -31292,7 +31325,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "684def40-e493-4a02-b4e7-756fd604f55f")
-		(property "Reference" "C12"
+		(property "Reference" "C112"
 			(at 215.9 154.94 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31314,7 +31347,7 @@
 				(justify right bottom)
 			)
 		)
-		(property "Footprint" "CAPC1608X06L"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 213.36 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -31679,7 +31712,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "C12")
+					(reference "C112")
 					(unit 1)
 				)
 			)
@@ -31703,7 +31736,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6f5c6eed-4842-43c7-b68a-98fb7f5f7f60")
-		(property "Reference" "R4"
+		(property "Reference" "R104"
 			(at 80.01 132.08 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31725,7 +31758,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "RESC0603X03L_C"
+		(property "Footprint" "Resistor_SMD:R_0201_0603Metric"
 			(at 83.82 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -32091,7 +32124,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "R4")
+					(reference "R104")
 					(unit 1)
 				)
 			)
@@ -32114,7 +32147,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "77a70e28-02dd-4d38-b8a3-b39573153271")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR018"
 			(at 193.04 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -32171,7 +32204,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "#PWR?")
+					(reference "#PWR018")
 					(unit 1)
 				)
 			)
@@ -32194,7 +32227,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "79dc9f85-f59f-44c6-b1bd-ed5d5b965471")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR020"
 			(at 172.72 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -32252,7 +32285,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "#PWR?")
+					(reference "#PWR020")
 					(unit 1)
 				)
 			)
@@ -32276,7 +32309,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7a1647b8-6857-49ec-986e-42f2f8fc3831")
-		(property "Reference" "C5"
+		(property "Reference" "C105"
 			(at 215.9 68.58 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32298,7 +32331,7 @@
 				(justify right bottom)
 			)
 		)
-		(property "Footprint" "CAPC1608X06L"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 213.36 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -32663,7 +32696,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "C5")
+					(reference "C105")
 					(unit 1)
 				)
 			)
@@ -32687,7 +32720,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8183183c-cbb8-4cac-b7c9-572926f4d33c")
-		(property "Reference" "C3"
+		(property "Reference" "C103"
 			(at 195.58 68.58 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32709,7 +32742,7 @@
 				(justify right bottom)
 			)
 		)
-		(property "Footprint" "CAPC1608X06L"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 193.04 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -33074,7 +33107,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "C3")
+					(reference "C103")
 					(unit 1)
 				)
 			)
@@ -33097,7 +33130,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "879fbfd4-0e79-44bc-bc68-a9dac5dab508")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR012"
 			(at 213.36 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -33155,7 +33188,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "#PWR?")
+					(reference "#PWR012")
 					(unit 1)
 				)
 			)
@@ -33596,7 +33629,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8c332d37-dfc1-4b57-a497-c465a7713e0f")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR023"
 			(at 213.36 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -33607,7 +33640,7 @@
 				)
 			)
 		)
-		(property "Value" "VINLDO2"
+		(property "Value" "VSYS"
 			(at 213.36 134.62 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33653,7 +33686,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "#PWR?")
+					(reference "#PWR023")
 					(unit 1)
 				)
 			)
@@ -33676,7 +33709,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "90bc7563-8238-409c-b30f-1b5932d4e592")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR01"
 			(at 76.2 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -33733,7 +33766,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "#PWR?")
+					(reference "#PWR01")
 					(unit 1)
 				)
 			)
@@ -34170,7 +34203,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "979313d9-9120-45a1-929c-91c1e2be6303")
-		(property "Reference" "L2"
+		(property "Reference" "L102"
 			(at 184.15 114.3 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34549,6 +34582,12 @@
 				(justify left bottom)
 			)
 		)
+		(property "MPN" "CIGT201610EH2R2MNE"
+			(at 182.88 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "1"
 			(uuid "5c427cff-4ed8-45db-9961-9305723fc27a")
 		)
@@ -34558,7 +34597,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "L2")
+					(reference "L102")
 					(unit 1)
 				)
 			)
@@ -34581,7 +34620,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9fc3bccb-801b-4797-af52-fad3c4bed830")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR027"
 			(at 193.04 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -34592,7 +34631,7 @@
 				)
 			)
 		)
-		(property "Value" "VINLDO1"
+		(property "Value" "VOUT1"
 			(at 193.04 132.08 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34638,7 +34677,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "#PWR?")
+					(reference "#PWR027")
 					(unit 1)
 				)
 			)
@@ -34661,7 +34700,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a1fb38b2-863a-47c4-b8ff-61660a9b07c1")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR021"
 			(at 182.88 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -34719,7 +34758,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "#PWR?")
+					(reference "#PWR021")
 					(unit 1)
 				)
 			)
@@ -34742,7 +34781,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a23bd234-3634-475d-9472-9beedf16fd66")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR028"
 			(at 76.2 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -34800,7 +34839,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "#PWR?")
+					(reference "#PWR028")
 					(unit 1)
 				)
 			)
@@ -34824,7 +34863,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a6776fc3-a8f7-423f-808b-aa2fdfb56ce2")
-		(property "Reference" "C9"
+		(property "Reference" "C109"
 			(at 185.42 154.94 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34846,7 +34885,7 @@
 				(justify right bottom)
 			)
 		)
-		(property "Footprint" "CAPC1608X06L"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 182.88 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -35211,7 +35250,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "C9")
+					(reference "C109")
 					(unit 1)
 				)
 			)
@@ -35234,7 +35273,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b0a37fa7-4de0-4292-904d-b610d09664db")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR019"
 			(at 213.36 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -35292,7 +35331,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "#PWR?")
+					(reference "#PWR019")
 					(unit 1)
 				)
 			)
@@ -35315,7 +35354,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b86ae745-b038-4b7f-a329-39afb59a2756")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR022"
 			(at 193.04 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -35372,7 +35411,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "#PWR?")
+					(reference "#PWR022")
 					(unit 1)
 				)
 			)
@@ -35395,7 +35434,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "bc091930-c6bf-40a2-bb69-fb08549cb01b")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR013"
 			(at 193.04 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -35452,7 +35491,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "#PWR?")
+					(reference "#PWR013")
 					(unit 1)
 				)
 			)
@@ -35476,7 +35515,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "cc095cb8-72d9-40ea-a53a-5428a09a6a5e")
-		(property "Reference" "C4"
+		(property "Reference" "C104"
 			(at 205.74 68.58 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35498,7 +35537,7 @@
 				(justify right bottom)
 			)
 		)
-		(property "Footprint" "CAPC1608X06L"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 203.2 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -35863,7 +35902,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "C4")
+					(reference "C104")
 					(unit 1)
 				)
 			)
@@ -35886,7 +35925,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ce4e6a93-fb9b-4709-9bab-f5cbf0fbae0a")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR026"
 			(at 203.2 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -35944,7 +35983,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "#PWR?")
+					(reference "#PWR026")
 					(unit 1)
 				)
 			)
@@ -35967,7 +36006,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d248947f-83a5-4fd5-ae1c-1dcb0e6cd126")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR010"
 			(at 203.2 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -36024,7 +36063,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "#PWR?")
+					(reference "#PWR010")
 					(unit 1)
 				)
 			)
@@ -36047,7 +36086,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "dbc181ee-9121-47b2-9179-0f3b09832cdb")
-		(property "Reference" "C6"
+		(property "Reference" "C106"
 			(at 78.74 86.36 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36069,7 +36108,7 @@
 				(justify right bottom)
 			)
 		)
-		(property "Footprint" "CAPC1608X06L"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 76.2 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -36426,6 +36465,12 @@
 				(justify left bottom)
 			)
 		)
+		(property "MPN" "EMK107BB7225KA-T"
+			(at 76.2 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "1"
 			(uuid "dd665aa8-f5a8-42d5-b4d7-fd3553f34d4f")
 		)
@@ -36435,7 +36480,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "C6")
+					(reference "C106")
 					(unit 1)
 				)
 			)
@@ -36458,7 +36503,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "dd8473e7-ff23-4933-9c65-9735bb770828")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR04"
 			(at 76.2 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -36515,7 +36560,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "#PWR?")
+					(reference "#PWR04")
 					(unit 1)
 				)
 			)
@@ -36538,7 +36583,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "de36ace6-0d5c-4ecf-bbec-b9d429951b02")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR016"
 			(at 193.04 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -36595,7 +36640,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "#PWR?")
+					(reference "#PWR016")
 					(unit 1)
 				)
 			)
@@ -36619,7 +36664,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "deec41f0-cf19-40d7-b54d-62ede1908845")
-		(property "Reference" "C7"
+		(property "Reference" "C107"
 			(at 195.58 88.9 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36641,7 +36686,7 @@
 				(justify right bottom)
 			)
 		)
-		(property "Footprint" "CAPC1608X06L"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 193.04 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -37006,7 +37051,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "C7")
+					(reference "C107")
 					(unit 1)
 				)
 			)
@@ -37051,7 +37096,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "Nordic_WLCSP-35_308X238X50"
+		(property "Footprint" "Devkit:BGA-35_L3.1-W2.4-R5-C7-P0.42_NPM1300-CAAA-R"
 			(at 114.3 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -37413,6 +37458,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "B1"
 			(uuid "954a2034-e41a-4039-a370-7d0be787d121")
@@ -37546,7 +37596,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f1c6b7ba-a4c8-4154-aac4-021e3fa1b788")
-		(property "Reference" "C11"
+		(property "Reference" "C111"
 			(at 205.74 154.94 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -37568,7 +37618,7 @@
 				(justify right bottom)
 			)
 		)
-		(property "Footprint" "CAPC1608X06L"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 203.2 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -37933,7 +37983,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "C11")
+					(reference "C111")
 					(unit 1)
 				)
 			)
@@ -37956,7 +38006,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f2a32149-fdfe-4cd9-a1df-c4f67d6ecd1e")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR08"
 			(at 182.88 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -38013,7 +38063,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "#PWR?")
+					(reference "#PWR08")
 					(unit 1)
 				)
 			)
@@ -38037,7 +38087,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f6ca8be7-361f-4189-8f76-d8c01e86f1de")
-		(property "Reference" "R3"
+		(property "Reference" "R103"
 			(at 72.39 132.08 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38059,7 +38109,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "RESC0603X03L_C"
+		(property "Footprint" "Resistor_SMD:R_0201_0603Metric"
 			(at 76.2 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -38425,7 +38475,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "R3")
+					(reference "R103")
 					(unit 1)
 				)
 			)
@@ -38448,7 +38498,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "fce0eee1-040c-4ccd-9a12-bf87b7fc69d3")
-		(property "Reference" "L1"
+		(property "Reference" "L101"
 			(at 184.15 88.9 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38827,6 +38877,12 @@
 				(justify left bottom)
 			)
 		)
+		(property "MPN" "CIGT201610EH2R2MNE"
+			(at 182.88 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "1"
 			(uuid "98d84c35-02bd-4a63-aa2c-693b0864b028")
 		)
@@ -38836,7 +38892,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "L1")
+					(reference "L101")
 					(unit 1)
 				)
 			)
@@ -38859,7 +38915,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "fe3b5031-b8be-4557-a366-4af7c1b12336")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR024"
 			(at 193.04 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -38917,7 +38973,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
-					(reference "#PWR?")
+					(reference "#PWR024")
 					(unit 1)
 				)
 			)

@@ -61969,46 +61969,6 @@
 			"qSn/H/VARkBqkvL0AAAAAElFTkSuQmCC"
 		)
 	)
-	(label "P1.05"
-		(at 177.8 80.01 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "03551990-0f71-46ea-b8e6-d3a0fdd5b34e")
-	)
-	(label "P1.07"
-		(at 177.8 85.09 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "046a1616-32f8-4ecb-85c1-e65735283711")
-	)
-	(label "P1.02/NFC2"
-		(at 177.8 72.39 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "08890470-66ec-40be-9018-cf4fdbadcb6e")
-	)
-	(label "P1.06"
-		(at 177.8 82.55 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "08eb352d-9f44-43c3-918c-f20ffaff67b8")
-	)
 	(label "NRESET"
 		(at 17.78 171.45 0)
 		(effects
@@ -62018,26 +61978,6 @@
 			(justify left bottom)
 		)
 		(uuid "0bd2aabd-d28b-460c-baea-74d40a1df97b")
-	)
-	(label "P1.09"
-		(at 177.8 90.17 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "10b46535-5a87-4e0a-a619-45fde113e903")
-	)
-	(label "P0.04"
-		(at 177.8 34.29 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1163acc1-743d-46a0-b1d7-9a975729958f")
 	)
 	(label "VBUS"
 		(at 109.22 102.87 0)
@@ -62079,16 +62019,6 @@
 		)
 		(uuid "2cff89a1-9c5e-4934-a047-7ae766d04183")
 	)
-	(label "P2.04"
-		(at 236.22 41.91 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "34652b51-1b2c-4bba-a77b-470fec2df98e")
-	)
 	(label "RF"
 		(at 157.48 143.51 0)
 		(effects
@@ -62099,26 +62029,6 @@
 		)
 		(uuid "388595ce-a9de-4f87-91a4-9ab697cb329c")
 	)
-	(label "P0.03"
-		(at 177.8 31.75 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "45c7dbef-9348-41f2-a3c8-104a0cca8a28")
-	)
-	(label "P1.30"
-		(at 177.8 113.03 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "47d4f5fd-bf55-4ca0-8856-7c01a0b879d4")
-	)
 	(label "USB:D_N"
 		(at 17.78 143.51 0)
 		(effects
@@ -62128,46 +62038,6 @@
 			(justify left bottom)
 		)
 		(uuid "483514fc-f53e-4460-b9cb-8261ada5151a")
-	)
-	(label "P1.03"
-		(at 177.8 74.93 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4d1b0ac6-b718-486d-a6e4-0f17d68aa5a1")
-	)
-	(label "P2.03"
-		(at 236.22 39.37 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "515021a9-33d1-4b47-bff3-16750b59b364")
-	)
-	(label "P0.06"
-		(at 177.8 36.83 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5b4071df-1c27-45c1-9505-f9688580fbab")
-	)
-	(label "P1.19"
-		(at 177.8 100.33 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5c18ac2f-777f-49d7-9de3-a767014742a8")
 	)
 	(label "DCC"
 		(at 43.18 74.93 0)
@@ -62199,26 +62069,6 @@
 		)
 		(uuid "620b7d8b-716e-4c6b-b41d-2c16ef97a857")
 	)
-	(label "P1.18"
-		(at 177.8 97.79 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "749e8031-f65f-46bf-a031-c59ad6535106")
-	)
-	(label "P2.00"
-		(at 236.22 31.75 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "798c6d4d-2995-4b99-970f-6cc01e5f6656")
-	)
 	(label "XC1"
 		(at 88.9 163.83 0)
 		(effects
@@ -62228,36 +62078,6 @@
 			(justify left bottom)
 		)
 		(uuid "8049fa38-f039-4dc4-a59a-cb5b6fd92150")
-	)
-	(label "P1.04"
-		(at 177.8 77.47 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "872e3514-abc6-482b-94fd-8d39378c2e66")
-	)
-	(label "P0.08"
-		(at 177.8 41.91 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "93d33a2c-407f-4d35-8468-e4d3687b05a2")
-	)
-	(label "P1.01/NFC1"
-		(at 177.8 69.85 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "96d2f643-3d35-4f2b-b06a-185a45a3ea55")
 	)
 	(label "SWDIO"
 		(at 17.78 168.91 0)
@@ -62279,16 +62099,6 @@
 		)
 		(uuid "a624efe6-3f77-470c-bce6-a5b182447700")
 	)
-	(label "P1.00"
-		(at 177.8 67.31 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a9ad042e-3e5e-47b4-927c-d4f618247629")
-	)
 	(label "DECA"
 		(at 43.18 102.87 0)
 		(effects
@@ -62298,36 +62108,6 @@
 			(justify left bottom)
 		)
 		(uuid "a9c6b162-92f4-4955-9a32-bc2352ca7f0e")
-	)
-	(label "P2.05"
-		(at 236.22 44.45 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "aebc9508-d1ba-485d-b161-56ad7559584c")
-	)
-	(label "P1.29"
-		(at 177.8 110.49 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b371bbcb-8c59-44b9-8bb6-0bf7344e1ece")
-	)
-	(label "P1.31"
-		(at 177.8 115.57 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b6380173-17dc-4c7b-8e0d-ed32574bfba2")
 	)
 	(label "P1.21/XL2"
 		(at 177.8 105.41 0)
@@ -62339,46 +62119,6 @@
 		)
 		(uuid "cbd593d3-5d85-47bd-b73e-0dfdf7a5bae0")
 	)
-	(label "P2.02"
-		(at 236.22 36.83 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d356deed-a868-43ca-aaeb-8ac51100e095")
-	)
-	(label "P1.15"
-		(at 177.8 92.71 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "dd8ef648-2808-421f-a4fc-74c52542e35b")
-	)
-	(label "P2.01"
-		(at 236.22 34.29 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e2733d78-c79d-46e5-9fbb-585f1228c895")
-	)
-	(label "P0.07"
-		(at 177.8 39.37 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e36197e5-8347-4c42-af30-a22bfdd28f21")
-	)
 	(label "XC2"
 		(at 88.9 171.45 0)
 		(effects
@@ -62389,36 +62129,6 @@
 		)
 		(uuid "e755ef1f-378a-4d79-bc71-92c69432a0cc")
 	)
-	(label "P1.26"
-		(at 177.8 107.95 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e7666f3e-9cec-49b8-9261-289e221b00c3")
-	)
-	(label "P1.08"
-		(at 177.8 87.63 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ef7c38dc-0789-4804-b6b8-38bb95152081")
-	)
-	(label "P1.16"
-		(at 177.8 95.25 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f24db0d4-0674-4c94-9452-777be9607be8")
-	)
 	(label "SWDCLK"
 		(at 17.78 166.37 0)
 		(effects
@@ -62428,6 +62138,174 @@
 			(justify left bottom)
 		)
 		(uuid "f51a7d5e-46e3-4236-ba60-3e710b42ac5a")
+	)
+	(global_label "AUX_MOSI"
+		(shape bidirectional)
+		(at 236.22 36.83 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "0ccf65ad-6b19-4826-a9ff-8d26e0f4dfba")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "ADC_PWDN"
+		(shape bidirectional)
+		(at 236.22 44.45 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "1ca0c5be-bae3-47dd-9e1c-5383840086c2")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "SD_CS"
+		(shape bidirectional)
+		(at 236.22 39.37 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "2968d281-9c67-4145-8ca0-acaab6c7063b")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "CS_PRESS1"
+		(shape bidirectional)
+		(at 177.8 92.71 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "34f97b34-fadc-47cb-b0d8-7e1a6042e23e")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "ADC_MOSI"
+		(shape bidirectional)
+		(at 177.8 74.93 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "3c99265e-803e-407a-8d74-f83e3987a14d")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "ADC_CS1"
+		(shape bidirectional)
+		(at 177.8 69.85 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4027913e-9220-466b-b7a9-387ca35d043c")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "AUX_SCK"
+		(shape bidirectional)
+		(at 236.22 34.29 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "411283a3-6e61-4607-837f-3f4b5c974043")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "INT_PMIC"
+		(shape bidirectional)
+		(at 177.8 39.37 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "51c1cde2-ff0e-4912-b24c-7f83782e1340")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(global_label "GND"
 		(shape passive)
@@ -62450,6 +62328,447 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+	)
+	(global_label "I2C_SDA"
+		(shape bidirectional)
+		(at 177.8 34.29 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6a6cdbb9-01ef-4af6-a2c8-c9b5b2a8c6b7")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "IMU_INT"
+		(shape bidirectional)
+		(at 177.8 87.63 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6ac2fe71-375b-4da2-ab04-3ea54755e635")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "SPI_SCK"
+		(shape bidirectional)
+		(at 177.8 85.09 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6cd2c0c5-1565-4210-bd06-ad2d41e9ef62")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "IMU_CS"
+		(shape bidirectional)
+		(at 236.22 31.75 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "75d0d84f-df88-49fe-beec-7d7b4f8ea622")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "SPI_MOSI"
+		(shape bidirectional)
+		(at 177.8 90.17 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "784a4395-9169-41bf-a6be-1bb45f56a113")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "ADC_MISO"
+		(shape bidirectional)
+		(at 177.8 80.01 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "8132378b-255a-427e-989e-0435d8208c53")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "CS_PRESS4"
+		(shape bidirectional)
+		(at 177.8 100.33 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "84e20aab-6e8e-4f61-83c1-206d2430c43b")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "I2C_SCL"
+		(shape bidirectional)
+		(at 177.8 31.75 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "878ad127-0301-4911-994c-8eba09a3de99")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "ADC_START"
+		(shape bidirectional)
+		(at 177.8 113.03 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "8c246fbf-3919-43f0-b89a-26fa24d065eb")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "AUX_MISO"
+		(shape bidirectional)
+		(at 236.22 41.91 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "8f596078-956d-4626-bde5-777bf075932d")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "ADC_SCK"
+		(shape bidirectional)
+		(at 177.8 77.47 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "9aa6b497-7b07-49e9-b8c1-d7a90ba0a564")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "ADC_CS2"
+		(shape bidirectional)
+		(at 177.8 72.39 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a69cbcfd-a03f-4f0d-9e59-c9462034fc20")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "CS_ACC1"
+		(shape bidirectional)
+		(at 177.8 107.95 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a8e9e02e-ffcb-4d6b-a61e-e139d415a941")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "CS_PRESS2"
+		(shape bidirectional)
+		(at 177.8 95.25 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a9055fff-1a46-4960-b976-4edae508f357")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "CS_ACC2"
+		(shape bidirectional)
+		(at 177.8 110.49 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b42dbfa1-8de9-403f-b907-0be8763049eb")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "CS_PRESS3"
+		(shape bidirectional)
+		(at 177.8 97.79 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c771786f-7fa6-4fcd-aba9-32da3ca9e4ec")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "INT_POD"
+		(shape bidirectional)
+		(at 177.8 41.91 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "ca65d1dc-fedf-4b0b-bcbe-53ff1e5714b7")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "SPI_MISO"
+		(shape bidirectional)
+		(at 177.8 82.55 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "cda228b5-4304-4d71-8f1c-896aba1157b0")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "ADC_DRDY"
+		(shape bidirectional)
+		(at 177.8 67.31 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "de5a6478-a929-44d7-a7a5-e4b28954088a")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "ADC_RESET"
+		(shape bidirectional)
+		(at 177.8 115.57 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "dfc27147-fb9b-4185-8055-e9272360ea43")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "INT_PPG"
+		(shape bidirectional)
+		(at 177.8 36.83 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f168323d-130c-4b51-9ff6-91aa6f4180b6")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 	)
@@ -62605,7 +62924,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "11d56157-2f08-40e2-ae71-02e27dfc5059")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR046"
 			(at 119.38 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -62663,7 +62982,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459"
-					(reference "#PWR?")
+					(reference "#PWR046")
 					(unit 1)
 				)
 			)
@@ -62680,7 +62999,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "15f03fe0-6c35-492b-bd52-2ed4eaf55efb")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR036"
 			(at 12.7 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -62738,7 +63057,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459"
-					(reference "#PWR?")
+					(reference "#PWR036")
 					(unit 1)
 				)
 			)
@@ -63482,7 +63801,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1f30e466-9936-47c3-8131-7a61dec43bf0")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR033"
 			(at 12.7 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -63540,7 +63859,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459"
-					(reference "#PWR?")
+					(reference "#PWR033")
 					(unit 1)
 				)
 			)
@@ -63698,7 +64017,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "311ab057-0287-4a5d-b960-08efb1b714ce")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR045"
 			(at 119.38 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -63756,7 +64075,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459"
-					(reference "#PWR?")
+					(reference "#PWR045")
 					(unit 1)
 				)
 			)
@@ -63773,7 +64092,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "31264fb5-f94f-4209-b7c8-17d1ba573785")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR041"
 			(at 129.54 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -63831,7 +64150,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459"
-					(reference "#PWR?")
+					(reference "#PWR041")
 					(unit 1)
 				)
 			)
@@ -64412,7 +64731,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "535ca9d6-650a-490d-b20f-4aefe9ae3545")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR038"
 			(at 40.64 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -64470,7 +64789,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459"
-					(reference "#PWR?")
+					(reference "#PWR038")
 					(unit 1)
 				)
 			)
@@ -64487,7 +64806,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5be5ecd4-fd73-48b3-a8db-beca604f5696")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR043"
 			(at 48.26 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -64545,7 +64864,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459"
-					(reference "#PWR?")
+					(reference "#PWR043")
 					(unit 1)
 				)
 			)
@@ -64985,7 +65304,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6d34e947-a37f-4891-9bc9-ddeff69e035c")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR037"
 			(at 38.1 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -65043,7 +65362,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459"
-					(reference "#PWR?")
+					(reference "#PWR037")
 					(unit 1)
 				)
 			)
@@ -65060,7 +65379,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "792008dd-79b5-4822-ae80-c2b40f82d1fb")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR049"
 			(at 154.94 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -65118,7 +65437,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459"
-					(reference "#PWR?")
+					(reference "#PWR049")
 					(unit 1)
 				)
 			)
@@ -65135,7 +65454,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "80e39675-b9e7-4710-94c9-144c7474ce7c")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR047"
 			(at 129.54 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -65193,7 +65512,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459"
-					(reference "#PWR?")
+					(reference "#PWR047")
 					(unit 1)
 				)
 			)
@@ -65351,7 +65670,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "88ec03f3-5905-46c2-a69c-57c3b9482f45")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR042"
 			(at 109.22 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -65409,7 +65728,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459"
-					(reference "#PWR?")
+					(reference "#PWR042")
 					(unit 1)
 				)
 			)
@@ -65566,7 +65885,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8fea1322-7fc8-47f3-aad4-82c8829a822c")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR035"
 			(at 38.1 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -65624,7 +65943,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459"
-					(reference "#PWR?")
+					(reference "#PWR035")
 					(unit 1)
 				)
 			)
@@ -66251,7 +66570,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9eb171ae-a974-43a3-a734-986cc0d0c74a")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR032"
 			(at 12.7 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -66262,7 +66581,7 @@
 				)
 			)
 		)
-		(property "Value" "VDD:nRF"
+		(property "Value" "VOUT1"
 			(at 12.7 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -66308,7 +66627,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459"
-					(reference "#PWR?")
+					(reference "#PWR032")
 					(unit 1)
 				)
 			)
@@ -66466,7 +66785,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a37454ef-5292-4b90-8c36-df25698c6600")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR040"
 			(at 129.54 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -66477,7 +66796,7 @@
 				)
 			)
 		)
-		(property "Value" "VBUS:IN"
+		(property "Value" "VBUSIN"
 			(at 129.54 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -66523,7 +66842,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459"
-					(reference "#PWR?")
+					(reference "#PWR040")
 					(unit 1)
 				)
 			)
@@ -66986,7 +67305,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b70466b9-b9b7-45bb-a30f-ca9d955c6677")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR048"
 			(at 137.16 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -67044,7 +67363,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459"
-					(reference "#PWR?")
+					(reference "#PWR048")
 					(unit 1)
 				)
 			)
@@ -67061,7 +67380,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b7983956-363c-4745-826f-4cf53defcbd3")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR039"
 			(at 129.54 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -67072,7 +67391,7 @@
 				)
 			)
 		)
-		(property "Value" "VDD:nRF"
+		(property "Value" "VOUT1"
 			(at 129.54 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -67118,7 +67437,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459"
-					(reference "#PWR?")
+					(reference "#PWR039")
 					(unit 1)
 				)
 			)
@@ -67135,7 +67454,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c5f6fab9-d62e-4736-8eca-ace965487084")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR044"
 			(at 93.98 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -67193,7 +67512,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459"
-					(reference "#PWR?")
+					(reference "#PWR044")
 					(unit 1)
 				)
 			)
@@ -67210,7 +67529,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c6a8b865-a399-4d34-a044-c51a79ab297e")
-		(property "Reference" "#PWR?"
+		(property "Reference" "#PWR034"
 			(at 38.1 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -67268,7 +67587,7 @@
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459"
-					(reference "#PWR?")
+					(reference "#PWR034")
 					(unit 1)
 				)
 			)
@@ -68329,6 +68648,96 @@
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459"
 					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 233.68 90.17)
+		(size 36.83 10.16)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "c2c82243-0d4d-42d9-a076-9d46ee9c838a")
+		(property "Sheetname" "Sensors and storage"
+			(at 233.68 90.17 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "peripherals.kicad_sch"
+			(at 233.68 104.14 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(instances
+			(project "neurband_d_devkit"
+				(path "/4de0b4cf-b237-4a66-96d9-f12080754459"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 233.68 67.31)
+		(size 36.83 10.16)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6")
+		(property "Sheetname" "Electrode front ends"
+			(at 233.68 67.31 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "electrodes.kicad_sch"
+			(at 233.68 81.28 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(instances
+			(project "neurband_d_devkit"
+				(path "/4de0b4cf-b237-4a66-96d9-f12080754459"
+					(page "3")
 				)
 			)
 		)
