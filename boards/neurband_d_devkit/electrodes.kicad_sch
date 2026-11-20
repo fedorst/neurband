@@ -6690,7 +6690,7 @@
 	)
 	(wire
 		(pts
-			(xy 221.03 176.73) (xy 218.49 176.73)
+			(xy 220.98 176.53) (xy 218.44 176.53)
 		)
 		(stroke
 			(width 0)
@@ -6940,7 +6940,7 @@
 	)
 	(wire
 		(pts
-			(xy 248.97 179.27) (xy 251.51 179.27)
+			(xy 248.92 179.07) (xy 251.46 179.07)
 		)
 		(stroke
 			(width 0)
@@ -7490,7 +7490,7 @@
 	)
 	(wire
 		(pts
-			(xy 248.97 176.73) (xy 251.51 176.73)
+			(xy 248.92 176.53) (xy 251.46 176.53)
 		)
 		(stroke
 			(width 0)
@@ -8240,7 +8240,7 @@
 	)
 	(wire
 		(pts
-			(xy 221.03 179.27) (xy 218.49 179.27)
+			(xy 220.98 179.07) (xy 218.44 179.07)
 		)
 		(stroke
 			(width 0)
@@ -8449,7 +8449,7 @@
 		(uuid "3c31e47f-050c-4b0c-be4d-ffa4a41f1d74")
 	)
 	(label "ADC_CLK"
-		(at 251.51 179.27 0)
+		(at 251.46 179.07 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9686,7 +9686,7 @@
 	)
 	(global_label "VOUT1"
 		(shape bidirectional)
-		(at 251.51 176.73 0)
+		(at 251.46 176.53 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10166,7 +10166,7 @@
 	)
 	(global_label "VOUT1"
 		(shape bidirectional)
-		(at 218.49 176.73 180)
+		(at 218.44 176.53 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -12952,7 +12952,7 @@
 	)
 	(symbol
 		(lib_id "Devkit:OT2EL89CJI-111YLC-2.048M")
-		(at 235 178 0)
+		(at 234.95 177.8 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12962,7 +12962,7 @@
 		(dnp no)
 		(uuid "2d3f1176-b592-49e9-8029-b7a7b7e20e63")
 		(property "Reference" "Y1"
-			(at 235 171.65 0)
+			(at 234.95 171.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12972,7 +12972,7 @@
 			)
 		)
 		(property "Value" "2.048 MHz"
-			(at 235 184.35 0)
+			(at 234.95 184.15 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12982,7 +12982,7 @@
 			)
 		)
 		(property "Footprint" "Devkit:OSC-SMD_4P-L3.2-W2.5-BL"
-			(at 235 186.89 0)
+			(at 234.95 186.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12993,7 +12993,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/datasheet/C7434930.pdf"
-			(at 235 189.43 0)
+			(at 234.95 189.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13004,7 +13004,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 235 178 0)
+			(at 234.95 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13015,7 +13015,7 @@
 			)
 		)
 		(property "Manufacturer" "YXC(扬兴晶振)"
-			(at 235 191.97 0)
+			(at 234.95 191.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13026,7 +13026,7 @@
 			)
 		)
 		(property "MPN" "OT2EL89CJI-111YLC-2.048M"
-			(at 235 194.51 0)
+			(at 234.95 194.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13037,7 +13037,7 @@
 			)
 		)
 		(property "LCSC Part" "C7434930"
-			(at 235 197.05 0)
+			(at 234.95 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18196,7 +18196,7 @@
 	(symbol
 		(lib_name "GND_31")
 		(lib_id "power:GND")
-		(at 218.49 179.27 0)
+		(at 218.44 179.07 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -18206,7 +18206,7 @@
 		(dnp no)
 		(uuid "a3effe25-f9b8-45de-a0f8-0eb60b859f95")
 		(property "Reference" "#PWR123"
-			(at 218.49 185.62 0)
+			(at 218.44 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18217,7 +18217,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 218.49 183.08 0)
+			(at 218.44 182.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18227,7 +18227,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 218.49 179.27 0)
+			(at 218.44 179.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18238,7 +18238,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 218.49 179.27 0)
+			(at 218.44 179.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18249,7 +18249,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 218.49 179.27 0)
+			(at 218.44 179.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

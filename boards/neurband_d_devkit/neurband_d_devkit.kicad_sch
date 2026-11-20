@@ -1716,7 +1716,7 @@
 					)
 				)
 				(pin passive line
-					(at 5.08 -7.112 90)
+					(at 5.08 -7.62 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -1753,7 +1753,7 @@
 					)
 				)
 				(pin passive line
-					(at 7.366 -7.112 90)
+					(at 7.62 -7.62 90)
 					(length 2.54)
 					(hide yes)
 					(name "GND"
@@ -4264,7 +4264,7 @@
 	)
 	(wire
 		(pts
-			(xy 86.868 168.91) (xy 86.868 171.196)
+			(xy 86.36 168.91) (xy 86.36 171.45)
 		)
 		(stroke
 			(width 0)
@@ -4609,7 +4609,7 @@
 	)
 	(wire
 		(pts
-			(xy 86.868 171.196) (xy 107.95 171.196)
+			(xy 86.36 171.45) (xy 82.55 171.45)
 		)
 		(stroke
 			(width 0)
@@ -59068,7 +59068,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 107.95 171.196 180)
+		(at 82.55 171.45 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -66622,6 +66622,7 @@
 		)
 	)
 	(symbol
+		(lib_name "Devkit:Nordic_XTAL_4_pin_grounded")
 		(lib_id "Devkit:Nordic_XTAL_4_pin_grounded")
 		(at 93.98 163.83 270)
 		(unit 1)
@@ -66747,16 +66748,16 @@
 			)
 		)
 		(pin "1"
-			(uuid "84992af2-8e57-44cb-a0e1-6e147af066de")
+			(uuid "b166669b-4989-41ba-a7e8-399961b0b955")
 		)
 		(pin "2"
-			(uuid "cacf2a8f-b015-46c7-93d0-55f1cba5602a")
+			(uuid "7956ccf0-a2ae-406d-b0ee-a18f38e0587d")
 		)
 		(pin "3"
-			(uuid "f24db406-d137-459a-8789-19afa2c4aa76")
+			(uuid "08982dd5-bcbd-42a4-9d36-11773a9a70a4")
 		)
 		(pin "4"
-			(uuid "23a89ffb-1b40-4010-b813-8acad1b94a91")
+			(uuid "6c30b581-ecbb-428c-a2d2-d845bcfde9c2")
 		)
 		(instances
 			(project "neurband_d_devkit"
