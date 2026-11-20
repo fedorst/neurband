@@ -5960,10 +5960,6 @@
 		(uuid "5be1bc0d-ee21-43e3-94e7-ecfee2bf6f19")
 	)
 	(no_connect
-		(at 228.6 45.72)
-		(uuid "897c0e25-4005-48e4-820d-7f24f96c6b0e")
-	)
-	(no_connect
 		(at 228.6 48.26)
 		(uuid "926955a5-65bd-42cb-9f41-ef32e862c8bf")
 	)
@@ -7427,6 +7423,16 @@
 	)
 	(wire
 		(pts
+			(xy 228.6 45.72) (xy 232.41 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a90e3890-bf7b-480c-9aec-b52a45401614")
+	)
+	(wire
+		(pts
 			(xy 101.6 68.58) (xy 104.14 68.58)
 		)
 		(stroke
@@ -8145,16 +8151,6 @@
 		)
 		(uuid "01550853-6909-4cc4-95d8-2377e1d9fc2f")
 	)
-	(label "VOUT1"
-		(at 284.48 138.43 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "04f80211-b643-4605-9c30-e9348ac5f8a6")
-	)
 	(label "WCT_2"
 		(at 233.68 40.64 0)
 		(effects
@@ -8225,6 +8221,16 @@
 		)
 		(uuid "152ad255-b418-4a02-bff1-ad4a63827516")
 	)
+	(label "AVDD_AFE"
+		(at 232.41 45.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "17a0924e-f1bd-4b34-96e3-e5bc041dccdc")
+	)
 	(label "RLD_REF"
 		(at 20.32 182.88 180)
 		(effects
@@ -8285,16 +8291,6 @@
 		)
 		(uuid "2ddfca9c-f127-4d15-bc5f-1d51a71747f5")
 	)
-	(label "ADC_PWDN"
-		(at 345.44 151.13 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "2e099d3a-3b4b-4c8d-8057-8eb1ec5ada79")
-	)
 	(label "AVDD_AFE"
 		(at 50.8 152.4 180)
 		(effects
@@ -8315,16 +8311,6 @@
 		)
 		(uuid "2edcebc7-5b44-4083-a037-584630d4c97c")
 	)
-	(label "VOUT1"
-		(at 264.16 138.43 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "2fa8d649-1e73-4883-86c2-2164ad45fbce")
-	)
 	(label "WCT_1"
 		(at 15.24 152.4 180)
 		(effects
@@ -8344,16 +8330,6 @@
 			(justify left bottom)
 		)
 		(uuid "40fdc2e5-ee4d-41e3-936a-981ecc84aaf3")
-	)
-	(label "VOUT1"
-		(at 304.8 138.43 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "420114ae-165f-4128-aa4d-8f40fc08dcb7")
 	)
 	(label "REF_1"
 		(at 121.92 134.62 180)
@@ -8394,16 +8370,6 @@
 			(justify right bottom)
 		)
 		(uuid "538f0634-dc41-4744-a1e2-a5088dd3f5b2")
-	)
-	(label "ADC_CS2"
-		(at 284.48 151.13 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "5456f059-b2f9-451c-84f4-2bfe41788729")
 	)
 	(label "REF_2"
 		(at 190.5 114.3 180)
@@ -8605,16 +8571,6 @@
 		)
 		(uuid "9d54197f-fde5-4f67-b674-54664bb33670")
 	)
-	(label "ADC_START"
-		(at 325.12 151.13 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "a0e36301-3b94-46c1-94bf-c714b6f0bd24")
-	)
 	(label "VCAP4_2"
 		(at 190.5 109.22 180)
 		(effects
@@ -8704,26 +8660,6 @@
 			(justify right bottom)
 		)
 		(uuid "bbe8b6c3-7e8d-45aa-99ca-86c04665de55")
-	)
-	(label "ADC_CS1"
-		(at 264.16 151.13 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "bcaf4325-b16a-470f-87c4-20a627d65eff")
-	)
-	(label "ADC_RESET"
-		(at 304.8 151.13 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "cea6079d-f578-4e82-a4e8-f4e0cb50380a")
 	)
 	(label "AVDD_AFE"
 		(at 182.88 172.72 180)
@@ -8931,6 +8867,27 @@
 			)
 		)
 	)
+	(global_label "VOUT1"
+		(shape bidirectional)
+		(at 264.16 138.43 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "136e451f-a184-4409-a873-630d47b063f0")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(global_label "ADC_RESET"
 		(shape bidirectional)
 		(at 104.14 104.14 0)
@@ -8941,6 +8898,27 @@
 			(justify left)
 		)
 		(uuid "144f2a3e-d04a-464e-b306-514c15d0cd91")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "VOUT1"
+		(shape bidirectional)
+		(at 284.48 138.43 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "15f3f3ab-e606-462f-9355-9b662322c470")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
 			(show_name no)
@@ -9393,6 +9371,27 @@
 			)
 		)
 	)
+	(global_label "VOUT1"
+		(shape bidirectional)
+		(at 304.8 138.43 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "6d528779-fde7-4988-a04d-29bb63a7b89c")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(global_label "CH11_P"
 		(shape bidirectional)
 		(at 167.64 55.88 180)
@@ -9498,6 +9497,48 @@
 			)
 		)
 	)
+	(global_label "ADC_CS1"
+		(shape bidirectional)
+		(at 264.16 151.13 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "92004348-86f5-428b-848c-017fe2cceeb3")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "ADC_PWDN"
+		(shape bidirectional)
+		(at 345.44 151.13 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "986728ed-59fd-4703-b201-16b0fed20173")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(global_label "CH9_P"
 		(shape bidirectional)
 		(at 167.64 40.64 180)
@@ -9550,6 +9591,48 @@
 			(justify right)
 		)
 		(uuid "9d7412cf-6b81-4250-bb03-3474fd834256")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "ADC_RESET"
+		(shape bidirectional)
+		(at 304.8 151.13 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "a47e1297-dd0b-4695-96f5-a58b32ac9b97")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "ADC_START"
+		(shape bidirectional)
+		(at 325.12 151.13 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "a86a8e74-4545-4800-9a19-2c078a13877e")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
 			(show_name no)
@@ -9802,6 +9885,27 @@
 			(justify right)
 		)
 		(uuid "df54e5bd-26f9-412d-ad4e-e8c46fa8df1c")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "ADC_CS2"
+		(shape bidirectional)
+		(at 284.48 151.13 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "e6060b57-d541-44d7-b7f2-b89346e6cacb")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
 			(show_name no)

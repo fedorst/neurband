@@ -34063,6 +34063,12 @@
 				(justify left bottom)
 			)
 		)
+		(property "MPN" "APHF1608LSEEQBDZGKC"
+			(at 71.12 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+		)
 		(pin "3"
 			(uuid "1c6c38c5-4c3e-48b7-bbfb-07bb2fea8871")
 		)

@@ -7977,7 +7977,7 @@
 		)
 		(uuid "151b188a-4b00-4f2e-831b-15c7796a92aa")
 	)
-	(text "${DEVICE} Reference Schematic, ${LAYERS} layer PCB"
+	(text "nRF54LM20B-QGAA reference circuit, Nordic Semiconductor"
 		(exclude_from_sim no)
 		(at 166.37 187.96 0)
 		(effects
@@ -9035,7 +9035,7 @@
 	)
 	(wire
 		(pts
-			(xy 154.94 143.51) (xy 160.02 143.51)
+			(xy 154.94 143.51) (xy 157.48 143.51)
 		)
 		(stroke
 			(width 0)
