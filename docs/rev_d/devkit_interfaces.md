@@ -99,6 +99,8 @@ The QGAA package has 32 GPIOs. The devkit uses 30 for signals and two for the 32
 
 ### Acquisition and recording modes
 
+The product should support switching gesture decoders. The current student takes 16 EMG channels. Future decoders may also use motion, Qvar, pod acceleration, pressure or optical measurements. Each decoder needs a declared input configuration and matching preprocessing. Record candidate streams together, then compare sensor subsets on held-out sessions when choosing a configuration.
+
 U3 records channels 1–8 and U4 records channels 9–16. Each electrode lead passes through its own 10 kΩ resistor. The ADCs share a 2.048 MHz oscillator, START, RESET and PWDN. Both return data on MISO under separate chip selects. Read each 27-byte frame before the next 500 µs sample period ends. One bias amplifier on U3 drives J2 pin 20 through 100 kΩ. Keep U4's bias amplifier off and disable both chips' pace and external test outputs. [TI ADS1298 datasheet](https://www.ti.com/lit/ds/symlink/ads1298.pdf)
 
 For motion recordings with hardware sync, have the MCU count EMG data-ready edges and output a reference pulse on P0.09. For example, one pulse per 160 EMG frames gives an 80 ms reference period at 2 kSPS. For an 800 Hz IMU rate this represents 64 IMU samples per pulse. ST specifies a pulse at least 5 µs wide. Verify phase and lost pulses on the bench. For simultaneous Qvar, EMG and motion, run the IMU in its regular mode and timestamp its FIFO against the MCU clock. ST excludes Qvar from ODR-triggered mode. [ST AN5763, section 3.3 and table 15](https://www.st.com/resource/en/application_note/an5763-lsm6dsv16x-6axis-imu-with-embedded-sensor-fusion-ai-qvar-for-highend-applications-stmicroelectronics.pdf)
