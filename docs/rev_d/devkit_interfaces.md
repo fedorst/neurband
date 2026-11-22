@@ -150,4 +150,4 @@ LD1 pin 1 is the common anode on VSYS. Pins 2, 3 and 4 go to the red, blue and g
 
 - Finish placement and routing, then check design rules, plane continuity, grounding and the RF return path.
 - Check a physical protected pack and thermistor, clip current limit, enclosure openings, and the mating flex and latch travel.
-- Design the small pod sensor boards and their attachment, and test the BMP581 seal against the silicone face.
+- Design the small pod sensor boards and their attachment, and test the BMP581 seal against the silicone face. [Single-pod fixture, SPI wiring and trial protocol](pressure_trial/index.html).

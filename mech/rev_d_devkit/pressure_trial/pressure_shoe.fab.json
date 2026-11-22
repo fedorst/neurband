@@ -1,0 +1,18 @@
+{
+  "kind": "3dp",
+  "name": "Pressure trial shoe",
+  "source": "pressure_shoe.step",
+  "qty": 1,
+  "order": false,
+  "options": {
+    "process": "sla",
+    "material": "tough_resin"
+  },
+  "features": {
+    "volume_cm3": 0.38068,
+    "area_cm2": 6.40086,
+    "size_x_mm": 32.0,
+    "size_y_mm": 7.0,
+    "size_z_mm": 3.05
+  }
+}

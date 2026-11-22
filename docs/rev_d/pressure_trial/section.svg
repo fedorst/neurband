@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 295" role="img" aria-labelledby="title desc">
+    <title id="title">Section through the circular diaphragm and sealed air cavity</title><desc id="desc">A FreeCAD section along the arm. At the bottom the membrane spans a two millimetre opening. Air reaches the sensor above. A ring seals the chamber to the circuit board.</desc>
+    <style>text{font:16px Arial,sans-serif;fill:#203c32}.minor{font-size:13px}</style><rect width="610" height="295" fill="#faf8ef"/><defs><clipPath id="zoom"><rect x="28" y="27" width="321" height="220"/></clipPath></defs><g clip-path="url(#zoom)"><polygon points="155,208 155,234.25 132.25,234.25 132.25,220.25 128.75,220.25 128.75,243 -98.75,243 -98.75,220.25 -195,220.25 -195,171.25 85,171.25 85,136.25 120,136.25 120,208" fill="#d8be8d" stroke="#293e38" stroke-width="1"/>
+<polygon points="260,208 260,136.25 295,136.25 295,171.25 925,171.25 925,220.25 828.75,220.25 828.75,243 601.25,243 601.25,220.25 478.75,220.25 478.75,243 251.25,243 251.25,220.25 247.75,220.25 247.75,234.25 225,234.25 225,208" fill="#d8be8d" stroke="#293e38" stroke-width="1"/>
+<polygon points="247.75,243 132.25,243 132.25,234.25 247.75,234.25" fill="#61bdbf" stroke="#293e38" stroke-width="1"/>
+<polygon points="120,136.25 85,136.25 85,122.25 120,122.25" fill="#3c4947" stroke="#293e38" stroke-width="1"/>
+<polygon points="260,136.25 295,136.25 295,122.25 260,122.25" fill="#3c4947" stroke="#293e38" stroke-width="1"/>
+<polygon points="225,122.25 155,122.25 155,148.5 225,148.5" fill="#9ea7ad" stroke="#293e38" stroke-width="1"/>
+<polygon points="575,66.25 -195,66.25 -195,122.25 575,122.25" fill="#458066" stroke="#293e38" stroke-width="1"/>
+</g><polyline points="302,89 383,55 405,55" fill="none" stroke="#374b43"/><circle cx="302" cy="89" r="2.8" fill="#263b32"/><text x="414" y="60">Shuttle PCB</text>
+<polyline points="279.25,129.25 383,91 405,91" fill="none" stroke="#374b43"/><circle cx="279.25" cy="129.25" r="2.8" fill="#263b32"/><text x="414" y="96">Compressed gasket</text>
+<polyline points="200.5,138 383,122 405,122" fill="none" stroke="#374b43"/><circle cx="200.5" cy="138" r="2.8" fill="#263b32"/><text x="414" y="127">BMP581 package</text>
+<polyline points="179.5,181.75 383,153 405,153" fill="none" stroke="#374b43"/><circle cx="179.5" cy="181.75" r="2.8" fill="#263b32"/><text x="414" y="158">Sealed air cavity</text>
+<polyline points="277.5,192.25 383,192 405,192" fill="none" stroke="#374b43"/><circle cx="277.5" cy="192.25" r="2.8" fill="#263b32"/><text x="414" y="197">Rigid shoe</text>
+<polyline points="188.25,238.8 383,239 405,239" fill="none" stroke="#374b43"/><circle cx="188.25" cy="238.8" r="2.8" fill="#263b32"/><text x="414" y="244">Silicone diaphragm</text>
+
+    <path d="M40 266 h70 m-70 -4 v8 m70 -8 v8" stroke="#374b43" fill="none"/><text x="48" y="287" class="minor">2 mm</text><text x="191" y="270" text-anchor="middle" class="minor">Skin side</text></svg>
