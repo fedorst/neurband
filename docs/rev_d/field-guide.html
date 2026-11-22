@@ -221,8 +221,91 @@ for(const entry of document.querySelectorAll('.note-entry')){
  title.tabIndex=-1;
  card.append(title,entry.querySelector('.note-copy').cloneNode(true));
  cards.set(entry.id.slice(5),card);
- noteScroller.append(card);
+
 }
+// Each chapter introduces its margin notes in reading order. A recurring term
+// gets a local copy so following the text never sends the margin backwards.
+function readingGroup(term){
+ const chapter=term.closest('#walkthrough section');
+ if(chapter)return chapter.id;
+ let heading=term.closest('#pressure-pod > *');
+ while(heading&&!heading.matches('h2[id]'))heading=heading.previousElementSibling;
+ return heading?.id||'pressure-pod';
+}
+const copies=new Map(), firstInView=new Map();
+let readingPoints=[], previousOrder='', measureFrame=0, followFrame=0;
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+function measureMargin(){
+ measureFrame=0;
+ if(onPhone.matches)return;
+ const root=document.body.classList.contains('pod-open')?'#pressure-pod':'#walkthrough';
+ const used=new Set(), keys=[], rows=[];
+ firstInView.clear();
+ for(const term of document.querySelectorAll(root+' .term')){
+   if(term.closest('details:not([open])')||!term.getClientRects().length)continue;
+   const id=term.dataset.note, key=readingGroup(term)+'/'+id;
+   if(used.has(key))continue;
+   used.add(key);
+   let card=copies.get(key);
+   if(!card){
+     card=cards.get(id).cloneNode(true);
+     copies.set(key,card);
+   }
+   keys.push(key);
+   rows.push({card,top:term.getBoundingClientRect().top+scrollY});
+   if(!firstInView.has(id))firstInView.set(id,card);
+ }
+ const order=keys.join('|');
+ if(order!==previousOrder){
+   previousOrder=order;
+   noteScroller.replaceChildren(...rows.map(row=>row.card));
+ }
+ const origin=noteScroller.getBoundingClientRect().top-noteScroller.scrollTop;
+ readingPoints=[];
+ for(const row of rows){
+   const last=readingPoints.at(-1);
+   // Terms on the same line share a reading position. Interpolate across
+   // their cards on the way to the next line containing a new definition.
+   if(last&&row.top<=last.page+2)continue;
+   readingPoints.push({page:row.top, margin:row.card.getBoundingClientRect().top-origin});
+ }
+}
+function scheduleMeasure(){
+ if(!measureFrame)measureFrame=requestAnimationFrame(measureMargin);
+}
+function followReading(){
+ followFrame=0;
+ if(onPhone.matches||!readingPoints.length||modalNote.open)return;
+ const line=scrollY+innerHeight*.28;
+ let next=readingPoints.findIndex(p=>p.page>line);
+ let to;
+ if(next===0)to=0;
+ else if(next===-1)to=readingPoints.at(-1).margin;
+ else{
+   const a=readingPoints[next-1],b=readingPoints[next];
+   to=a.margin+(b.margin-a.margin)*(line-a.page)/(b.page-a.page);
+ }
+ to=Math.min(to,noteScroller.scrollHeight-noteScroller.clientHeight);
+ const delta=to-noteScroller.scrollTop;
+ if(reducedMotion.matches||Math.abs(delta)<3){noteScroller.scrollTop=to;return;}
+ noteScroller.scrollTop+=delta*.24;
+ followFrame=requestAnimationFrame(followReading);
+}
+function pauseFollow(){cancelAnimationFrame(followFrame);followFrame=0;}
+function scheduleFollow(){
+ if(!onPhone.matches&&!followFrame)followFrame=requestAnimationFrame(followReading);
+}
+for(const type of ['wheel','touchstart','pointerdown','keydown']){
+ noteScroller.addEventListener(type,pauseFollow,{passive:true});
+}
+window.addEventListener('scroll',scheduleFollow,{passive:true});
+function refreshFollow(){scheduleMeasure();scheduleFollow();}
+window.addEventListener('resize',refreshFollow);
+window.addEventListener('load',()=>{if(returnTo)scheduleMeasure();else refreshFollow();},{once:true});
+new ResizeObserver(scheduleMeasure).observe(document.querySelector('#reading'));
+document.querySelector('#reading').addEventListener('toggle',scheduleMeasure,true);
+document.fonts.ready.then(scheduleMeasure);
+
 const returnButton=document.createElement('button');
 returnButton.type='button';returnButton.className='note-return';returnButton.textContent='Return to passage ↑';
 let returnTo=null, activeCard=null;
@@ -235,7 +318,9 @@ function releaseNote(focus){
  if(focus&&old)old.focus({preventScroll:true});
 }
 function readNote(anchor){
- const id=anchor.dataset.note, card=cards.get(id), entry=document.getElementById('note-'+id);
+ pauseFollow();
+ if(!onPhone.matches)measureMargin();
+ const id=anchor.dataset.note, card=copies.get(readingGroup(anchor)+'/'+id)||firstInView.get(id)||cards.get(id), entry=document.getElementById('note-'+id);
  if(!card)return;
  releaseNote(false);returnTo=anchor;activeCard=card;
  anchor.classList.add('chosen');
@@ -295,7 +380,7 @@ function openTarget(){
  document.querySelector('#pod-nav').hidden=!showPod;
  (showPod?guideTab:podTab).removeAttribute('aria-current');
  (showPod?podTab:guideTab).setAttribute('aria-current','page');
- if(changed){releaseNote(false);highlight();}
+ if(changed){releaseNote(false);highlight();refreshFollow();}
  if(!target)return;
  if(showPod||changed)target.scrollIntoView({block:'start',behavior:'instant'});
  let parent=target.parentElement;
@@ -304,4 +389,5 @@ function openTarget(){
  if(target.id==='read-spi')readNote(target);
 }
 addEventListener('hashchange',openTarget);openTarget();
+if(!returnTo)refreshFollow();
 </script></body></html>
