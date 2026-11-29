@@ -9,6 +9,7 @@
 "Storage","SD NAND 4 Gbit, 6 x 8 mm","MKDV4GCL-ABF","C51966232","1","12.29","in stock, option microSD socket 104031-0811 (C585350, 0.68)"
 "Storage SPI translator","1.8 V to 3.0 V","TXU0304RUTR","C2959768","1","1.14","selected"
 "USB protection","Dual USB ESD clamp","TPD2EUSB30ADRTR","","1","","selected, pricing pending"
+"Charge input protection","Single-line TVS on VBUSIN (D2)","H7VL10B","C20615787","1","0.0172","selected, preferred part in stock"
 "PMIC","nPM1300 WLCSP","NPM1300-CAAA-R7","C25346894","1","3.13","in stock, needs Standard assembly"
 "Charge and USB clip","4 spring pins on a printed clip","P50 spring pin","","4","","bought, as rev C"
 "Cell","protected Li-polymer 3.7 V 80 mAh","DNK 251522","","1","","manufacturer drawing available; sample and stock unconfirmed"
