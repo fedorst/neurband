@@ -59802,6 +59802,7 @@
 	(global_label "VBUSIN"
 		(shape passive)
 		(at 187.96 177.8 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -59810,13 +59811,15 @@
 		)
 		(uuid "c48166b5-6d41-466f-89a8-bc4986de1604")
 		(property "Intersheetrefs" ""
-			(at 0 0 0)
+			(at 179.2522 177.8 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 	)
@@ -60033,12 +60036,22 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Manufacturer" "hongjiacheng"
 			(at 187.96 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "2"
 			(uuid "731911fd-8307-4398-b4d6-6b83c2f86332")
@@ -67346,51 +67359,6 @@
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459"
 					(page "4")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 233.68 67.31)
-		(size 36.83 10.16)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(stroke
-			(width 0)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6")
-		(property "Sheetname" "Electrode front ends"
-			(at 233.68 67.31 0)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "electrodes.kicad_sch"
-			(at 233.68 81.28 0)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(instances
-			(project "neurband_d_devkit"
-				(path "/4de0b4cf-b237-4a66-96d9-f12080754459"
-					(page "3")
 				)
 			)
 		)
