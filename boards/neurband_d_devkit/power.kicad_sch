@@ -26725,6 +26725,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "1"
 			(uuid "02508ec3-be57-43c3-be58-74017b1c2fe8")
@@ -31225,7 +31230,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Devkit:Nordic_D_LED_RGB")
 		(lib_id "Devkit:Nordic_D_LED_RGB")
 		(at 71.12 107.95 0)
 		(unit 1)
