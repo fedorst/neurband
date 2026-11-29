@@ -57,6 +57,8 @@
 				(material "7628")
 				(epsilon_r 4.4)
 				(loss_tangent 0.02)
+				(spec_frequency 1000000000)
+				(dielectric_model constant)
 			)
 			(layer "In1.Cu"
 				(type "copper")
@@ -68,6 +70,8 @@
 				(material "FR4")
 				(epsilon_r 4.6)
 				(loss_tangent 0.02)
+				(spec_frequency 1000000000)
+				(dielectric_model constant)
 			)
 			(layer "In2.Cu"
 				(type "copper")
@@ -79,6 +83,8 @@
 				(material "7628")
 				(epsilon_r 4.4)
 				(loss_tangent 0.02)
+				(spec_frequency 1000000000)
+				(dielectric_model constant)
 			)
 			(layer "B.Cu"
 				(type "copper")
@@ -9356,6 +9362,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -16955,90 +16962,6 @@
 				(xyz 0 0 0)
 			)
 		)
-	)
-	(gr_line
-		(start 58.8 86.25)
-		(end 58.8 113.75)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "Edge.Cuts")
-		(uuid "bfea27be-b098-4b74-ae71-b856016aec47")
-	)
-	(gr_arc
-		(start 58.8 86.25)
-		(mid 59.415076 84.765076)
-		(end 60.9 84.15)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "Edge.Cuts")
-		(uuid "4274b0cb-36bf-4efe-8336-d45bb5f5d4b3")
-	)
-	(gr_line
-		(start 60.9 84.15)
-		(end 80.7 84.15)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "Edge.Cuts")
-		(uuid "48fc6d43-8bfe-43dd-832d-c2b888675578")
-	)
-	(gr_arc
-		(start 60.9 115.85)
-		(mid 59.415076 115.234924)
-		(end 58.8 113.75)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "Edge.Cuts")
-		(uuid "4bfc7f96-e2ae-491f-8371-c4d618b4260b")
-	)
-	(gr_arc
-		(start 80.7 84.15)
-		(mid 82.184924 84.765076)
-		(end 82.8 86.25)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "Edge.Cuts")
-		(uuid "81ec80a7-c164-484e-b97a-5957aa2656bb")
-	)
-	(gr_line
-		(start 80.7 115.85)
-		(end 60.9 115.85)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "Edge.Cuts")
-		(uuid "bd0916bd-5740-4ea0-aa47-76682e002803")
-	)
-	(gr_line
-		(start 82.8 86.25)
-		(end 82.8 113.75)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "Edge.Cuts")
-		(uuid "6e31ed10-f1a2-4470-87b6-f60f9c06622d")
-	)
-	(gr_arc
-		(start 82.8 113.75)
-		(mid 82.184924 115.234924)
-		(end 80.7 115.85)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "Edge.Cuts")
-		(uuid "743ad55c-9e43-4aa6-a588-c2191f264ff1")
 	)
 	(embedded_fonts no)
 )
