@@ -53,12 +53,10 @@
 			)
 			(layer "dielectric 1"
 				(type "prepreg")
-				(thickness 0.1)
-				(material "FR4")
-				(epsilon_r 4.1)
+				(thickness 0.2104)
+				(material "7628")
+				(epsilon_r 4.4)
 				(loss_tangent 0.02)
-				(spec_frequency 1000000000)
-				(dielectric_model constant)
 			)
 			(layer "In1.Cu"
 				(type "copper")
@@ -66,12 +64,10 @@
 			)
 			(layer "dielectric 2"
 				(type "core")
-				(thickness 0.6996)
+				(thickness 0.5)
 				(material "FR4")
 				(epsilon_r 4.6)
 				(loss_tangent 0.02)
-				(spec_frequency 1000000000)
-				(dielectric_model constant)
 			)
 			(layer "In2.Cu"
 				(type "copper")
@@ -79,12 +75,10 @@
 			)
 			(layer "dielectric 3"
 				(type "prepreg")
-				(thickness 0.1)
-				(material "FR4")
-				(epsilon_r 4.1)
+				(thickness 0.2104)
+				(material "7628")
+				(epsilon_r 4.4)
 				(loss_tangent 0.02)
-				(spec_frequency 1000000000)
-				(dielectric_model constant)
 			)
 			(layer "B.Cu"
 				(type "copper")
