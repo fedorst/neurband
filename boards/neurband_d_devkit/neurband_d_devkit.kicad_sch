@@ -58997,16 +58997,6 @@
 		)
 		(uuid "483514fc-f53e-4460-b9cb-8261ada5151a")
 	)
-	(label "VBUSIN"
-		(at 187.96 177.8 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "5357d070-452f-4a0e-8da6-41dbe1d48bcc")
-	)
 	(label "DCC"
 		(at 43.18 74.93 0)
 		(effects
@@ -59806,6 +59796,27 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+	)
+	(global_label "VBUSIN"
+		(shape passive)
+		(at 187.96 177.8 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c48166b5-6d41-466f-89a8-bc4986de1604")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 	)
