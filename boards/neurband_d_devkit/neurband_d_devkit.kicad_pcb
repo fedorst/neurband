@@ -41865,6 +41865,32 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "H7VL10B"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c4566fec-618f-4092-8f00-041aa6f6509c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "hongjiacheng"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "79504479-32d0-4b3f-94e6-657ed13e2f3b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/02093f5b-27b5-4b18-8c11-a5aec7dbbfdb")
 		(sheetname "/")
 		(sheetfile "neurband_d_devkit.kicad_sch")
@@ -41882,8 +41908,8 @@
 			(uuid "7038ea8d-d50f-4d1f-93ec-a2bef44cad4c")
 		)
 		(fp_rect
-			(start -0.93 0.47)
-			(end 0.93 -0.47)
+			(start -0.93 -0.47)
+			(end 0.93 0.47)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -41913,8 +41939,8 @@
 			(uuid "de8f032b-a27b-4be6-bd59-20e8dbc9f9ed")
 		)
 		(fp_rect
-			(start -0.5 0.25)
-			(end 0.5 -0.25)
+			(start -0.5 -0.25)
+			(end 0.5 0.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -41924,7 +41950,7 @@
 			(uuid "b5ff6b82-4e54-4f31-9b1f-5b8cfac213a2")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 180)
+			(at 0 0 0)
 			(layer "B.Fab")
 			(uuid "d3777f49-1542-4c1e-a074-92cee9556c62")
 			(effects
