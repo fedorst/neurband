@@ -41814,7 +41814,7 @@
 		(descr "Diode SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
 		(tags "diode")
 		(property "Reference" "D2"
-			(at -27.158 60.778 180)
+			(at 0 1.278 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(hide yes)
@@ -41828,7 +41828,7 @@
 			)
 		)
 		(property "Value" "H7VL10B"
-			(at -27.158 58.778 180)
+			(at 0 -1.222 180)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
