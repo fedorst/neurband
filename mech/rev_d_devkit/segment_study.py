@@ -4,6 +4,8 @@ Three layouts sit side by side, each on its own piece of wrist:
   A  today's flat board, 34.4 mm across the wrist
   B  two hinged segments of 25 mm (50 mm in total)
   C  three hinged segments of 20 mm (60 mm in total)
+  D  today's flat centre board and one hinged side board of WING_W on the cell side,
+     carrying the two ADS1298s (TQFP-64) and the electrode connector J2
 
 X runs across the wrist, Y along the arm, Z up. The front view looks along the arm and shows
 the cross-section. The wrist is a cylinder of radius R_SEAT (the curved module floor of
@@ -29,7 +31,12 @@ WRIST_ARC = 110.0      # degrees of wrist drawn, centred on the top
 CELL = (15.0, 25.0, 2.5)   # cell across x along x thick
 CELL_GAP = 0.25        # insulation under the cell
 HINGE_R = 0.6          # drawn radius of a flex joint
-SPACING = 85.0         # distance between the three layouts
+SPACING = 85.0         # distance between the layouts
+CENTRE_W = 34.4        # layout D: today's flat centre board
+WING_W = 24.0          # layout D: hinged side board on the cell side, carrying the EMG front end
+TQFP = (10.0, 10.0, 1.2)   # ADS1298 body, TQFP-64
+TQFP_CY = 13.3         # its courtyard
+J2 = (4.0, 19.9, 1.0)  # 61-contact flex connector, across x along x tall
 LAYOUTS = [            # name, number of segments, segment width, segment carrying the cell, cell offset in it
     ("A flat 34.4 mm", 1, 34.4, 0, -8.7),
     ("B 2 x 25 mm", 2, 25.0, 0, 0.0),
@@ -89,6 +96,46 @@ def layout(n, w, cell_seg, cell_u, x0):
     }
 
 
+def wing_layout(x0):
+    """Layout D: the flat centre board, and a side board hinged at its left edge that folds down
+    as far as it can while staying CLEAR above the floor everywhere."""
+    cx = -CENTRE_W / 2
+    def gap_min(a):
+        g = []
+        for k in range(101):
+            s = WING_W * k / 100
+            x, z = cx - s * math.cos(a), RC - s * math.sin(a)
+            g.append(math.hypot(x, z) - R_SEAT)
+        return min(g), g[-1]
+    alpha = max(d for d in (a / 10 for a in range(900)) if gap_min(math.radians(d))[0] >= CLEAR)
+    gmin, gend = gap_min(math.radians(alpha))
+    centre = Part.makeBox(CENTRE_W, BOARD_L, PCB_T, V(-CENTRE_W / 2, -BOARD_L / 2, RC))
+    cell = Part.makeBox(CELL[0], CELL[1], CELL[2], V(-8.7 - CELL[0] / 2, -CELL[1] / 2, RC + PCB_T + CELL_GAP))
+    wing = Part.makeBox(WING_W, BOARD_L, PCB_T, V(cx - WING_W, -BOARD_L / 2, RC))
+    parts = []
+    top = RC + PCB_T
+    j2u = cx - WING_W + 0.8 + J2[0] / 2              # J2 along the arm at the side board's outer edge
+    parts.append(("j2", Part.makeBox(J2[0], J2[1], J2[2], V(j2u - J2[0] / 2, -J2[1] / 2, top)), (0.15, 0.15, 0.15)))
+    for yc in (-TQFP_CY / 2 - 0.3, TQFP_CY / 2 + 0.3):   # two converters stacked along the arm
+        uc = cx - 1.2 - TQFP_CY / 2
+        parts.append(("adc", Part.makeBox(TQFP[0], TQFP[1], TQFP[2], V(uc - TQFP[0] / 2, yc - TQFP[1] / 2, top)), (0.2, 0.2, 0.22)))
+    for s in [wing] + [p[1] for p in parts]:
+        s.rotate(V(cx, 0, RC), V(0, 1, 0), -alpha)
+    hinge = Part.makeCylinder(HINGE_R, BOARD_L, V(cx, -BOARD_L / 2, RC + PCB_T / 2), V(0, 1, 0))
+    shapes = [("board", centre, (0.10, 0.45, 0.20)), ("board", wing, (0.10, 0.45, 0.20)),
+              ("cell", cell, (0.70, 0.72, 0.75)), ("joint", hinge, (0.95, 0.55, 0.10))] + parts
+    for _, s, _c in shapes:
+        s.translate(V(x0, 0, 0))
+    wing_end_x = cx - WING_W * math.cos(math.radians(alpha))
+    info = {"centre_width_mm": CENTRE_W, "side_board_width_mm": WING_W,
+            "side_board_fold_below_horizontal_deg": alpha, "angle_between_boards_deg": round(180 - alpha, 1),
+            "side_board_gap_min_mm": round(gmin, 2), "side_board_end_gap_mm": round(gend, 2),
+            "span_across_wrist_mm": round(CENTRE_W / 2 - wing_end_x, 1),
+            "cell_top_above_wrist_top_mm": round(RC + PCB_T + CELL_GAP + CELL[2] - R_SEAT, 2),
+            "side_board_area_mm2": round(WING_W * BOARD_L, 0)}
+    return shapes, info
+
+
 doc = App.newDocument("segment_study")
 objs, report = [], {}
 for k, (name, n, w, cs, cu) in enumerate(LAYOUTS):
@@ -111,6 +158,19 @@ for k, (name, n, w, cs, cu) in enumerate(LAYOUTS):
             o.Shape = s
             o.ViewObject.ShapeColor = colour
             objs.append(o)
+
+x0 = 2 * SPACING
+wrist = Part.makeCylinder(R_SEAT, WRIST_L, V(0, -WRIST_L / 2, 0), V(0, 1, 0)).common(
+    Part.makeBox(2 * R_SEAT + 2, WRIST_L + 2, R_SEAT, V(-R_SEAT - 1, -WRIST_L / 2 - 1, R_SEAT * math.cos(math.radians(WRIST_ARC / 2)))))
+wrist.translate(V(x0, 0, 0))
+shapes, info = wing_layout(x0)
+report["D centre 34.4 mm + side board"] = info
+for j, (label, s, colour) in enumerate([("wrist", wrist, (0.87, 0.67, 0.55))] + shapes):
+    assert s.isValid(), label
+    o = doc.addObject("Part::Feature", f"D_{label}{j}")
+    o.Shape = s
+    o.ViewObject.ShapeColor = colour
+    objs.append(o)
 
 doc.recompute()
 doc.saveAs(OUT_FCSTD)
