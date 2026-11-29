@@ -15,6 +15,7 @@ import asyncio
 import collections
 import datetime
 import json
+import os
 import socket
 import struct
 import sys
@@ -196,6 +197,7 @@ class Recorder:
         self.last_diag = None
         self.clock = MarkerClock()
         self.next_sample = None
+        self.decoder, self.events = None, []   # live gesture decoder (--decode)
 
     def add(self, p, t_mono_ns=None, t_wall=None):
         p = to_pods(p)   # everything recorded and shown is in pod order and polarity (POD_MAP)
@@ -237,6 +239,8 @@ class Recorder:
         self.clock.update(t_mono_ns / 1e9, p["sample"] + len(v), self.rate)
         self.n += len(v)
         self.live_buf.append(v)
+        if self.decoder is not None:
+            self.events += self.decoder.push(v)
 
     def software_marker(self, label, t_mono_ns=None):
         t = (time.monotonic_ns() if t_mono_ns is None else t_mono_ns) / 1e9
@@ -363,6 +367,14 @@ async def run(a):
     if dev is None:
         sys.exit("band not found (is it advertising? LED flashes once per second)")
     rec = Recorder(a.mains)
+    sink = None
+    if a.decode:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+        from analysis import live
+        m = live.load_model(a.decode)
+        rec.decoder = live.LiveDecoder(m, p_on=a.p_on)
+        sink = live.EventSink(udp=a.events_udp, keys=a.keys)
+        print(f"live decoding with {a.decode}: {', '.join(m['classes'])}")
     loop = asyncio.get_running_loop()
     if a.mark_udp:
         host, port = a.mark_udp.rsplit(":", 1) if ":" in a.mark_udp else ("127.0.0.1", a.mark_udp)
@@ -413,8 +425,14 @@ async def run(a):
         meta["link"] = {k: st.get(k) for k in ("mtu", "phy", "dle", "ci")}
         try:
             while not stop.is_set() and (not a.duration or time.time() - started < a.duration):
-                await asyncio.sleep(0.1)
-                rec.live()
+                await asyncio.sleep(0.05 if sink else 0.1)
+                if sink:
+                    if rec.decoder.fs != rec.rate and rec.rate:
+                        sys.exit(f"model was trained at {rec.decoder.fs:g} S/s, the band streams {rec.rate}")
+                    ev, rec.events = rec.events, []
+                    sink(ev)
+                else:
+                    rec.live()
         except asyncio.CancelledError:
             pass
         finally:
@@ -446,6 +464,10 @@ def main():
     ap.add_argument("--mains", type=float, default=50.0, help="notch for the live RMS: 50 or 60 (0 = off)")
     ap.add_argument("--mark-udp", default="127.0.0.1:5006", metavar="[HOST:]PORT",
                     help="UDP port for 'MARK <label>' from analysis.collect (default 127.0.0.1:5006, '' = off)")
+    ap.add_argument("--decode", metavar="MODEL.npz", help="live gesture decoding with a model from analysis live-train")
+    ap.add_argument("--events-udp", metavar="[HOST:]PORT", help="with --decode: send each event as JSON over UDP")
+    ap.add_argument("--keys", help="with --decode: press keys on gesture starts, e.g. fist=space (needs pynput)")
+    ap.add_argument("--p-on", type=float, default=0.5, help="with --decode: probability needed to start a gesture")
     a = ap.parse_args()
     a.out = a.out or datetime.datetime.now().strftime("rec_%Y%m%d_%H%M%S.npz")
     try:

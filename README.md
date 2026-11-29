@@ -117,6 +117,12 @@ fab's assembly fees.
 4. **Check and train**: `python3 -m analysis report data/*.npz`, `python3 -m analysis train data/*.npz`.
    Try the whole pipeline without hardware: `python3 -m analysis synth /tmp/nb`.
 
+5. **Decode live**: `python3 -m analysis live-train data/*.npz --out model.npz`, then
+   `python3 host/neurband_ble.py --decode model.npz` prints gesture start and end events as they happen.
+   `--events-udp PORT` sends them as JSON, and `--keys fist=space` presses keys. Without hardware,
+   `python3 -m analysis live model.npz --replay rec.npz` plays a recording through the same decoder.
+   Newer parts and decoding on the band itself are proposed in [docs/rev_d/proposal.md](docs/rev_d/proposal.md).
+
 **Safety.** Wear it only while it runs on its own battery. Never connect a charger, USB cable, debugger or
 grounded instrument while the pads touch skin. This is a research prototype, not a medical device.
 

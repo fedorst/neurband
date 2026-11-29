@@ -5,6 +5,8 @@
   report REC.npz [...]               signal-quality report (+ --json)
   train REC.npz REC.npz ...          baseline classifier, leave-one-session-out
   synth OUT_DIR                      write synthetic recordings to try everything
+  live-train REC.npz ... --out M.npz train a live (causal) gesture decoder
+  live M.npz --replay REC.npz        run the live decoder on a recording (no hardware)
 """
 import argparse
 import json
@@ -64,6 +66,33 @@ def cmd_synth(a):
     print("\n".join(paths))
 
 
+def cmd_live_train(a):
+    from . import live
+    classes = a.classes.split(",") if a.classes else None
+    rot = tuple(float(v) for v in a.rotate_aug.split(",")) if a.rotate_aug else (0.0,)
+    m = live.train(a.files, a.model, a.win_ms, a.hop_ms, mains=a.mains, classes=classes, rotations=rot)
+    live.save_model(a.out, m)
+    print(f"{a.out}: {m['model']} on {m['n_windows']} windows from {len(m['sessions'])} sessions, "
+          f"classes {', '.join(m['classes'])}")
+
+
+def cmd_live(a):
+    from . import live
+    from .recording import load
+    m = live.load_model(a.model)
+    rec = load(a.replay)
+    sink = live.EventSink(udp=a.udp, keys=a.keys, quiet=a.quiet)
+    kw = dict(smooth=a.smooth, p_on=a.p_on, confirm=a.confirm)
+    events, dec = live.replay(m, rec, realtime=a.realtime, sink=sink, **kw)
+    per = dec.compute_s / max(1, dec.decisions) * 1000
+    print(f"{dec.decisions} decisions, {per:.2f} ms of computing each, {len(events)} events")
+    truth = (rec.labels or {}).get("truth")
+    if truth:
+        keep = set(m["classes"])
+        r = live.score(events, [t for t in truth if t["label"] in keep], t0=float(rec.t[0]))
+        print("against the synthetic truth:", json.dumps(r))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="python3 -m analysis", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -111,6 +140,29 @@ def main(argv=None):
     s.add_argument("--seed", type=int, default=0)
     s.add_argument("--fault", action="append", help="CH:KIND, kind in flat/leadoff/clip/noisy/line (1-based ch)")
     s.set_defaults(fn=cmd_synth)
+
+    lt = sub.add_parser("live-train", help="train a live (causal) gesture decoder")
+    lt.add_argument("files", nargs="+", help="recordings with .labels.json")
+    lt.add_argument("--out", required=True, help="model file, .npz")
+    lt.add_argument("--model", choices=("lda", "logreg"), default="lda")
+    lt.add_argument("--win-ms", type=float, default=200.0)
+    lt.add_argument("--hop-ms", type=float, default=50.0)
+    lt.add_argument("--mains", type=float)
+    lt.add_argument("--classes", help="comma-separated subset of labels (keep rest)")
+    lt.add_argument("--rotate-aug", help="training rotations in pods, e.g. -0.5,0,0.5")
+    lt.set_defaults(fn=cmd_live_train)
+
+    lv = sub.add_parser("live", help="run the live decoder on a recording")
+    lv.add_argument("model")
+    lv.add_argument("--replay", required=True, help="recording .npz")
+    lv.add_argument("--realtime", action="store_true", help="play at the recorded speed")
+    lv.add_argument("--udp", metavar="[HOST:]PORT", help="also send each event as JSON over UDP")
+    lv.add_argument("--keys", help="press keys on gesture starts, e.g. fist=space,open=enter (needs pynput)")
+    lv.add_argument("--smooth", type=float, default=1.0, help="probability smoothing, in decisions (1 = none)")
+    lv.add_argument("--p-on", type=float, default=0.5, help="smoothed probability needed to start a gesture")
+    lv.add_argument("--confirm", type=int, default=3, help="decisions a new class must win in a row")
+    lv.add_argument("--quiet", action="store_true", help="do not print each event")
+    lv.set_defaults(fn=cmd_live)
 
     a = ap.parse_args(argv)
     np.set_printoptions(suppress=True)

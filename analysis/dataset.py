@@ -40,19 +40,23 @@ def window_labels(t, events, guard=0.05, classes=None):
 
 
 def windows(rec, win_ms=200.0, hop_ms=50.0, mains=None, which=FEATURES, classes=None,
-            rotations=(0.0,), refine=True):
+            rotations=(0.0,), refine=True, feature_filter=None, thr=None):
     """Feature windows for one recording. Returns dict X [W, F*C], y [W] str, trial [W],
     t [W], session (str), events, plus counts. `rotations`: extra fractional band rotations
-    to add as augmented copies (use only for training data)."""
+    to add as augmented copies (use only for training data).
+    feature_filter: function emg [N, C] -> filtered [N, C] used for the features instead of the
+    zero-phase band-pass (the live decoder passes its causal filter so training matches it);
+    the trial timing is still found on the zero-phase signal. thr: fixed ZC/SSC threshold."""
     if isinstance(rec, str):
         rec = load(rec)
     mains = mains if mains is not None else rec.meta.get("mains", 50.0) or 50.0
     y = F.bandpass_notch(rec.emg, rec.fs, 20, 450, mains)
     events = device_events(rec, y=y, refine=refine)
     Xs, ys, trs, ts = [], [], [], []
+    yf = feature_filter(rec.emg) if feature_filter else y
     for r in rotations:
-        yr = fractional_rotate(y, r) if r else y
-        fe = window_features(yr, rec.fs, win_ms, hop_ms, which=which)
+        yr = fractional_rotate(yf, r) if r else yf
+        fe = window_features(yr, rec.fs, win_ms, hop_ms, thr=thr, which=which)
         lab, trial = window_labels(fe["t"], events, classes=classes)
         keep = lab != ""
         Xs.append(feature_matrix(fe, which)[keep])
