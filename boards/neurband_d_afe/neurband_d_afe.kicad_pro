@@ -803,8 +803,8 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "neurband_d_devkit.kicad_sch",
-        "name": "Root",
+        "filename": "neurband_d_afe.kicad_sch",
+        "name": "neurband_d_afe",
         "uuid": "4de0b4cf-b237-4a66-96d9-f12080754459"
       }
     ],
