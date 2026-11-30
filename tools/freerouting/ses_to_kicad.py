@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
 """Add the tracks and vias of a Freerouting session (.ses) to a KiCad 10 board (.kicad_pcb).
 
-Only new copper is added: a wire or via that matches one already on the board (same net,
-layer and end points, or same net and position) is skipped, so tracks fixed before routing
-stay exactly as they were. Via sizes come from the padstack names that kicad_to_dsn.py writes
+Only new copper is added. A session piece that lies along an existing track of the same net and
+layer, or a via at an existing via of the same net (within 2 um), is skipped, so tracks fixed
+before routing stay exactly as they were. New track pieces and vias that connect to nothing at
+one end are dropped; vias on a --plane-net count as connected through the plane. New tracks
+narrower than --min-width are listed, because Freerouting narrows tracks between close pins. Via sizes come from the padstack names that kicad_to_dsn.py writes
 (Via_<diameter um>_<drill um>).
 
 Close the board in every KiCad that has it open before writing (Backplane: kicad_ipc
 CloseDocument), then open it again so KiCad reads the new copper.
 
 Usage:
-  ses_to_kicad.py BOARD.kicad_pcb SESSION.ses          # report what would be added
-  ses_to_kicad.py BOARD.kicad_pcb SESSION.ses --write  # append it to the board file
+  ses_to_kicad.py BOARD.kicad_pcb SESSION.ses --plane-net GND           # report what would be added
+  ses_to_kicad.py BOARD.kicad_pcb SESSION.ses --plane-net GND --write   # append it to the board file
+  (--backup PATH sets where the board is copied first; the default is /tmp/<board>.pre_ses)
 """
 import argparse
 import math

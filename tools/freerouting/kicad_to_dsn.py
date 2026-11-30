@@ -8,9 +8,25 @@ wiring section as protected, so Freerouting keeps them and only adds to them. Ru
 keep copper out become keepouts. Layers named with --plane become power planes for one net,
 which Freerouting reaches with vias. The ground pour itself is added in KiCad afterwards.
 
+Rounded-rectangle, oval and custom pads are written with their true outlines. Copper drawn
+inside footprints (net-tie bridges, printed antennas) becomes a keepout. --edge-clearance
+shrinks the routing boundary so new copper keeps the project's distance from the board edge.
+--hole-clearance draws vias larger in the DSN only, so Freerouting's copper gap also keeps the
+project's via-hole-to-copper gap. Via names carry the real size for the importer.
+
 Usage:
   kicad_to_dsn.py BOARD.kicad_pcb OUT.dsn [--plane In1.Cu=GND] [--width 0.2] [--clearance 0.12]
-                  [--via 0.6:0.3 ...] [--skip-net NET ...]
+                  [--edge-clearance 0.5] [--hole-clearance 0.25] [--via 0.6:0.3 ...]
+                  [--net-width NET=WIDTH ...] [--skip-net NET ...]
+
+Commands used for the rev D devkit boards (Freerouting CLI: -de IN.dsn -do OUT.ses -mp PASSES):
+  kicad_to_dsn.py boards/neurband_d_afe/neurband_d_afe.kicad_pcb afe.dsn --plane In1.Cu=GND
+      --width 0.15 --clearance 0.12 --edge-clearance 0.5 --hole-clearance 0.2 --via 0.45:0.2
+      --net-width VOUT1=0.25 --net-width VOUT2=0.25
+  kicad_to_dsn.py boards/neurband_d_devkit/neurband_d_devkit.kicad_pcb centre.dsn --plane In1.Cu=GND
+      --width 0.2 --clearance 0.12 --edge-clearance 0.5 --hole-clearance 0.25 --via 0.5:0.3
+      --net-width VBAT=0.3 --net-width /VBUS=0.3 --net-width VBUSIN=0.3 --net-width VBUSOUT=0.3
+      --net-width VSYS=0.3 --net-width VOUT1=0.25 --net-width VOUT2=0.25
 """
 import argparse
 import math
