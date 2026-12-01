@@ -30929,6 +30929,14 @@
 		(uuid "09927311-1f1a-4894-b771-eff9a0eca301")
 	)
 	(segment
+		(start 109.74 96)
+		(end 110.16 96)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "VSYS")
+		(uuid "4952fcc1-a5f1-41fc-b6b6-03e0b49a22df")
+	)
+	(segment
 		(start 103.0102 95.0614)
 		(end 103.3731 94.6985)
 		(width 0.3)
@@ -33703,6 +33711,14 @@
 		(layer "In2.Cu")
 		(net "VBUSOUT")
 		(uuid "daaf005e-d061-4aba-bc22-7d093c30cf8f")
+	)
+	(segment
+		(start 109.74 95.56)
+		(end 110.16 95.56)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "VBAT")
+		(uuid "c2bde932-b2f1-4ee9-93dc-7df6f4d3c1c6")
 	)
 	(via
 		(at 110.37 94.5)
