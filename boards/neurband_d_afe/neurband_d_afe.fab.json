@@ -1,0 +1,17 @@
+{
+  "kind": "pcb",
+  "name": "Rev D devkit EMG side board",
+  "source": "neurband_d_afe.kicad_pcb",
+  "qty": 5,
+  "order": false,
+  "options": {
+    "layers": 4,
+    "thickness_mm": 1.0
+  },
+  "features": {
+    "width_mm": 20.0,
+    "height_mm": 31.7,
+    "min_drill_mm": 0.2
+  },
+  "note": "Partly routed. KiCad reports 14 open connections after the In1.Cu ground pour, including none on GND. The 1.0 mm stack has four copper layers. Side-board tracks have a 0.15 mm minimum with 0.10 mm escapes inside the U3 and U4 courtyards."
+}

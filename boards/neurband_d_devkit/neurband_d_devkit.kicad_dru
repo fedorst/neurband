@@ -35,3 +35,18 @@
 	(condition "A.Layer == 'F.SilkS' || A.Layer == 'B.SilkS'")
 	(constraint text_thickness (min 0.15mm)))
 # END Backplane fab profile
+
+# AE1 (KiCad's stock TI SWRA117D antenna) grounds the antenna through a 0.9 x 0.5 mm plated pad
+# with a 0.3 mm hole. It works as a ground via, so it is held to a 0.1 mm ring, above the fab's
+# 0.05 mm via ring, in place of the 0.15 mm ring for plated part holes.
+(rule "AE1 ground pad is a via"
+	(condition "A.Type == 'Pad' && A.Parent.Reference == 'AE1' && A.Pad_Type == 'Through-hole'")
+	(constraint annular_width (min 0.1mm)))
+
+# U2 (nPM1300 WLCSP, 0.42 mm ball pitch, 0.18 mm pads) has seven inner signal balls whose escape
+# tracks must pass between balls 0.24 mm apart. Only there, the board uses the fab's 3 mil tier:
+# 0.075 mm tracks and 0.075 mm gaps, which costs extra. Everything else keeps the base limits.
+(rule "U2 WLCSP escape: fab 3 mil tier"
+	(condition "A.intersectsCourtyard('U2') || B.intersectsCourtyard('U2')")
+	(constraint clearance (min 0.075mm))
+	(constraint track_width (min 0.075mm)))

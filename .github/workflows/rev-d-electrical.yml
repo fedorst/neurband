@@ -4,10 +4,12 @@ on:
   push:
     paths:
       - 'boards/neurband_d_devkit/**'
+      - 'boards/neurband_d_afe/**'
       - '.github/workflows/rev-d-electrical.yml'
   pull_request:
     paths:
       - 'boards/neurband_d_devkit/**'
+      - 'boards/neurband_d_afe/**'
       - '.github/workflows/rev-d-electrical.yml'
   workflow_dispatch:
 

@@ -5387,7 +5387,7 @@
 		)
 		(uuid "275eda14-d599-42b4-a56a-1d97b4607cf5")
 	)
-	(global_label "VOUTLDO2"
+	(global_label "VOUT2"
 		(shape bidirectional)
 		(at 160.02 25.4 180)
 		(fields_autoplaced yes)
@@ -5421,7 +5421,7 @@
 		)
 		(uuid "7edd9e1b-3e06-418b-b8ab-acb2c8fb65da")
 	)
-	(global_label "VOUTLDO1"
+	(global_label "VOUT1"
 		(shape bidirectional)
 		(at 160.02 27.94 180)
 		(fields_autoplaced yes)
@@ -5542,7 +5542,7 @@
 		)
 		(uuid "194cc1d2-c1b4-496d-806f-577e9464ce8f")
 	)
-	(global_label "INT_PPG"
+	(global_label "ADC_SCK"
 		(shape bidirectional)
 		(at 160.02 33.02 180)
 		(fields_autoplaced yes)
@@ -5576,7 +5576,7 @@
 		)
 		(uuid "37f805b6-4b83-4af4-8637-fc702cfb9d3f")
 	)
-	(global_label "I2C_SCL"
+	(global_label "ADC_MOSI"
 		(shape bidirectional)
 		(at 160.02 35.56 180)
 		(fields_autoplaced yes)
@@ -5610,7 +5610,7 @@
 		)
 		(uuid "6d56e1c9-b83d-438a-bb2f-541700a1c140")
 	)
-	(global_label "I2C_SDA"
+	(global_label "ADC_MISO"
 		(shape bidirectional)
 		(at 160.02 38.1 180)
 		(fields_autoplaced yes)
@@ -5646,7 +5646,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 160.02 40.64 270)
+		(at 160.02 55.88 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5656,7 +5656,7 @@
 		(dnp no)
 		(uuid "115787bc-a5d4-43ff-bb06-4212cb10c2a3")
 		(property "Reference" "#PWR0903"
-			(at 160.02 40.64 0)
+			(at 160.02 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5667,7 +5667,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 160.02 44.45 0)
+			(at 160.02 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5677,7 +5677,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 160.02 40.64 0)
+			(at 160.02 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5688,7 +5688,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 160.02 40.64 0)
+			(at 160.02 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5699,7 +5699,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 160.02 40.64 0)
+			(at 160.02 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5731,7 +5731,7 @@
 		)
 		(uuid "3109c1b7-710b-4d41-8319-3b616af8c6ca")
 	)
-	(global_label "INT_POD"
+	(global_label "ADC_CS2"
 		(shape bidirectional)
 		(at 160.02 43.18 180)
 		(fields_autoplaced yes)
@@ -5765,7 +5765,7 @@
 		)
 		(uuid "2febdd4d-b16b-4564-a58e-6ea0aa4e06e3")
 	)
-	(global_label "CS_ACC2"
+	(global_label "ADC_DRDY"
 		(shape bidirectional)
 		(at 160.02 45.72 180)
 		(fields_autoplaced yes)
@@ -5799,7 +5799,7 @@
 		)
 		(uuid "3da02a1c-feb5-4d90-9c58-4d1940958127")
 	)
-	(global_label "CS_ACC1"
+	(global_label "ADC_START"
 		(shape bidirectional)
 		(at 160.02 48.26 180)
 		(fields_autoplaced yes)
@@ -5833,7 +5833,7 @@
 		)
 		(uuid "40f9b12a-cf1b-4a9f-b1b3-d20da355e6e6")
 	)
-	(global_label "CS_PRESS4"
+	(global_label "ADC_RESET"
 		(shape bidirectional)
 		(at 160.02 50.8 180)
 		(fields_autoplaced yes)
@@ -5867,7 +5867,7 @@
 		)
 		(uuid "56d58ad2-cfd5-47fb-a47e-bc864ac06470")
 	)
-	(global_label "CS_PRESS3"
+	(global_label "ADC_PWDN"
 		(shape bidirectional)
 		(at 160.02 53.34 180)
 		(fields_autoplaced yes)
@@ -5901,9 +5901,9 @@
 		)
 		(uuid "179d4e1b-b4bb-48ff-b170-2001c209caee")
 	)
-	(global_label "CS_PRESS2"
+	(global_label "ADC_CS1"
 		(shape bidirectional)
-		(at 160.02 55.88 180)
+		(at 160.02 40.64 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5913,7 +5913,7 @@
 		)
 		(uuid "331c03d4-b819-4799-ba32-ef506ff6a688")
 		(property "Intersheetrefs" ""
-			(at 160.02 55.88 0)
+			(at 160.02 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5935,7 +5935,7 @@
 		)
 		(uuid "baa6e37c-d494-4bdb-ba20-c7d86b8a1c94")
 	)
-	(global_label "CS_PRESS1"
+	(global_label "SPI_SCK"
 		(shape bidirectional)
 		(at 160.02 58.42 180)
 		(fields_autoplaced yes)
@@ -5969,7 +5969,7 @@
 		)
 		(uuid "d4c31fef-2d8a-4138-b09f-27cf19223c3d")
 	)
-	(global_label "SPI_MISO"
+	(global_label "SPI_MOSI"
 		(shape bidirectional)
 		(at 160.02 60.96 180)
 		(fields_autoplaced yes)
@@ -6003,7 +6003,7 @@
 		)
 		(uuid "bdb403c6-11d0-4156-ad02-57cca91749e7")
 	)
-	(global_label "SPI_MOSI"
+	(global_label "SPI_MISO"
 		(shape bidirectional)
 		(at 160.02 63.5 180)
 		(fields_autoplaced yes)
@@ -6037,7 +6037,7 @@
 		)
 		(uuid "58264021-df62-4e49-8eae-12a2104d8894")
 	)
-	(global_label "SPI_SCK"
+	(global_label "CS_PRESS1"
 		(shape bidirectional)
 		(at 160.02 66.04 180)
 		(fields_autoplaced yes)
@@ -6073,7 +6073,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 160.02 68.58 270)
+		(at 160.02 83.82 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6083,7 +6083,7 @@
 		(dnp no)
 		(uuid "8d76f8cf-dc63-4f2f-acee-58f02a9a2b86")
 		(property "Reference" "#PWR0904"
-			(at 160.02 68.58 0)
+			(at 160.02 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6094,7 +6094,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 160.02 72.39 0)
+			(at 160.02 87.63 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6104,7 +6104,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 160.02 68.58 0)
+			(at 160.02 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6115,7 +6115,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 160.02 68.58 0)
+			(at 160.02 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6126,7 +6126,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 160.02 68.58 0)
+			(at 160.02 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6158,7 +6158,7 @@
 		)
 		(uuid "4fc1a6ba-11b8-4cd7-9407-dc88c76ccf2c")
 	)
-	(global_label "ADC_PWDN"
+	(global_label "CS_PRESS3"
 		(shape bidirectional)
 		(at 160.02 71.12 180)
 		(fields_autoplaced yes)
@@ -6192,7 +6192,7 @@
 		)
 		(uuid "3bc371dc-c0a4-4f79-be76-82e6a1ea5be9")
 	)
-	(global_label "ADC_RESET"
+	(global_label "CS_PRESS4"
 		(shape bidirectional)
 		(at 160.02 73.66 180)
 		(fields_autoplaced yes)
@@ -6226,7 +6226,7 @@
 		)
 		(uuid "58f35cbd-124d-49ce-9c9d-c4ffe9041969")
 	)
-	(global_label "ADC_START"
+	(global_label "CS_ACC1"
 		(shape bidirectional)
 		(at 160.02 76.2 180)
 		(fields_autoplaced yes)
@@ -6260,7 +6260,7 @@
 		)
 		(uuid "a05e0fb0-f395-47dd-86a5-98211197882c")
 	)
-	(global_label "ADC_DRDY"
+	(global_label "CS_ACC2"
 		(shape bidirectional)
 		(at 160.02 78.74 180)
 		(fields_autoplaced yes)
@@ -6294,7 +6294,7 @@
 		)
 		(uuid "fec23dac-bc5b-401e-9f6d-9fa5ce6a9a87")
 	)
-	(global_label "ADC_CS2"
+	(global_label "INT_POD"
 		(shape bidirectional)
 		(at 160.02 81.28 180)
 		(fields_autoplaced yes)
@@ -6328,9 +6328,9 @@
 		)
 		(uuid "a4f363f4-b9fd-4032-acb2-4064b6a93ab1")
 	)
-	(global_label "ADC_CS1"
+	(global_label "CS_PRESS2"
 		(shape bidirectional)
-		(at 160.02 83.82 180)
+		(at 160.02 68.58 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6340,7 +6340,7 @@
 		)
 		(uuid "70011001-002a-4a09-9957-dddf815f6e2d")
 		(property "Intersheetrefs" ""
-			(at 160.02 83.82 0)
+			(at 160.02 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6362,7 +6362,7 @@
 		)
 		(uuid "2563bc80-f84e-4b1e-8aeb-ab04d21990ca")
 	)
-	(global_label "ADC_MISO"
+	(global_label "I2C_SDA"
 		(shape bidirectional)
 		(at 160.02 86.36 180)
 		(fields_autoplaced yes)
@@ -6396,7 +6396,7 @@
 		)
 		(uuid "18e87c79-19bc-44ad-8905-a9f722091a90")
 	)
-	(global_label "ADC_MOSI"
+	(global_label "I2C_SCL"
 		(shape bidirectional)
 		(at 160.02 88.9 180)
 		(fields_autoplaced yes)
@@ -6430,7 +6430,7 @@
 		)
 		(uuid "035ccf14-2c85-4f40-86a4-9995926e2105")
 	)
-	(global_label "ADC_SCK"
+	(global_label "INT_PPG"
 		(shape bidirectional)
 		(at 160.02 91.44 180)
 		(fields_autoplaced yes)
@@ -6551,7 +6551,7 @@
 		)
 		(uuid "ca6f12ee-2809-43ba-83f4-4c5ba8b10dd4")
 	)
-	(global_label "VOUT1"
+	(global_label "VOUTLDO1"
 		(shape bidirectional)
 		(at 160.02 96.52 180)
 		(fields_autoplaced yes)
@@ -6577,7 +6577,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 160.02 96.52 0)
+		(at 160.02 27.94 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6587,7 +6587,7 @@
 		(dnp no)
 		(uuid "7fc853fd-de64-4525-9716-edb9741d7d20")
 		(property "Reference" "#FLG01"
-			(at 160.02 96.52 0)
+			(at 160.02 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6598,7 +6598,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 160.02 100.33 0)
+			(at 160.02 31.75 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6608,7 +6608,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 160.02 96.52 0)
+			(at 160.02 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6619,7 +6619,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 160.02 96.52 0)
+			(at 160.02 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6630,7 +6630,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 160.02 96.52 0)
+			(at 160.02 27.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6662,7 +6662,7 @@
 		)
 		(uuid "b01f9f04-5289-4b52-8bff-60ea7b36cb76")
 	)
-	(global_label "VOUT2"
+	(global_label "VOUTLDO2"
 		(shape bidirectional)
 		(at 160.02 99.06 180)
 		(fields_autoplaced yes)

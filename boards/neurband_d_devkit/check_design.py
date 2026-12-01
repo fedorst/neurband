@@ -1,4 +1,10 @@
-"""Export the rev D schematic and check its electrical connections with KiCad and Python."""
+"""Export the two rev D schematics and check their electrical connections with KiCad and Python.
+
+The devkit is two boards joined by a 32-contact flat cable. The centre board (this folder) holds the
+processor, radio, power, IMU and storage. The EMG side board (../neurband_d_afe) holds J2 and the two
+ADS1298s. Centre J3 pin n meets side J4 pin 33 - n, because the cable runs straight across from one
+connector to the other and the two connectors face each other. The checker joins the two netlists
+through that cable and then checks the circuit as one."""
 from collections import Counter
 from pathlib import Path
 import csv
@@ -9,6 +15,30 @@ import tempfile
 import xml.etree.ElementTree as ET
 
 SCHEMATIC = Path(__file__).resolve().with_name("neurband_d_devkit.kicad_sch")
+SIDE_SCHEMATIC = Path(__file__).resolve().parents[1] / "neurband_d_afe" / "neurband_d_afe.kicad_sch"
+
+# U3 and U4 are ADS1298CZXGR in the 64-ball NFBGA (ZXG). The assertions below keep the TQFP-64
+# pin numbers of TI's datasheet, which are easier to read, and BALL turns each into its ball name
+# (TI ADS1298 datasheet SBAS459K, pin tables for both packages).
+BALL = {1: "A2", 2: "A1", 3: "B2", 4: "B1", 5: "C2", 6: "C1", 7: "D2", 8: "D1", 9: "E2", 10: "E1", 11: "F2", 12: "F1", 13: "G2", 14: "G1", 15: "H2", 16: "H1", 17: "E3", 18: "F3", 19: "A4", 20: "A5", 21: "A6", 22: "B4", 23: "B5", 24: "H3", 25: "H4", 26: "G3", 27: "G4", 28: "H5", 29: "F4", 30: "H6", 31: "E4", 32: "C5", 33: "C7", 34: "H8", 35: "G5", 36: "G6", 37: "G8", 38: "G7", 39: "F7", 40: "F8", 41: "F6", 42: "F5", 43: "E8", 44: "E7", 45: "E6", 46: "E5", 47: "D6", 48: "C8", 49: "D7", 50: "D8", 51: "H7", 52: "B8", 53: "A8", 54: "A7", 55: "B7", 56: "B6", 57: "D4", 58: "D5", 59: "C6", 60: "C4", 61: "C3", 62: "A3", 63: "B3", 64: "D3"}
+
+
+def ball(pin):
+    """Turn "U3.39" into "U3.F7". Other parts' pins pass unchanged."""
+    ref, _, number = pin.partition(".")
+    if ref in ("U3", "U4") and number.isdigit():
+        return f"{ref}.{BALL[int(number)]}"
+    return pin
+
+
+# Centre board J3 pin -> net. Side board J4 pin 33 - n carries the same net.
+JOINT = {
+    1: "GND", 2: "VOUTLDO2", 3: "VOUTLDO1", 4: "GND", 5: "INT_PPG", 6: "I2C_SCL", 7: "I2C_SDA",
+    8: "GND", 9: "INT_POD", 10: "CS_ACC2", 11: "CS_ACC1", 12: "CS_PRESS4", 13: "CS_PRESS3",
+    14: "CS_PRESS2", 15: "CS_PRESS1", 16: "SPI_MISO", 17: "SPI_MOSI", 18: "SPI_SCK", 19: "GND",
+    20: "ADC_PWDN", 21: "ADC_RESET", 22: "ADC_START", 23: "ADC_DRDY", 24: "ADC_CS2", 25: "ADC_CS1",
+    26: "ADC_MISO", 27: "ADC_MOSI", 28: "ADC_SCK", 29: "GND", 30: "VOUT1", 31: "VOUT2", 32: "GND",
+}
 
 # A control net has exactly these endpoints. Supply rails may have additional loads.
 CONTROLS = {
@@ -72,16 +102,51 @@ SUPPLIES = {
 }
 
 
-def check_connections(root):
+def read_netlist(root):
     nets = {
         net.get("name"): {f"{p.get('ref')}.{p.get('pin')}" for p in net.findall("node")}
         for net in root.findall("./nets/net")
     }
     parts = {part.get("ref"): part for part in root.findall("./components/comp")}
+    return nets, parts
+
+
+def join_boards(centre, side):
+    """Check the joint cable, then join the two netlists into one with the cable made transparent."""
+    (cnets, cparts), (snets, sparts) = centre, side
+    shared = set(cparts) & set(sparts)
+    if shared:
+        raise ValueError(f"reference designators on both boards: {sorted(shared)}")
+    pin_net = {}
+    for nets, ref in ((cnets, "J3"), (snets, "J4")):
+        for name, pins in nets.items():
+            for pin in pins:
+                if pin.startswith(ref + "."):
+                    pin_net[pin] = name
+    for pin, name in JOINT.items():
+        centre_net, side_net = pin_net.get(f"J3.{pin}"), pin_net.get(f"J4.{33 - pin}")
+        if centre_net != name or side_net != name:
+            raise ValueError(f"joint pin J3.{pin} / J4.{33 - pin}: expected {name}, "
+                             f"found {centre_net} / {side_net}")
+    if pin_net.get("J3.MP") != "GND" or pin_net.get("J4.MP") != "GND":
+        raise ValueError("joint connector shells must be on GND")
+    for name in snets:
+        if re.match(r"CH\d+_[PN]$|BIAS$|Net-\(U[34]-IN", name) and any(p.startswith("J4.") for p in snets[name]):
+            raise ValueError(f"EMG net {name} crosses the joint")
+    nets = {}
+    for source in (cnets, snets):
+        for name, pins in source.items():
+            nets.setdefault(name, set()).update(p for p in pins if not p.startswith(("J3.", "J4.")))
+    parts = {**cparts, **sparts}
+    return nets, parts
+
+
+def check_connections(netlist):
+    nets, parts = netlist
     counts = Counter()
 
     def require(group, name, pins, *, exact=True):
-        expected = set(pins.split())
+        expected = {ball(p) for p in pins.split()}
         actual = nets.get(name, set())
         missing = expected - actual
         unexpected = actual - expected if exact else set()
@@ -95,16 +160,26 @@ def check_connections(root):
             raise ValueError(f"{ref}: expected {wanted}, found {actual}")
         counts["component values"] += 1
 
+    # Each ADC takes its eight channels in reverse order (CH1 on IN8 ... CH8 on IN1, and CH9 on
+    # U4's IN8 ... CH16 on IN1). The reversal matches J2's pin order to the BGA's ball rows, so the
+    # input lines on the side board do not cross. Firmware maps ADC channels back to electrodes.
     for index in range(16):
         for side, polarity in enumerate("PN"):
             connector = (2, 11, 21, 30)[index // 4] + 2 * (index % 4) + side
-            resistor = f"R{201 + 2 * index + side}"
+            adc_input = 8 - index % 8
+            # Two channels share one 4-resistor array (RN201 = CH1 and CH2, ... RN208 = CH15 and
+            # CH16). Unit u joins electrode-side pin u to ADC-side pin 9 - u: P then N of the odd
+            # channel on units 4 and 3, P then N of the even channel on units 2 and 1. On the underside
+            # footprint, turned 180 degrees, units 4 to 1 then run top to bottom on both sides.
+            array = f"RN{201 + index // 2}"
+            unit = (4 if index % 2 == 0 else 2) - side
             adc = f"U{3 + index // 8}"
-            pin = 16 - 2 * (index % 8) - side
-            require("electrode connections", f"CH{index + 1}_{polarity}", f"J2.{connector} {resistor}.1")
-            adc_net = f"Net-({adc}-IN{index % 8 + 1}{polarity})"
-            require("electrode connections", adc_net, f"{resistor}.2 {adc}.{pin}")
-            value(resistor, "10 kR")
+            pin = BALL[16 - 2 * (adc_input - 1) - side]
+            require("electrode connections", f"CH{index + 1}_{polarity}", f"J2.{connector} {array}.{unit}")
+            adc_net = f"Net-({adc}-IN{adc_input}{polarity})"
+            require("electrode connections", adc_net, f"{array}.{9 - unit} {adc}.{pin}")
+            if side == 0 and index % 2 == 0:
+                value(array, "10 kR x4")
 
     selects = zip(("PRESS1", "PRESS2", "PRESS3", "PRESS4", "ACC1", "ACC2"), (39, 40, 41, 47, 50, 7))
     for index, (device, pin) in enumerate(selects):
@@ -132,11 +207,11 @@ def check_connections(root):
     return counts
 
 
-def check_erc(report):
+def check_erc(report, allow_adc_warnings):
     # ADS1298 unused GPIOs go to DGND, and unused pace/test pins go to AVDD.
     # Also check the real rail names above so the power flags alone cannot mask a miswire.
     allowed = {
-        frozenset((f"{adc}.{pin}", "#FLG011.1" if pin in (17, 18) else "#FLG02.1"))
+        frozenset((f"{adc}.{BALL[pin]}", "#FLG011.1" if pin in (17, 18) else "#FLG02.1"))
         for adc in ("U3", "U4") for pin in (17, 18, 42, 44, 45, 46)
     }
     warnings = 0
@@ -147,7 +222,7 @@ def check_erc(report):
                 match = re.match(r"Symbol (\S+) Pin (\S+) ", item["description"])
                 if match:
                     ends.append(".".join(match.groups()))
-            if (finding["severity"] == "warning" and finding["type"] == "pin_to_pin"
+            if (allow_adc_warnings and finding["severity"] == "warning" and finding["type"] == "pin_to_pin"
                     and len(finding["items"]) == 2 and frozenset(ends) in allowed):
                 warnings += 1
             else:
@@ -155,15 +230,17 @@ def check_erc(report):
     return warnings
 
 
-def test_swapped_polarity(root):
-    """Mutate the exported copy only: exercise the same check against a known bad circuit."""
-    nodes = {p.get("pin"): p for p in root.findall("./nets/net/node[@ref='U3']")}
-    nodes["15"].set("pin", "16")
-    nodes["16"].set("pin", "15")
+def test_swapped_polarity(netlist):
+    """Mutate a copy only: exercise the same check against a known bad circuit."""
+    nets, parts = netlist
+    swapped = {}
+    for name, pins in nets.items():
+        swap = {ball("U3.15"): ball("U3.16"), ball("U3.16"): ball("U3.15")}
+        swapped[name] = {swap.get(p, p) for p in pins}
     try:
-        check_connections(root)
+        check_connections((swapped, parts))
     except ValueError as error:
-        if "Net-(U3-IN1P)" in str(error) and "U3.16" in str(error):
+        if "Net-(U3-IN1P)" in str(error) and ball("U3.16") in str(error):
             return
         raise
     raise RuntimeError("The checker accepted a swapped differential pair")
@@ -179,7 +256,6 @@ def check_board_anchors(directory):
     # KiCad's placement-file Y is Cartesian, the negative of the editor coordinate.
     anchors = {
         "AE1": (103.8, 90.15, 0, "top"),
-        "J2": (100.0, 113.05, 90, "top"),
         "J1": (84.35, 105.9, 270, "bottom"),
     }
     for index in range(4):
@@ -192,20 +268,28 @@ def check_board_anchors(directory):
     return len(anchors)
 
 
+def export(schematic, directory, name):
+    xml = Path(directory) / f"{name}.xml"
+    erc = Path(directory) / f"{name}_erc.json"
+    subprocess.run(["kicad-cli", "sch", "export", "netlist", "--format", "kicadxml",
+                    "-o", str(xml), str(schematic)], check=True)
+    subprocess.run(["kicad-cli", "sch", "erc", "--format", "json",
+                    "-o", str(erc), str(schematic)], check=True)
+    return read_netlist(ET.parse(xml).getroot()), json.loads(erc.read_text())
+
+
 def main():
     with tempfile.TemporaryDirectory() as directory:
-        xml = Path(directory) / "schematic.xml"
-        erc = Path(directory) / "erc.json"
-        subprocess.run(["kicad-cli", "sch", "export", "netlist", "--format", "kicadxml",
-                        "-o", str(xml), str(SCHEMATIC)], check=True)
-        subprocess.run(["kicad-cli", "sch", "erc", "--format", "json",
-                        "-o", str(erc), str(SCHEMATIC)], check=True)
-        root = ET.parse(xml).getroot()
-        counts = check_connections(root)
-        reviewed = check_erc(json.loads(erc.read_text()))
+        centre, centre_erc = export(SCHEMATIC, directory, "centre")
+        side, side_erc = export(SIDE_SCHEMATIC, directory, "side")
+        netlist = join_boards(centre, side)
+        counts = check_connections(netlist)
+        check_erc(centre_erc, allow_adc_warnings=False)
+        reviewed = check_erc(side_erc, allow_adc_warnings=True)
         anchors = check_board_anchors(directory)
-        test_swapped_polarity(root)
-        print(f"PASS: {sum(counts.values())} electrical assertions, all footprints assigned, {anchors} board anchors.")
+        test_swapped_polarity(netlist)
+        print(f"PASS: joint J3/J4 checked on {len(JOINT)} contacts, {sum(counts.values())} electrical assertions, "
+              f"all footprints assigned, {anchors} centre board anchors.")
         print(", ".join(f"{count} {name}" for name, count in counts.items()))
         print(f"ERC: {reviewed} reviewed ADC warnings. Deliberately swapped ADC pins detected.")
 

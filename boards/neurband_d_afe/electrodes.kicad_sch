@@ -461,7 +461,347 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Devkit:ADS1298IPAGR"
+		(symbol "Devkit:R_Pack04_Small"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "RN"
+				(at 0.762 0.508 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "R_Pack04_Small"
+				(at 0.762 -1.016 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "4 isolated resistors in one array, one resistor per unit (pins 1-8, 2-7, 3-6, 4-5), small US symbol"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "r resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R?Array?Convex?4x*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_Pack04_Small_1_1"
+				(polyline
+					(pts
+						(xy 0 1.524) (xy 1.016 1.143) (xy 0 0.762) (xy -1.016 0.381) (xy 0 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 1.016 -0.381) (xy 0 -0.762) (xy -1.016 -1.143) (xy 0 -1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at 0 2.54 270)
+					(length 1.016)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -2.54 90)
+					(length 1.016)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "R_Pack04_Small_2_1"
+				(polyline
+					(pts
+						(xy 0 1.524) (xy 1.016 1.143) (xy 0 0.762) (xy -1.016 0.381) (xy 0 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 1.016 -0.381) (xy 0 -0.762) (xy -1.016 -1.143) (xy 0 -1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at 0 2.54 270)
+					(length 1.016)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -2.54 90)
+					(length 1.016)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "R_Pack04_Small_3_1"
+				(polyline
+					(pts
+						(xy 0 1.524) (xy 1.016 1.143) (xy 0 0.762) (xy -1.016 0.381) (xy 0 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 1.016 -0.381) (xy 0 -0.762) (xy -1.016 -1.143) (xy 0 -1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at 0 2.54 270)
+					(length 1.016)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -2.54 90)
+					(length 1.016)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "R_Pack04_Small_4_1"
+				(polyline
+					(pts
+						(xy 0 1.524) (xy 1.016 1.143) (xy 0 0.762) (xy -1.016 0.381) (xy 0 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 1.016 -0.381) (xy 0 -0.762) (xy -1.016 -1.143) (xy 0 -1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at 0 2.54 270)
+					(length 1.016)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -2.54 90)
+					(length 1.016)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Devkit:ADS1298CZXGR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -478,7 +818,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "ADS1298IPAGR"
+			(property "Value" "ADS1298CZXGR"
 				(at 6.35 41.91 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -489,7 +829,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Package_QFP:TQFP-64_10x10mm_P0.5mm"
+			(property "Footprint" "Devkit:NFBGA-64_8x8mm_Layout8x8_P0.8mm"
 				(at 0 -53.34 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -512,7 +852,7 @@
 					)
 				)
 			)
-			(property "Description" "ADS1298 Low-Power, 8-Channel, 24-Bit Analog Front-End for Biopotential Measurements, TQFP-64"
+			(property "Description" "ADS1298 Low-Power, 8-Channel, 24-Bit Analog Front-End for Biopotential Measurements, NFBGA-64 (ZXG), 0 to 70 C"
 				(at 0 -2.54 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -534,7 +874,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "TQFP*10x10mm*P0.5mm*"
+			(property "ki_fp_filters" "*NFBGA*64*8x8*P0.8mm*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -545,7 +885,7 @@
 					)
 				)
 			)
-			(symbol "ADS1298IPAGR_0_1"
+			(symbol "ADS1298CZXGR_0_1"
 				(rectangle
 					(start -15.24 40.64)
 					(end 15.24 -40.64)
@@ -558,7 +898,7 @@
 					)
 				)
 			)
-			(symbol "ADS1298IPAGR_1_1"
+			(symbol "ADS1298CZXGR_1_1"
 				(pin input line
 					(at -17.78 -17.78 0)
 					(length 2.54)
@@ -569,7 +909,7 @@
 							)
 						)
 					)
-					(number "1"
+					(number "A2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -587,7 +927,7 @@
 							)
 						)
 					)
-					(number "2"
+					(number "A1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -605,7 +945,7 @@
 							)
 						)
 					)
-					(number "3"
+					(number "B2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -623,7 +963,7 @@
 							)
 						)
 					)
-					(number "4"
+					(number "B1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -641,7 +981,7 @@
 							)
 						)
 					)
-					(number "5"
+					(number "C2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -659,7 +999,7 @@
 							)
 						)
 					)
-					(number "6"
+					(number "C1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -677,7 +1017,7 @@
 							)
 						)
 					)
-					(number "7"
+					(number "D2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -695,7 +1035,7 @@
 							)
 						)
 					)
-					(number "8"
+					(number "D1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -713,7 +1053,7 @@
 							)
 						)
 					)
-					(number "9"
+					(number "E2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -731,7 +1071,7 @@
 							)
 						)
 					)
-					(number "10"
+					(number "E1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -749,7 +1089,7 @@
 							)
 						)
 					)
-					(number "11"
+					(number "F2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -767,7 +1107,7 @@
 							)
 						)
 					)
-					(number "12"
+					(number "F1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -785,7 +1125,7 @@
 							)
 						)
 					)
-					(number "13"
+					(number "G2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -803,7 +1143,7 @@
 							)
 						)
 					)
-					(number "14"
+					(number "G1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -821,7 +1161,7 @@
 							)
 						)
 					)
-					(number "15"
+					(number "H2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -839,7 +1179,7 @@
 							)
 						)
 					)
-					(number "16"
+					(number "H1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -857,7 +1197,7 @@
 							)
 						)
 					)
-					(number "17"
+					(number "E3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -875,7 +1215,7 @@
 							)
 						)
 					)
-					(number "18"
+					(number "F3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -893,7 +1233,7 @@
 							)
 						)
 					)
-					(number "19"
+					(number "A4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -911,7 +1251,7 @@
 							)
 						)
 					)
-					(number "20"
+					(number "A5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -930,7 +1270,7 @@
 							)
 						)
 					)
-					(number "21"
+					(number "A6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -949,7 +1289,7 @@
 							)
 						)
 					)
-					(number "22"
+					(number "B4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -968,7 +1308,7 @@
 							)
 						)
 					)
-					(number "23"
+					(number "B5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -986,7 +1326,7 @@
 							)
 						)
 					)
-					(number "24"
+					(number "H3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1004,7 +1344,7 @@
 							)
 						)
 					)
-					(number "25"
+					(number "H4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1022,7 +1362,7 @@
 							)
 						)
 					)
-					(number "26"
+					(number "G3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1041,7 +1381,7 @@
 							)
 						)
 					)
-					(number "27"
+					(number "G4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1059,7 +1399,7 @@
 							)
 						)
 					)
-					(number "28"
+					(number "H5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1078,7 +1418,7 @@
 							)
 						)
 					)
-					(number "29"
+					(number "F4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1096,7 +1436,7 @@
 							)
 						)
 					)
-					(number "30"
+					(number "H6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1114,7 +1454,7 @@
 							)
 						)
 					)
-					(number "31"
+					(number "E4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1133,7 +1473,7 @@
 							)
 						)
 					)
-					(number "32"
+					(number "C5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1151,7 +1491,7 @@
 							)
 						)
 					)
-					(number "33"
+					(number "C7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1169,7 +1509,7 @@
 							)
 						)
 					)
-					(number "34"
+					(number "H8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1187,7 +1527,7 @@
 							)
 						)
 					)
-					(number "35"
+					(number "G5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1205,7 +1545,7 @@
 							)
 						)
 					)
-					(number "36"
+					(number "G6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1223,7 +1563,7 @@
 							)
 						)
 					)
-					(number "37"
+					(number "G8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1241,7 +1581,7 @@
 							)
 						)
 					)
-					(number "38"
+					(number "G7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1259,7 +1599,7 @@
 							)
 						)
 					)
-					(number "39"
+					(number "F7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1277,7 +1617,7 @@
 							)
 						)
 					)
-					(number "40"
+					(number "F8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1295,7 +1635,7 @@
 							)
 						)
 					)
-					(number "41"
+					(number "F6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1313,7 +1653,7 @@
 							)
 						)
 					)
-					(number "42"
+					(number "F5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1331,7 +1671,7 @@
 							)
 						)
 					)
-					(number "43"
+					(number "E8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1349,7 +1689,7 @@
 							)
 						)
 					)
-					(number "44"
+					(number "E7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1367,7 +1707,7 @@
 							)
 						)
 					)
-					(number "45"
+					(number "E6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1385,7 +1725,7 @@
 							)
 						)
 					)
-					(number "46"
+					(number "E5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1403,7 +1743,7 @@
 							)
 						)
 					)
-					(number "47"
+					(number "D6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1421,7 +1761,7 @@
 							)
 						)
 					)
-					(number "48"
+					(number "C8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1440,7 +1780,7 @@
 							)
 						)
 					)
-					(number "49"
+					(number "D7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1459,7 +1799,7 @@
 							)
 						)
 					)
-					(number "50"
+					(number "D8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1478,7 +1818,7 @@
 							)
 						)
 					)
-					(number "51"
+					(number "H7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1496,7 +1836,7 @@
 							)
 						)
 					)
-					(number "52"
+					(number "B8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1514,7 +1854,7 @@
 							)
 						)
 					)
-					(number "53"
+					(number "A8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1532,7 +1872,7 @@
 							)
 						)
 					)
-					(number "54"
+					(number "A7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1550,7 +1890,7 @@
 							)
 						)
 					)
-					(number "55"
+					(number "B7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1569,7 +1909,7 @@
 							)
 						)
 					)
-					(number "56"
+					(number "B6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1588,7 +1928,7 @@
 							)
 						)
 					)
-					(number "57"
+					(number "D4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1607,7 +1947,7 @@
 							)
 						)
 					)
-					(number "58"
+					(number "D5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1626,7 +1966,7 @@
 							)
 						)
 					)
-					(number "59"
+					(number "C6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1644,7 +1984,7 @@
 							)
 						)
 					)
-					(number "60"
+					(number "C4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1662,7 +2002,7 @@
 							)
 						)
 					)
-					(number "61"
+					(number "C3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1680,7 +2020,7 @@
 							)
 						)
 					)
-					(number "62"
+					(number "A3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1698,7 +2038,7 @@
 							)
 						)
 					)
-					(number "63"
+					(number "B3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1716,7 +2056,7 @@
 							)
 						)
 					)
-					(number "64"
+					(number "D3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -8916,7 +9256,7 @@
 			)
 		)
 	)
-	(global_label "CH7_P"
+	(global_label "CH2_P"
 		(shape bidirectional)
 		(at 40.64 86.36 180)
 		(fields_autoplaced yes)
@@ -8940,7 +9280,7 @@
 			)
 		)
 	)
-	(global_label "CH3_N"
+	(global_label "CH6_N"
 		(shape bidirectional)
 		(at 29.21 58.42 180)
 		(fields_autoplaced yes)
@@ -8964,7 +9304,7 @@
 			)
 		)
 	)
-	(global_label "CH12_P"
+	(global_label "CH13_P"
 		(shape bidirectional)
 		(at 167.64 63.5 180)
 		(fields_autoplaced yes)
@@ -8988,7 +9328,7 @@
 			)
 		)
 	)
-	(global_label "CH12_N"
+	(global_label "CH13_N"
 		(shape bidirectional)
 		(at 156.21 66.04 180)
 		(fields_autoplaced yes)
@@ -9084,7 +9424,7 @@
 			)
 		)
 	)
-	(global_label "CH6_P"
+	(global_label "CH3_P"
 		(shape bidirectional)
 		(at 40.64 78.74 180)
 		(fields_autoplaced yes)
@@ -9156,7 +9496,7 @@
 			)
 		)
 	)
-	(global_label "CH4_N"
+	(global_label "CH5_N"
 		(shape bidirectional)
 		(at 29.21 66.04 180)
 		(fields_autoplaced yes)
@@ -9180,7 +9520,7 @@
 			)
 		)
 	)
-	(global_label "CH8_N"
+	(global_label "CH1_N"
 		(shape bidirectional)
 		(at 29.21 96.52 180)
 		(fields_autoplaced yes)
@@ -9204,7 +9544,7 @@
 			)
 		)
 	)
-	(global_label "CH13_P"
+	(global_label "CH12_P"
 		(shape bidirectional)
 		(at 167.64 71.12 180)
 		(fields_autoplaced yes)
@@ -9252,7 +9592,7 @@
 			)
 		)
 	)
-	(global_label "CH16_P"
+	(global_label "CH9_P"
 		(shape bidirectional)
 		(at 167.64 93.98 180)
 		(fields_autoplaced yes)
@@ -9372,7 +9712,7 @@
 			)
 		)
 	)
-	(global_label "CH5_N"
+	(global_label "CH4_N"
 		(shape bidirectional)
 		(at 29.21 73.66 180)
 		(fields_autoplaced yes)
@@ -9444,7 +9784,7 @@
 			)
 		)
 	)
-	(global_label "CH3_P"
+	(global_label "CH6_P"
 		(shape bidirectional)
 		(at 40.64 55.88 180)
 		(fields_autoplaced yes)
@@ -9516,7 +9856,7 @@
 			)
 		)
 	)
-	(global_label "CH10_P"
+	(global_label "CH15_P"
 		(shape bidirectional)
 		(at 167.64 48.26 180)
 		(fields_autoplaced yes)
@@ -9612,7 +9952,7 @@
 			)
 		)
 	)
-	(global_label "CH11_P"
+	(global_label "CH14_P"
 		(shape bidirectional)
 		(at 167.64 55.88 180)
 		(fields_autoplaced yes)
@@ -9636,7 +9976,7 @@
 			)
 		)
 	)
-	(global_label "CH6_N"
+	(global_label "CH3_N"
 		(shape bidirectional)
 		(at 29.21 81.28 180)
 		(fields_autoplaced yes)
@@ -9660,7 +10000,7 @@
 			)
 		)
 	)
-	(global_label "CH5_P"
+	(global_label "CH4_P"
 		(shape bidirectional)
 		(at 40.64 71.12 180)
 		(fields_autoplaced yes)
@@ -9780,7 +10120,7 @@
 			)
 		)
 	)
-	(global_label "CH9_P"
+	(global_label "CH16_P"
 		(shape bidirectional)
 		(at 167.64 40.64 180)
 		(fields_autoplaced yes)
@@ -9828,7 +10168,7 @@
 			)
 		)
 	)
-	(global_label "CH2_N"
+	(global_label "CH7_N"
 		(shape bidirectional)
 		(at 29.21 50.8 180)
 		(fields_autoplaced yes)
@@ -9900,7 +10240,7 @@
 			)
 		)
 	)
-	(global_label "CH15_P"
+	(global_label "CH10_P"
 		(shape bidirectional)
 		(at 167.64 86.36 180)
 		(fields_autoplaced yes)
@@ -9924,7 +10264,7 @@
 			)
 		)
 	)
-	(global_label "CH1_N"
+	(global_label "CH8_N"
 		(shape bidirectional)
 		(at 29.21 43.18 180)
 		(fields_autoplaced yes)
@@ -9948,7 +10288,7 @@
 			)
 		)
 	)
-	(global_label "CH8_P"
+	(global_label "CH1_P"
 		(shape bidirectional)
 		(at 40.64 93.98 180)
 		(fields_autoplaced yes)
@@ -9972,7 +10312,7 @@
 			)
 		)
 	)
-	(global_label "CH13_N"
+	(global_label "CH12_N"
 		(shape bidirectional)
 		(at 156.21 73.66 180)
 		(fields_autoplaced yes)
@@ -10020,7 +10360,7 @@
 			)
 		)
 	)
-	(global_label "CH2_P"
+	(global_label "CH7_P"
 		(shape bidirectional)
 		(at 40.64 48.26 180)
 		(fields_autoplaced yes)
@@ -10068,7 +10408,7 @@
 			)
 		)
 	)
-	(global_label "CH1_P"
+	(global_label "CH8_P"
 		(shape bidirectional)
 		(at 40.64 40.64 180)
 		(fields_autoplaced yes)
@@ -10092,7 +10432,7 @@
 			)
 		)
 	)
-	(global_label "CH16_N"
+	(global_label "CH9_N"
 		(shape bidirectional)
 		(at 156.21 96.52 180)
 		(fields_autoplaced yes)
@@ -10140,7 +10480,7 @@
 			)
 		)
 	)
-	(global_label "CH11_N"
+	(global_label "CH14_N"
 		(shape bidirectional)
 		(at 156.21 58.42 180)
 		(fields_autoplaced yes)
@@ -10212,7 +10552,7 @@
 			)
 		)
 	)
-	(global_label "CH15_N"
+	(global_label "CH10_N"
 		(shape bidirectional)
 		(at 156.21 88.9 180)
 		(fields_autoplaced yes)
@@ -10236,7 +10576,7 @@
 			)
 		)
 	)
-	(global_label "CH14_N"
+	(global_label "CH11_N"
 		(shape bidirectional)
 		(at 156.21 81.28 180)
 		(fields_autoplaced yes)
@@ -10284,7 +10624,7 @@
 			)
 		)
 	)
-	(global_label "CH4_P"
+	(global_label "CH5_P"
 		(shape bidirectional)
 		(at 40.64 63.5 180)
 		(fields_autoplaced yes)
@@ -10332,7 +10672,7 @@
 			)
 		)
 	)
-	(global_label "CH14_P"
+	(global_label "CH11_P"
 		(shape bidirectional)
 		(at 167.64 78.74 180)
 		(fields_autoplaced yes)
@@ -10356,7 +10696,7 @@
 			)
 		)
 	)
-	(global_label "CH7_N"
+	(global_label "CH2_N"
 		(shape bidirectional)
 		(at 29.21 88.9 180)
 		(fields_autoplaced yes)
@@ -10380,7 +10720,7 @@
 			)
 		)
 	)
-	(global_label "CH9_N"
+	(global_label "CH16_N"
 		(shape bidirectional)
 		(at 156.21 43.18 180)
 		(fields_autoplaced yes)
@@ -10452,7 +10792,7 @@
 			)
 		)
 	)
-	(global_label "CH10_N"
+	(global_label "CH15_N"
 		(shape bidirectional)
 		(at 156.21 50.8 180)
 		(fields_autoplaced yes)
@@ -10477,7 +10817,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Devkit:R_Pack04_Small")
 		(at 34.29 58.42 90)
 		(unit 1)
 		(body_style 1)
@@ -10487,7 +10827,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "00ccc933-b95f-4a51-9eae-e1f99e964df8")
-		(property "Reference" "R206"
+		(property "Reference" "RN203"
 			(at 34.29 57.22 90)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -10497,7 +10837,7 @@
 				)
 			)
 		)
-		(property "Value" "10 kR"
+		(property "Value" "10 kR x4"
 			(at 35.306 57.658 0)
 			(hide yes)
 			(show_name no)
@@ -10509,7 +10849,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
 			(at 34.29 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -10531,7 +10871,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small US symbol"
+		(property "Description" "10 kR x4 isolated array, 0402x4 convex"
 			(at 34.29 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -10542,7 +10882,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "4D02WGJ0103TCE"
 			(at 34.29 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -10553,7 +10893,7 @@
 				)
 			)
 		)
-		(pin "2"
+		(pin "8"
 			(uuid "b57bce14-b7ec-4ee8-9566-2601a53a7402")
 		)
 		(pin "1"
@@ -10562,7 +10902,7 @@
 		(instances
 			(project "neurband_d_afe"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
-					(reference "R206")
+					(reference "RN203")
 					(unit 1)
 				)
 			)
@@ -10646,9 +10986,9 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Devkit:R_Pack04_Small")
 		(at 172.72 48.26 90)
-		(unit 1)
+		(unit 4)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10656,7 +10996,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "029f2767-81c3-486a-b2cc-663591a290c9")
-		(property "Reference" "R219"
+		(property "Reference" "RN208"
 			(at 172.72 47.06 90)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -10666,7 +11006,7 @@
 				)
 			)
 		)
-		(property "Value" "10 kR"
+		(property "Value" "10 kR x4"
 			(at 173.736 47.498 0)
 			(hide yes)
 			(show_name no)
@@ -10678,7 +11018,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
 			(at 172.72 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -10700,7 +11040,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small US symbol"
+		(property "Description" "10 kR x4 isolated array, 0402x4 convex"
 			(at 172.72 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -10711,7 +11051,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "4D02WGJ0103TCE"
 			(at 172.72 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -10722,17 +11062,17 @@
 				)
 			)
 		)
-		(pin "2"
+		(pin "5"
 			(uuid "12f4ffa4-56a0-4311-9dc9-47eeca6e92a3")
 		)
-		(pin "1"
+		(pin "4"
 			(uuid "0c6c9f53-62bf-45e8-a41f-323a703f2385")
 		)
 		(instances
 			(project "neurband_d_afe"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
-					(reference "R219")
-					(unit 1)
+					(reference "RN208")
+					(unit 4)
 				)
 			)
 		)
@@ -11232,9 +11572,9 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Devkit:R_Pack04_Small")
 		(at 161.29 50.8 90)
-		(unit 1)
+		(unit 3)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -11242,7 +11582,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0de73bc7-a0c8-4d36-9359-1eff638edbd3")
-		(property "Reference" "R220"
+		(property "Reference" "RN208"
 			(at 161.29 49.6 90)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -11252,7 +11592,7 @@
 				)
 			)
 		)
-		(property "Value" "10 kR"
+		(property "Value" "10 kR x4"
 			(at 162.306 50.038 0)
 			(hide yes)
 			(show_name no)
@@ -11264,7 +11604,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
 			(at 161.29 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -11286,7 +11626,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small US symbol"
+		(property "Description" "10 kR x4 isolated array, 0402x4 convex"
 			(at 161.29 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -11297,7 +11637,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "4D02WGJ0103TCE"
 			(at 161.29 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -11308,23 +11648,23 @@
 				)
 			)
 		)
-		(pin "1"
+		(pin "6"
 			(uuid "545d0c02-fe0c-42dd-badd-95e6f929cae4")
 		)
-		(pin "2"
+		(pin "3"
 			(uuid "fb1d1f64-a92b-482f-ad6e-50260de9dd00")
 		)
 		(instances
 			(project "neurband_d_afe"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
-					(reference "R220")
-					(unit 1)
+					(reference "RN208")
+					(unit 3)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Devkit:R_Pack04_Small")
 		(at 34.29 43.18 90)
 		(unit 1)
 		(body_style 1)
@@ -11334,7 +11674,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0f108e17-24d8-4ee4-9001-b58023eba3b0")
-		(property "Reference" "R202"
+		(property "Reference" "RN204"
 			(at 34.29 41.98 90)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -11344,7 +11684,7 @@
 				)
 			)
 		)
-		(property "Value" "10 kR"
+		(property "Value" "10 kR x4"
 			(at 35.306 42.418 0)
 			(hide yes)
 			(show_name no)
@@ -11356,7 +11696,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
 			(at 34.29 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -11378,7 +11718,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small US symbol"
+		(property "Description" "10 kR x4 isolated array, 0402x4 convex"
 			(at 34.29 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -11389,7 +11729,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "4D02WGJ0103TCE"
 			(at 34.29 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -11403,20 +11743,20 @@
 		(pin "1"
 			(uuid "11a51f8e-9185-4d14-b86b-d7685b212783")
 		)
-		(pin "2"
+		(pin "8"
 			(uuid "4fc23d6f-fdd8-43b8-9f06-3557849566c0")
 		)
 		(instances
 			(project "neurband_d_afe"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
-					(reference "R202")
+					(reference "RN204")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Devkit:R_Pack04_Small")
 		(at 34.29 73.66 90)
 		(unit 1)
 		(body_style 1)
@@ -11426,7 +11766,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "11de157b-747f-41a0-b89a-84f73ebcfcda")
-		(property "Reference" "R210"
+		(property "Reference" "RN202"
 			(at 34.29 72.46 90)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -11436,7 +11776,7 @@
 				)
 			)
 		)
-		(property "Value" "10 kR"
+		(property "Value" "10 kR x4"
 			(at 35.306 72.898 0)
 			(hide yes)
 			(show_name no)
@@ -11448,7 +11788,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
 			(at 34.29 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -11470,7 +11810,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small US symbol"
+		(property "Description" "10 kR x4 isolated array, 0402x4 convex"
 			(at 34.29 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -11481,7 +11821,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "4D02WGJ0103TCE"
 			(at 34.29 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -11492,7 +11832,7 @@
 				)
 			)
 		)
-		(pin "2"
+		(pin "8"
 			(uuid "e7e9ef3c-bcbb-4531-b59b-d280ce3f15e4")
 		)
 		(pin "1"
@@ -11501,7 +11841,7 @@
 		(instances
 			(project "neurband_d_afe"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
-					(reference "R210")
+					(reference "RN202")
 					(unit 1)
 				)
 			)
@@ -11939,7 +12279,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Devkit:R_Pack04_Small")
 		(at 161.29 58.42 90)
 		(unit 1)
 		(body_style 1)
@@ -11949,7 +12289,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1b3f6548-15fa-44c2-9d3d-5e07bb98faee")
-		(property "Reference" "R222"
+		(property "Reference" "RN207"
 			(at 161.29 57.22 90)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -11959,7 +12299,7 @@
 				)
 			)
 		)
-		(property "Value" "10 kR"
+		(property "Value" "10 kR x4"
 			(at 162.306 57.658 0)
 			(hide yes)
 			(show_name no)
@@ -11971,7 +12311,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
 			(at 161.29 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -11993,7 +12333,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small US symbol"
+		(property "Description" "10 kR x4 isolated array, 0402x4 convex"
 			(at 161.29 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -12004,7 +12344,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "4D02WGJ0103TCE"
 			(at 161.29 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -12018,13 +12358,13 @@
 		(pin "1"
 			(uuid "cd851a5d-debe-429d-b246-84254f305283")
 		)
-		(pin "2"
+		(pin "8"
 			(uuid "3e5a099e-72d5-4379-88c1-1f7bf0949fd9")
 		)
 		(instances
 			(project "neurband_d_afe"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
-					(reference "R222")
+					(reference "RN207")
 					(unit 1)
 				)
 			)
@@ -13437,9 +13777,9 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Devkit:R_Pack04_Small")
 		(at 161.29 96.52 90)
-		(unit 1)
+		(unit 3)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -13447,7 +13787,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3fbbd231-0bd8-4c37-9448-a27227df8daf")
-		(property "Reference" "R232"
+		(property "Reference" "RN205"
 			(at 161.29 95.32 90)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -13457,7 +13797,7 @@
 				)
 			)
 		)
-		(property "Value" "10 kR"
+		(property "Value" "10 kR x4"
 			(at 162.306 95.758 0)
 			(hide yes)
 			(show_name no)
@@ -13469,7 +13809,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
 			(at 161.29 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -13491,7 +13831,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small US symbol"
+		(property "Description" "10 kR x4 isolated array, 0402x4 convex"
 			(at 161.29 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -13502,7 +13842,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "4D02WGJ0103TCE"
 			(at 161.29 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -13513,17 +13853,17 @@
 				)
 			)
 		)
-		(pin "1"
+		(pin "6"
 			(uuid "6ffd8a91-40cf-4e8d-a032-ac45c62ad7a4")
 		)
-		(pin "2"
+		(pin "3"
 			(uuid "ebd572bb-e17a-4ed1-a790-197ff3e77f22")
 		)
 		(instances
 			(project "neurband_d_afe"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
-					(reference "R232")
-					(unit 1)
+					(reference "RN205")
+					(unit 3)
 				)
 			)
 		)
@@ -13762,7 +14102,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Devkit:R_Pack04_Small")
 		(at 161.29 73.66 90)
 		(unit 1)
 		(body_style 1)
@@ -13772,7 +14112,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "47fe8db1-aec8-421d-8243-cf93a0696a22")
-		(property "Reference" "R226"
+		(property "Reference" "RN206"
 			(at 161.29 72.46 90)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -13782,7 +14122,7 @@
 				)
 			)
 		)
-		(property "Value" "10 kR"
+		(property "Value" "10 kR x4"
 			(at 162.306 72.898 0)
 			(hide yes)
 			(show_name no)
@@ -13794,7 +14134,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
 			(at 161.29 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -13816,7 +14156,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small US symbol"
+		(property "Description" "10 kR x4 isolated array, 0402x4 convex"
 			(at 161.29 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -13827,7 +14167,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "4D02WGJ0103TCE"
 			(at 161.29 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -13841,13 +14181,13 @@
 		(pin "1"
 			(uuid "a79a9051-b0be-41f1-bd5b-8594975bcdea")
 		)
-		(pin "2"
+		(pin "8"
 			(uuid "43037003-1b93-458b-902a-4e9ba03cd2b4")
 		)
 		(instances
 			(project "neurband_d_afe"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
-					(reference "R226")
+					(reference "RN206")
 					(unit 1)
 				)
 			)
@@ -13946,7 +14286,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Devkit:ADS1298IPAGR")
+		(lib_id "Devkit:ADS1298CZXGR")
 		(at 83.82 78.74 0)
 		(unit 1)
 		(body_style 1)
@@ -13967,7 +14307,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "ADS1298IPAGR"
+		(property "Value" "ADS1298CZXGR"
 			(at 90.17 36.83 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13978,7 +14318,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_QFP:TQFP-64_10x10mm_P0.5mm"
+		(property "Footprint" "Devkit:NFBGA-64_8x8mm_Layout8x8_P0.8mm"
 			(at 83.82 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -14001,7 +14341,7 @@
 				)
 			)
 		)
-		(property "Description" "ADS1298 Low-Power, 8-Channel, 24-Bit Analog Front-End for Biopotential Measurements, TQFP-64"
+		(property "Description" "ADS1298 Low-Power, 8-Channel, 24-Bit Analog Front-End for Biopotential Measurements, NFBGA-64 (ZXG), 0 to 70 C"
 			(at 83.82 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -14012,7 +14352,7 @@
 				)
 			)
 		)
-		(property "MPN" "ADS1298IPAGR"
+		(property "MPN" "ADS1298CZXGR"
 			(at 83.82 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -14023,196 +14363,196 @@
 				)
 			)
 		)
-		(pin "1"
+		(pin "A2"
 			(uuid "2dbb81f4-bc4e-47aa-8688-ddc1241d1e4f")
 		)
-		(pin "2"
+		(pin "A1"
 			(uuid "a67946fb-4201-48ea-b4cc-08fe34c99dae")
 		)
-		(pin "3"
+		(pin "B2"
 			(uuid "20f976e3-5274-4c4e-84fb-e783be81b9ae")
 		)
-		(pin "4"
+		(pin "B1"
 			(uuid "4bbcfafa-a85b-48f4-acec-4c5bdf33f86f")
 		)
-		(pin "5"
+		(pin "C2"
 			(uuid "53f54d11-202e-42d3-a90a-7973395ba63c")
 		)
-		(pin "6"
+		(pin "C1"
 			(uuid "afacfeea-24ea-4731-9b74-220bb6febadb")
 		)
-		(pin "7"
+		(pin "D2"
 			(uuid "bd1e37e1-328e-4a9c-b0a7-f8c1d0d44bef")
 		)
-		(pin "8"
+		(pin "D1"
 			(uuid "e086baa2-0a8a-49a3-a3cb-1e4b87561714")
 		)
-		(pin "9"
+		(pin "E2"
 			(uuid "03957da9-a060-44ef-aced-0dcdfe3983a4")
 		)
-		(pin "10"
+		(pin "E1"
 			(uuid "71041427-caf2-4160-b6e9-8ad77531026e")
 		)
-		(pin "11"
+		(pin "F2"
 			(uuid "3266ebee-9101-4aa6-85b8-140716127c74")
 		)
-		(pin "12"
+		(pin "F1"
 			(uuid "d3d0c407-6c2f-4d87-88c3-ed8fc1c6cc31")
 		)
-		(pin "13"
+		(pin "G2"
 			(uuid "984fb206-f3c6-49f1-8d60-af80b8dad201")
 		)
-		(pin "14"
+		(pin "G1"
 			(uuid "a9bec9a8-f0e0-4c8e-af39-e7946a47be03")
 		)
-		(pin "15"
+		(pin "H2"
 			(uuid "e84e00b9-a188-41e8-9c33-a330a0fc8277")
 		)
-		(pin "16"
+		(pin "H1"
 			(uuid "08f4ebdb-374b-416d-baa5-eb35f1d04221")
 		)
-		(pin "17"
+		(pin "E3"
 			(uuid "072df7da-aed6-46c9-9474-fdce22d171e4")
 		)
-		(pin "18"
+		(pin "F3"
 			(uuid "9db89bb0-85be-4e98-95e9-c449163a4fe8")
 		)
-		(pin "19"
+		(pin "A4"
 			(uuid "4a369e74-0bb6-43fb-99f8-7d9f917fa6dc")
 		)
-		(pin "20"
+		(pin "A5"
 			(uuid "cbda3b90-fd1a-40a5-b209-eb941b893337")
 		)
-		(pin "21"
+		(pin "A6"
 			(uuid "c7eb2f66-09e0-471b-a836-8ae43377dbb3")
 		)
-		(pin "22"
+		(pin "B4"
 			(uuid "4bb396c5-a69f-417d-85da-230120289e52")
 		)
-		(pin "23"
+		(pin "B5"
 			(uuid "7dd71497-0dad-43bd-af78-f3f81ca310be")
 		)
-		(pin "24"
+		(pin "H3"
 			(uuid "a6128e46-93cf-4321-8c20-1fe6a3be44e8")
 		)
-		(pin "25"
+		(pin "H4"
 			(uuid "3ebb4bfa-4775-4dfd-8242-da621f4120f5")
 		)
-		(pin "26"
+		(pin "G3"
 			(uuid "15c88504-4738-47e0-9c1c-58aabb62cb5a")
 		)
-		(pin "27"
+		(pin "G4"
 			(uuid "5daddaf5-ea97-40d4-bbde-5f1e0a88fc91")
 		)
-		(pin "28"
+		(pin "H5"
 			(uuid "ff71fef5-d60c-4edc-9ca3-957a6c113bfa")
 		)
-		(pin "29"
+		(pin "F4"
 			(uuid "a739c8ff-408d-4034-9162-e6935e7d6e6b")
 		)
-		(pin "30"
+		(pin "H6"
 			(uuid "4f7e23d7-bab8-4c3d-8f0a-f5c4de65b8a9")
 		)
-		(pin "31"
+		(pin "E4"
 			(uuid "87be8f32-b56f-49f7-85fd-05cdf8a9982e")
 		)
-		(pin "32"
+		(pin "C5"
 			(uuid "5af2b9e0-8db1-43bb-b469-997a3850b6e9")
 		)
-		(pin "33"
+		(pin "C7"
 			(uuid "045a5e19-4add-46fb-acb6-33dc4c86db18")
 		)
-		(pin "34"
+		(pin "H8"
 			(uuid "fae55223-6941-4a2e-a9fa-9c5099c5923e")
 		)
-		(pin "35"
+		(pin "G5"
 			(uuid "29d24c8d-154f-4f60-8d10-e1a32bba466d")
 		)
-		(pin "36"
+		(pin "G6"
 			(uuid "993b3482-fca1-4a2f-959e-60b175228d9c")
 		)
-		(pin "37"
+		(pin "G8"
 			(uuid "d2d9e2cc-d5e6-4f66-80c4-65f6172eeea4")
 		)
-		(pin "38"
+		(pin "G7"
 			(uuid "53f8a5d6-f361-4d5d-bf5d-ebbc2d42cc16")
 		)
-		(pin "39"
+		(pin "F7"
 			(uuid "b26e5162-88b7-48c2-9298-731b8e20880e")
 		)
-		(pin "40"
+		(pin "F8"
 			(uuid "3ef51c14-9a74-4d9d-bb6e-f6cf6dcc6261")
 		)
-		(pin "41"
+		(pin "F6"
 			(uuid "ca8448b2-5848-464c-b223-b39747fd636d")
 		)
-		(pin "42"
+		(pin "F5"
 			(uuid "bf17fc9f-9d43-4892-a7c6-56b49f305dbc")
 		)
-		(pin "43"
+		(pin "E8"
 			(uuid "4290bc91-b569-4de1-a5e3-158436e91716")
 		)
-		(pin "44"
+		(pin "E7"
 			(uuid "176afa05-a67c-4d62-90e4-dbbaadaeec64")
 		)
-		(pin "45"
+		(pin "E6"
 			(uuid "5efa34c3-b9a8-411c-82ef-e73f46f46f6e")
 		)
-		(pin "46"
+		(pin "E5"
 			(uuid "976a0b11-1f74-4b5c-a6d2-eea3ddabeedb")
 		)
-		(pin "47"
+		(pin "D6"
 			(uuid "4595dd3c-e330-4727-8f4a-99d7fe075ed7")
 		)
-		(pin "48"
+		(pin "C8"
 			(uuid "1c649d06-60ca-4321-b682-9eae33a23f2f")
 		)
-		(pin "49"
+		(pin "D7"
 			(uuid "eecdb2de-6ac5-4d56-a2d7-d1748afd5412")
 		)
-		(pin "50"
+		(pin "D8"
 			(uuid "c9becc43-d3af-4bb1-8b7b-fef80c1c782a")
 		)
-		(pin "51"
+		(pin "H7"
 			(uuid "32da7933-1996-4e97-8a97-89469df8c9ed")
 		)
-		(pin "52"
+		(pin "B8"
 			(uuid "ff2ee071-ff96-4649-8e23-2d687b7fbbf2")
 		)
-		(pin "53"
+		(pin "A8"
 			(uuid "fc7982ae-4acd-47b5-9e14-015c77d0193e")
 		)
-		(pin "54"
+		(pin "A7"
 			(uuid "327cdbbb-4abc-4395-aa7f-b4645dc137e0")
 		)
-		(pin "55"
+		(pin "B7"
 			(uuid "df6e7710-61fc-49af-b134-ca311e17a38f")
 		)
-		(pin "56"
+		(pin "B6"
 			(uuid "7e67c0fd-9c7d-40e3-91ae-c0eb74a897a8")
 		)
-		(pin "57"
+		(pin "D4"
 			(uuid "fadc1ca4-fbb6-4796-a3cf-8ae8538cd737")
 		)
-		(pin "58"
+		(pin "D5"
 			(uuid "825f25cb-8633-4db0-8e66-bcec8ab6a20c")
 		)
-		(pin "59"
+		(pin "C6"
 			(uuid "e9ac1aa6-869b-4f5f-accb-a65a623a2268")
 		)
-		(pin "60"
+		(pin "C4"
 			(uuid "cddeeedf-45fc-4d66-a53e-399a8ac81d3d")
 		)
-		(pin "61"
+		(pin "C3"
 			(uuid "58478cdc-8cfe-45a2-9d1a-1ff94b6afad3")
 		)
-		(pin "62"
+		(pin "A3"
 			(uuid "c6cbecaa-914d-46b9-8a78-16a05991a9f4")
 		)
-		(pin "63"
+		(pin "B3"
 			(uuid "e4d596ae-284c-4635-9155-24d11b478668")
 		)
-		(pin "64"
+		(pin "D3"
 			(uuid "164a112d-3a46-4bee-99fe-6324bb74e401")
 		)
 		(instances
@@ -14225,7 +14565,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Devkit:R_Pack04_Small")
 		(at 161.29 88.9 90)
 		(unit 1)
 		(body_style 1)
@@ -14235,7 +14575,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4dc07f9c-b59b-4b77-aad9-9b6a10f0c030")
-		(property "Reference" "R230"
+		(property "Reference" "RN205"
 			(at 161.29 87.7 90)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -14245,7 +14585,7 @@
 				)
 			)
 		)
-		(property "Value" "10 kR"
+		(property "Value" "10 kR x4"
 			(at 162.306 88.138 0)
 			(hide yes)
 			(show_name no)
@@ -14257,7 +14597,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
 			(at 161.29 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -14279,7 +14619,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small US symbol"
+		(property "Description" "10 kR x4 isolated array, 0402x4 convex"
 			(at 161.29 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -14290,7 +14630,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "4D02WGJ0103TCE"
 			(at 161.29 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -14304,22 +14644,22 @@
 		(pin "1"
 			(uuid "3805071d-aa4c-4577-9a5a-57f6d05dca84")
 		)
-		(pin "2"
+		(pin "8"
 			(uuid "870359c3-64f9-498f-a212-03f6180c7f9e")
 		)
 		(instances
 			(project "neurband_d_afe"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
-					(reference "R230")
+					(reference "RN205")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Devkit:R_Pack04_Small")
 		(at 172.72 93.98 90)
-		(unit 1)
+		(unit 4)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -14327,7 +14667,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "50a6528f-383e-4217-8536-6b4302b3801c")
-		(property "Reference" "R231"
+		(property "Reference" "RN205"
 			(at 172.72 92.78 90)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -14337,7 +14677,7 @@
 				)
 			)
 		)
-		(property "Value" "10 kR"
+		(property "Value" "10 kR x4"
 			(at 173.736 93.218 0)
 			(hide yes)
 			(show_name no)
@@ -14349,7 +14689,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
 			(at 172.72 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -14371,7 +14711,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small US symbol"
+		(property "Description" "10 kR x4 isolated array, 0402x4 convex"
 			(at 172.72 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -14382,7 +14722,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "4D02WGJ0103TCE"
 			(at 172.72 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -14393,17 +14733,17 @@
 				)
 			)
 		)
-		(pin "2"
+		(pin "5"
 			(uuid "7d154396-b9cd-4bcc-8822-dee726c77c79")
 		)
-		(pin "1"
+		(pin "4"
 			(uuid "b6f01cb9-def9-4f38-9c8a-2826bdcde1f0")
 		)
 		(instances
 			(project "neurband_d_afe"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
-					(reference "R231")
-					(unit 1)
+					(reference "RN205")
+					(unit 4)
 				)
 			)
 		)
@@ -14499,9 +14839,9 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Devkit:R_Pack04_Small")
 		(at 172.72 55.88 90)
-		(unit 1)
+		(unit 2)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -14509,7 +14849,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "553d241c-63de-451e-bff2-b4fff801be96")
-		(property "Reference" "R221"
+		(property "Reference" "RN207"
 			(at 172.72 54.68 90)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -14519,7 +14859,7 @@
 				)
 			)
 		)
-		(property "Value" "10 kR"
+		(property "Value" "10 kR x4"
 			(at 173.736 55.118 0)
 			(hide yes)
 			(show_name no)
@@ -14531,7 +14871,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
 			(at 172.72 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -14553,7 +14893,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small US symbol"
+		(property "Description" "10 kR x4 isolated array, 0402x4 convex"
 			(at 172.72 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -14564,7 +14904,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "4D02WGJ0103TCE"
 			(at 172.72 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -14575,25 +14915,25 @@
 				)
 			)
 		)
-		(pin "1"
+		(pin "2"
 			(uuid "acc2f3df-b594-4ae9-8bc3-8f01148b5d5b")
 		)
-		(pin "2"
+		(pin "7"
 			(uuid "34d36f1d-c595-4b53-b52b-055a551d93ff")
 		)
 		(instances
 			(project "neurband_d_afe"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
-					(reference "R221")
-					(unit 1)
+					(reference "RN207")
+					(unit 2)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Devkit:R_Pack04_Small")
 		(at 45.72 78.74 90)
-		(unit 1)
+		(unit 4)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -14601,7 +14941,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5572f5a9-6251-4fcd-af0d-0cfdc8b646ff")
-		(property "Reference" "R211"
+		(property "Reference" "RN202"
 			(at 45.72 77.54 90)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -14611,7 +14951,7 @@
 				)
 			)
 		)
-		(property "Value" "10 kR"
+		(property "Value" "10 kR x4"
 			(at 46.736 77.978 0)
 			(hide yes)
 			(show_name no)
@@ -14623,7 +14963,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
 			(at 45.72 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -14645,7 +14985,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small US symbol"
+		(property "Description" "10 kR x4 isolated array, 0402x4 convex"
 			(at 45.72 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -14656,7 +14996,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "4D02WGJ0103TCE"
 			(at 45.72 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -14667,23 +15007,23 @@
 				)
 			)
 		)
-		(pin "1"
+		(pin "4"
 			(uuid "4d2563d6-3158-4093-b2af-4a0530141e9e")
 		)
-		(pin "2"
+		(pin "5"
 			(uuid "169acb7f-a4a0-4b1a-bb21-8ec48fd6768a")
 		)
 		(instances
 			(project "neurband_d_afe"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
-					(reference "R211")
-					(unit 1)
+					(reference "RN202")
+					(unit 4)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Devkit:R_Pack04_Small")
 		(at 34.29 88.9 90)
 		(unit 1)
 		(body_style 1)
@@ -14693,7 +15033,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "55aa31a0-6e56-45c5-a50c-8dc260341d5c")
-		(property "Reference" "R214"
+		(property "Reference" "RN201"
 			(at 34.29 87.7 90)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -14703,7 +15043,7 @@
 				)
 			)
 		)
-		(property "Value" "10 kR"
+		(property "Value" "10 kR x4"
 			(at 35.306 88.138 0)
 			(hide yes)
 			(show_name no)
@@ -14715,7 +15055,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
 			(at 34.29 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -14737,7 +15077,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small US symbol"
+		(property "Description" "10 kR x4 isolated array, 0402x4 convex"
 			(at 34.29 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -14748,7 +15088,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "4D02WGJ0103TCE"
 			(at 34.29 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -14759,7 +15099,7 @@
 				)
 			)
 		)
-		(pin "2"
+		(pin "8"
 			(uuid "a9162846-b702-4a1f-b77a-755a9c5962e6")
 		)
 		(pin "1"
@@ -14768,7 +15108,7 @@
 		(instances
 			(project "neurband_d_afe"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
-					(reference "R214")
+					(reference "RN201")
 					(unit 1)
 				)
 			)
@@ -14945,9 +15285,9 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Devkit:R_Pack04_Small")
 		(at 172.72 40.64 90)
-		(unit 1)
+		(unit 2)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -14955,7 +15295,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "57c04c10-7209-49c2-8bff-b4a024d08a45")
-		(property "Reference" "R217"
+		(property "Reference" "RN208"
 			(at 172.72 39.44 90)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -14965,7 +15305,7 @@
 				)
 			)
 		)
-		(property "Value" "10 kR"
+		(property "Value" "10 kR x4"
 			(at 173.736 39.878 0)
 			(hide yes)
 			(show_name no)
@@ -14977,7 +15317,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
 			(at 172.72 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -14999,7 +15339,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small US symbol"
+		(property "Description" "10 kR x4 isolated array, 0402x4 convex"
 			(at 172.72 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -15010,7 +15350,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "4D02WGJ0103TCE"
 			(at 172.72 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -15021,25 +15361,25 @@
 				)
 			)
 		)
-		(pin "2"
+		(pin "7"
 			(uuid "eeafb006-3edf-4bdc-b53f-b6cd8aa5e298")
 		)
-		(pin "1"
+		(pin "2"
 			(uuid "3b269860-85a6-42da-8c54-4263be29df4c")
 		)
 		(instances
 			(project "neurband_d_afe"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
-					(reference "R217")
-					(unit 1)
+					(reference "RN208")
+					(unit 2)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Devkit:R_Pack04_Small")
 		(at 172.72 78.74 90)
-		(unit 1)
+		(unit 4)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -15047,7 +15387,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5a2f85ba-8008-44ed-b704-8e12d4077f6a")
-		(property "Reference" "R227"
+		(property "Reference" "RN206"
 			(at 172.72 77.54 90)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -15057,7 +15397,7 @@
 				)
 			)
 		)
-		(property "Value" "10 kR"
+		(property "Value" "10 kR x4"
 			(at 173.736 77.978 0)
 			(hide yes)
 			(show_name no)
@@ -15069,7 +15409,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
 			(at 172.72 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -15091,7 +15431,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small US symbol"
+		(property "Description" "10 kR x4 isolated array, 0402x4 convex"
 			(at 172.72 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -15102,7 +15442,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "4D02WGJ0103TCE"
 			(at 172.72 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -15113,17 +15453,17 @@
 				)
 			)
 		)
-		(pin "1"
+		(pin "4"
 			(uuid "cd1484ad-f3b4-487f-a4f3-b5dc03c9e067")
 		)
-		(pin "2"
+		(pin "5"
 			(uuid "85574483-515e-4f67-bad2-02c44ebaeee1")
 		)
 		(instances
 			(project "neurband_d_afe"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
-					(reference "R227")
-					(unit 1)
+					(reference "RN206")
+					(unit 4)
 				)
 			)
 		)
@@ -15219,7 +15559,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Devkit:ADS1298IPAGR")
+		(lib_id "Devkit:ADS1298CZXGR")
 		(at 210.82 78.74 0)
 		(unit 1)
 		(body_style 1)
@@ -15240,7 +15580,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "ADS1298IPAGR"
+		(property "Value" "ADS1298CZXGR"
 			(at 217.17 36.83 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15251,7 +15591,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_QFP:TQFP-64_10x10mm_P0.5mm"
+		(property "Footprint" "Devkit:NFBGA-64_8x8mm_Layout8x8_P0.8mm"
 			(at 210.82 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -15274,7 +15614,7 @@
 				)
 			)
 		)
-		(property "Description" "ADS1298 Low-Power, 8-Channel, 24-Bit Analog Front-End for Biopotential Measurements, TQFP-64"
+		(property "Description" "ADS1298 Low-Power, 8-Channel, 24-Bit Analog Front-End for Biopotential Measurements, NFBGA-64 (ZXG), 0 to 70 C"
 			(at 210.82 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -15285,7 +15625,7 @@
 				)
 			)
 		)
-		(property "MPN" "ADS1298IPAGR"
+		(property "MPN" "ADS1298CZXGR"
 			(at 210.82 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -15296,196 +15636,196 @@
 				)
 			)
 		)
-		(pin "1"
+		(pin "A2"
 			(uuid "23b34f22-8c0a-49ac-8b8e-7e81699b82c4")
 		)
-		(pin "2"
+		(pin "A1"
 			(uuid "c90cbd0e-d904-47f6-90bf-c71771ba3d58")
 		)
-		(pin "3"
+		(pin "B2"
 			(uuid "b9f635ca-71c7-40c0-b3b6-e74ed893b4af")
 		)
-		(pin "4"
+		(pin "B1"
 			(uuid "c54ada53-53d4-4ddd-90ac-0bc72464e041")
 		)
-		(pin "5"
+		(pin "C2"
 			(uuid "85dd9d61-1005-4483-ba9d-b3a4f266bf77")
 		)
-		(pin "6"
+		(pin "C1"
 			(uuid "f8a8c7a5-a0d8-4c09-bf67-a815a747cb65")
 		)
-		(pin "7"
+		(pin "D2"
 			(uuid "f0b333b3-5fbc-4087-8260-e6328c8ef55d")
 		)
-		(pin "8"
+		(pin "D1"
 			(uuid "43779ac7-7112-4eb1-bd5c-a5e20fc6e440")
 		)
-		(pin "9"
+		(pin "E2"
 			(uuid "b383e358-0f1b-4f12-86eb-b7ad40de4770")
 		)
-		(pin "10"
+		(pin "E1"
 			(uuid "ae6c0ac6-0062-44fe-b921-d52f2c4dc2b6")
 		)
-		(pin "11"
+		(pin "F2"
 			(uuid "f19b6ad9-baf5-4fe3-96d2-51363e99d8bd")
 		)
-		(pin "12"
+		(pin "F1"
 			(uuid "7c5ebe40-32ba-408f-a91e-235fc7be136c")
 		)
-		(pin "13"
+		(pin "G2"
 			(uuid "cd945e58-9d16-4707-8986-fc647fa5667f")
 		)
-		(pin "14"
+		(pin "G1"
 			(uuid "56106c5c-7960-4dec-83f9-c05ff79efa34")
 		)
-		(pin "15"
+		(pin "H2"
 			(uuid "4fb66f67-be3e-4b1c-b330-f3c0716c3c9a")
 		)
-		(pin "16"
+		(pin "H1"
 			(uuid "e51c1024-579e-4c64-8ab8-7c35a3e8f822")
 		)
-		(pin "17"
+		(pin "E3"
 			(uuid "b075a279-7a4d-4a36-8091-6f35f3a5044b")
 		)
-		(pin "18"
+		(pin "F3"
 			(uuid "3efbef1e-525e-450d-b185-6f6e470def0f")
 		)
-		(pin "19"
+		(pin "A4"
 			(uuid "b898548b-282f-40f3-80de-36f6784d5758")
 		)
-		(pin "20"
+		(pin "A5"
 			(uuid "a5a7c86d-5aa1-4eb0-b270-b9ebe560c84f")
 		)
-		(pin "21"
+		(pin "A6"
 			(uuid "41d1d516-265a-412f-be14-94f13269b654")
 		)
-		(pin "22"
+		(pin "B4"
 			(uuid "f3066ac0-c68c-420a-9a21-f90afc7de462")
 		)
-		(pin "23"
+		(pin "B5"
 			(uuid "24d4262c-3114-4acc-9428-19002b97a472")
 		)
-		(pin "24"
+		(pin "H3"
 			(uuid "478d815d-56b4-448e-b34d-58def12d8ae6")
 		)
-		(pin "25"
+		(pin "H4"
 			(uuid "9117d3ac-e66a-408a-a6c4-b46cd391dbea")
 		)
-		(pin "26"
+		(pin "G3"
 			(uuid "0cb4208d-c882-4784-8568-2c61973e8caf")
 		)
-		(pin "27"
+		(pin "G4"
 			(uuid "606f0698-4f80-45f8-ae67-0cae7ad55a54")
 		)
-		(pin "28"
+		(pin "H5"
 			(uuid "0b7d1164-4649-45a6-b08d-977289456ea7")
 		)
-		(pin "29"
+		(pin "F4"
 			(uuid "4bc1e94b-a168-4073-8165-6722f7ef6152")
 		)
-		(pin "30"
+		(pin "H6"
 			(uuid "52effbd4-d941-4286-a0a0-202fb7716dec")
 		)
-		(pin "31"
+		(pin "E4"
 			(uuid "1fdc7fc7-0ff4-450f-b8d1-3bd74b130d45")
 		)
-		(pin "32"
+		(pin "C5"
 			(uuid "d769b2ee-2ea8-4235-ba04-fc7de75f7f3e")
 		)
-		(pin "33"
+		(pin "C7"
 			(uuid "36c3e99c-7e75-41e4-9607-bc3904c0882d")
 		)
-		(pin "34"
+		(pin "H8"
 			(uuid "ca2faaf4-a32b-459e-be5f-887be8c8b0e5")
 		)
-		(pin "35"
+		(pin "G5"
 			(uuid "307da27b-932c-401b-82b4-f7d0f8ab2c6d")
 		)
-		(pin "36"
+		(pin "G6"
 			(uuid "42e1864d-465f-46e5-a51d-bfd86ee2d05e")
 		)
-		(pin "37"
+		(pin "G8"
 			(uuid "44e6187f-e276-436c-a05d-6d2e9c44d0c2")
 		)
-		(pin "38"
+		(pin "G7"
 			(uuid "963bc19f-aac0-46e0-ac66-674d8c548cfa")
 		)
-		(pin "39"
+		(pin "F7"
 			(uuid "0ef0aec3-bf1d-4664-8d10-fbc4d77b0ed6")
 		)
-		(pin "40"
+		(pin "F8"
 			(uuid "632eeee0-ce58-4fb4-9093-b97fa077f9f0")
 		)
-		(pin "41"
+		(pin "F6"
 			(uuid "b7f4ee1f-cc1e-41ed-ba85-0585d4d18489")
 		)
-		(pin "42"
+		(pin "F5"
 			(uuid "ada5c34f-2948-48b8-9f39-faa338133363")
 		)
-		(pin "43"
+		(pin "E8"
 			(uuid "bdad717d-7811-4d09-bf69-cb4d084643ba")
 		)
-		(pin "44"
+		(pin "E7"
 			(uuid "9164d916-d8a3-4b60-8a92-5d06baa10733")
 		)
-		(pin "45"
+		(pin "E6"
 			(uuid "83438f97-6a34-49ec-b660-23b5e35f8d8e")
 		)
-		(pin "46"
+		(pin "E5"
 			(uuid "0da173e2-e83a-478e-83b9-9f4daf5d7d3d")
 		)
-		(pin "47"
+		(pin "D6"
 			(uuid "11da1481-d4ab-47fe-bbca-4322c487cade")
 		)
-		(pin "48"
+		(pin "C8"
 			(uuid "cfa4a48a-02bf-43db-895d-e52aded941e2")
 		)
-		(pin "49"
+		(pin "D7"
 			(uuid "a86da6c7-b44b-45e2-bd0d-1b9170123705")
 		)
-		(pin "50"
+		(pin "D8"
 			(uuid "7c06af38-4db9-43db-bf9b-c869fa43d3c9")
 		)
-		(pin "51"
+		(pin "H7"
 			(uuid "bb5a7793-6d32-45ad-b9cd-5cf447e82220")
 		)
-		(pin "52"
+		(pin "B8"
 			(uuid "98d45520-666f-455f-8fcf-3e2d6c5a82ad")
 		)
-		(pin "53"
+		(pin "A8"
 			(uuid "aed6e5bc-0cc5-4a77-8fb9-a8e0be436f33")
 		)
-		(pin "54"
+		(pin "A7"
 			(uuid "665b1f1a-84fa-486c-9b7a-40e49c32e8e5")
 		)
-		(pin "55"
+		(pin "B7"
 			(uuid "51b9f9a4-8e9b-4d2b-ba07-f8802ed67391")
 		)
-		(pin "56"
+		(pin "B6"
 			(uuid "d5a66efd-c72c-4c66-bfb7-3e56a2844518")
 		)
-		(pin "57"
+		(pin "D4"
 			(uuid "ba6badea-439d-48cf-b2a7-d15a9eace41e")
 		)
-		(pin "58"
+		(pin "D5"
 			(uuid "64fac1f2-12fa-4e1e-9974-3342a46d9df5")
 		)
-		(pin "59"
+		(pin "C6"
 			(uuid "b0edbade-ada7-4a06-a3bb-1d987dec3c3e")
 		)
-		(pin "60"
+		(pin "C4"
 			(uuid "973dd262-e684-4e95-bb5e-69dede278d86")
 		)
-		(pin "61"
+		(pin "C3"
 			(uuid "8204f66a-3c81-49d0-ab09-5527e7224b85")
 		)
-		(pin "62"
+		(pin "A3"
 			(uuid "597d8fc8-d724-4a86-a7c3-33d7b099407e")
 		)
-		(pin "63"
+		(pin "B3"
 			(uuid "7f5b9691-4c5c-4f1c-8380-3983fff3ea3d")
 		)
-		(pin "64"
+		(pin "D3"
 			(uuid "22f28b68-eff3-41e2-9db2-181632b3adbe")
 		)
 		(instances
@@ -15498,9 +15838,9 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Devkit:R_Pack04_Small")
 		(at 172.72 63.5 90)
-		(unit 1)
+		(unit 4)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -15508,7 +15848,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5f6ba808-9f0d-4f7e-a385-3d402b1a4cf0")
-		(property "Reference" "R223"
+		(property "Reference" "RN207"
 			(at 172.72 62.3 90)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -15518,7 +15858,7 @@
 				)
 			)
 		)
-		(property "Value" "10 kR"
+		(property "Value" "10 kR x4"
 			(at 173.736 62.738 0)
 			(hide yes)
 			(show_name no)
@@ -15530,7 +15870,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
 			(at 172.72 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -15552,7 +15892,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small US symbol"
+		(property "Description" "10 kR x4 isolated array, 0402x4 convex"
 			(at 172.72 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -15563,7 +15903,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "4D02WGJ0103TCE"
 			(at 172.72 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -15574,17 +15914,17 @@
 				)
 			)
 		)
-		(pin "1"
+		(pin "4"
 			(uuid "6841b939-fd28-47f9-a138-8c0dd6bc5967")
 		)
-		(pin "2"
+		(pin "5"
 			(uuid "c1906bff-e799-48de-9461-b5923f3ccd8e")
 		)
 		(instances
 			(project "neurband_d_afe"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
-					(reference "R223")
-					(unit 1)
+					(reference "RN207")
+					(unit 4)
 				)
 			)
 		)
@@ -16070,9 +16410,9 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Devkit:R_Pack04_Small")
 		(at 45.72 86.36 90)
-		(unit 1)
+		(unit 2)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -16080,7 +16420,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6b6b6567-4972-46d2-bdee-1a6b528980b7")
-		(property "Reference" "R213"
+		(property "Reference" "RN201"
 			(at 45.72 85.16 90)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -16090,7 +16430,7 @@
 				)
 			)
 		)
-		(property "Value" "10 kR"
+		(property "Value" "10 kR x4"
 			(at 46.736 85.598 0)
 			(hide yes)
 			(show_name no)
@@ -16102,7 +16442,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
 			(at 45.72 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -16124,7 +16464,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small US symbol"
+		(property "Description" "10 kR x4 isolated array, 0402x4 convex"
 			(at 45.72 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -16135,7 +16475,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "4D02WGJ0103TCE"
 			(at 45.72 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -16146,25 +16486,25 @@
 				)
 			)
 		)
-		(pin "1"
+		(pin "2"
 			(uuid "e8393ad4-0d1e-40fb-af98-48a921900f8c")
 		)
-		(pin "2"
+		(pin "7"
 			(uuid "291bd561-edb2-4629-9ed4-63f801218238")
 		)
 		(instances
 			(project "neurband_d_afe"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
-					(reference "R213")
-					(unit 1)
+					(reference "RN201")
+					(unit 2)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Devkit:R_Pack04_Small")
 		(at 45.72 93.98 90)
-		(unit 1)
+		(unit 4)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -16172,7 +16512,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6dc96d31-8c92-4587-903f-fde7b82c6aca")
-		(property "Reference" "R215"
+		(property "Reference" "RN201"
 			(at 45.72 92.78 90)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -16182,7 +16522,7 @@
 				)
 			)
 		)
-		(property "Value" "10 kR"
+		(property "Value" "10 kR x4"
 			(at 46.736 93.218 0)
 			(hide yes)
 			(show_name no)
@@ -16194,7 +16534,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
 			(at 45.72 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -16216,7 +16556,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small US symbol"
+		(property "Description" "10 kR x4 isolated array, 0402x4 convex"
 			(at 45.72 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -16227,7 +16567,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "4D02WGJ0103TCE"
 			(at 45.72 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -16238,17 +16578,17 @@
 				)
 			)
 		)
-		(pin "2"
+		(pin "5"
 			(uuid "6102296a-8658-4986-9a5c-cc056abdb92d")
 		)
-		(pin "1"
+		(pin "4"
 			(uuid "960f9475-0dd8-4a40-a53b-4ccb0c29cda9")
 		)
 		(instances
 			(project "neurband_d_afe"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
-					(reference "R215")
-					(unit 1)
+					(reference "RN201")
+					(unit 4)
 				)
 			)
 		)
@@ -16515,9 +16855,9 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Devkit:R_Pack04_Small")
 		(at 172.72 71.12 90)
-		(unit 1)
+		(unit 2)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -16525,7 +16865,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "745c2e33-ff7c-4392-92de-3843d66290e5")
-		(property "Reference" "R225"
+		(property "Reference" "RN206"
 			(at 172.72 69.92 90)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -16535,7 +16875,7 @@
 				)
 			)
 		)
-		(property "Value" "10 kR"
+		(property "Value" "10 kR x4"
 			(at 173.736 70.358 0)
 			(hide yes)
 			(show_name no)
@@ -16547,7 +16887,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
 			(at 172.72 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -16569,7 +16909,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small US symbol"
+		(property "Description" "10 kR x4 isolated array, 0402x4 convex"
 			(at 172.72 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -16580,7 +16920,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "4D02WGJ0103TCE"
 			(at 172.72 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -16591,17 +16931,17 @@
 				)
 			)
 		)
-		(pin "1"
+		(pin "2"
 			(uuid "8a8cda71-c55a-41f4-8a2e-c065f54a78d0")
 		)
-		(pin "2"
+		(pin "7"
 			(uuid "535a9e39-3ec6-4014-abaf-65a2b1502e10")
 		)
 		(instances
 			(project "neurband_d_afe"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
-					(reference "R225")
-					(unit 1)
+					(reference "RN206")
+					(unit 2)
 				)
 			)
 		)
@@ -17192,9 +17532,9 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Devkit:R_Pack04_Small")
 		(at 34.29 50.8 90)
-		(unit 1)
+		(unit 3)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -17202,7 +17542,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "87883b0a-d7a8-4fe9-9e27-3d6ac6f609e6")
-		(property "Reference" "R204"
+		(property "Reference" "RN204"
 			(at 34.29 49.6 90)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -17212,7 +17552,7 @@
 				)
 			)
 		)
-		(property "Value" "10 kR"
+		(property "Value" "10 kR x4"
 			(at 35.306 50.038 0)
 			(hide yes)
 			(show_name no)
@@ -17224,7 +17564,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
 			(at 34.29 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -17246,7 +17586,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small US symbol"
+		(property "Description" "10 kR x4 isolated array, 0402x4 convex"
 			(at 34.29 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -17257,7 +17597,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "4D02WGJ0103TCE"
 			(at 34.29 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -17268,17 +17608,17 @@
 				)
 			)
 		)
-		(pin "1"
+		(pin "6"
 			(uuid "5a77477a-f708-4108-8818-5a7d23fd9128")
 		)
-		(pin "2"
+		(pin "3"
 			(uuid "207065df-7530-44c7-b4f7-e3bdf7b08cec")
 		)
 		(instances
 			(project "neurband_d_afe"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
-					(reference "R204")
-					(unit 1)
+					(reference "RN204")
+					(unit 3)
 				)
 			)
 		)
@@ -19248,9 +19588,9 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Devkit:R_Pack04_Small")
 		(at 45.72 63.5 90)
-		(unit 1)
+		(unit 4)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -19258,7 +19598,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "bbb2230e-6822-48df-a89e-020b77bb4adf")
-		(property "Reference" "R207"
+		(property "Reference" "RN203"
 			(at 45.72 62.3 90)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -19268,7 +19608,7 @@
 				)
 			)
 		)
-		(property "Value" "10 kR"
+		(property "Value" "10 kR x4"
 			(at 46.736 62.738 0)
 			(hide yes)
 			(show_name no)
@@ -19280,7 +19620,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
 			(at 45.72 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -19302,7 +19642,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small US symbol"
+		(property "Description" "10 kR x4 isolated array, 0402x4 convex"
 			(at 45.72 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -19313,7 +19653,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "4D02WGJ0103TCE"
 			(at 45.72 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -19324,17 +19664,17 @@
 				)
 			)
 		)
-		(pin "2"
+		(pin "5"
 			(uuid "5bd9bc37-1941-4ac6-8d97-5bdb6ffc3952")
 		)
-		(pin "1"
+		(pin "4"
 			(uuid "4534758e-213d-467b-b0c9-037e97c2a8db")
 		)
 		(instances
 			(project "neurband_d_afe"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
-					(reference "R207")
-					(unit 1)
+					(reference "RN203")
+					(unit 4)
 				)
 			)
 		)
@@ -19861,9 +20201,9 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Devkit:R_Pack04_Small")
 		(at 45.72 48.26 90)
-		(unit 1)
+		(unit 4)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -19871,7 +20211,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "cebeec2f-f3fb-4a2c-8673-6729c97879af")
-		(property "Reference" "R203"
+		(property "Reference" "RN204"
 			(at 45.72 47.06 90)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -19881,7 +20221,7 @@
 				)
 			)
 		)
-		(property "Value" "10 kR"
+		(property "Value" "10 kR x4"
 			(at 46.736 47.498 0)
 			(hide yes)
 			(show_name no)
@@ -19893,7 +20233,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
 			(at 45.72 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -19915,7 +20255,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small US symbol"
+		(property "Description" "10 kR x4 isolated array, 0402x4 convex"
 			(at 45.72 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -19926,7 +20266,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "4D02WGJ0103TCE"
 			(at 45.72 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -19937,17 +20277,17 @@
 				)
 			)
 		)
-		(pin "2"
+		(pin "5"
 			(uuid "46c4ffce-e42f-4d98-b2ea-77116149b459")
 		)
-		(pin "1"
+		(pin "4"
 			(uuid "8a03e122-2db9-4e1c-bbdc-1c33bfca4659")
 		)
 		(instances
 			(project "neurband_d_afe"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
-					(reference "R203")
-					(unit 1)
+					(reference "RN204")
+					(unit 4)
 				)
 			)
 		)
@@ -20123,9 +20463,9 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Devkit:R_Pack04_Small")
 		(at 161.29 81.28 90)
-		(unit 1)
+		(unit 3)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -20133,7 +20473,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d32f18ff-d9b5-48de-9012-55e34fee84a6")
-		(property "Reference" "R228"
+		(property "Reference" "RN206"
 			(at 161.29 80.08 90)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -20143,7 +20483,7 @@
 				)
 			)
 		)
-		(property "Value" "10 kR"
+		(property "Value" "10 kR x4"
 			(at 162.306 80.518 0)
 			(hide yes)
 			(show_name no)
@@ -20155,7 +20495,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
 			(at 161.29 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -20177,7 +20517,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small US symbol"
+		(property "Description" "10 kR x4 isolated array, 0402x4 convex"
 			(at 161.29 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -20188,7 +20528,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "4D02WGJ0103TCE"
 			(at 161.29 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -20199,17 +20539,17 @@
 				)
 			)
 		)
-		(pin "2"
+		(pin "6"
 			(uuid "4eda9432-dc39-4aae-bef0-750c7ecee963")
 		)
-		(pin "1"
+		(pin "3"
 			(uuid "dd0f1507-33e7-4839-9f05-cd336f762bf0")
 		)
 		(instances
 			(project "neurband_d_afe"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
-					(reference "R228")
-					(unit 1)
+					(reference "RN206")
+					(unit 3)
 				)
 			)
 		)
@@ -20384,9 +20724,9 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Devkit:R_Pack04_Small")
 		(at 34.29 66.04 90)
-		(unit 1)
+		(unit 3)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -20394,7 +20734,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d6367389-9cec-440e-a81f-965a6683de4d")
-		(property "Reference" "R208"
+		(property "Reference" "RN203"
 			(at 34.29 64.84 90)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -20404,7 +20744,7 @@
 				)
 			)
 		)
-		(property "Value" "10 kR"
+		(property "Value" "10 kR x4"
 			(at 35.306 65.278 0)
 			(hide yes)
 			(show_name no)
@@ -20416,7 +20756,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
 			(at 34.29 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -20438,7 +20778,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small US symbol"
+		(property "Description" "10 kR x4 isolated array, 0402x4 convex"
 			(at 34.29 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -20449,7 +20789,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "4D02WGJ0103TCE"
 			(at 34.29 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -20460,25 +20800,25 @@
 				)
 			)
 		)
-		(pin "1"
+		(pin "6"
 			(uuid "975b4e3c-6723-410d-8931-33872718e42a")
 		)
-		(pin "2"
+		(pin "3"
 			(uuid "ae9f9935-428a-46f8-b1a4-1c9f6e0c440c")
 		)
 		(instances
 			(project "neurband_d_afe"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
-					(reference "R208")
-					(unit 1)
+					(reference "RN203")
+					(unit 3)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Devkit:R_Pack04_Small")
 		(at 45.72 55.88 90)
-		(unit 1)
+		(unit 2)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -20486,7 +20826,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d675a95b-b4a7-4ad7-9076-a434f879adb0")
-		(property "Reference" "R205"
+		(property "Reference" "RN203"
 			(at 45.72 54.68 90)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -20496,7 +20836,7 @@
 				)
 			)
 		)
-		(property "Value" "10 kR"
+		(property "Value" "10 kR x4"
 			(at 46.736 55.118 0)
 			(hide yes)
 			(show_name no)
@@ -20508,7 +20848,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
 			(at 45.72 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -20530,7 +20870,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small US symbol"
+		(property "Description" "10 kR x4 isolated array, 0402x4 convex"
 			(at 45.72 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -20541,7 +20881,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "4D02WGJ0103TCE"
 			(at 45.72 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -20552,17 +20892,17 @@
 				)
 			)
 		)
-		(pin "1"
+		(pin "2"
 			(uuid "23e4d927-1c60-492a-b2b9-cd988e5a1742")
 		)
-		(pin "2"
+		(pin "7"
 			(uuid "d2574114-4eaa-4dc5-ae52-f2494be6b2d4")
 		)
 		(instances
 			(project "neurband_d_afe"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
-					(reference "R205")
-					(unit 1)
+					(reference "RN203")
+					(unit 2)
 				)
 			)
 		)
@@ -20971,9 +21311,9 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Devkit:R_Pack04_Small")
 		(at 34.29 81.28 90)
-		(unit 1)
+		(unit 3)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -20981,7 +21321,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e1741ff6-311c-413c-93ba-9c0b1305e27b")
-		(property "Reference" "R212"
+		(property "Reference" "RN202"
 			(at 34.29 80.08 90)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -20991,7 +21331,7 @@
 				)
 			)
 		)
-		(property "Value" "10 kR"
+		(property "Value" "10 kR x4"
 			(at 35.306 80.518 0)
 			(hide yes)
 			(show_name no)
@@ -21003,7 +21343,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
 			(at 34.29 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -21025,7 +21365,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small US symbol"
+		(property "Description" "10 kR x4 isolated array, 0402x4 convex"
 			(at 34.29 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -21036,7 +21376,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "4D02WGJ0103TCE"
 			(at 34.29 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -21047,25 +21387,25 @@
 				)
 			)
 		)
-		(pin "1"
+		(pin "6"
 			(uuid "3249d54d-59a5-493d-a0e4-6c9497afe92b")
 		)
-		(pin "2"
+		(pin "3"
 			(uuid "523017be-70bf-40ff-b9cf-e285acfe074f")
 		)
 		(instances
 			(project "neurband_d_afe"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
-					(reference "R212")
-					(unit 1)
+					(reference "RN202")
+					(unit 3)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Devkit:R_Pack04_Small")
 		(at 172.72 86.36 90)
-		(unit 1)
+		(unit 2)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -21073,7 +21413,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e22757b7-2e97-47f6-b1f9-fcc3254fee5a")
-		(property "Reference" "R229"
+		(property "Reference" "RN205"
 			(at 172.72 85.16 90)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -21083,7 +21423,7 @@
 				)
 			)
 		)
-		(property "Value" "10 kR"
+		(property "Value" "10 kR x4"
 			(at 173.736 85.598 0)
 			(hide yes)
 			(show_name no)
@@ -21095,7 +21435,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
 			(at 172.72 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -21117,7 +21457,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small US symbol"
+		(property "Description" "10 kR x4 isolated array, 0402x4 convex"
 			(at 172.72 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -21128,7 +21468,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "4D02WGJ0103TCE"
 			(at 172.72 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -21139,17 +21479,17 @@
 				)
 			)
 		)
-		(pin "1"
+		(pin "2"
 			(uuid "cd7edda4-e84d-438d-ba4c-408613fcb99f")
 		)
-		(pin "2"
+		(pin "7"
 			(uuid "501f1e3b-c0b2-446b-859e-07a8718adf95")
 		)
 		(instances
 			(project "neurband_d_afe"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
-					(reference "R229")
-					(unit 1)
+					(reference "RN205")
+					(unit 2)
 				)
 			)
 		)
@@ -21727,7 +22067,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Devkit:R_Pack04_Small")
 		(at 161.29 43.18 90)
 		(unit 1)
 		(body_style 1)
@@ -21737,7 +22077,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f3f4d700-7bf3-4349-bd8f-fb52459ba515")
-		(property "Reference" "R218"
+		(property "Reference" "RN208"
 			(at 161.29 41.98 90)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -21747,7 +22087,7 @@
 				)
 			)
 		)
-		(property "Value" "10 kR"
+		(property "Value" "10 kR x4"
 			(at 162.306 42.418 0)
 			(hide yes)
 			(show_name no)
@@ -21759,7 +22099,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
 			(at 161.29 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -21781,7 +22121,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small US symbol"
+		(property "Description" "10 kR x4 isolated array, 0402x4 convex"
 			(at 161.29 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -21792,7 +22132,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "4D02WGJ0103TCE"
 			(at 161.29 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -21803,7 +22143,7 @@
 				)
 			)
 		)
-		(pin "2"
+		(pin "8"
 			(uuid "e28cca6c-77e5-41f8-8cb8-8a56e933eb10")
 		)
 		(pin "1"
@@ -21812,16 +22152,16 @@
 		(instances
 			(project "neurband_d_afe"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
-					(reference "R218")
+					(reference "RN208")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Devkit:R_Pack04_Small")
 		(at 34.29 96.52 90)
-		(unit 1)
+		(unit 3)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -21829,7 +22169,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f5fe0641-99b9-4702-b791-6810f650dda2")
-		(property "Reference" "R216"
+		(property "Reference" "RN201"
 			(at 34.29 95.32 90)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -21839,7 +22179,7 @@
 				)
 			)
 		)
-		(property "Value" "10 kR"
+		(property "Value" "10 kR x4"
 			(at 35.306 95.758 0)
 			(hide yes)
 			(show_name no)
@@ -21851,7 +22191,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
 			(at 34.29 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -21873,7 +22213,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small US symbol"
+		(property "Description" "10 kR x4 isolated array, 0402x4 convex"
 			(at 34.29 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -21884,7 +22224,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "4D02WGJ0103TCE"
 			(at 34.29 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -21895,25 +22235,25 @@
 				)
 			)
 		)
-		(pin "2"
+		(pin "6"
 			(uuid "728b62a3-0491-42f0-ab82-af392d00dfd1")
 		)
-		(pin "1"
+		(pin "3"
 			(uuid "1ec44756-edfb-4500-8f2e-9717cd7c759c")
 		)
 		(instances
 			(project "neurband_d_afe"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
-					(reference "R216")
-					(unit 1)
+					(reference "RN201")
+					(unit 3)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Devkit:R_Pack04_Small")
 		(at 45.72 71.12 90)
-		(unit 1)
+		(unit 2)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -21921,7 +22261,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f87b1e95-d9b3-498e-86da-13a00fb59a28")
-		(property "Reference" "R209"
+		(property "Reference" "RN202"
 			(at 45.72 69.92 90)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -21931,7 +22271,7 @@
 				)
 			)
 		)
-		(property "Value" "10 kR"
+		(property "Value" "10 kR x4"
 			(at 46.736 70.358 0)
 			(hide yes)
 			(show_name no)
@@ -21943,7 +22283,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
 			(at 45.72 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -21965,7 +22305,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small US symbol"
+		(property "Description" "10 kR x4 isolated array, 0402x4 convex"
 			(at 45.72 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -21976,7 +22316,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "4D02WGJ0103TCE"
 			(at 45.72 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -21987,25 +22327,25 @@
 				)
 			)
 		)
-		(pin "1"
+		(pin "2"
 			(uuid "c2e40092-6112-4eb7-9fd3-ead61147d2b1")
 		)
-		(pin "2"
+		(pin "7"
 			(uuid "9e3bd64d-c9b0-40b2-9b91-f92de8c1d2cd")
 		)
 		(instances
 			(project "neurband_d_afe"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
-					(reference "R209")
-					(unit 1)
+					(reference "RN202")
+					(unit 2)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Devkit:R_Pack04_Small")
 		(at 161.29 66.04 90)
-		(unit 1)
+		(unit 3)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -22013,7 +22353,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f8ec753b-1b98-4c74-a9cb-5a7de0628991")
-		(property "Reference" "R224"
+		(property "Reference" "RN207"
 			(at 161.29 64.84 90)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -22023,7 +22363,7 @@
 				)
 			)
 		)
-		(property "Value" "10 kR"
+		(property "Value" "10 kR x4"
 			(at 162.306 65.278 0)
 			(hide yes)
 			(show_name no)
@@ -22035,7 +22375,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
 			(at 161.29 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -22057,7 +22397,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small US symbol"
+		(property "Description" "10 kR x4 isolated array, 0402x4 convex"
 			(at 161.29 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -22068,7 +22408,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "4D02WGJ0103TCE"
 			(at 161.29 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -22079,17 +22419,17 @@
 				)
 			)
 		)
-		(pin "2"
+		(pin "6"
 			(uuid "8702e86e-359a-437a-ae61-003979b3b9f7")
 		)
-		(pin "1"
+		(pin "3"
 			(uuid "a5fd58c5-406b-4e80-9814-32b44fb35a75")
 		)
 		(instances
 			(project "neurband_d_afe"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
-					(reference "R224")
-					(unit 1)
+					(reference "RN207")
+					(unit 3)
 				)
 			)
 		)
@@ -22187,9 +22527,9 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small_US")
+		(lib_id "Devkit:R_Pack04_Small")
 		(at 45.72 40.64 90)
-		(unit 1)
+		(unit 2)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -22197,7 +22537,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "fcab1503-b623-424f-a6ee-fa55d7f23773")
-		(property "Reference" "R201"
+		(property "Reference" "RN204"
 			(at 45.72 39.44 90)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -22207,7 +22547,7 @@
 				)
 			)
 		)
-		(property "Value" "10 kR"
+		(property "Value" "10 kR x4"
 			(at 46.736 39.878 0)
 			(hide yes)
 			(show_name no)
@@ -22219,7 +22559,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_Array_Convex_4x0402"
 			(at 45.72 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -22241,7 +22581,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small US symbol"
+		(property "Description" "10 kR x4 isolated array, 0402x4 convex"
 			(at 45.72 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -22252,7 +22592,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "4D02WGJ0103TCE"
 			(at 45.72 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -22263,17 +22603,17 @@
 				)
 			)
 		)
-		(pin "2"
+		(pin "7"
 			(uuid "8718ad01-563d-4e66-acaa-0c92fb613dc9")
 		)
-		(pin "1"
+		(pin "2"
 			(uuid "ce40de1c-ab5d-4768-8eea-5dbca218c577")
 		)
 		(instances
 			(project "neurband_d_afe"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/dbd7fb2c-a7d8-4542-bec0-1325ca28b4b6"
-					(reference "R201")
-					(unit 1)
+					(reference "RN204")
+					(unit 2)
 				)
 			)
 		)

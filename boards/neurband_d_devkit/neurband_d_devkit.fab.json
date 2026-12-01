@@ -1,9 +1,16 @@
 {
   "kind": "pcb",
-  "name": "Rev D devkit main board",
+  "name": "Rev D devkit centre board",
   "source": "neurband_d_devkit.kicad_pcb",
   "qty": 5,
-  "options": {"layers": 4, "thickness_mm": 1.0},
-  "features": {"width_mm": 34.4, "height_mm": 31.7, "min_drill_mm": 0.3},
-  "note": "Unrouted floorplan. The enclosure target is a 1.0 mm board. Reconcile the native KiCad stack and measure again before fabrication."
+  "options": {
+    "layers": 4,
+    "thickness_mm": 1.0
+  },
+  "features": {
+    "width_mm": 34.4,
+    "height_mm": 31.7,
+    "min_drill_mm": 0.3
+  },
+  "note": "Centre board of the two-board devkit. Partly routed with 72 open connections after the In1.Cu ground pour. Stack: the fab's standard 1.0 mm 4-layer JLC04101H-7628. U2 (nPM1300 WLCSP, the fab's C25346894) escapes its inner balls with 0.075 mm (3 mil) tracks and gaps, scoped by a DRC rule to U2's courtyard: the fab charges extra for this tier (about 20% of the board order for 4 to 8 layers). Smallest plated drill is 0.3 mm."
 }

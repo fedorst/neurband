@@ -1,0 +1,22 @@
+# KiCad library tools (gitlab.com/kicad/libraries/kicad-library-tools) entry for data/package/grid_array/bga.yaml.
+# Generated Devkit.pretty/NFBGA-64_8x8mm_Layout8x8_P0.8mm.kicad_mod with: generators.generate -g package/grid_array -p "TI_ZXG0064A*"
+TI_ZXG0064A_NFBGA-64_8.0x8.0mm_Layout8x8_P0.8mm:
+  size_source:
+    url: "https://www.ti.com/lit/ds/symlink/ads1298.pdf"
+    page: 107
+  description: "TI ZXG0064A NFBGA-64, 8.0x8.0 mm body, 8x8 balls at 0.8 mm, 1.45 mm max height, NSMD 0.4 mm lands (TI drawing 4220377/A)"
+  additional_tags:
+    - "ZXG"
+    - "ADS1298"
+  device_type: "NFBGA"
+  body_size_x: 8.0
+  body_size_y: 8.0
+  body_pcb_gap: 0.31
+  overall_height: 1.45
+  ball_diameter: 0.4
+  pitch: 0.8
+  layout_x: 8
+  layout_y: 8
+  pad_diameter: 0.4
+  mask_margin: 0.05
+  paste_margin: 0.000001

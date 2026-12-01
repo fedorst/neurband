@@ -1,10 +1,15 @@
-# Rev D devkit main-board interfaces
+# Rev D devkit board interfaces
 
-The [four-sheet schematic](../../boards/neurband_d_devkit/neurband_d_devkit.kicad_sch) captures the nRF54LM20B-QGAA, power supply, two ADS1298s, flex connector, IMU and storage. The [mechanical concept](../../mech/rev_d_devkit/devkit16_fit.step) sets the target dimensions. The main board now locates the protected cell, antenna, clip and flex connector. The remaining component placement, routing and electrode flex are open.
+The devkit electronics are two rigid boards joined by a short flat cable (layout D in [the segment study](../../mech/rev_d_devkit/segment_study.py)). The side board folds down along the wrist on the cell side.
 
-## 1. Flex connector: what crosses from the electrode flex to the main board
+- The centre board is the KiCad project [neurband_d_devkit](../../boards/neurband_d_devkit/neurband_d_devkit.kicad_sch). Its three-sheet schematic holds the nRF54LM20B-QGAA and its radio, the nPM1300 power supply, the IMU, the storage and the joint connector J3.
+- The EMG side board is the KiCad project [neurband_d_afe](../../boards/neurband_d_afe/neurband_d_afe.kicad_sch). Its two-sheet schematic holds the "Electrode front ends" sheet (U3 and U4, two ADS1298CZXGR in the 8 x 8 mm, 64-ball NFBGA package, Y1, the input resistors and the decoupling), the electrode connector J2 and the joint connector J4.
 
-The electrode flex plugs into the main board through one 61-contact connector with 0.3 mm pitch,
+Reference designators did not change in the split, and no designator appears on both boards. The [mechanical concept](../../mech/rev_d_devkit/devkit16_fit.step) sets the target dimensions. The centre board locates the protected cell, antenna and clip. The side board's width is still open (section 3), so its outline, placement and routing wait for that decision.
+
+## 1. Electrode connector J2: what crosses from the electrode flex to the side board
+
+J2 sits on the EMG side board, along the arm at the board's outer edge (the edge away from the hinge). The electrode flex plugs into it through one 61-contact connector with 0.3 mm pitch,
 19.90 ± 0.10 mm wide (CAX-AFE03-61XMB-1.0H in the fab's stock, 1.0 mm tall). Each pin is one wire.
 The order keeps the 32 EMG lines in one block, with ground lines between groups of channels, and
 the digital lines in a separate block behind two ground lines. That keeps the fast-switching
@@ -80,7 +85,51 @@ The table uses 32 EMG lines, 1 bias line, 6 analog grounds, 4 digital grounds, 2
 sensor bus (3 shared wires, 6 select lines and 1 interrupt) and 3 lines for the optical module.
 That leaves 3 pins spare.
 
-The four BMP581s and two LIS2DW12s share SPI with six direct chip selects. The optical module shares the PMIC's I²C bus. AGND and DGND contacts meet the same electrical ground on the main board. Preserve the indicated analog and digital return paths in the flex layout. Pod daughterboards must isolate push-pull interrupt outputs before joining INT_POD and prevent back-powering when their supply is off.
+The four BMP581s and two LIS2DW12s share SPI with six direct chip selects. The optical module shares the PMIC's I²C bus. AGND and DGND contacts meet the same electrical ground on the side board, which joins the centre board ground through the seven ground contacts of the joint cable. Preserve the indicated analog and digital return paths in the flex layout. Pod daughterboards must isolate push-pull interrupt outputs before joining INT_POD and prevent back-powering when their supply is off.
+
+## 1a. Joint connectors J3 and J4: what crosses between the two boards
+
+Each board carries one 32-contact, 0.5 mm pitch FPC connector on its hinge edge, along the arm. Centre board J3 sits on the left edge (the cell side, x = 82.8 mm in KiCad). Side board J4 sits on the side board's inner edge. Both are HCTL HC-FPC-05-09-32RLTAG (the fab's part C5213761, extended, 3,996 in stock on 29 Nov 2026, $0.21). The part is 18.0 mm wide and 1.0 mm tall, and it accepts a 0.3 mm flat cable with its contacts on either face. The fab's stock has no basic or preferred 0.5 mm FPC connector. [Connector drawing](https://atta.szlcsc.com/upload/public/pdf/source/20221026/52A26161A88FCE07A06989F8D4399614.pdf)
+
+Both connectors sit on the underside of their boards, at the hinge edges, and face each other across the hinge. A straight 32-way cable joins them on the wrist side of the hinge. The cable keeps each wire's position along the arm, so centre J3 pin n meets side J4 pin 33 − n. J4 pin 1 is at the proximal end (y = 91.9 mm in KiCad), so the supplies and the ADC bus sit at the proximal end of the cable and the pod lines at the distal end, beside J2's pod pins. The checker confirms the mapping from the netlists, and the placed pads confirm it on both boards. The table gives both pin numbers. The 32 EMG lines and the bias line never cross the joint. They run only from J2 to the input resistors and the ADCs on the side board. Ground contacts separate the analog supply, the ADC bus, the pod sensor bus, the optical module lines and the pod rails.
+
+| J3 (centre) | J4 (side) | Net | What it carries |
+|---|---|---|---|
+| 1 | 32 | GND | ground |
+| 2 | 31 | VOUTLDO2 | VLED, the switched supply for the optical module's LEDs |
+| 3 | 30 | VOUTLDO1 | VDD_POD, the switched 1.8 V pod sensor rail |
+| 4 | 29 | GND | ground between the optical module lines and the pod rails |
+| 5 | 28 | INT_PPG | interrupt from the optical module |
+| 6 | 27 | I2C_SCL | clock line to the optical module |
+| 7 | 26 | I2C_SDA | data line to the optical module |
+| 8 | 25 | GND | ground between the pod sensor bus and the optical module lines |
+| 9 | 24 | INT_POD | shared pod interrupt |
+| 10 | 23 | CS_ACC2 | select line for the LIS2DW12 in pod 16 |
+| 11 | 22 | CS_ACC1 | select line for the LIS2DW12 in pod 1 |
+| 12 | 21 | CS_PRESS4 | select line for the BMP581 in pod 14 |
+| 13 | 20 | CS_PRESS3 | select line for the BMP581 in pod 11 |
+| 14 | 19 | CS_PRESS2 | select line for the BMP581 in pod 7 |
+| 15 | 18 | CS_PRESS1 | select line for the BMP581 in pod 2 |
+| 16 | 17 | SPI_MISO | pod sensor bus data from the sensors |
+| 17 | 16 | SPI_MOSI | pod sensor bus data to the sensors |
+| 18 | 15 | SPI_SCK | pod sensor bus clock |
+| 19 | 14 | GND | ground between the ADC bus and the pod sensor bus |
+| 20 | 13 | ADC_PWDN | power-down for both ADCs |
+| 21 | 12 | ADC_RESET | reset for both ADCs |
+| 22 | 11 | ADC_START | conversion start for both ADCs |
+| 23 | 10 | ADC_DRDY | data ready from U3 |
+| 24 | 9 | ADC_CS2 | select line for U4 |
+| 25 | 8 | ADC_CS1 | select line for U3 |
+| 26 | 7 | ADC_MISO | ADC SPI data from the ADCs |
+| 27 | 6 | ADC_MOSI | ADC SPI data to the ADCs |
+| 28 | 5 | ADC_SCK | ADC SPI clock |
+| 29 | 4 | GND | ground between the supplies and the ADC bus |
+| 30 | 3 | VOUT1 | 1.8 V from BUCK1 for the ADC digital pins and the 2.048 MHz oscillator |
+| 31 | 2 | VOUT2 | 3.0 V from BUCK2, filtered on the side board into the ADC analog supply |
+| 32 | 1 | GND | ground |
+| MP | MP | GND | the connectors' two metal mounting tabs |
+
+Seven of the 32 contacts are ground. Each contact is rated for 0.5 A, which covers the LED pulses on VOUTLDO2. The pod sensor bus, the optical module lines and the pod rails pass through the side board only to reach J2. The pull-up and series resistors for those lines stay on the centre board.
 
 ## 2. MCU pin assignments
 
@@ -101,7 +150,7 @@ The QGAA package has 32 GPIOs. The devkit uses 30 for signals and two for the 32
 
 The product should support switching gesture decoders. The current student takes 16 EMG channels. Future decoders may also use motion, Qvar, pod acceleration, pressure or optical measurements. Each decoder needs a declared input configuration and matching preprocessing. Record candidate streams together, then compare sensor subsets on held-out sessions when choosing a configuration.
 
-U3 records channels 1–8 and U4 records channels 9–16. Each electrode lead passes through its own 10 kΩ resistor. The ADCs share a 2.048 MHz oscillator, START, RESET and PWDN. Both return data on MISO under separate chip selects. Read each 27-byte frame before the next 500 µs sample period ends. One bias amplifier on U3 drives J2 pin 20 through 100 kΩ. Keep U4's bias amplifier off and disable both chips' pace and external test outputs. [TI ADS1298 datasheet](https://www.ti.com/lit/ds/symlink/ads1298.pdf)
+U3 records channels 1–8 and U4 records channels 9–16. Each converter takes its eight electrode channels in reverse input order: on U3, electrode channel n (CHn) enters ADC input IN(9 − n), so CH1 is on IN8 and CH8 is on IN1. On U4, CH(8 + n) enters IN(9 − n), so CH9 is on IN8 and CH16 is on IN1. The reversal matches J2's pin order to the BGA's ball rows, so the input lines on the side board do not cross. Firmware must translate electrode n to ADC input 9 − n within each converter for the sample order in each data frame and for every per-channel register setting: CHnSET, RLD_SENSP and RLD_SENSN (the channels averaged into the bias drive), LOFF_SENSP, LOFF_SENSN and LOFF_FLIP (lead-off detection), and the lead-off status bits LOFF_STATP and LOFF_STATN. Each electrode lead passes through its own 10 kΩ resistor. The resistors sit in eight 4-resistor arrays, RN201 to RN208, two channels per array: RN201 holds CH1 and CH2, and RN208 holds CH15 and CH16. The ADCs share a 2.048 MHz oscillator, START, RESET and PWDN. Both return data on MISO under separate chip selects. Read each 27-byte frame before the next 500 µs sample period ends. One bias amplifier on U3 drives J2 pin 20 through 100 kΩ. Keep U4's bias amplifier off and disable both chips' pace and external test outputs. [TI ADS1298 datasheet](https://www.ti.com/lit/ds/symlink/ads1298.pdf)
 
 For motion recordings with hardware sync, have the MCU count EMG data-ready edges and output a reference pulse on P0.09. For example, one pulse per 160 EMG frames gives an 80 ms reference period at 2 kSPS. For an 800 Hz IMU rate this represents 64 IMU samples per pulse. ST specifies a pulse at least 5 µs wide. Verify phase and lost pulses on the bench. For simultaneous Qvar, EMG and motion, run the IMU in its regular mode and timestamp its FIFO against the MCU clock. ST excludes Qvar from ODR-triggered mode. [ST AN5763, section 3.3 and table 15](https://www.st.com/resource/en/application_note/an5763-lsm6dsv16x-6axis-imu-with-embedded-sensor-fusion-ai-qvar-for-highend-applications-stmicroelectronics.pdf)
 
@@ -115,13 +164,18 @@ For motion recordings with hardware sync, have the MCU count EMG data-ready edge
 
 | Item | Value |
 |---|---|
-| Board | 34.4 mm across the wrist x 31.7 mm along the arm, 1.0 mm thick, corners rounded |
+| Centre board | 34.4 mm across the wrist x 31.7 mm along the arm, 1.0 mm thick, corners rounded with a 2.1 mm radius. KiCad outline x 82.8 to 117.2 mm, y 84.15 to 115.85 mm |
+| Side board | W_side = 20.0 mm across the wrist x 31.7 mm along the arm, 1.0 mm thick, corners rounded with a 2.1 mm radius. KiCad outline x 62.8 to 82.8 mm, y 84.15 to 115.85 mm, with the hinge edge at x = 82.8 mm. [segment_geom.py](../../mech/rev_d_devkit/segment_geom.py) with layout D at a 20 mm side board folds it 128° to 138° to the centre board on the S, M and L wrists |
+| Side board underside | the gap to the skin, at its smallest over the S, M and L wrists, is 3.66 mm at the hinge edge, 2.32 mm 4 mm in, 1.35 mm 8 mm in, 0.78 mm 12 mm in, 0.74 mm 14 mm in, 0.83 mm 16 mm in and 1.46 mm at the outer edge. With 0.2 mm margin, parts 1.0 mm tall fit within about 8 mm of the hinge, 0402 resistors (0.40 mm) fit everywhere, and 0402 capacitors (0.55 mm) fit everywhere except 12.5 to 15.5 mm from the hinge |
+| Hinge | the centre board's left edge (x = 82.8 mm) and the side board's inner edge. J3 sits on the centre board's underside at that edge and J4 on the side board's underside at its inner edge, so the flat cable bends on the wrist side of the hinge. The flatter wrist model gives 3.7 to 4.3 mm under the centre board's edges |
+| Layer stack | both boards use the fab's standard 1.0 mm 4-layer stack JLC04101H-7628: 35 µm outer copper, 0.2104 mm 7628 prepreg (Er 4.4), 15.2 µm inner copper, 0.5 mm core (Er 4.6), 15.2 µm, 0.2104 mm prepreg, 35 µm. [The fab's impedance page](https://jlcpcb.com/impedance) |
+| Antenna feed | a 50 Ω line on the top layer over the In1.Cu ground: 0.38 mm wide with a 0.25 mm gap to the top-layer ground pour. The closed-form models give 49.5 Ω as a plain microstrip and about 50 Ω with the coplanar ground |
 | Module | 37 x 34.3 mm, 9.2 mm above the skin at the top, curved underside carrying the pads of pods 3 to 6 |
-| Flex connector | centred on the distal edge (toward the hand), where the flex tail enters between pods 4 and 5 |
+| Electrode connector J2 | on the side board, along the arm at its outer edge. The flex tail enters it from the side of the module |
 | Cell | DNK 251522, 80 mAh. Reserve 25 × 15 × 2.5 mm on the left side, plus 0.30 mm for swelling and 0.25 mm beneath for retention and insulation. The pack outline includes the folded tabs and protection board. |
 | Antenna zone | TI SWRA117D printed antenna along the proximal right edge. The copper exclusion spans all four layers. Characterize and tune the antenna with the enclosure, flex, cell and a wrist present. |
-| Under the cell | Top-side component exclusion over the entire pack. Locate the two ADCs and other tall parts elsewhere. The earlier full-band concept uses placeholder component positions. |
-| Underside wedge | parts no taller than 0.8 mm on the board's underside wherever the curved floor has dropped far enough, which is everywhere more than 4.4 mm from the centre line: two strips about 12 mm wide. This is where most resistors and capacitors go |
+| Under the cell | Top-side component exclusion over the entire pack on the centre board. The two ADCs are on the side board. |
+| Centre board underside | with the flatter wrist model, the gap to the skin, at its smallest over the S, M and L wrists, is 3.66 mm at the left edge, 2.21 mm 5 mm in, 1.26 mm 10 mm in, 0.75 mm in the middle (17 mm in), 1.20 mm 24 mm in and 3.52 mm at the right edge. With 0.2 mm margin: 0402 parts fit everywhere, 0.8 mm parts fit within 12 mm of the left edge (x ≤ 94.8 mm) or from x ≥ 105.3 mm, and 1.0 mm parts fit within 10.5 mm of the left edge (x ≤ 93.3 mm) or from x ≥ 106.8 mm |
 | Charge and USB clip | four pads on the underside at the proximal end, outside the antenna zone (power, ground, USB D+ and D-). A printed clip with four spring pins snaps onto the module's proximal end, which it can only do with the band off the wrist |
 
 ## 4. Battery and fit
@@ -142,14 +196,16 @@ At 3.7 V and 80 mAh, 85% usable energy gives 252 mWh. The loads below are estima
 
 ## 5. Automated electrical checks
 
-From the repository root, run `python3 boards/neurband_d_devkit/check_design.py` with Backplane KiCad 10.99.0-bp.4 on PATH. GitHub Actions runs the same command for pushes and pull requests changing this board. The checker exports the current four-sheet schematic and PCB positions on every run. Seven mechanical anchors have fixed positions, orientations and board sides. It checks all 32 electrode leads on both sides of their input resistors, all six pod selects, power domains, ADC and sensor buses, USB polarity, LED colours and regulator programming resistors. It also swaps the first ADC's P and N pins in a disposable netlist and checks that the test fails. [Check script](../../boards/neurband_d_devkit/check_design.py) · [CI workflow](../../.github/workflows/rev-d-electrical.yml)
+From the repository root, run `python3 boards/neurband_d_devkit/check_design.py` with Backplane KiCad 10.99.0-bp.4 on PATH. GitHub Actions runs the same command for pushes and pull requests changing this board. The checker exports both schematics and the centre board's PCB positions on every run. It checks that every J3 contact meets the J4 contact with the same net (J3 pin n against J4 pin 33 − n), that both connectors' mounting tabs are on ground, and that no EMG line reaches J4. It then joins the two netlists through the cable and checks the circuit as one. Six mechanical anchors on the centre board have fixed positions, orientations and board sides. J2's anchor returns when the side board has an outline. It checks all 32 electrode leads on both sides of their input resistors, all six pod selects, power domains, ADC and sensor buses, USB polarity, LED colours and regulator programming resistors. It also swaps the first ADC's P and N pins in a disposable netlist and checks that the test fails. [Check script](../../boards/neurband_d_devkit/check_design.py) · [CI workflow](../../.github/workflows/rev-d-electrical.yml)
 
-The baseline has zero ERC errors. Its 12 accepted warnings concern two ADS1298s. On each, the four unused GPIOs go to digital ground, and the two unused pace/test pins go to AVDD. The checker allows only those warning endpoints and independently checks their actual rails. Keep the pace output drivers disabled and the GPIOs as inputs in firmware. [TI ADS1298 pin table and GPIO section](https://www.ti.com/lit/ds/symlink/ads1298.pdf)
+The side board's ERC baseline has zero errors and 12 accepted warnings. The centre board's ERC must be clean. The 12 warnings concern two ADS1298s. On each, the four unused GPIOs go to digital ground, and the two unused pace/test pins go to AVDD. The checker allows only those warning endpoints and independently checks their actual rails. Keep the pace output drivers disabled and the GPIOs as inputs in firmware. [TI ADS1298 pin table and GPIO section](https://www.ti.com/lit/ds/symlink/ads1298.pdf)
 
 LD1 pin 1 is the common anode on VSYS. Pins 2, 3 and 4 go to the red, blue and green channels respectively. These match PMIC LED2, LED0 and LED1. Both regulator inductor footprints use the Nordic reference land pattern. AE1 uses the printed TI antenna and SW1 the PTS810 footprint. [LED package and land pattern](https://www.kingbrightusa.com/images/catalog/SPEC/APHF1608LSEEQBDZGKC.pdf) · [TI printed antenna](https://www.ti.com/lit/an/swra117d/swra117d.pdf)
 
 ## Open points
 
-- Finish placement and routing, then check design rules, plane continuity, grounding and the RF return path.
+- Set the flat cable's length from the placed J3 and J4 and the fold: 32 ways, 0.5 mm pitch, 0.3 mm thick. Both connectors take contacts on either face.
+- Move the battery leads in mech/rev_d_devkit/floorplan.py to J1's new place at the distal end of the cell.
+- Check design rules, plane continuity, grounding and the RF return path on both boards after routing.
 - Check a physical protected pack and thermistor, clip current limit, enclosure openings, and the mating flex and latch travel.
 - Design the small pod sensor boards and their attachment, and test the BMP581 seal against the silicone face. [Single-pod fixture, SPI wiring and trial protocol](pressure_trial/index.html).
