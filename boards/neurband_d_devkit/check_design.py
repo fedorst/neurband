@@ -256,7 +256,7 @@ def check_board_anchors(directory):
     # KiCad's placement-file Y is Cartesian, the negative of the editor coordinate.
     anchors = {
         "AE1": (103.8, 90.15, 0, "top"),
-        "J1": (84.35, 105.9, 270, "bottom"),
+        "J1": (88.0, 112.9, 0, "bottom"),  # Clears the J3 cable connector.
     }
     for index in range(4):
         anchors[f"TP{index + 1}"] = (round(86.8 + 2.54 * index, 2), 87.7, 0, "bottom")
