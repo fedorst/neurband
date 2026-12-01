@@ -23601,6 +23601,22 @@
 		(net "Net-(U4-IN5N)")
 		(uuid "cb83a5d0-ba82-41cd-ab57-e007de90afd0")
 	)
+	(segment
+		(start 72.9999 98.9187)
+		(end 72.9999 101.2999)
+		(width 0.1)
+		(layer "F.Cu")
+		(net "/Electrode front ends/WCT_2")
+		(uuid "4d6a76b1-0f2d-4175-8e44-682d19320720")
+	)
+	(segment
+		(start 72.9999 101.2999)
+		(end 73.4 101.7)
+		(width 0.1)
+		(layer "F.Cu")
+		(net "/Electrode front ends/WCT_2")
+		(uuid "ff5112ba-481b-4ab9-9197-a7204fda0432")
+	)
 	(via
 		(at 72.9999 98.9187)
 		(size 0.45)
