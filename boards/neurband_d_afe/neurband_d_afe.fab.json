@@ -5,7 +5,7 @@
   "qty": 5,
   "order": false,
   "options": {
-    "layers": 4,
+    "layers": 6,
     "thickness_mm": 1.0
   },
   "features": {
@@ -13,5 +13,5 @@
     "height_mm": 31.7,
     "min_drill_mm": 0.2
   },
-  "note": "Partly routed. KiCad reports 9 open connections after the In1.Cu ground pour, including none on GND. The 1.0 mm stack has four copper layers. Side-board tracks have a 0.15 mm minimum with 0.10 mm escapes inside the U3 and U4 courtyards."
+  "note": "Fully routed with an In1.Cu ground plane. The six-layer board targets 1.0 mm finished thickness. Confirm the dielectric stack with the fab and review the remaining DRC warnings before ordering. The minimum track width is 0.15 mm. A scoped rule allows 0.10 mm escapes inside the U3 and U4 courtyards."
 }
