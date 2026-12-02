@@ -4,7 +4,7 @@
   "source": "neurband_d_devkit.kicad_pcb",
   "qty": 5,
   "options": {
-    "layers": 4,
+    "layers": 6,
     "thickness_mm": 1.0
   },
   "features": {
@@ -12,5 +12,5 @@
     "height_mm": 31.7,
     "min_drill_mm": 0.3
   },
-  "note": "Centre board of the two-board devkit. Partly routed with 49 open connections after the In1.Cu ground pour. Stack: the fab's standard 1.0 mm 4-layer JLC04101H-7628. U2 (nPM1300 WLCSP, the fab's C25346894) escapes its inner balls with 0.075 mm (3 mil) tracks and gaps, scoped by a DRC rule to U2's courtyard: the fab charges extra for this tier (about 20% of the board order for 4 to 8 layers). Smallest plated drill is 0.3 mm."
+  "note": "Centre board, partly routed with 46 opens after ground fill. Six routing layers at 1.0 mm nominal thickness. Confirm the physical dielectric schedule and the 50 Ω antenna feed with the fab. U2 uses a scoped 0.075 mm track and clearance rule."
 }
