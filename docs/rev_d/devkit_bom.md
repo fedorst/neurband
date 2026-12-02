@@ -39,7 +39,7 @@ underside carries the pads of the four pods under it. The board parts in it are 
 | Flex connector (J2, side board) | 61-contact FPC, 0.3 mm pitch, 1.0 mm tall | CAX-AFE03-61XMB-1.0H | 1 | yes, 4,644 | $0.31 | 32 EMG lines, bias, 10 grounds, the pod sensor bus and power, 3 spare. The pin list is in devkit_interfaces.md |
 | EMG input resistors (RN201 to RN208, side board) | 10 kΩ ×4 isolated array, 0402×4 convex, ±5% | 4D02WGJ0103TCE (the fab's part C25725, preferred) | 8 | yes, 77,759 | $0.006 | one 10 kΩ resistor in series with each of the 32 electrode lines, two channels per array (P and N of each). They replaced 32 discrete 0402 resistors so the lines from J2 to the ADC balls fit the side board. The electrode impedance dominates any P/N mismatch from the 5% tolerance |
 | Joint connectors (J3 centre, J4 side) | 32-contact FPC, 0.5 mm pitch, 1.0 mm tall, contacts on both faces | HC-FPC-05-09-32RLTAG | 2 | yes, 3,996 (extended, because the fab has no basic or preferred 0.5 mm FPC connector) | $0.21 | joins the centre board and the EMG side board: the ADC bus and supplies, the pod sensor bus, the optical module lines and the pod rails, with 7 grounds. The pin table is in devkit_interfaces.md |
-| Joint cable | flat cable, 32 ways, 0.5 mm pitch, 0.3 mm thick, contacts on the same face at both ends | generic, length to be set | 1 | not in the fab's stock: bought separately | | the length depends on the side board's width and fold, which are not decided |
+| Joint cable | flat cable, 32 ways, 0.5 mm pitch, 0.3 mm thick, contacts on the same face at both ends | generic, length to be set | 1 | not in the fab's stock: bought separately | | set the cable length from the 20 mm side board and its fold at the hinge |
 
 ## Cost and power
 
