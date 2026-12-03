@@ -2381,7 +2381,7 @@
 			(symbol "Nordic_Rail_VSYS_1_1")
 			(embedded_fonts no)
 		)
-		(symbol "Devkit:Nordic_nPM1300_CAAA"
+		(symbol "Devkit:Nordic_nPM1300_QEAA"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -2397,7 +2397,7 @@
 					)
 				)
 			)
-			(property "Value" "nPM1300_CAAA"
+			(property "Value" "nPM1300-QEAA-R7"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2407,7 +2407,7 @@
 					)
 				)
 			)
-			(property "Footprint" ""
+			(property "Footprint" "Package_DFN_QFN:VQFN-32-1EP_5x5mm_P0.5mm_EP3.5x3.5mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2440,7 +2440,7 @@
 					)
 				)
 			)
-			(symbol "Nordic_nPM1300_CAAA_1_1"
+			(symbol "Nordic_nPM1300_QEAA_1_1"
 				(rectangle
 					(start 50.8 0)
 					(end 0 -101.6)
@@ -2460,107 +2460,17 @@
 						)
 					)
 				)
-				(pin output line
-					(at -7.62 -58.42 0)
-					(length 7.62)
-					(name "LED0"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "A1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at -7.62 -60.96 0)
-					(length 7.62)
-					(name "LED1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "A2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at -7.62 -63.5 0)
-					(length 7.62)
-					(name "LED2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "A3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_out line
-					(at 58.42 -88.9 180)
-					(length 7.62)
-					(name "LSOUT1/VOUTLDO1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "A4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_out line
-					(at 58.42 -91.44 180)
-					(length 7.62)
-					(name "LSOUT2/VOUTLDO2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "A5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
 				(pin power_in line
-					(at 58.42 -99.06 180)
+					(at 58.42 -27.94 180)
 					(length 7.62)
-					(name "AVSS"
+					(name "VOUT1"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "A6"
+					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2578,115 +2488,7 @@
 							)
 						)
 					)
-					(number "A7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -7.62 -2.54 0)
-					(length 7.62)
-					(name "VBUS"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "B1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -7.62 -5.08 0)
-					(length 7.62)
-					(name "VBUS"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "B2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -7.62 -10.16 0)
-					(length 7.62)
-					(name "CC2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "B3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 58.42 -78.74 180)
-					(length 7.62)
-					(name "LSIN1/VINLDO1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "B4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 58.42 -81.28 180)
-					(length 7.62)
-					(name "LSIN2/VINLDO2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "B5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 58.42 -27.94 180)
-					(length 7.62)
-					(name "VOUT1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "B6"
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2704,115 +2506,7 @@
 							)
 						)
 					)
-					(number "B7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_out line
-					(at 58.42 -5.08 180)
-					(length 7.62)
-					(name "VSYS"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "C1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 58.42 -7.62 180)
-					(length 7.62)
-					(name "VSYS"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "C2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_out line
-					(at 58.42 -2.54 180)
-					(length 7.62)
-					(name "VBUSOUT"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "C3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -7.62 -50.8 0)
-					(length 7.62)
-					(name "GPIO3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "C4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -7.62 -48.26 0)
-					(length 7.62)
-					(name "GPIO2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "C5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 58.42 -53.34 180)
-					(length 7.62)
-					(name "VOUT2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "C6"
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2830,115 +2524,7 @@
 							)
 						)
 					)
-					(number "C7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -7.62 -20.32 0)
-					(length 7.62)
-					(name "VBAT"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "D1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -7.62 -22.86 0)
-					(length 7.62)
-					(name "VBAT"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "D2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -7.62 -25.4 0)
-					(length 7.62)
-					(name "NTC"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "D3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -7.62 -76.2 0)
-					(length 7.62)
-					(name "SHPHLD"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "D4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -7.62 -7.62 0)
-					(length 7.62)
-					(name "CC1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "D5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -7.62 -43.18 0)
-					(length 7.62)
-					(name "GPIO0"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "D6"
+					(number "4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2956,115 +2542,7 @@
 							)
 						)
 					)
-					(number "D7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -7.62 -71.12 0)
-					(length 7.62)
-					(name "VSET2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "E1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -7.62 -68.58 0)
-					(length 7.62)
-					(name "VSET1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "E2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -7.62 -86.36 0)
-					(length 7.62)
-					(name "SCL"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "E3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -7.62 -99.06 0)
-					(length 7.62)
-					(name "VDDIO"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "E4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin open_collector line
-					(at -7.62 -88.9 0)
-					(length 7.62)
-					(name "SDA"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "E5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -7.62 -45.72 0)
-					(length 7.62)
-					(name "GPIO1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "E6"
+					(number "5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3082,7 +2560,493 @@
 							)
 						)
 					)
-					(number "E7"
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -7.62 -43.18 0)
+					(length 7.62)
+					(name "GPIO0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -7.62 -45.72 0)
+					(length 7.62)
+					(name "GPIO1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -7.62 -48.26 0)
+					(length 7.62)
+					(name "GPIO2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -7.62 -50.8 0)
+					(length 7.62)
+					(name "GPIO3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -7.62 -53.34 0)
+					(length 7.62)
+					(name "GPIO4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -7.62 -99.06 0)
+					(length 7.62)
+					(name "VDDIO"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin open_collector line
+					(at -7.62 -88.9 0)
+					(length 7.62)
+					(name "SDA"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -86.36 0)
+					(length 7.62)
+					(name "SCL"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -76.2 0)
+					(length 7.62)
+					(name "SHPHLD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -71.12 0)
+					(length 7.62)
+					(name "VSET2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -68.58 0)
+					(length 7.62)
+					(name "VSET1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -25.4 0)
+					(length 7.62)
+					(name "NTC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "18"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -7.62 -22.86 0)
+					(length 7.62)
+					(name "VBAT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "19"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 58.42 -7.62 180)
+					(length 7.62)
+					(name "VSYS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "20"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -7.62 -2.54 0)
+					(length 7.62)
+					(name "VBUS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "21"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 58.42 -2.54 180)
+					(length 7.62)
+					(name "VBUSOUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "22"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -7.62 -7.62 0)
+					(length 7.62)
+					(name "CC1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "23"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -7.62 -10.16 0)
+					(length 7.62)
+					(name "CC2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "24"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -7.62 -58.42 0)
+					(length 7.62)
+					(name "LED0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "25"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -7.62 -60.96 0)
+					(length 7.62)
+					(name "LED1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "26"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -7.62 -63.5 0)
+					(length 7.62)
+					(name "LED2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "27"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 58.42 -78.74 180)
+					(length 7.62)
+					(name "LSIN1/VINLDO1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "28"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 58.42 -88.9 180)
+					(length 7.62)
+					(name "LSOUT1/VOUTLDO1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "29"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 58.42 -81.28 180)
+					(length 7.62)
+					(name "LSIN2/VINLDO2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "30"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 58.42 -91.44 180)
+					(length 7.62)
+					(name "LSOUT2/VOUTLDO2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "31"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 58.42 -53.34 180)
+					(length 7.62)
+					(name "VOUT2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "32"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 58.42 -99.06 180)
+					(length 7.62)
+					(name "AVSS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "33"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3894,12 +3858,6 @@
 		(uuid "36a890f3-597c-4ac0-b14c-64ed0495b12c")
 	)
 	(junction
-		(at 172.72 64.77)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "38995e04-def1-448a-bca7-07c1d7f3b2a6")
-	)
-	(junction
 		(at 76.2 80.01)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3910,12 +3868,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "41c2175d-dc11-49c4-8b8d-b7e4a6830b09")
-	)
-	(junction
-		(at 106.68 59.69)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "53d43354-a490-4b5e-8111-9bea1cb8048d")
 	)
 	(junction
 		(at 213.36 148.59)
@@ -3966,12 +3918,6 @@
 		(uuid "c7ede5e2-e0d3-429f-ad72-3fb7284a84cf")
 	)
 	(junction
-		(at 106.68 80.01)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "cfbe2d9f-74d7-4b8b-9138-e6e9aaf6940b")
-	)
-	(junction
 		(at 182.88 110.49)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4016,6 +3962,10 @@
 	(no_connect
 		(at 106.68 100.33)
 		(uuid "667bada7-5e50-44f5-9ef2-9209317dbee9")
+	)
+	(no_connect
+		(at 106.68 110.49)
+		(uuid "7fbbc16f-cd9c-438e-a3fa-5824513d7fbf")
 	)
 	(no_connect
 		(at 106.68 105.41)
@@ -4197,16 +4147,6 @@
 	)
 	(wire
 		(pts
-			(xy 106.68 59.69) (xy 106.68 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "489a8e03-c26c-48d0-9074-597ff0bd634e")
-	)
-	(wire
-		(pts
 			(xy 71.12 120.65) (xy 71.12 115.57)
 		)
 		(stroke
@@ -4358,16 +4298,6 @@
 			(type default)
 		)
 		(uuid "7daa345a-33c4-4de0-87c2-8a2125371c02")
-	)
-	(wire
-		(pts
-			(xy 106.68 80.01) (xy 106.68 77.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7dfc3769-ddf2-482a-a316-e05592c2a3a9")
 	)
 	(wire
 		(pts
@@ -4764,16 +4694,6 @@
 			(type default)
 		)
 		(uuid "f38cb84a-0b8f-4b9c-8b9b-0fa72898a5b2")
-	)
-	(wire
-		(pts
-			(xy 172.72 64.77) (xy 172.72 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f3e8bbc3-f264-4b4e-a80e-ba3c69818fa6")
 	)
 	(wire
 		(pts
@@ -35259,7 +35179,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Devkit:Nordic_nPM1300_CAAA")
+		(lib_id "Devkit:Nordic_nPM1300_QEAA")
 		(at 114.3 57.15 0)
 		(unit 1)
 		(body_style 1)
@@ -35280,7 +35200,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "${ALTIUM_VALUE}"
+		(property "Value" "nPM1300-QEAA"
 			(at 114.3 161.29 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35291,7 +35211,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "Devkit:BGA-35_L3.1-W2.4-R5-C7-P0.42_NPM1300-CAAA-R"
+		(property "Footprint" "Package_DFN_QFN:VQFN-32-1EP_5x5mm_P0.5mm_EP3.5x3.5mm"
 			(at 114.3 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -35324,19 +35244,7 @@
 				)
 			)
 		)
-		(property "PART NUMBER" "nPM1300-CAAA"
-			(at 106.172 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "PARTID" "102000275"
+		(property "PART NUMBER" "nPM1300-QEAA"
 			(at 106.172 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -35396,7 +35304,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "MANUFACTURER PART NUMBER" "nPM1300-CAAA"
+		(property "MANUFACTURER PART NUMBER" "NPM1300-QEAA-R7"
 			(at 106.172 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -35468,7 +35376,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "LATESTREVISIONDATE" "2023-01-10"
+		(property "PAD COUNT" "33"
 			(at 106.172 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -35480,7 +35388,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "PUBLISHED" "2023-01-10"
+		(property "FOOTPRINT DOC" "QFN32, 5 x 5 mm, exposed pad 33"
 			(at 106.172 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -35492,31 +35400,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "PAD COUNT" "35"
-			(at 106.172 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "FOOTPRINT DOC" "WLCSP-35"
-			(at 106.172 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "ALTIUM_VALUE" "nPM1300-CAAA"
+		(property "ALTIUM_VALUE" "nPM1300-QEAA"
 			(at 106.172 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -35552,7 +35436,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "SUPPLIER PART NUMBER 1" "nPM1300-CAAA"
+		(property "SUPPLIER PART NUMBER 1" "NPM1300-QEAA-R7"
 			(at 106.172 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -35624,18 +35508,6 @@
 				(justify left bottom)
 			)
 		)
-		(property "PART NUMBER NEMS" "102000275"
-			(at 106.172 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
 		(property "ASSEMBLY" ""
 			(at 106.172 54.61 0)
 			(hide yes)
@@ -35648,7 +35520,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "MPN" "NPM1300-CAAA-R7"
+		(property "MPN" "NPM1300-QEAA-R7"
 			(at 114.3 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -35659,121 +35531,109 @@
 				)
 			)
 		)
-		(pin "A1"
-			(uuid "c4c2c024-d26f-4873-8e8e-aad438c97a44")
+		(pin "17"
+			(uuid "2db333f0-3c4f-464b-a5a9-38b376985218")
 		)
-		(pin "A2"
-			(uuid "d11fc64c-3ff9-470b-b746-7870ece09fb9")
+		(pin "6"
+			(uuid "1c142aad-0667-4f1c-8d44-87e6601ab2ba")
 		)
-		(pin "A3"
-			(uuid "cffad496-898e-4e4b-bd18-89705f4028c0")
+		(pin "21"
+			(uuid "f773596c-51e2-4242-abb0-6be143dafbd1")
 		)
-		(pin "A4"
-			(uuid "bc95287d-1af4-42ae-baf6-5306cba34679")
+		(pin "7"
+			(uuid "15cae4ea-27f5-4400-9b54-186f32036547")
 		)
-		(pin "A5"
-			(uuid "c2c6094a-5da1-4109-adc0-330cdff5b5fc")
+		(pin "14"
+			(uuid "02daa1ec-be9b-4596-9b29-30f560320296")
 		)
-		(pin "A6"
-			(uuid "def7e3b6-5da0-4715-b69b-97f67b241a97")
+		(pin "18"
+			(uuid "25669e55-6c32-4b69-81fb-e28971b9a099")
 		)
-		(pin "A7"
-			(uuid "aa5d74c3-222e-4247-abb9-46435e9662c8")
+		(pin "16"
+			(uuid "e07872d3-fb12-4034-93df-9137e9e9a168")
 		)
-		(pin "B1"
-			(uuid "2ba98f03-36f2-40e9-a527-d0a36abadd2c")
+		(pin "3"
+			(uuid "c85b81ac-8209-4875-a97f-ee0f421c24d8")
 		)
-		(pin "B2"
-			(uuid "66477a0d-6e86-4656-b6b1-1d524a003c08")
+		(pin "28"
+			(uuid "bc447143-1da2-484a-906e-31a91410e327")
 		)
-		(pin "B3"
-			(uuid "8a24f6c4-f514-4821-9442-e3de0ce4c614")
+		(pin "30"
+			(uuid "bdfd7add-b4c4-47d4-9f4f-c153962b795f")
 		)
-		(pin "B4"
-			(uuid "4866e9c9-c625-4f24-811a-f26d1866f8f7")
+		(pin "10"
+			(uuid "9cad1dd2-2696-45fd-9865-ef69f911525f")
 		)
-		(pin "B5"
-			(uuid "57927492-c9f7-40e2-adde-b5abed1f6a4a")
+		(pin "15"
+			(uuid "9b4f4a6d-91ce-4e0f-9630-6b435a8a5aba")
 		)
-		(pin "B6"
-			(uuid "8a986841-22ca-47f9-ba94-5e41fe08b40b")
+		(pin "32"
+			(uuid "22a455d5-3330-4ec0-a95d-13701c4c29e4")
 		)
-		(pin "B7"
-			(uuid "46d07c69-8184-4e6a-a375-3a05d77fbc6f")
+		(pin "5"
+			(uuid "7292cfa6-82dd-4f41-9b4c-cec663a50ac1")
 		)
-		(pin "C1"
-			(uuid "6dad3306-3a7a-49de-a488-765a24ad6666")
+		(pin "23"
+			(uuid "1f906b02-74d5-4553-a424-c7b33d63b554")
 		)
-		(pin "C2"
-			(uuid "d106f204-8fef-4c2a-b1a4-ab8bd233bbe4")
+		(pin "19"
+			(uuid "863ba5cc-b2b6-4f25-948a-827c2d6b0d3c")
 		)
-		(pin "C3"
-			(uuid "8d3075c8-27bd-4454-b9e3-9545bc8e8677")
+		(pin "24"
+			(uuid "ec83b77b-d075-448a-a991-97eca3bae9b4")
 		)
-		(pin "C4"
-			(uuid "5e40f3d2-df0d-4615-b0ed-81ca1fe706e5")
+		(pin "1"
+			(uuid "355fe74a-8082-441f-ade1-007c7038e2c1")
 		)
-		(pin "C5"
-			(uuid "ca92a212-6348-4c07-b594-afbe1d6720c5")
+		(pin "22"
+			(uuid "1fe7c1a5-53bd-4475-b184-04333a16c39e")
 		)
-		(pin "C6"
-			(uuid "709c370f-46c7-4d36-8231-42bf7388303a")
+		(pin "12"
+			(uuid "86647def-00e7-4020-ba75-286857b5ab2d")
 		)
-		(pin "C7"
-			(uuid "b0b57290-5061-4ad0-96b6-330a5a4cad46")
+		(pin "13"
+			(uuid "5ea1d335-6923-4ec8-b039-b9a6783a2a41")
 		)
-		(pin "D1"
-			(uuid "cbe98250-9ce9-4a51-8b81-e10fd7efbc5e")
+		(pin "8"
+			(uuid "663ff61c-fe44-44e8-8bb0-2660a4dfa1d2")
 		)
-		(pin "D2"
-			(uuid "804fff55-3f07-489d-9e65-1e854991e2b2")
+		(pin "2"
+			(uuid "be6d71d5-3413-459c-8cdf-275ba6fb6fc2")
 		)
-		(pin "D3"
-			(uuid "394890ad-a60c-4d3a-bf35-5016912addf3")
+		(pin "4"
+			(uuid "9786c87b-4ecc-4ccc-a0e6-dc331c31bd52")
 		)
-		(pin "D4"
-			(uuid "60d23dc5-afec-42ea-b13f-166a38aa0aee")
+		(pin "29"
+			(uuid "b2a7bbac-f72c-4512-9978-0583524a1f88")
 		)
-		(pin "D5"
-			(uuid "800af42f-4cb4-4016-acec-b46fdf73a629")
+		(pin "31"
+			(uuid "4bca28c8-7bd6-4417-a8e6-672d2e6f6416")
 		)
-		(pin "D6"
-			(uuid "3563588c-f73c-4a72-b629-36b1deb3bc81")
+		(pin "25"
+			(uuid "b6fab3ca-5a5d-4d5e-a75b-6ff7e4f1c5ef")
 		)
-		(pin "D7"
-			(uuid "71a54fdb-5d87-49bb-b473-99b9416aee26")
+		(pin "9"
+			(uuid "bce0f45e-4b3e-414d-b90f-51bef4381f6e")
 		)
-		(pin "E1"
-			(uuid "39aef2c7-acce-4061-acd5-fe9b7f4c6f57")
+		(pin "27"
+			(uuid "331ad226-e02f-4ae2-bc3d-68ecf9df47af")
 		)
-		(pin "E2"
-			(uuid "2086f291-cb02-4da9-8386-66e32cea86c8")
+		(pin "20"
+			(uuid "51bc6038-ac39-494e-96df-cfc4616acd45")
 		)
-		(pin "E3"
-			(uuid "37e08c86-a36c-4751-95ce-e10fd76f307d")
+		(pin "26"
+			(uuid "683c7f6d-1add-4aed-a10e-81cb67966149")
 		)
-		(pin "E4"
-			(uuid "8f8d5334-4b6c-4456-8cbb-9d032fdd8c85")
+		(pin "33"
+			(uuid "ef6d9324-1518-443e-b192-88267bbb1cec")
 		)
-		(pin "E5"
-			(uuid "9e5ca539-da37-4d58-8e8b-52abadb3ea14")
-		)
-		(pin "E6"
-			(uuid "a4ffa9ea-68f1-461c-9a76-7b17529d602a")
-		)
-		(pin "E7"
-			(uuid "2b99ed71-1dc7-4ce2-9f43-80b3425047b9")
+		(pin "11"
+			(uuid "722a973b-aa04-4c70-a176-0bf9c8da6adb")
 		)
 		(instances
 			(project "neurband_d_devkit"
 				(path "/4de0b4cf-b237-4a66-96d9-f12080754459/312e6b07-f95d-4c67-bc08-1a07500823c1"
 					(reference "U2")
-					(unit 1)
-				)
-			)
-			(project "power"
-				(path "/a07e34ca-e448-4476-ac1f-5e58f4e83b69"
-					(reference "U1")
 					(unit 1)
 				)
 			)
