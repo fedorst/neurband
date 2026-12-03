@@ -12,5 +12,5 @@
     "height_mm": 31.7,
     "min_drill_mm": 0.3
   },
-  "note": "Centre board, partly routed with 46 opens after ground fill. Six routing layers at 1.0 mm nominal thickness. Confirm the physical dielectric schedule and the 50 Ω antenna feed with the fab. U2 uses a scoped 0.075 mm track and clearance rule."
+  "note": "Partially routed six-layer centre board, 1.0 mm nominal. The QFN32 power stage is placed. The canonical board still has old copper at the new pads, with 101 unconnected items after ground fill. Confirm the dielectric schedule and the 50 Ω antenna feed with the fab before ordering."
 }
