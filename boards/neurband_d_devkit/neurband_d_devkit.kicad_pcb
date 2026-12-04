@@ -1394,14 +1394,14 @@
 		(layer "F.Cu")
 		(uuid "22a9943d-3c94-4c0c-bdd9-185a7699fcf2")
 		(transform
-			(translate 92.4 106.76)
-			(rotate -90)
+			(translate 96.4 112.95)
+			(rotate 180)
 			(scale 1 1)
 		)
 		(descr "TSSOP, 16 Pin (JEDEC MO-194 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=MO-194)")
 		(tags "TSSOP SO")
 		(property "Reference" "U8"
-			(at 0 -2.75 90)
+			(at 1.25 6.19 0)
 			(layer "F.SilkS")
 			(uuid "d0cf86e3-02f4-48d3-9e37-add5a5c0a390")
 			(effects
@@ -1412,7 +1412,7 @@
 			)
 		)
 		(property "Value" "SN74LVC138ADGVR"
-			(at 0 2.75 90)
+			(at 6.75 6.19 0)
 			(layer "F.Fab")
 			(uuid "302a4b99-a01e-420a-8161-4a37b825a944")
 			(effects
@@ -1423,7 +1423,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc138a.pdf"
-			(at 0 0 90)
+			(at 4 6.19 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "025dabb5-5801-4c15-8483-914653e919ab")
@@ -1434,7 +1434,7 @@
 			)
 		)
 		(property "Description" "Decoder 3 to 8 active low outputs"
-			(at 0 0 90)
+			(at 4 6.19 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e8f6296e-06de-49d9-8d17-554dbb784c25")
@@ -1445,10 +1445,10 @@
 			)
 		)
 		(property "KiLib_Generator" "package/gullwing"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "3b2b53d1-522c-4b79-877f-0c484109c438")
+			(uuid "83dd4dea-3711-4360-a731-994ecb1af5fd")
 			(effects
 				(font
 					(size 1 1)
@@ -1457,11 +1457,11 @@
 			)
 		)
 		(property "MPN" "SN74LVC138ADGVR"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "a1bed1d6-481c-424b-8787-78683759b371")
+			(uuid "328813e7-7192-47c6-be13-804f07ef6e89")
 			(effects
 				(font
 					(size 1 1)
@@ -1470,11 +1470,11 @@
 			)
 		)
 		(property "Manufacturer" "Texas Instruments"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "c9977fe7-99a2-4305-995d-1b0206e9005a")
+			(uuid "b86f5b5d-8e14-4dc5-86a7-84705bf288c1")
 			(effects
 				(font
 					(size 1 1)
@@ -1483,11 +1483,11 @@
 			)
 		)
 		(property "LCSC" "C2867218"
-			(at 0 0 0)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "aca00b08-b299-4a1b-b9cd-6f7d5d453582")
+			(uuid "e7fe895d-0360-4059-9d1e-2ef11190049b")
 			(effects
 				(font
 					(size 1 1)
@@ -1499,14 +1499,6 @@
 		(path "/c2c82243-0d4d-42d9-a076-9d46ee9c838a/f44880b8-6885-4ea3-a5ed-3491849ed69f")
 		(sheetname "/Sensors and storage/")
 		(sheetfile "peripherals.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1" "2" "3" "6" "5" "4" "16" "8" "15" "14" "13" "12" "11" "10"
-					"9" "7"
-				)
-			)
-		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1714,7 +1706,7 @@
 			(uuid "71917211-f6c5-4138-b90d-abefa9d71c8a")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "F.Fab")
 			(uuid "2411c860-bb33-4fc5-90d8-4d3fd19fb56c")
 			(effects
@@ -1725,7 +1717,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -2.8625 -1.4 270)
+			(at -2.8625 -1.4 180)
 			(size 1.475 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -1735,7 +1727,7 @@
 			(uuid "85efd58c-bde6-44b9-92b0-d3b7cc26efb1")
 		)
 		(pad "2" smd roundrect
-			(at -2.8625 -1 270)
+			(at -2.8625 -1 180)
 			(size 1.475 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -1745,7 +1737,7 @@
 			(uuid "28e43c5d-cbf5-4dd5-a118-553a596236fd")
 		)
 		(pad "3" smd roundrect
-			(at -2.8625 -0.6 270)
+			(at -2.8625 -0.6 180)
 			(size 1.475 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -1755,7 +1747,7 @@
 			(uuid "33196cc5-e970-4e47-8a8e-5e2575de7476")
 		)
 		(pad "4" smd roundrect
-			(at -2.8625 -0.2 270)
+			(at -2.8625 -0.2 180)
 			(size 1.475 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -1765,7 +1757,7 @@
 			(uuid "674d0eec-56d9-4c79-8693-f06570c075d9")
 		)
 		(pad "5" smd roundrect
-			(at -2.8625 0.2 270)
+			(at -2.8625 0.2 180)
 			(size 1.475 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -1775,7 +1767,7 @@
 			(uuid "3376ea06-e7db-44f9-b92c-7a07382935a4")
 		)
 		(pad "6" smd roundrect
-			(at -2.8625 0.6 270)
+			(at -2.8625 0.6 180)
 			(size 1.475 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -1785,7 +1777,7 @@
 			(uuid "1774426c-f07a-47f2-8ead-f411a1689092")
 		)
 		(pad "7" smd roundrect
-			(at -2.8625 1 270)
+			(at -2.8625 1 180)
 			(size 1.475 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -1795,7 +1787,7 @@
 			(uuid "ff063971-e424-4682-8469-eac1ef3e430a")
 		)
 		(pad "8" smd roundrect
-			(at -2.8625 1.4 270)
+			(at -2.8625 1.4 180)
 			(size 1.475 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -1805,7 +1797,7 @@
 			(uuid "9a7a369a-8863-4d7d-8ecb-983909c88120")
 		)
 		(pad "9" smd roundrect
-			(at 2.8625 1.4 270)
+			(at 2.8625 1.4 180)
 			(size 1.475 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -1815,7 +1807,7 @@
 			(uuid "669d0a8c-a63c-48f0-b4e0-6d94640c060e")
 		)
 		(pad "10" smd roundrect
-			(at 2.8625 1 270)
+			(at 2.8625 1 180)
 			(size 1.475 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -1825,7 +1817,7 @@
 			(uuid "fc64b56a-dc2c-4b7b-aa92-dfb0656dfe04")
 		)
 		(pad "11" smd roundrect
-			(at 2.8625 0.6 270)
+			(at 2.8625 0.6 180)
 			(size 1.475 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -1835,7 +1827,7 @@
 			(uuid "1afd2e9c-db5a-43b7-a60e-fb05b2310eed")
 		)
 		(pad "12" smd roundrect
-			(at 2.8625 0.2 270)
+			(at 2.8625 0.2 180)
 			(size 1.475 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -1845,7 +1837,7 @@
 			(uuid "0e3420ce-5991-49d3-833a-5d8df5b57da0")
 		)
 		(pad "13" smd roundrect
-			(at 2.8625 -0.2 270)
+			(at 2.8625 -0.2 180)
 			(size 1.475 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -1855,7 +1847,7 @@
 			(uuid "9fa9aaeb-59ee-4fac-8e15-720d273ac985")
 		)
 		(pad "14" smd roundrect
-			(at 2.8625 -0.6 270)
+			(at 2.8625 -0.6 180)
 			(size 1.475 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -1865,7 +1857,7 @@
 			(uuid "5b064839-65b7-413c-a6fb-69be27669659")
 		)
 		(pad "15" smd roundrect
-			(at 2.8625 -1 270)
+			(at 2.8625 -1 180)
 			(size 1.475 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -1875,7 +1867,7 @@
 			(uuid "5a6703ae-6ee5-4c98-a59b-bfecbed2549f")
 		)
 		(pad "16" smd roundrect
-			(at 2.8625 -1.4 270)
+			(at 2.8625 -1.4 180)
 			(size 1.475 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -3870,7 +3862,7 @@
 				)
 			)
 		)
-		(path "/d912f8ac-e0f6-4f5b-9ae0-0cfa1acdd6ad")
+		(path "/9d8daee9-f8e5-4988-88bf-92397373ebd8")
 		(sheetname "/")
 		(sheetfile "neurband_d_devkit.kicad_sch")
 		(units
@@ -4403,9 +4395,9 @@
 			(size 0.775 0.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(U1D-P1.29-Pad7)")
+			(net "POD_SEL_EN")
 			(pinfunction "P1.29_7")
-			(pintype "bidirectional+no_connect")
+			(pintype "bidirectional")
 			(uuid "9f35111d-2b82-47a9-9b92-aa438911b4b2")
 		)
 		(pad "8" smd roundrect
@@ -4875,9 +4867,9 @@
 			(size 0.2 0.775)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "POD_SEL_EN")
+			(net "unconnected-(U1D-P1.19-Pad47)")
 			(pinfunction "P1.19_47")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "6f0e1ee9-69df-4def-83d6-772f553b7755")
 		)
 		(pad "48" smd roundrect
