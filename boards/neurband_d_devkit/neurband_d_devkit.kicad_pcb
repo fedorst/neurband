@@ -372,14 +372,14 @@
 		(layer "F.Cu")
 		(uuid "07b069d5-da8f-4a80-a59d-17e0c95a2a06")
 		(transform
-			(translate 95.612 104.4775)
-			(rotate 90)
+			(translate 92.088 114.5885)
+			(rotate -90)
 			(scale 1 1)
 		)
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C306"
-			(at -96.2425 -91.767 90)
+			(at 86.1315 88.243 270)
 			(layer "F.SilkS")
 			(uuid "8d004390-faf7-469a-80d0-fd15c79d1bcf")
 			(effects
@@ -390,7 +390,7 @@
 			)
 		)
 		(property "Value" "100 nF"
-			(at -98.5625 -91.767 90)
+			(at 88.4515 88.243 270)
 			(layer "F.Fab")
 			(uuid "1b7f13c6-5d5e-4006-8ba5-aa4f1f4040ac")
 			(effects
@@ -401,7 +401,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -97.4025 -91.767 90)
+			(at 87.2915 88.243 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "df825acb-72ac-4c3c-90ec-9fbf7b9cef55")
@@ -412,7 +412,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
-			(at -97.4025 -91.767 90)
+			(at 87.2915 88.243 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "52d56a81-4528-43fd-97f4-a5723eb0e119")
@@ -423,10 +423,10 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "4311f11d-a838-46c4-bda3-23de30302c7a")
+			(uuid "7553aade-56ed-4604-a756-2ba2c46731b2")
 			(effects
 				(font
 					(size 1 1)
@@ -435,11 +435,11 @@
 			)
 		)
 		(property "MPN" "CL05B104KO5NNNC"
-			(at 0 0 90)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "9435364b-a077-426c-995c-8cc3ccdb495f")
+			(uuid "86d524a0-9a33-40a3-ba59-7db4acaa658d")
 			(effects
 				(font
 					(size 1 1)
@@ -451,12 +451,6 @@
 		(path "/c2c82243-0d4d-42d9-a076-9d46ee9c838a/a064956d-74ca-4e60-9746-e22b4a3a8bed")
 		(sheetname "/Sensors and storage/")
 		(sheetfile "peripherals.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1" "2")
-			)
-		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -502,7 +496,7 @@
 			(uuid "745a985b-611b-4f6c-96be-f708903e9521")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.Fab")
 			(uuid "9a8df93e-6907-46fe-ab49-3bcdc4c57830")
 			(effects
@@ -513,7 +507,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.48 0 90)
+			(at -0.48 0 270)
 			(size 0.56 0.62)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -522,7 +516,7 @@
 			(uuid "7b22d638-a2c9-4310-a768-c2949174325c")
 		)
 		(pad "2" smd roundrect
-			(at 0.48 0 90)
+			(at 0.48 0 270)
 			(size 0.56 0.62)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -993,14 +987,14 @@
 		(layer "F.Cu")
 		(uuid "13caca33-a3f5-4e46-9e33-d7b70eb35bf7")
 		(transform
-			(translate 97.506 110.066)
-			(rotate 90)
+			(translate 99.8914 110.4494)
+			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R320"
-			(at -104.421 -96.551 90)
+			(at -98.9364 104.0376 0)
 			(layer "F.SilkS")
 			(uuid "4c1c382b-71fe-44f6-943b-0d2ecca97eaa")
 			(effects
@@ -1011,7 +1005,7 @@
 			)
 		)
 		(property "Value" "47 kR"
-			(at -106.761 -96.551 90)
+			(at -98.9364 106.3776 0)
 			(layer "F.Fab")
 			(uuid "231bb611-613b-4bd7-9489-a0d5b9bce0f5")
 			(effects
@@ -1022,7 +1016,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -105.591 -96.551 90)
+			(at -98.9364 105.2076 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "5d531171-de72-427b-b3e8-446c9abd73bd")
@@ -1033,7 +1027,7 @@
 			)
 		)
 		(property "Description" "Resistor, small US symbol"
-			(at -105.591 -96.551 90)
+			(at -98.9364 105.2076 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d5fc3254-a076-4d33-9114-49fa756b6f9f")
@@ -1044,10 +1038,10 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "e0618d51-1e96-448e-a5f4-54845c960ee6")
+			(uuid "ff0d74c2-0f26-4508-a881-e8ad9e776805")
 			(effects
 				(font
 					(size 1 1)
@@ -1056,11 +1050,11 @@
 			)
 		)
 		(property "MPN" "RC0402FR-0747KL"
-			(at 0 0 90)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "c25811a9-d9d7-430e-bf7b-059f22bb73d9")
+			(uuid "e156da75-6d7d-4dca-ac13-3dbfa7fdd7e7")
 			(effects
 				(font
 					(size 1 1)
@@ -1072,12 +1066,6 @@
 		(path "/c2c82243-0d4d-42d9-a076-9d46ee9c838a/086c3232-930d-457b-8db5-41116d7a1808")
 		(sheetname "/Sensors and storage/")
 		(sheetfile "peripherals.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1" "2")
-			)
-		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1123,7 +1111,7 @@
 			(uuid "d9d1ad59-ac95-42af-8a3e-114a49222787")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "F.Fab")
 			(uuid "c5b997b7-323d-438f-a502-f01003a55948")
 			(effects
@@ -1134,7 +1122,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.51 0 90)
+			(at -0.51 0)
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -1143,7 +1131,7 @@
 			(uuid "f53a588d-129c-4431-9b67-7cefa245a3f9")
 		)
 		(pad "2" smd roundrect
-			(at 0.51 0 90)
+			(at 0.51 0)
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -5529,14 +5517,14 @@
 		(layer "F.Cu")
 		(uuid "709dce5a-e1ff-4825-84a9-352f1f789271")
 		(transform
-			(translate 96.564 109.5265)
-			(rotate -90)
+			(translate 101.664 113.3007)
+			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R319"
-			(at 105.8715 95.609 270)
+			(at -102.0973 -100.709 90)
 			(layer "F.SilkS")
 			(uuid "65176180-9d74-49a2-b46f-d083f366e924")
 			(effects
@@ -5547,7 +5535,7 @@
 			)
 		)
 		(property "Value" "47 kR"
-			(at 108.2115 95.609 270)
+			(at -104.4373 -100.709 90)
 			(layer "F.Fab")
 			(uuid "93e2bb12-b7fb-42d2-9ffa-a3b4f710b714")
 			(effects
@@ -5558,7 +5546,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 107.0415 95.609 270)
+			(at -103.2673 -100.709 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "656c9a62-fe7d-4185-9e35-791327d7223c")
@@ -5569,7 +5557,7 @@
 			)
 		)
 		(property "Description" "Resistor, small US symbol"
-			(at 107.0415 95.609 270)
+			(at -103.2673 -100.709 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "46c7f6d3-88a3-4580-ac5c-22872a2e1048")
@@ -5580,10 +5568,10 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 270)
+			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "ed25c2ab-21cb-4a53-8e24-cda403abc69b")
+			(uuid "c93012af-6baa-4fce-9f52-bd0e2e9893ef")
 			(effects
 				(font
 					(size 1 1)
@@ -5592,11 +5580,11 @@
 			)
 		)
 		(property "MPN" "RC0402FR-0747KL"
-			(at 0 0 270)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "214fac49-2fc5-4804-816e-296f914ff786")
+			(uuid "fed84b08-616e-4fa1-958b-6e219e7ad9d4")
 			(effects
 				(font
 					(size 1 1)
@@ -5608,12 +5596,6 @@
 		(path "/c2c82243-0d4d-42d9-a076-9d46ee9c838a/00bbd1df-8d49-49b7-9ad6-430d4704cf25")
 		(sheetname "/Sensors and storage/")
 		(sheetfile "peripherals.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1" "2")
-			)
-		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5659,7 +5641,7 @@
 			(uuid "3ca1ac56-104f-4d60-84b6-6b18da82e8ac")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 270)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(uuid "27b43af0-d873-4fc1-8838-b1f671ecf5cb")
 			(effects
@@ -5670,7 +5652,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.51 0 270)
+			(at -0.51 0 90)
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -5679,7 +5661,7 @@
 			(uuid "890cff13-88aa-4d23-8378-361e4abe0a25")
 		)
 		(pad "2" smd roundrect
-			(at 0.51 0 270)
+			(at 0.51 0 90)
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -5704,14 +5686,14 @@
 		(layer "F.Cu")
 		(uuid "7b763cf0-9f7b-400c-9d36-9ca71ec9ac8b")
 		(transform
-			(translate 90.8407 111.1064)
+			(translate 98.0294 110.428)
 			(rotate 180)
 			(scale 1 1)
 		)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R321"
-			(at 89.8857 -103.4714 180)
+			(at 97.0744 -104.1498 180)
 			(layer "F.SilkS")
 			(uuid "7ded2359-f12e-4f92-b4d9-633b889a9858")
 			(effects
@@ -5722,7 +5704,7 @@
 			)
 		)
 		(property "Value" "47 kR"
-			(at 89.8857 -105.8114 180)
+			(at 97.0744 -106.4898 180)
 			(layer "F.Fab")
 			(uuid "737b6281-6b01-45a5-88a5-3a06d02a6ae0")
 			(effects
@@ -5733,7 +5715,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 89.8857 -104.6414 180)
+			(at 97.0744 -105.3198 180)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "2f43b211-a21a-4e37-b69a-b9d313144c3f")
@@ -5744,7 +5726,7 @@
 			)
 		)
 		(property "Description" "Resistor, small US symbol"
-			(at 89.8857 -104.6414 180)
+			(at 97.0744 -105.3198 180)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "53cb5242-a738-464d-9b81-267827bc0fae")
@@ -5758,7 +5740,7 @@
 			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "89ba69da-992b-4e0c-80d0-1006026ac89f")
+			(uuid "5d9286b5-a4fa-4f72-b1f0-88418b9ee46b")
 			(effects
 				(font
 					(size 1 1)
@@ -5771,7 +5753,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "648a5b02-de5b-45a8-8488-2c01cbb79f03")
+			(uuid "710df83c-e591-4de3-b9c7-f3aa7c51dd32")
 			(effects
 				(font
 					(size 1 1)
@@ -5783,12 +5765,6 @@
 		(path "/c2c82243-0d4d-42d9-a076-9d46ee9c838a/6387f624-6dd8-4a03-a682-9dc7dd6d5ed6")
 		(sheetname "/Sensors and storage/")
 		(sheetfile "peripherals.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1" "2")
-			)
-		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6979,14 +6955,14 @@
 		(layer "F.Cu")
 		(uuid "b0754456-6ae5-4601-9b76-83ac8e9939bd")
 		(transform
-			(translate 95.622 110.066)
+			(translate 100.722 113.3007)
 			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R318"
-			(at -108.401 -94.667 90)
+			(at -105.1663 -99.767 90)
 			(layer "F.SilkS")
 			(uuid "24a37bb2-76ce-4889-bdcb-a6c8a21a2f06")
 			(effects
@@ -6997,7 +6973,7 @@
 			)
 		)
 		(property "Value" "47 kR"
-			(at -110.741 -94.667 90)
+			(at -107.5063 -99.767 90)
 			(layer "F.Fab")
 			(uuid "b09fe150-90c5-4a45-890f-e2ff590c6108")
 			(effects
@@ -7008,7 +6984,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -109.571 -94.667 90)
+			(at -106.3363 -99.767 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "a376d252-3db3-407d-882b-821812c98e67")
@@ -7019,7 +6995,7 @@
 			)
 		)
 		(property "Description" "Resistor, small US symbol"
-			(at -109.571 -94.667 90)
+			(at -106.3363 -99.767 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "1e9187a2-968b-430c-961d-079f4b1483a1")
@@ -7033,7 +7009,7 @@
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "e447298f-098f-48ea-ab38-6412b892be30")
+			(uuid "5cdab6f8-180e-4192-8f93-b378d7e4b094")
 			(effects
 				(font
 					(size 1 1)
@@ -7046,7 +7022,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "c859ae41-3bd8-47ef-9051-ba958210f79c")
+			(uuid "f216439a-08a0-4299-a42f-1b0cd1bcbce1")
 			(effects
 				(font
 					(size 1 1)
@@ -7058,12 +7034,6 @@
 		(path "/c2c82243-0d4d-42d9-a076-9d46ee9c838a/6064c6f4-d216-4411-94bf-99bd26ab8db0")
 		(sheetname "/Sensors and storage/")
 		(sheetfile "peripherals.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1" "2")
-			)
-		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
