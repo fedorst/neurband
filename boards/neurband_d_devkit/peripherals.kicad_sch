@@ -15398,7 +15398,7 @@
 				)
 			)
 		)
-		(property "Value" "SN74LVC138APWR"
+		(property "Value" "SN74LVC138ADGVR"
 			(at 259.08 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15408,7 +15408,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SO:TSSOP-16_4.4x5mm_P0.65mm"
+		(property "Footprint" "Package_SO:TSSOP-16_4.4x3.6mm_P0.4mm"
 			(at 266.7 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -15441,7 +15441,7 @@
 				)
 			)
 		)
-		(property "MPN" "SN74LVC138APWR"
+		(property "MPN" "SN74LVC138ADGVR"
 			(at 266.7 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -15453,7 +15453,7 @@
 			(show_name no)
 			(do_not_autoplace yes)
 		)
-		(property "LCSC" "C485077"
+		(property "LCSC" "C2867218"
 			(at 266.7 190.5 0)
 			(hide yes)
 			(show_name no)
