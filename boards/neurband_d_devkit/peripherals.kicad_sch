@@ -13281,7 +13281,7 @@
 	(symbol
 		(lib_name "GND_8")
 		(lib_id "power:GND")
-		(at 261.62 213.36 0)
+		(at 266.7 213.36 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13291,7 +13291,7 @@
 		(dnp no)
 		(uuid "8872ebd8-475f-42ae-85fc-9e6ab126a66c")
 		(property "Reference" "#PWR0380"
-			(at 261.62 219.71 0)
+			(at 266.7 219.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13302,7 +13302,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 261.62 217.17 0)
+			(at 266.7 217.17 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13312,7 +13312,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 261.62 213.36 0)
+			(at 266.7 213.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13323,7 +13323,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 261.62 213.36 0)
+			(at 266.7 213.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13334,7 +13334,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 261.62 213.36 0)
+			(at 266.7 213.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14329,7 +14329,7 @@
 	(symbol
 		(lib_name "GND_10")
 		(lib_id "power:GND")
-		(at 251.46 232.41 0)
+		(at 256.54 232.41 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14339,7 +14339,7 @@
 		(dnp no)
 		(uuid "be9823d6-d783-423e-b66f-7fdab21b1a3d")
 		(property "Reference" "#PWR0382"
-			(at 251.46 238.76 0)
+			(at 256.54 238.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14350,7 +14350,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 251.46 236.22 0)
+			(at 256.54 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14360,7 +14360,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 251.46 232.41 0)
+			(at 256.54 232.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14371,7 +14371,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 251.46 232.41 0)
+			(at 256.54 232.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14382,7 +14382,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 251.46 232.41 0)
+			(at 256.54 232.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14984,7 +14984,7 @@
 	(symbol
 		(lib_name "GND_9")
 		(lib_id "power:GND")
-		(at 289.56 177.8 0)
+		(at 294.64 177.8 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14994,7 +14994,7 @@
 		(dnp no)
 		(uuid "e6e8641e-655a-4558-982b-2ae75b9f0f83")
 		(property "Reference" "#PWR0381"
-			(at 289.56 184.15 0)
+			(at 294.64 184.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15005,7 +15005,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 289.56 181.61 0)
+			(at 294.64 181.61 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15015,7 +15015,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 289.56 177.8 0)
+			(at 294.64 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15026,7 +15026,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 289.56 177.8 0)
+			(at 294.64 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15037,7 +15037,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 289.56 177.8 0)
+			(at 294.64 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
