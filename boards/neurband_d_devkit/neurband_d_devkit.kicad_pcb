@@ -7167,6 +7167,12 @@
 		(path "/c2c82243-0d4d-42d9-a076-9d46ee9c838a/a064956d-74ca-4e60-9746-e22b4a3a8bed")
 		(sheetname "/Sensors and storage/")
 		(sheetfile "peripherals.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7343,6 +7349,12 @@
 		(path "/c2c82243-0d4d-42d9-a076-9d46ee9c838a/086c3232-930d-457b-8db5-41116d7a1808")
 		(sheetname "/Sensors and storage/")
 		(sheetfile "peripherals.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9702,7 +9714,7 @@
 			)
 		)
 	)
-	(footprint "Package_SO:TSSOP-16_4.4x5mm_P0.65mm"
+	(footprint "Package_SO:TSSOP-16_4.4x3.6mm_P0.4mm"
 		(layer "B.Cu")
 		(uuid "22a9943d-3c94-4c0c-bdd9-185a7699fcf2")
 		(transform
@@ -9710,10 +9722,10 @@
 			(rotate 90)
 			(scale 1 1)
 		)
-		(descr "TSSOP, 16 Pin (https://www.jedec.org/document_search?search_api_views_fulltext=MO-153)")
-		(tags "TSSOP SO JEDEC-MO-153-AB Texas_PW0016A Microchip-ST Toshiba-TSSOP16-P-0044-0.65A NXP-SOT403-1 Infineon-P-TSSOP-16-800")
+		(descr "TSSOP, 16 Pin (JEDEC MO-194 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=MO-194)")
+		(tags "TSSOP SO")
 		(property "Reference" "U8"
-			(at 100.515 -85.24 270)
+			(at 0 2.75 90)
 			(layer "B.SilkS")
 			(uuid "d0cf86e3-02f4-48d3-9e37-add5a5c0a390")
 			(effects
@@ -9724,8 +9736,8 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "SN74LVC138APWR"
-			(at 107.415 -85.24 270)
+		(property "Value" "SN74LVC138ADGVR"
+			(at 0 -2.75 90)
 			(layer "B.Fab")
 			(uuid "302a4b99-a01e-420a-8161-4a37b825a944")
 			(effects
@@ -9737,7 +9749,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc138a.pdf"
-			(at 103.965 -85.24 270)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "025dabb5-5801-4c15-8483-914653e919ab")
@@ -9749,7 +9761,7 @@
 			)
 		)
 		(property "Description" "Decoder 3 to 8 active low outputs"
-			(at 103.965 -85.24 270)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "e8f6296e-06de-49d9-8d17-554dbb784c25")
@@ -9761,7 +9773,7 @@
 			)
 		)
 		(property "KiLib_Generator" "package/gullwing"
-			(at 0 0 270)
+			(at 0 0 90)
 			(layer "B.SilkS")
 			(hide yes)
 			(uuid "3b2b53d1-522c-4b79-877f-0c484109c438")
@@ -9773,12 +9785,12 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "SN74LVC138APWR"
-			(at 0 0 270)
+		(property "MPN" "SN74LVC138ADGVR"
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "55e52ac8-4aac-4795-a3c3-67b59576f151")
+			(uuid "a1bed1d6-481c-424b-8787-78683759b371")
 			(effects
 				(font
 					(size 1 1)
@@ -9788,11 +9800,11 @@
 			)
 		)
 		(property "Manufacturer" "Texas Instruments"
-			(at 0 0 270)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "f03f1cbe-2f05-4678-aa0b-26fa0a5be83a")
+			(uuid "c9977fe7-99a2-4305-995d-1b0206e9005a")
 			(effects
 				(font
 					(size 1 1)
@@ -9801,12 +9813,12 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C485077"
-			(at 0 0 270)
+		(property "LCSC" "C2867218"
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "241362b4-75fa-46a4-a8e3-5b5742a5d734")
+			(uuid "aca00b08-b299-4a1b-b9cd-6f7d5d453582")
 			(effects
 				(font
 					(size 1 1)
@@ -9819,11 +9831,49 @@
 		(path "/c2c82243-0d4d-42d9-a076-9d46ee9c838a/f44880b8-6885-4ea3-a5ed-3491849ed69f")
 		(sheetname "/Sensors and storage/")
 		(sheetfile "peripherals.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "6" "5" "4" "16" "8" "15" "14" "13" "12" "11" "10"
+					"9" "7"
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -2.31 2.735)
-			(end 2.31 2.735)
+			(start -2.31 -1.91)
+			(end -2.31 -1.785)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "e84a4f3c-acab-4ef3-a09e-a75712e652ad")
+		)
+		(fp_line
+			(start -2.31 1.785)
+			(end -2.31 1.91)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "3badf039-3448-4e6a-b05f-e4584c401a55")
+		)
+		(fp_line
+			(start -2.31 1.91)
+			(end 2.31 1.91)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "399a2263-a291-47dc-a5e7-5d9cde0f5e10")
+		)
+		(fp_line
+			(start 2.31 -1.91)
+			(end -2.31 -1.91)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -9832,8 +9882,8 @@
 			(uuid "f1925067-bcde-4c46-bdfb-0942db1c2d5a")
 		)
 		(fp_line
-			(start 2.31 -2.735)
-			(end -2.31 -2.735)
+			(start 2.31 -1.785)
+			(end 2.31 -1.91)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -9841,9 +9891,19 @@
 			(layer "B.SilkS")
 			(uuid "66defa0a-9d36-47bf-a1fe-fc502f0a9cdd")
 		)
+		(fp_line
+			(start 2.31 1.91)
+			(end 2.31 1.785)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "c0fbc83e-8b99-44e0-945f-aad6d14d6949")
+		)
 		(fp_poly
 			(pts
-				(xy -3.86 2.28) (xy -4.19 2.04) (xy -4.19 2.52)
+				(xy -2.87 1.79) (xy -3.11 2.12) (xy -2.63 2.12)
 			)
 			(stroke
 				(width 0.12)
@@ -9854,108 +9914,8 @@
 			(uuid "81904a5f-7839-4124-b7e7-fd910d86c435")
 		)
 		(fp_line
-			(start -3.85 -2.73)
-			(end -3.85 2.73)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "df663b7e-51f3-43b0-b45b-6f53dca91694")
-		)
-		(fp_line
-			(start -3.85 2.73)
-			(end -2.45 2.73)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "943ade80-c281-4760-a5d5-e5024fc95712")
-		)
-		(fp_line
-			(start -2.45 -2.75)
-			(end -2.45 -2.73)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "e5c2844b-df76-437d-9382-7d03fa2a8177")
-		)
-		(fp_line
-			(start -2.45 -2.73)
-			(end -3.85 -2.73)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "d0f8fcf9-afc6-434c-96e9-4d0dc2fd9ab1")
-		)
-		(fp_line
-			(start -2.45 2.73)
-			(end -2.45 2.75)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "52877e97-e106-46c2-82b5-b010d2485830")
-		)
-		(fp_line
-			(start -2.45 2.75)
-			(end 2.45 2.75)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "75ca123e-8a47-4bbc-961e-7979ac2bdde9")
-		)
-		(fp_line
-			(start 2.45 -2.75)
-			(end -2.45 -2.75)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "f1adacd3-92ef-4d97-bbbc-f6bb36785769")
-		)
-		(fp_line
-			(start 2.45 -2.73)
-			(end 2.45 -2.75)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "a5e2049d-f05f-4255-a6bb-b59440436d8e")
-		)
-		(fp_line
-			(start 2.45 2.73)
-			(end 3.85 2.73)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "16d99fd5-0440-4cc9-b5c1-94495674b5f7")
-		)
-		(fp_line
-			(start 2.45 2.75)
-			(end 2.45 2.73)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "c2f48422-1ed5-456c-a54d-8a7be7078554")
-		)
-		(fp_line
-			(start 3.85 -2.73)
-			(end 2.45 -2.73)
+			(start -3.85 -1.78)
+			(end -3.85 1.78)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -9964,8 +9924,88 @@
 			(uuid "d3651fbb-4064-4301-a2b9-41704ee40522")
 		)
 		(fp_line
-			(start 3.85 2.73)
-			(end 3.85 -2.73)
+			(start -3.85 1.78)
+			(end -2.45 1.78)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "943ade80-c281-4760-a5d5-e5024fc95712")
+		)
+		(fp_line
+			(start -2.45 -2.05)
+			(end -2.45 -1.78)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "16d99fd5-0440-4cc9-b5c1-94495674b5f7")
+		)
+		(fp_line
+			(start -2.45 -1.78)
+			(end -3.85 -1.78)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "a5e2049d-f05f-4255-a6bb-b59440436d8e")
+		)
+		(fp_line
+			(start -2.45 1.78)
+			(end -2.45 2.05)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "c2f48422-1ed5-456c-a54d-8a7be7078554")
+		)
+		(fp_line
+			(start -2.45 2.05)
+			(end 2.45 2.05)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "d0f8fcf9-afc6-434c-96e9-4d0dc2fd9ab1")
+		)
+		(fp_line
+			(start 2.45 -2.05)
+			(end -2.45 -2.05)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "52877e97-e106-46c2-82b5-b010d2485830")
+		)
+		(fp_line
+			(start 2.45 -1.78)
+			(end 2.45 -2.05)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "e5c2844b-df76-437d-9382-7d03fa2a8177")
+		)
+		(fp_line
+			(start 2.45 1.78)
+			(end 3.85 1.78)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "75ca123e-8a47-4bbc-961e-7979ac2bdde9")
+		)
+		(fp_line
+			(start 2.45 2.05)
+			(end 2.45 1.78)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -9973,9 +10013,29 @@
 			(layer "B.CrtYd")
 			(uuid "d3cb79fa-17f2-4ad8-9c7a-8d395c20ee9f")
 		)
+		(fp_line
+			(start 3.85 -1.78)
+			(end 2.45 -1.78)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "df663b7e-51f3-43b0-b45b-6f53dca91694")
+		)
+		(fp_line
+			(start 3.85 1.78)
+			(end 3.85 -1.78)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "f1adacd3-92ef-4d97-bbbc-f6bb36785769")
+		)
 		(fp_poly
 			(pts
-				(xy -1.2 2.5) (xy 2.2 2.5) (xy 2.2 -2.5) (xy -2.2 -2.5) (xy -2.2 1.5)
+				(xy -1.3 1.8) (xy 2.2 1.8) (xy 2.2 -1.8) (xy -2.2 -1.8) (xy -2.2 0.9)
 			)
 			(stroke
 				(width 0.1)
@@ -9986,7 +10046,7 @@
 			(uuid "71917211-f6c5-4138-b90d-abefa9d71c8a")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 270)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(uuid "2411c860-bb33-4fc5-90d8-4d3fd19fb56c")
 			(effects
@@ -9998,8 +10058,8 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -2.8625 2.275 90)
-			(size 1.475 0.4)
+			(at -2.8625 1.4 90)
+			(size 1.475 0.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "POD_SEL_A")
@@ -10008,8 +10068,8 @@
 			(uuid "85efd58c-bde6-44b9-92b0-d3b7cc26efb1")
 		)
 		(pad "2" smd roundrect
-			(at -2.8625 1.625 90)
-			(size 1.475 0.4)
+			(at -2.8625 1 90)
+			(size 1.475 0.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "POD_SEL_B")
@@ -10018,8 +10078,8 @@
 			(uuid "28e43c5d-cbf5-4dd5-a118-553a596236fd")
 		)
 		(pad "3" smd roundrect
-			(at -2.8625 0.975 90)
-			(size 1.475 0.4)
+			(at -2.8625 0.6 90)
+			(size 1.475 0.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "POD_SEL_C")
@@ -10028,8 +10088,8 @@
 			(uuid "33196cc5-e970-4e47-8a8e-5e2575de7476")
 		)
 		(pad "4" smd roundrect
-			(at -2.8625 0.325 90)
-			(size 1.475 0.4)
+			(at -2.8625 0.2 90)
+			(size 1.475 0.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
@@ -10038,8 +10098,8 @@
 			(uuid "674d0eec-56d9-4c79-8693-f06570c075d9")
 		)
 		(pad "5" smd roundrect
-			(at -2.8625 -0.325 90)
-			(size 1.475 0.4)
+			(at -2.8625 -0.2 90)
+			(size 1.475 0.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
@@ -10048,8 +10108,8 @@
 			(uuid "3376ea06-e7db-44f9-b92c-7a07382935a4")
 		)
 		(pad "6" smd roundrect
-			(at -2.8625 -0.975 90)
-			(size 1.475 0.4)
+			(at -2.8625 -0.6 90)
+			(size 1.475 0.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "POD_SEL_EN")
@@ -10058,8 +10118,8 @@
 			(uuid "1774426c-f07a-47f2-8ead-f411a1689092")
 		)
 		(pad "7" smd roundrect
-			(at -2.8625 -1.625 90)
-			(size 1.475 0.4)
+			(at -2.8625 -1 90)
+			(size 1.475 0.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U8-O7-Pad7)")
@@ -10068,8 +10128,8 @@
 			(uuid "ff063971-e424-4682-8469-eac1ef3e430a")
 		)
 		(pad "8" smd roundrect
-			(at -2.8625 -2.275 90)
-			(size 1.475 0.4)
+			(at -2.8625 -1.4 90)
+			(size 1.475 0.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
@@ -10078,8 +10138,8 @@
 			(uuid "9a7a369a-8863-4d7d-8ecb-983909c88120")
 		)
 		(pad "9" smd roundrect
-			(at 2.8625 -2.275 90)
-			(size 1.475 0.4)
+			(at 2.8625 -1.4 90)
+			(size 1.475 0.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "unconnected-(U8-O6-Pad9)")
@@ -10088,8 +10148,8 @@
 			(uuid "669d0a8c-a63c-48f0-b4e0-6d94640c060e")
 		)
 		(pad "10" smd roundrect
-			(at 2.8625 -1.625 90)
-			(size 1.475 0.4)
+			(at 2.8625 -1 90)
+			(size 1.475 0.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "CS_ACC2")
@@ -10098,8 +10158,8 @@
 			(uuid "fc64b56a-dc2c-4b7b-aa92-dfb0656dfe04")
 		)
 		(pad "11" smd roundrect
-			(at 2.8625 -0.975 90)
-			(size 1.475 0.4)
+			(at 2.8625 -0.6 90)
+			(size 1.475 0.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "CS_ACC1")
@@ -10108,8 +10168,8 @@
 			(uuid "1afd2e9c-db5a-43b7-a60e-fb05b2310eed")
 		)
 		(pad "12" smd roundrect
-			(at 2.8625 -0.325 90)
-			(size 1.475 0.4)
+			(at 2.8625 -0.2 90)
+			(size 1.475 0.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "CS_PRESS4")
@@ -10118,8 +10178,8 @@
 			(uuid "0e3420ce-5991-49d3-833a-5d8df5b57da0")
 		)
 		(pad "13" smd roundrect
-			(at 2.8625 0.325 90)
-			(size 1.475 0.4)
+			(at 2.8625 0.2 90)
+			(size 1.475 0.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "CS_PRESS3")
@@ -10128,8 +10188,8 @@
 			(uuid "9fa9aaeb-59ee-4fac-8e15-720d273ac985")
 		)
 		(pad "14" smd roundrect
-			(at 2.8625 0.975 90)
-			(size 1.475 0.4)
+			(at 2.8625 0.6 90)
+			(size 1.475 0.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "CS_PRESS2")
@@ -10138,8 +10198,8 @@
 			(uuid "5b064839-65b7-413c-a6fb-69be27669659")
 		)
 		(pad "15" smd roundrect
-			(at 2.8625 1.625 90)
-			(size 1.475 0.4)
+			(at 2.8625 1 90)
+			(size 1.475 0.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "CS_PRESS1")
@@ -10148,8 +10208,8 @@
 			(uuid "5a6703ae-6ee5-4c98-a59b-bfecbed2549f")
 		)
 		(pad "16" smd roundrect
-			(at 2.8625 2.275 90)
-			(size 1.475 0.4)
+			(at 2.8625 1.4 90)
+			(size 1.475 0.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
 			(net "VOUTLDO1")
@@ -10158,7 +10218,7 @@
 			(uuid "60d157b7-b14b-4e3f-8751-e2d77526ebac")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/TSSOP-16_4.4x5mm_P0.65mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/TSSOP-16_4.4x3.6mm_P0.4mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -15896,6 +15956,12 @@
 		(path "/c2c82243-0d4d-42d9-a076-9d46ee9c838a/00bbd1df-8d49-49b7-9ad6-430d4704cf25")
 		(sheetname "/Sensors and storage/")
 		(sheetfile "peripherals.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17513,6 +17579,12 @@
 		(path "/c2c82243-0d4d-42d9-a076-9d46ee9c838a/6387f624-6dd8-4a03-a682-9dc7dd6d5ed6")
 		(sheetname "/Sensors and storage/")
 		(sheetfile "peripherals.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -22906,6 +22978,12 @@
 		(path "/c2c82243-0d4d-42d9-a076-9d46ee9c838a/6064c6f4-d216-4411-94bf-99bd26ab8db0")
 		(sheetname "/Sensors and storage/")
 		(sheetfile "peripherals.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
