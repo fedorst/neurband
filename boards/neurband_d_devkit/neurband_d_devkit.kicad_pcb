@@ -32519,7 +32519,7 @@
 	(segment
 		(start 112.3454 98.0046)
 		(end 112.3454 102.6856)
-		(width 0.2)
+		(width 0.25)
 		(layer "In4.Cu")
 		(net "VOUT2")
 		(uuid "099581a6-84bd-4ee6-9296-5806048df4cc")
@@ -32527,7 +32527,7 @@
 	(segment
 		(start 112.05 93.2)
 		(end 112.05 93.77)
-		(width 0.2)
+		(width 0.25)
 		(layer "In4.Cu")
 		(net "VOUT2")
 		(uuid "2426bf46-f53f-45be-900f-d01a7e3c9cb9")
@@ -32535,7 +32535,7 @@
 	(segment
 		(start 112.5764 97.7736)
 		(end 112.3454 98.0046)
-		(width 0.2)
+		(width 0.25)
 		(layer "In4.Cu")
 		(net "VOUT2")
 		(uuid "26a160b4-eba1-4645-9e09-b8f9e937cafa")
@@ -32543,7 +32543,7 @@
 	(segment
 		(start 111.02 104.011)
 		(end 111.02 105.5)
-		(width 0.2)
+		(width 0.25)
 		(layer "In4.Cu")
 		(net "VOUT2")
 		(uuid "67d106a9-36d6-4b27-95dc-8c93beeedfb8")
@@ -32551,7 +32551,7 @@
 	(segment
 		(start 112.05 93.77)
 		(end 112.5764 94.2964)
-		(width 0.2)
+		(width 0.25)
 		(layer "In4.Cu")
 		(net "VOUT2")
 		(uuid "7bcb4a4f-6feb-41cc-aebd-d1a04e6e0c19")
@@ -32559,7 +32559,7 @@
 	(segment
 		(start 112.3454 102.6856)
 		(end 111.02 104.011)
-		(width 0.2)
+		(width 0.25)
 		(layer "In4.Cu")
 		(net "VOUT2")
 		(uuid "b99c142a-68d8-4201-88bc-d2cb4de1781b")
@@ -32567,7 +32567,7 @@
 	(segment
 		(start 112.5764 94.2964)
 		(end 112.5764 97.7736)
-		(width 0.2)
+		(width 0.25)
 		(layer "In4.Cu")
 		(net "VOUT2")
 		(uuid "f1d85e4c-497a-42e9-b42a-984544a08464")
