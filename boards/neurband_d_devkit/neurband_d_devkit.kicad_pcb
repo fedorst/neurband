@@ -9718,14 +9718,14 @@
 		(layer "B.Cu")
 		(uuid "22a9943d-3c94-4c0c-bdd9-185a7699fcf2")
 		(transform
-			(translate 79.798 103.2625)
-			(rotate 90)
+			(translate 91 95.7)
+			(rotate 180)
 			(scale 1 1)
 		)
 		(descr "TSSOP, 16 Pin (https://www.jedec.org/document_search?search_api_views_fulltext=MO-153)")
 		(tags "TSSOP SO JEDEC-MO-153-AB Texas_PW0016A Microchip-ST Toshiba-TSSOP16-P-0044-0.65A NXP-SOT403-1 Infineon-P-TSSOP-16-800")
 		(property "Reference" "U8"
-			(at 97.0175 -72.638 270)
+			(at 83.84 89.455 0)
 			(layer "B.SilkS")
 			(uuid "d0cf86e3-02f4-48d3-9e37-add5a5c0a390")
 			(effects
@@ -9737,7 +9737,7 @@
 			)
 		)
 		(property "Value" "SN74LVC138APWR"
-			(at 103.9175 -72.638 270)
+			(at 83.84 96.355 0)
 			(layer "B.Fab")
 			(uuid "302a4b99-a01e-420a-8161-4a37b825a944")
 			(effects
@@ -9749,7 +9749,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc138a.pdf"
-			(at 100.4675 -72.638 270)
+			(at 83.84 92.905 0)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "025dabb5-5801-4c15-8483-914653e919ab")
@@ -9761,7 +9761,7 @@
 			)
 		)
 		(property "Description" "Decoder 3 to 8 active low outputs"
-			(at 100.4675 -72.638 270)
+			(at 83.84 92.905 0)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "e8f6296e-06de-49d9-8d17-554dbb784c25")
@@ -9773,10 +9773,10 @@
 			)
 		)
 		(property "KiLib_Generator" "package/gullwing"
-			(at 0 0 270)
+			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
-			(uuid "9b30c239-b863-4d8c-94a9-6339043886d9")
+			(uuid "e5a9504a-d1fd-448c-af4c-3ca2fce3da89")
 			(effects
 				(font
 					(size 1 1)
@@ -9786,11 +9786,11 @@
 			)
 		)
 		(property "MPN" "SN74LVC138APWR"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "68ea061f-2845-4775-8f7c-be0fbb65f1cd")
+			(uuid "17e66f66-a549-4c26-8f1f-23dec51fa7ad")
 			(effects
 				(font
 					(size 1 1)
@@ -9800,11 +9800,11 @@
 			)
 		)
 		(property "Manufacturer" "Texas Instruments"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "277c8cee-6e3f-4002-bc99-b65106de5222")
+			(uuid "a2d6e55b-0dbc-4cd0-81ca-c56b06da944f")
 			(effects
 				(font
 					(size 1 1)
@@ -9814,11 +9814,11 @@
 			)
 		)
 		(property "LCSC" "C485077"
-			(at 0 0 270)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "f60d5db7-0f78-4edc-90d0-c118285eb7a2")
+			(uuid "42923511-0fa2-4a30-a1b0-90bd09be3261")
 			(effects
 				(font
 					(size 1 1)
@@ -9998,7 +9998,7 @@
 			(uuid "71917211-f6c5-4138-b90d-abefa9d71c8a")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 270)
+			(at 0 0 0)
 			(layer "B.Fab")
 			(uuid "2411c860-bb33-4fc5-90d8-4d3fd19fb56c")
 			(effects
@@ -10010,7 +10010,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -2.8625 2.275 90)
+			(at -2.8625 2.275 180)
 			(size 1.475 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -10020,7 +10020,7 @@
 			(uuid "85efd58c-bde6-44b9-92b0-d3b7cc26efb1")
 		)
 		(pad "2" smd roundrect
-			(at -2.8625 1.625 90)
+			(at -2.8625 1.625 180)
 			(size 1.475 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -10030,7 +10030,7 @@
 			(uuid "28e43c5d-cbf5-4dd5-a118-553a596236fd")
 		)
 		(pad "3" smd roundrect
-			(at -2.8625 0.975 90)
+			(at -2.8625 0.975 180)
 			(size 1.475 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -10040,7 +10040,7 @@
 			(uuid "33196cc5-e970-4e47-8a8e-5e2575de7476")
 		)
 		(pad "4" smd roundrect
-			(at -2.8625 0.325 90)
+			(at -2.8625 0.325 180)
 			(size 1.475 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -10050,7 +10050,7 @@
 			(uuid "674d0eec-56d9-4c79-8693-f06570c075d9")
 		)
 		(pad "5" smd roundrect
-			(at -2.8625 -0.325 90)
+			(at -2.8625 -0.325 180)
 			(size 1.475 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -10060,7 +10060,7 @@
 			(uuid "3376ea06-e7db-44f9-b92c-7a07382935a4")
 		)
 		(pad "6" smd roundrect
-			(at -2.8625 -0.975 90)
+			(at -2.8625 -0.975 180)
 			(size 1.475 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -10070,7 +10070,7 @@
 			(uuid "1774426c-f07a-47f2-8ead-f411a1689092")
 		)
 		(pad "7" smd roundrect
-			(at -2.8625 -1.625 90)
+			(at -2.8625 -1.625 180)
 			(size 1.475 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -10080,7 +10080,7 @@
 			(uuid "ff063971-e424-4682-8469-eac1ef3e430a")
 		)
 		(pad "8" smd roundrect
-			(at -2.8625 -2.275 90)
+			(at -2.8625 -2.275 180)
 			(size 1.475 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -10090,7 +10090,7 @@
 			(uuid "9a7a369a-8863-4d7d-8ecb-983909c88120")
 		)
 		(pad "9" smd roundrect
-			(at 2.8625 -2.275 90)
+			(at 2.8625 -2.275 180)
 			(size 1.475 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -10100,7 +10100,7 @@
 			(uuid "669d0a8c-a63c-48f0-b4e0-6d94640c060e")
 		)
 		(pad "10" smd roundrect
-			(at 2.8625 -1.625 90)
+			(at 2.8625 -1.625 180)
 			(size 1.475 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -10110,7 +10110,7 @@
 			(uuid "fc64b56a-dc2c-4b7b-aa92-dfb0656dfe04")
 		)
 		(pad "11" smd roundrect
-			(at 2.8625 -0.975 90)
+			(at 2.8625 -0.975 180)
 			(size 1.475 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -10120,7 +10120,7 @@
 			(uuid "1afd2e9c-db5a-43b7-a60e-fb05b2310eed")
 		)
 		(pad "12" smd roundrect
-			(at 2.8625 -0.325 90)
+			(at 2.8625 -0.325 180)
 			(size 1.475 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -10130,7 +10130,7 @@
 			(uuid "0e3420ce-5991-49d3-833a-5d8df5b57da0")
 		)
 		(pad "13" smd roundrect
-			(at 2.8625 0.325 90)
+			(at 2.8625 0.325 180)
 			(size 1.475 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -10140,7 +10140,7 @@
 			(uuid "9fa9aaeb-59ee-4fac-8e15-720d273ac985")
 		)
 		(pad "14" smd roundrect
-			(at 2.8625 0.975 90)
+			(at 2.8625 0.975 180)
 			(size 1.475 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -10150,7 +10150,7 @@
 			(uuid "5b064839-65b7-413c-a6fb-69be27669659")
 		)
 		(pad "15" smd roundrect
-			(at 2.8625 1.625 90)
+			(at 2.8625 1.625 180)
 			(size 1.475 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -10160,7 +10160,7 @@
 			(uuid "5a6703ae-6ee5-4c98-a59b-bfecbed2549f")
 		)
 		(pad "16" smd roundrect
-			(at 2.8625 2.275 90)
+			(at 2.8625 2.275 180)
 			(size 1.475 0.4)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
