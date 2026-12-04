@@ -4279,6 +4279,14 @@
 		(color 0 0 0 0)
 		(uuid "ebbad66b-3817-4b13-a5c0-0fe8b6291007")
 	)
+	(no_connect
+		(at 190.5 110.49)
+		(uuid "4d93c008-5642-40e0-9476-351bcabef942")
+	)
+	(no_connect
+		(at 190.5 107.95)
+		(uuid "c384c543-95f2-4d48-866d-16f544052f4d")
+	)
 	(wire
 		(pts
 			(xy 129.54 107.95) (xy 129.54 102.87)
@@ -4654,16 +4662,6 @@
 			(type default)
 		)
 		(uuid "4c46977f-2bbf-4d9c-b0b1-36f1cd592d01")
-	)
-	(wire
-		(pts
-			(xy 177.8 110.49) (xy 190.5 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4da4b9b8-0838-418d-bdac-ed6cfb8ef3a7")
 	)
 	(wire
 		(pts
@@ -5310,16 +5308,6 @@
 			(type default)
 		)
 		(uuid "ec5e105d-51a2-4274-aac0-5c47b65c083c")
-	)
-	(wire
-		(pts
-			(xy 190.5 107.95) (xy 177.8 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ee53bf94-3e52-419a-a14b-03d66b509d16")
 	)
 	(wire
 		(pts
@@ -59223,30 +59211,6 @@
 			)
 		)
 	)
-	(global_label "CS_PRESS1"
-		(shape bidirectional)
-		(at 177.8 92.71 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "34f97b34-fadc-47cb-b0d8-7e1a6042e23e")
-		(property "Intersheetrefs" ""
-			(at 162.9389 92.71 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
 	(global_label "ADC_MOSI"
 		(shape bidirectional)
 		(at 177.8 74.93 180)
@@ -59535,30 +59499,6 @@
 			)
 		)
 	)
-	(global_label "CS_PRESS4"
-		(shape bidirectional)
-		(at 177.8 100.33 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "84e20aab-6e8e-4f61-83c1-206d2430c43b")
-		(property "Intersheetrefs" ""
-			(at 162.9389 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
 	(global_label "I2C_SCL"
 		(shape bidirectional)
 		(at 177.8 31.75 180)
@@ -59631,6 +59571,28 @@
 			)
 		)
 	)
+	(global_label "POD_SEL_A"
+		(shape bidirectional)
+		(at 177.8 92.71 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "8e61e15e-7d74-4b2e-a91c-585e0733781d")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(global_label "AUX_MISO"
 		(shape bidirectional)
 		(at 236.22 41.91 180)
@@ -59652,6 +59614,28 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+	)
+	(global_label "POD_SEL_B"
+		(shape bidirectional)
+		(at 177.8 95.25 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "8fe2d362-c1c0-40dc-ad62-3ba49d112de8")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 	)
@@ -59703,78 +59687,6 @@
 			)
 		)
 	)
-	(global_label "CS_ACC1"
-		(shape bidirectional)
-		(at 177.8 107.95 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "a8e9e02e-ffcb-4d6b-a61e-e139d415a941")
-		(property "Intersheetrefs" ""
-			(at 165.4183 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "CS_PRESS2"
-		(shape bidirectional)
-		(at 177.8 95.25 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "a9055fff-1a46-4960-b976-4edae508f357")
-		(property "Intersheetrefs" ""
-			(at 162.9389 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "CS_ACC2"
-		(shape bidirectional)
-		(at 177.8 110.49 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "b42dbfa1-8de9-403f-b907-0be8763049eb")
-		(property "Intersheetrefs" ""
-			(at 165.4183 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
 	(global_label "VOUT1"
 		(shape bidirectional)
 		(at 240.03 180.34 180)
@@ -59812,30 +59724,6 @@
 		(uuid "c48166b5-6d41-466f-89a8-bc4986de1604")
 		(property "Intersheetrefs" ""
 			(at 179.2522 177.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "CS_PRESS3"
-		(shape bidirectional)
-		(at 177.8 97.79 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "c771786f-7fa6-4fcd-aba9-32da3ca9e4ec")
-		(property "Intersheetrefs" ""
-			(at 162.9389 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -59919,6 +59807,28 @@
 			)
 		)
 	)
+	(global_label "POD_SEL_EN"
+		(shape bidirectional)
+		(at 177.8 100.33 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "df53f24d-aa07-4dfc-8fd8-3cca75b2a1f4")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(global_label "ADC_RESET"
 		(shape bidirectional)
 		(at 177.8 115.57 180)
@@ -59940,6 +59850,28 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+	)
+	(global_label "POD_SEL_C"
+		(shape bidirectional)
+		(at 177.8 97.79 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f0578ee6-f6e0-451a-ba41-b7b65f7fdc3e")
+		(property "Intersheetrefs" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 	)
