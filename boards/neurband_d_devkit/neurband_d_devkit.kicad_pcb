@@ -987,14 +987,14 @@
 		(layer "F.Cu")
 		(uuid "13caca33-a3f5-4e46-9e33-d7b70eb35bf7")
 		(transform
-			(translate 99.8914 110.4494)
+			(translate 100.88 111.04)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R320"
-			(at -98.9364 104.0376 0)
+			(at -99.925 103.447 0)
 			(layer "F.SilkS")
 			(uuid "4c1c382b-71fe-44f6-943b-0d2ecca97eaa")
 			(effects
@@ -1005,7 +1005,7 @@
 			)
 		)
 		(property "Value" "47 kR"
-			(at -98.9364 106.3776 0)
+			(at -99.925 105.787 0)
 			(layer "F.Fab")
 			(uuid "231bb611-613b-4bd7-9489-a0d5b9bce0f5")
 			(effects
@@ -1016,7 +1016,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -98.9364 105.2076 0)
+			(at -99.925 104.617 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "5d531171-de72-427b-b3e8-446c9abd73bd")
@@ -1027,7 +1027,7 @@
 			)
 		)
 		(property "Description" "Resistor, small US symbol"
-			(at -98.9364 105.2076 0)
+			(at -99.925 104.617 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d5fc3254-a076-4d33-9114-49fa756b6f9f")
@@ -1041,7 +1041,7 @@
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "ff0d74c2-0f26-4508-a881-e8ad9e776805")
+			(uuid "adc948f2-7e19-44f4-bae9-81c55d698f30")
 			(effects
 				(font
 					(size 1 1)
@@ -1054,7 +1054,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "e156da75-6d7d-4dca-ac13-3dbfa7fdd7e7")
+			(uuid "2b0b5738-573a-4e97-8f34-08c72e3398c0")
 			(effects
 				(font
 					(size 1 1)
@@ -5686,14 +5686,14 @@
 		(layer "F.Cu")
 		(uuid "7b763cf0-9f7b-400c-9d36-9ca71ec9ac8b")
 		(transform
-			(translate 98.0294 110.428)
-			(rotate 180)
+			(translate 102.94 111.04)
+			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R321"
-			(at 97.0744 -104.1498 180)
+			(at -101.985 103.5378 0)
 			(layer "F.SilkS")
 			(uuid "7ded2359-f12e-4f92-b4d9-633b889a9858")
 			(effects
@@ -5704,7 +5704,7 @@
 			)
 		)
 		(property "Value" "47 kR"
-			(at 97.0744 -106.4898 180)
+			(at -101.985 105.8778 0)
 			(layer "F.Fab")
 			(uuid "737b6281-6b01-45a5-88a5-3a06d02a6ae0")
 			(effects
@@ -5715,7 +5715,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 97.0744 -105.3198 180)
+			(at -101.985 104.7078 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "2f43b211-a21a-4e37-b69a-b9d313144c3f")
@@ -5726,7 +5726,7 @@
 			)
 		)
 		(property "Description" "Resistor, small US symbol"
-			(at 97.0744 -105.3198 180)
+			(at -101.985 104.7078 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "53cb5242-a738-464d-9b81-267827bc0fae")
@@ -5737,10 +5737,10 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 180)
+			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "5d9286b5-a4fa-4f72-b1f0-88418b9ee46b")
+			(uuid "e3e1afd6-abd1-43c9-af7f-9b328ebc9baa")
 			(effects
 				(font
 					(size 1 1)
@@ -5749,11 +5749,11 @@
 			)
 		)
 		(property "MPN" "RC0402FR-0747KL"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "710df83c-e591-4de3-b9c7-f3aa7c51dd32")
+			(uuid "4fd479d7-0987-4fb6-9308-ca27e8fb6090")
 			(effects
 				(font
 					(size 1 1)
@@ -5810,7 +5810,7 @@
 			(uuid "39e6ec0c-039d-45ab-959f-5fc793d0b755")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 180)
+			(at 0 0 0)
 			(layer "F.Fab")
 			(uuid "2f851f4f-9265-4dc8-a7ab-717cb8fb7c2b")
 			(effects
@@ -5821,7 +5821,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.51 0 180)
+			(at -0.51 0)
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
@@ -5830,7 +5830,7 @@
 			(uuid "2811c9d7-79b4-4903-9a10-4a24efedbd19")
 		)
 		(pad "2" smd roundrect
-			(at 0.51 0 180)
+			(at 0.51 0)
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
