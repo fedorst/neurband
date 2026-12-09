@@ -65,7 +65,7 @@ CABLE_W = 16.5             # 32 ways at 0.5 mm pitch
 CABLE_T = 0.3
 CHANNEL_HALF_W = 9.2       # half-width along Y of the hollow that the cable passes through
 CHANNEL_HALF_H = 0.6       # half-height of the slots in the walls
-SLOT_ANGLES = (190.0, 255.0)   # opening in the barrel wall toward the centre shell (side frame, degrees)
+SLOT_ANGLES = (190.0, 268.0)   # opening in the barrel wall toward the centre shell (side frame, degrees)
 
 # ---------------- side shells (side frame: u from the hinge axis, w away from the skin) ----------------
 U_WEB0 = 0.3               # the web that joins barrel and tray starts here
@@ -82,7 +82,7 @@ E_U_OUT = E_U_IN1 + WALL                     # 25.9
 E_PART_H = 1.0             # converters, J2 and the oscillator
 E_W_LID_IN = E_W_BOARD + BOARD_T + E_PART_H + TOP_GAP    # 3.0
 E_W_TOP = E_W_LID_IN + LID                               # 4.0
-E_UNDER = [(U_WEB0, W_LOW), (8.8, W_LOW), (11.1, -1.15), (E_U_OUT, -1.15)]   # (u, w) of the underside
+E_UNDER = [(U_WEB0, W_LOW), (8.8, W_LOW), (11.1, -1.35), (E_U_OUT, -1.35)]   # (u, w) of the underside
 
 # battery shell
 CELL = (15.0, 25.0, 2.5)   # across the wrist, along the arm, thickness (DNK 251522 envelope)

@@ -1,0 +1,207 @@
+{
+ "wrist": "M",
+ "fold_deg": {
+  "emg": 56.3,
+  "battery": 55.2
+ },
+ "intersections_mm3": {},
+ "clearances_mm": {
+  "centre_board to centre_tray": 0.0,
+  "centre_board to centre_lid": 0.34,
+  "centre_board to button_cap": 0.05,
+  "centre_board to light_pipe": 0.25,
+  "centre_board to emg_tray": 1.51,
+  "centre_board to battery_tray": 1.53,
+  "emg_board to centre_tray": 1.64,
+  "emg_board to emg_tray": 0.0,
+  "emg_board to emg_lid": 0.46,
+  "cell to battery_tray": 0.0,
+  "cell to battery_lid": 0.5,
+  "flat_cable to centre_tray": 0.45,
+  "flat_cable to emg_tray": 0.45,
+  "flat_cable to emg_lid": 2.85,
+  "flat_cable to hinge_pin_1": 1.55,
+  "cell_wires to centre_tray": 0.15,
+  "cell_wires to battery_tray": 0.1,
+  "cell_wires to battery_lid": 1.9,
+  "centre_board to flat_cable": 0.0,
+  "centre_board to cell_wires": 0.1,
+  "emg_board to flat_cable": 0.0,
+  "cell to cell_wires": 0.15
+ },
+ "largest_intersection_mm3": 0.0,
+ "named_clearances_mm": {
+  "U1_radio_module": {
+   "centre_tray": 0.3,
+   "centre_lid": 0.34
+  },
+  "U2_power": {
+   "centre_tray": 1.41,
+   "centre_lid": 1.44
+  },
+  "SW1_button": {
+   "centre_tray": 1.0,
+   "centre_lid": 0.84
+  },
+  "U7_storage": {
+   "centre_tray": 1.0,
+   "centre_lid": 1.54
+  },
+  "U8_decoder": {
+   "centre_tray": 1.41,
+   "centre_lid": 1.14
+  },
+  "U5_imu": {
+   "centre_tray": 1.41,
+   "centre_lid": 1.48
+  },
+  "U6_translator": {
+   "centre_tray": 1.94,
+   "centre_lid": 1.84
+  },
+  "LD1_led": {
+   "centre_tray": 1.41,
+   "centre_lid": 1.79
+  },
+  "J3_joint_connector": {
+   "centre_tray": 0.23,
+   "centre_lid": 3.5
+  },
+  "U3_converter": {
+   "emg_tray": 1.84,
+   "emg_lid": 0.46
+  },
+  "U4_converter": {
+   "emg_tray": 1.84,
+   "emg_lid": 0.46
+  },
+  "Y1_oscillator": {
+   "emg_tray": 1.45,
+   "emg_lid": 0.46
+  },
+  "J2_electrode_connector": {
+   "emg_tray": 0.45,
+   "emg_lid": 0.46
+  },
+  "J4_joint_connector": {
+   "emg_tray": 0.2,
+   "emg_lid": 2.5
+  },
+  "emg_board_underside_parts": {
+   "emg_tray": 0.21,
+   "count": 20
+  },
+  "centre_board_tallest_exported_part": {
+   "centre_lid": 1.09
+  },
+  "cell": {
+   "battery_lid": 0.5
+  }
+ },
+ "skin": {
+  "centre_tray": 0.75,
+  "emg_tray": 0.76,
+  "battery_tray": 0.76,
+  "device_cuts_into_wrist_mm3": 0.0
+ },
+ "size_mm": {
+  "across_wrist": 77.8,
+  "along_arm": 34.3,
+  "highest_point_above_wrist_top": 6.55,
+  "lowest_point_below_wrist_top": 24.5,
+  "across_when_laid_flat": 101.8
+ },
+ "antenna_end_to_metal_mm": {
+  "cell": 17.6,
+  "cell_wires": 11.8,
+  "flat_cable": 16.9,
+  "J1_solder_pads": 15.2,
+  "SW1_button": 19.7,
+  "J3_joint_connector": 13.5,
+  "U7_storage": 1.1
+ },
+ "antenna_end_to_shell_mm": {
+  "centre_tray": 0.3,
+  "centre_lid": 0.34
+ },
+ "hinge": {
+  "clash_mm3_at_wrist_folds": {
+   "S": {
+    "emg": 0.0,
+    "battery": 0.0
+   },
+   "M": {
+    "emg": 0.0,
+    "battery": 0.0
+   },
+   "L": {
+    "emg": 0.0,
+    "battery": 0.0
+   },
+   "XL": {
+    "emg": 0.0,
+    "battery": 0.0
+   }
+  },
+  "free_swing_deg": {
+   "emg": [
+    0,
+    85
+   ],
+   "battery": [
+    0,
+    85
+   ]
+  }
+ },
+ "contents_at_other_folds_mm3": {
+  "S": {
+   "flat_cable": 0.0,
+   "flat_cable_gap_mm": 0.45,
+   "cell_wire_1": 0.0,
+   "cell_wire_1_gap_mm": 0.2,
+   "cell_wire_2": 0.0,
+   "cell_wire_2_gap_mm": 0.2,
+   "cell_wire_3": 0.0,
+   "cell_wire_3_gap_mm": 0.1,
+   "cell": 0.0,
+   "cell_gap_mm": 0.0
+  },
+  "M": {
+   "flat_cable": 0.0,
+   "flat_cable_gap_mm": 0.45,
+   "cell_wire_1": 0.0,
+   "cell_wire_1_gap_mm": 0.2,
+   "cell_wire_2": 0.0,
+   "cell_wire_2_gap_mm": 0.2,
+   "cell_wire_3": 0.0,
+   "cell_wire_3_gap_mm": 0.1,
+   "cell": 0.0,
+   "cell_gap_mm": 0.0
+  },
+  "L": {
+   "flat_cable": 0.0,
+   "flat_cable_gap_mm": 0.45,
+   "cell_wire_1": 0.0,
+   "cell_wire_1_gap_mm": 0.2,
+   "cell_wire_2": 0.0,
+   "cell_wire_2_gap_mm": 0.2,
+   "cell_wire_3": 0.0,
+   "cell_wire_3_gap_mm": 0.1,
+   "cell": 0.0,
+   "cell_gap_mm": 0.0
+  },
+  "XL": {
+   "flat_cable": 0.0,
+   "flat_cable_gap_mm": 0.45,
+   "cell_wire_1": 0.0,
+   "cell_wire_1_gap_mm": 0.2,
+   "cell_wire_2": 0.0,
+   "cell_wire_2_gap_mm": 0.2,
+   "cell_wire_3": 0.0,
+   "cell_wire_3_gap_mm": 0.1,
+   "cell": 0.0,
+   "cell_gap_mm": 0.0
+  }
+ }
+}

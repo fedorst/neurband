@@ -6,13 +6,16 @@
    "wrist_thickness_mm": 35.6,
    "centre_shell_min_gap_mm": 0.75,
    "emg": {
-    "fold_below_horizontal_deg": 68.6,
-    "angle_to_centre_shell_deg": 111.4,
+    "fold_below_horizontal_deg": 68.4,
+    "angle_to_centre_shell_deg": 111.6,
     "min_gap_mm": 0.76,
     "gap_at_hinge_barrel_mm": 3.28,
-    "gap_at_outer_end_mm": 9.53,
-    "outer_end_x_mm": -33.8,
-    "outer_end_below_wrist_top_mm": 26.4,
+    "nearest_point_to_skin_u_mm": 9.8,
+    "gap_at_outer_wall_mm": 5.04,
+    "gap_at_outer_end_mm": 7.71,
+    "lid_outer_corner_above_skin_mm": 9.75,
+    "outer_end_x_mm": -31.6,
+    "outer_end_below_wrist_top_mm": 27.2,
     "hit_search_limit": false
    },
    "battery": {
@@ -20,13 +23,17 @@
     "angle_to_centre_shell_deg": 113.4,
     "min_gap_mm": 0.76,
     "gap_at_hinge_barrel_mm": 3.28,
-    "gap_at_outer_end_mm": 8.45,
-    "outer_end_x_mm": 33.3,
-    "outer_end_below_wrist_top_mm": 23.9,
+    "nearest_point_to_skin_u_mm": 11.6,
+    "gap_at_outer_wall_mm": 4.21,
+    "gap_at_outer_end_mm": 6.63,
+    "lid_outer_corner_above_skin_mm": 8.76,
+    "outer_end_x_mm": 31.2,
+    "outer_end_below_wrist_top_mm": 24.8,
     "hit_search_limit": false
    },
    "flat_cable_mouth_to_mouth_mm": 8.85,
-   "span_across_wrist_mm": 67.1
+   "span_across_wrist_mm": 62.8,
+   "lid_edge_above_skin_mm": 10.13
   },
   "M": {
    "circumference_mm": 162.0,
@@ -38,9 +45,12 @@
     "angle_to_centre_shell_deg": 123.7,
     "min_gap_mm": 0.76,
     "gap_at_hinge_barrel_mm": 2.48,
-    "gap_at_outer_end_mm": 10.67,
-    "outer_end_x_mm": -39.5,
-    "outer_end_below_wrist_top_mm": 23.1,
+    "nearest_point_to_skin_u_mm": 8.8,
+    "gap_at_outer_wall_mm": 6.08,
+    "gap_at_outer_end_mm": 8.74,
+    "lid_outer_corner_above_skin_mm": 10.58,
+    "outer_end_x_mm": -37.4,
+    "outer_end_below_wrist_top_mm": 24.5,
     "hit_search_limit": false
    },
    "battery": {
@@ -48,13 +58,17 @@
     "angle_to_centre_shell_deg": 124.8,
     "min_gap_mm": 0.76,
     "gap_at_hinge_barrel_mm": 2.49,
-    "gap_at_outer_end_mm": 9.22,
-    "outer_end_x_mm": 38.1,
-    "outer_end_below_wrist_top_mm": 21.2,
+    "nearest_point_to_skin_u_mm": 11.1,
+    "gap_at_outer_wall_mm": 4.82,
+    "gap_at_outer_end_mm": 7.41,
+    "lid_outer_corner_above_skin_mm": 9.15,
+    "outer_end_x_mm": 36.2,
+    "outer_end_below_wrist_top_mm": 22.4,
     "hit_search_limit": false
    },
    "flat_cable_mouth_to_mouth_mm": 8.97,
-   "span_across_wrist_mm": 77.6
+   "span_across_wrist_mm": 73.6,
+   "lid_edge_above_skin_mm": 9.58
   },
   "L": {
    "circumference_mm": 176.0,
@@ -66,9 +80,12 @@
     "angle_to_centre_shell_deg": 130.8,
     "min_gap_mm": 0.76,
     "gap_at_hinge_barrel_mm": 2.04,
-    "gap_at_outer_end_mm": 11.04,
-    "outer_end_x_mm": -42.4,
-    "outer_end_below_wrist_top_mm": 20.7,
+    "nearest_point_to_skin_u_mm": 8.8,
+    "gap_at_outer_wall_mm": 6.31,
+    "gap_at_outer_end_mm": 9.17,
+    "lid_outer_corner_above_skin_mm": 10.72,
+    "outer_end_x_mm": -40.5,
+    "outer_end_below_wrist_top_mm": 22.3,
     "hit_search_limit": false
    },
    "battery": {
@@ -76,13 +93,17 @@
     "angle_to_centre_shell_deg": 131.5,
     "min_gap_mm": 0.75,
     "gap_at_hinge_barrel_mm": 2.04,
-    "gap_at_outer_end_mm": 9.33,
-    "outer_end_x_mm": 40.6,
-    "outer_end_below_wrist_top_mm": 19.1,
+    "nearest_point_to_skin_u_mm": 10.9,
+    "gap_at_outer_wall_mm": 4.84,
+    "gap_at_outer_end_mm": 7.59,
+    "lid_outer_corner_above_skin_mm": 9.13,
+    "outer_end_x_mm": 38.9,
+    "outer_end_below_wrist_top_mm": 20.6,
     "hit_search_limit": false
    },
    "flat_cable_mouth_to_mouth_mm": 9.01,
-   "span_across_wrist_mm": 83.0
+   "span_across_wrist_mm": 79.4,
+   "lid_edge_above_skin_mm": 9.27
   },
   "XL": {
    "circumference_mm": 191.0,
@@ -94,9 +115,12 @@
     "angle_to_centre_shell_deg": 137.1,
     "min_gap_mm": 0.75,
     "gap_at_hinge_barrel_mm": 1.65,
-    "gap_at_outer_end_mm": 10.95,
-    "outer_end_x_mm": -44.7,
-    "outer_end_below_wrist_top_mm": 18.3,
+    "nearest_point_to_skin_u_mm": 8.8,
+    "gap_at_outer_wall_mm": 6.21,
+    "gap_at_outer_end_mm": 9.12,
+    "lid_outer_corner_above_skin_mm": 10.63,
+    "outer_end_x_mm": -43.1,
+    "outer_end_below_wrist_top_mm": 20.1,
     "hit_search_limit": false
    },
    "battery": {
@@ -104,13 +128,17 @@
     "angle_to_centre_shell_deg": 137.7,
     "min_gap_mm": 0.77,
     "gap_at_hinge_barrel_mm": 1.65,
-    "gap_at_outer_end_mm": 9.18,
-    "outer_end_x_mm": 42.7,
-    "outer_end_below_wrist_top_mm": 16.9,
+    "nearest_point_to_skin_u_mm": 10.6,
+    "gap_at_outer_wall_mm": 4.7,
+    "gap_at_outer_end_mm": 7.45,
+    "lid_outer_corner_above_skin_mm": 9.03,
+    "outer_end_x_mm": 41.2,
+    "outer_end_below_wrist_top_mm": 18.6,
     "hit_search_limit": false
    },
    "flat_cable_mouth_to_mouth_mm": 9.04,
-   "span_across_wrist_mm": 87.4
+   "span_across_wrist_mm": 84.3,
+   "lid_edge_above_skin_mm": 8.99
   }
  },
  "check_against_segment_geom": {
@@ -152,5 +180,16 @@
   "top_of_centre_lid_above_skin": 6.55,
   "hinge_axis_x": 21.7,
   "hinge_axis_z": 1.5499999999999998
+ },
+ "antenna_area_copper": {
+  "track_ends": 0,
+  "vias": 0,
+  "zone_fill_points": 0,
+  "track_ends_tested": 1954,
+  "vias_tested": 184,
+  "zone_fill_points_tested": 11584,
+  "tracks_total": 977,
+  "vias_total": 184,
+  "zone_fills_total": 2
  }
 }
