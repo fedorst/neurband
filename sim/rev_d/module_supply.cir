@@ -1,0 +1,39 @@
+* Rev D centre board: supply filter in front of the radio module (FB2, C13, C1, C2)
+* VOUT1 (1.8 V buck of the nPM1300) -> ferrite FB2 -> VDD_MOD -> module
+* Ferrite BLM18PG121SN1: 50 mOhm DC, about 120 Ohm at 100 MHz, modelled as DCR + (L || R) with 0.5 pF across.
+* Capacitors carry ESR and ESL. C13 is derated from 47 uF to 30 uF for DC bias (assumption).
+.param cbuck=8u c13=30u c1=7u c2=100n
+Vsrc src 0 dc 1.8 ac 1
+* buck output: its 10 uF output capacitor, derated, behind the converter's output impedance
+Rout src vout1 0.05
+Cb vout1 nb1 {cbuck}
+Rb nb1 nb2 5m
+Lb nb2 0 0.5n
+* ferrite FB2
+Rdc vout1 fa 0.05
+Lf fa vdd 0.35u
+Rf fa vdd 120
+Cf fa vdd 0.5p
+* C13 47 uF 0805
+C13 vdd n1 {c13}
+R13 n1 n2 4m
+L13 n2 0 0.6n
+* C1 10 uF 0603
+C1 vdd n3 {c1}
+R1 n3 n4 6m
+L1 n4 0 0.5n
+* C2 100 nF 0402
+C2 vdd n5 {c2}
+R2 n5 n6 30m
+L2 n6 0 0.4n
+* module load: 3 mA idle plus a radio burst of 10 mA, 1 ms long, 20 us edges
+Iload vdd 0 dc 3m pulse(3m 13m 2m 20u 20u 1m 7.5m)
+.control
+set wr_singlescale
+set wr_vecnames
+ac dec 60 1k 100meg
+wrdata sim/rev_d/out/module_supply_ac.txt vdb(vdd) vdb(vout1)
+tran 2u 12m 0 2u
+wrdata sim/rev_d/out/module_supply_tran.txt v(vdd) v(vout1)
+.endc
+.end

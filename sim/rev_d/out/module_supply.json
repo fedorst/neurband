@@ -1,0 +1,10 @@
+{
+ "peaking_db": 5.6,
+ "peaking_at_hz": 41368,
+ "attenuation_db_at_1MHz": -55.4,
+ "at_2MHz": -58.9,
+ "at_4MHz": -63.6,
+ "burst_droop_mv_with_filter": -1.08,
+ "burst_overshoot_mv_with_filter": 0.08,
+ "burst_droop_mv_without": -0.51
+}
