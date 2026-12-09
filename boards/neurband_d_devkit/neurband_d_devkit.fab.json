@@ -12,6 +12,6 @@
     "height_mm": 31.7,
     "min_drill_mm": 0.2
   },
-  "note": "Fully routed six-layer centre board with the Fanstel BM20BC radio module and the QFN32 nPM1300. KiCad reports no errors, no open connections and no differences from the schematic. Not ready to order. Before ordering, confirm that the fab builds six layers at 1.0 mm, because the board file holds the fab's 1.2 mm stack JLC06121H-3313 as a placeholder. Also check the module footprint against Fanstel's own footprint or a real module, buy the module and supply it to the fab, and move the vias out of pads TP6, TP7 and TP10.",
+  "note": "Fully routed six-layer centre board with the Fanstel BM20BC radio module and the QFN32 nPM1300. KiCad reports no errors, no open connections and no differences from the schematic. Not ready to order. Before ordering, confirm that the fab builds six layers at 1.0 mm, because the board file holds the fab's 1.2 mm stack JLC06121H-3313 as a placeholder. The module footprint matches Fanstel's EAGLE library BM20C-V7-LIB.lbr, and a check against a real module remains. Buy the module and supply it to the fab.",
   "order": false
 }
