@@ -1,0 +1,156 @@
+{
+ "sizes": {
+  "S": {
+   "circumference_mm": 142.0,
+   "wrist_width_mm": 50.6,
+   "wrist_thickness_mm": 35.6,
+   "centre_shell_min_gap_mm": 0.75,
+   "emg": {
+    "fold_below_horizontal_deg": 68.6,
+    "angle_to_centre_shell_deg": 111.4,
+    "min_gap_mm": 0.76,
+    "gap_at_hinge_barrel_mm": 3.28,
+    "gap_at_outer_end_mm": 9.53,
+    "outer_end_x_mm": -33.8,
+    "outer_end_below_wrist_top_mm": 26.4,
+    "hit_search_limit": false
+   },
+   "battery": {
+    "fold_below_horizontal_deg": 66.6,
+    "angle_to_centre_shell_deg": 113.4,
+    "min_gap_mm": 0.76,
+    "gap_at_hinge_barrel_mm": 3.28,
+    "gap_at_outer_end_mm": 8.45,
+    "outer_end_x_mm": 33.3,
+    "outer_end_below_wrist_top_mm": 23.9,
+    "hit_search_limit": false
+   },
+   "flat_cable_mouth_to_mouth_mm": 8.85,
+   "span_across_wrist_mm": 67.1
+  },
+  "M": {
+   "circumference_mm": 162.0,
+   "wrist_width_mm": 57.7,
+   "wrist_thickness_mm": 40.7,
+   "centre_shell_min_gap_mm": 0.75,
+   "emg": {
+    "fold_below_horizontal_deg": 56.3,
+    "angle_to_centre_shell_deg": 123.7,
+    "min_gap_mm": 0.76,
+    "gap_at_hinge_barrel_mm": 2.48,
+    "gap_at_outer_end_mm": 10.67,
+    "outer_end_x_mm": -39.5,
+    "outer_end_below_wrist_top_mm": 23.1,
+    "hit_search_limit": false
+   },
+   "battery": {
+    "fold_below_horizontal_deg": 55.2,
+    "angle_to_centre_shell_deg": 124.8,
+    "min_gap_mm": 0.76,
+    "gap_at_hinge_barrel_mm": 2.49,
+    "gap_at_outer_end_mm": 9.22,
+    "outer_end_x_mm": 38.1,
+    "outer_end_below_wrist_top_mm": 21.2,
+    "hit_search_limit": false
+   },
+   "flat_cable_mouth_to_mouth_mm": 8.97,
+   "span_across_wrist_mm": 77.6
+  },
+  "L": {
+   "circumference_mm": 176.0,
+   "wrist_width_mm": 62.7,
+   "wrist_thickness_mm": 44.2,
+   "centre_shell_min_gap_mm": 0.75,
+   "emg": {
+    "fold_below_horizontal_deg": 49.2,
+    "angle_to_centre_shell_deg": 130.8,
+    "min_gap_mm": 0.76,
+    "gap_at_hinge_barrel_mm": 2.04,
+    "gap_at_outer_end_mm": 11.04,
+    "outer_end_x_mm": -42.4,
+    "outer_end_below_wrist_top_mm": 20.7,
+    "hit_search_limit": false
+   },
+   "battery": {
+    "fold_below_horizontal_deg": 48.5,
+    "angle_to_centre_shell_deg": 131.5,
+    "min_gap_mm": 0.75,
+    "gap_at_hinge_barrel_mm": 2.04,
+    "gap_at_outer_end_mm": 9.33,
+    "outer_end_x_mm": 40.6,
+    "outer_end_below_wrist_top_mm": 19.1,
+    "hit_search_limit": false
+   },
+   "flat_cable_mouth_to_mouth_mm": 9.01,
+   "span_across_wrist_mm": 83.0
+  },
+  "XL": {
+   "circumference_mm": 191.0,
+   "wrist_width_mm": 68.1,
+   "wrist_thickness_mm": 47.9,
+   "centre_shell_min_gap_mm": 0.75,
+   "emg": {
+    "fold_below_horizontal_deg": 42.9,
+    "angle_to_centre_shell_deg": 137.1,
+    "min_gap_mm": 0.75,
+    "gap_at_hinge_barrel_mm": 1.65,
+    "gap_at_outer_end_mm": 10.95,
+    "outer_end_x_mm": -44.7,
+    "outer_end_below_wrist_top_mm": 18.3,
+    "hit_search_limit": false
+   },
+   "battery": {
+    "fold_below_horizontal_deg": 42.3,
+    "angle_to_centre_shell_deg": 137.7,
+    "min_gap_mm": 0.77,
+    "gap_at_hinge_barrel_mm": 1.65,
+    "gap_at_outer_end_mm": 9.18,
+    "outer_end_x_mm": 42.7,
+    "outer_end_below_wrist_top_mm": 16.9,
+    "hit_search_limit": false
+   },
+   "flat_cable_mouth_to_mouth_mm": 9.04,
+   "span_across_wrist_mm": 87.4
+  }
+ },
+ "check_against_segment_geom": {
+  "S": {
+   "segment_geom_deg": 127.1,
+   "this_search_deg": 127.1,
+   "segment_geom_fold_fn_deg": 127.1
+  },
+  "M": {
+   "segment_geom_deg": 136.8,
+   "this_search_deg": 136.8,
+   "segment_geom_fold_fn_deg": 136.8
+  },
+  "L": {
+   "segment_geom_deg": 142.1,
+   "this_search_deg": 142.1,
+   "segment_geom_fold_fn_deg": 142.1
+  },
+  "XL": {
+   "segment_geom_deg": 146.7,
+   "this_search_deg": 146.8,
+   "segment_geom_fold_fn_deg": 146.7
+  }
+ },
+ "flat_cable": {
+  "mouth_to_mouth_min_mm": 8.85,
+  "mouth_to_mouth_max_mm": 9.04,
+  "spread_mm": 0.19,
+  "straight_through_axis_mm": 9.1
+ },
+ "stack_mm": {
+  "skin_gap": 0.75,
+  "floor": 1.05,
+  "centre_board_underside_z": 2.05,
+  "board_allowance": 1.2,
+  "module": 2.0,
+  "gap_over_module": 0.3,
+  "lid": 1.0,
+  "top_of_centre_lid_above_skin": 6.55,
+  "hinge_axis_x": 21.7,
+  "hinge_axis_z": 1.5499999999999998
+ }
+}

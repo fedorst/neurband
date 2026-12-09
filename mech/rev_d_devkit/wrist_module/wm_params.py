@@ -157,24 +157,36 @@ def shell_fold(kind, side, skin, clear=CLEAR, step=0.1, limit=89.0):
     """Steepest fold (degrees below horizontal) at which the whole underside of a side shell stays
     clear of the skin. The search walks down from flat and stops at the first contact."""
     outline = side_outline(kind)
-    best, d = None, 0.0
-    while d <= limit + 1e-9:
-        if min_gap([side_to_world(side, d, u, w) for u, w in outline], skin) < clear:
-            break
-        best, d = d, d + step
-    return None if best is None else round(best, 1)
+    near = [p for p in skin if p[0] * side > 0]
+
+    def ok(d):
+        return min_gap([side_to_world(side, d, u, w) for u, w in outline], near) >= clear
+
+    if not ok(0.0):
+        return None
+    d = 0.0
+    while d + 1.0 <= limit and ok(d + 1.0):       # whole degrees first
+        d += 1.0
+    while d + step <= limit and ok(d + step):     # then tenths
+        d += step
+    return round(d, 1)
 
 
 def line_fold(hinge, width, side, skin, step=0.1):
     """The same walk for a bare board line hinged at a point, to compare with segment_geom.fold()."""
-    best, d = 0.0, 0.0
-    while d <= 89.0:
+    near = [p for p in skin if p[0] * side > 0]
+
+    def ok(d):
         a = math.radians(d)
-        pts = [(hinge[0] + side * width * k / 40 * math.cos(a), hinge[1] - width * k / 40 * math.sin(a)) for k in range(1, 41)]
-        if min_gap(pts, skin) < CLEAR:
-            break
-        best, d = d, d + step
-    return round(best, 1)
+        return min_gap([(hinge[0] + side * width * k / 40 * math.cos(a), hinge[1] - width * k / 40 * math.sin(a))
+                        for k in range(1, 41)], near) >= CLEAR
+
+    d = 0.0
+    while d + 1.0 <= 89.0 and ok(d + 1.0):
+        d += 1.0
+    while d + step <= 89.0 and ok(d + step):
+        d += step
+    return round(d, 1)
 
 
 def cable_path(fold_deg, bend_r=1.5, n=24):
@@ -193,6 +205,9 @@ def cable_path(fold_deg, bend_r=1.5, n=24):
     return pts, length
 
 
-def wrist_skin(size, n=1500):
+def wrist_skin(size, n=1000):
+    """The whole wrist outline. segment_geom.skin() gives the upper half, and the lower half mirrors it,
+    because a side shell on the S wrist reaches below the widest point."""
     a, b = G.WRISTS[size]
-    return G.skin(a, b, n)
+    top = G.skin(a, b, n)
+    return top + [(x, -2 * b - z) for x, z in top[1:-1]]
