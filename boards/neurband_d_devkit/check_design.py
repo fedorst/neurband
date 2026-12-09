@@ -1,5 +1,10 @@
 """Export the two rev D schematics and check their electrical connections with KiCad and Python.
 
+This copy checks the module floorplan trial in build/centre-module-floorplan/centre, where a Fanstel
+BM20BC module replaces the bare nRF54LM20B. U1's pins are the module's pad names (A1 to K9). The
+side board is the unchanged copy in ../neurband_d_afe. Every net must reach the same far ends as on
+the canonical board, the joint to J4 included.
+
 The devkit is two boards joined by a 32-contact flat cable. The centre board (this folder) holds the
 processor, radio, power, IMU and storage. The EMG side board (../neurband_d_afe) holds J2 and the two
 ADS1298s. Centre J3 pin n meets side J4 pin 33 - n, because the cable runs straight across from one
@@ -42,63 +47,61 @@ JOINT = {
 
 # A control net has exactly these endpoints. Supply rails may have additional loads.
 CONTROLS = {
-    "ADC_CS1": "U1.11 U3.39 R238.2",
-    "ADC_CS2": "U1.12 U4.39 R239.2",
-    "ADC_MOSI": "U1.13 U3.34 U4.34",
-    "ADC_MISO": "U1.15 U3.43 U4.43",
-    "ADC_SCK": "U1.14 U3.40 U4.40",
-    "ADC_PWDN": "U1.5 U3.35 U4.35 R242.2",
-    "ADC_RESET": "U1.9 U3.36 U4.36 R240.2",
-    "ADC_START": "U1.8 U3.38 U4.38 R241.2",
-    "ADC_DRDY": "U1.10 U3.47",
-    "IMU_SYNC_REF": "U1.30 R309.1",
+    "ADC_CS1": "U1.B5 U3.39 R238.2",
+    "ADC_CS2": "U1.B6 U4.39 R239.2",
+    "ADC_MOSI": "U1.C9 U3.34 U4.34",
+    "ADC_MISO": "U1.D8 U3.43 U4.43",
+    "ADC_SCK": "U1.A7 U3.40 U4.40",
+    "ADC_PWDN": "U1.B2 U3.35 U4.35 R242.2",
+    "ADC_RESET": "U1.B3 U3.36 U4.36 R240.2",
+    "ADC_START": "U1.B4 U3.38 U4.38 R241.2",
+    "ADC_DRDY": "U1.A6 U3.47",
+    "IMU_SYNC_REF": "U1.J8 R309.1",
     "/Sensors and storage/IMU_SYNC": "R309.2 U5.9",
     "/Electrode front ends/ADC_CLK": "U3.37 U4.37 Y1.3",
     "BIAS": "C229.1 J2.20 R236.2",
     "/Electrode front ends/RLD_DRV": "C228.1 R235.1 R236.1 U3.62 U3.63",
-    "AUX_SCK": "U1.1 U5.13 U6.2",
-    "AUX_MISO": "U1.4 U5.1 U6.5",
-    "AUX_MOSI": "U1.2 U5.14 U6.3",
-    "IMU_CS": "R302.2 U1.52 U5.12 U6.12",
-    "SD_CS": "R303.2 U1.3 U6.4",
+    "AUX_SCK": "U1.F5 U5.13 U6.2",
+    "AUX_MISO": "U1.J6 U5.1 U6.5",
+    "AUX_MOSI": "U1.K6 U5.14 U6.3",
+    "IMU_CS": "R302.2 U1.K7 U5.12 U6.12",
+    "SD_CS": "R303.2 U1.K5 U6.4",
     "/Sensors and storage/SD_CLK_SRC": "R301.1 U6.10",
     "/Sensors and storage/SD_CLK": "R301.2 U7.3",
     "/Sensors and storage/SD_DI": "R306.2 U6.9 U7.5",
     "/Sensors and storage/SD_DO": "R307.2 U6.7 U7.6",
     "/Sensors and storage/SD_CS_3V": "R305.2 U6.8 U7.2",
-    "/USB:D_P": "TP3.1 U1.19 D1.1",
-    "/USB:D_N": "TP2.1 U1.20 D1.2",
-    "SPI_SCK": "J2.44 U1.22",
-    "SPI_MOSI": "J2.45 U1.24",
-    "SPI_MISO": "J2.46 U1.16",
-    "I2C_SCL": "J2.56 U1.25 U2.14 R101.1",
-    "I2C_SDA": "J2.55 U1.26 U2.13 R102.1",
-    "INT_PMIC": "U1.28 U2.8",
-    "IMU_INT": "U1.23 U5.4",
-    "INT_PPG": "J2.57 U1.27 R310.2",
-    "INT_POD": "J2.53 U1.29 R317.2",
-    "/P1.20/XL1": "U1.48 X2.2",
-    "/P1.21/XL2": "U1.49 X2.1",
-    "/NRESET": "TP7.1 U1.33",
-    "/SWDCLK": "TP5.1 U1.31",
-    "/SWDIO": "TP6.1 U1.32",
+    "/USB:D_P": "TP3.1 U1.G7 D1.1",
+    "/USB:D_N": "TP2.1 U1.G6 D1.2",
+    "SPI_SCK": "J2.44 U1.F9",
+    "SPI_MOSI": "J2.45 U1.E9",
+    "SPI_MISO": "J2.46 U1.G9",
+    "I2C_SCL": "J2.56 U1.A3 U2.14 R101.1",
+    "I2C_SDA": "J2.55 U1.A5 U2.13 R102.1",
+    "INT_PMIC": "U1.K9 U2.8",
+    "IMU_INT": "U1.K8 U5.4",
+    "INT_PPG": "J2.57 U1.J9 R310.2",
+    "INT_POD": "J2.53 U1.D9 R317.2",
+    "/NRESET": "TP7.1 U1.G2",
+    "/SWDCLK": "TP5.1 U1.K3",
+    "/SWDIO": "TP6.1 U1.J3",
     "/Battery and regulators/LED0": "LD1.3 U2.25",
     "/Battery and regulators/LED1": "LD1.4 U2.26",
     "/Battery and regulators/LED2": "LD1.2 U2.27",
 }
 
 SUPPLIES = {
-    "GND": "U1.53 D1.3 TP4.1 X1.2 X1.4 J2.1 J2.10 J2.19 J2.29 J2.38 J2.39 J2.40 J2.43 J2.54 J2.58 U3.41 U4.41 U3.52 U4.52 R241.1 R242.1 AE1.2 J1.1 U3.42 U3.44 U3.45 U3.46 U4.42 U4.44 U4.45 U4.46",
+    "GND": "U1.A1 U1.B1 U1.C1 U1.D1 U1.E1 U1.F1 U1.G1 U1.H1 U1.J1 U1.K1 U1.B7 U1.A9 U1.B9 U1.H8 D1.3 TP4.1 J2.1 J2.10 J2.19 J2.29 J2.38 J2.39 J2.40 J2.43 J2.54 J2.58 U3.41 U4.41 U3.52 U4.52 R241.1 R242.1 J1.1 U3.42 U3.44 U3.45 U3.46 U4.42 U4.44 U4.45 U4.46",
     "VBAT": "J1.3 U2.19",
     "VBUSIN": "TP1.1 R1.2 U2.21",
-    "/VBUS": "U1.17 R1.1",
-    "VOUT1": "U1.6 U1.42 U1.51 U2.1 U2.28 U2.12 U3.48 U4.48 U3.50 U4.50 Y1.4 U5.5 U5.8 U6.1 TP8.1 R238.1 R239.1 R240.1",
+    "/VBUS": "U1.H7 R1.1 C12.2",
+    "/VDD_MOD": "U1.B8 U1.C7 U1.C8 C1.2 C2.1 C13.2 FB2.2",
+    "VOUT1": "FB2.1 U2.1 U2.28 U2.12 U3.48 U4.48 U3.50 U4.50 Y1.4 U5.5 U5.8 U6.1 TP8.1 R238.1 R239.1 R240.1",
     "VOUT2": "U2.32 U6.11 U7.8 R237.1",
     "/Electrode front ends/AVDD_AFE": "R237.2 U3.19 U4.19 U4.62 U3.17 U3.18 U4.17 U4.18",
     "VOUTLDO1": "U2.29 J2.41",
     "VOUTLDO2": "U2.31 J2.42",
     "VSYS": "U2.20 U2.30 LD1.1",
-    "/RF": "AE1.1 L3.2",
 }
 
 
@@ -168,6 +171,63 @@ def check_pmic(nets):
         raise ValueError(f"QFN32 PMIC net mismatch at {', '.join(differing)}")
 
 
+# Fanstel BM20BC pads (BM20C Product Specifications Ver 1.00, pin table). Pad -> module function.
+MODULE = dict(item.split("=") for item in (
+    "A1=GND A2=NC A3=P0.06 A4=NC A5=P0.00 A6=P0.02 A7=P3.03 A8=P1.02 A9=GND "
+    "B1=GND B2=P2.01 B3=P2.00 B4=P2.03 B5=P2.04 B6=P2.05 B7=GND B8=VDD B9=GND "
+    "C1=GND C2=P0.04 C3=P3.04 C4=P1.01 C5=P1.03 C6=NC C7=VDD C8=VDD C9=P3.07 "
+    "D1=GND D2=P0.01 D3=P0.08 D4=P3.08 D5=P3.11 D6=P2.10 D7=P3.02 D8=P3.06 D9=P0.05 "
+    "E1=GND E2=P2.02 E3=P0.09 E4=P0.07 E5=P2.07 E6=P3.01 E7=P0.03 E8=P1.25 E9=P1.16 "
+    "F1=GND F2=P1.15 F3=P1.14 F4=P1.04 F5=P2.06 F6=P1.05 F7=P1.29 F8=P1.17 F9=P1.18 "
+    "G1=GND G2=RESET G3=P1.28 G4=P1.07 G5=P1.24 G6=DN G7=DP G8=P1.08 G9=P1.19 "
+    "H1=GND H2=P3.05 H3=P1.13 H4=P1.11 H5=P1.22 H6=P1.23 H7=VBUS H8=GND H9=P1.09 "
+    "J1=GND J2=P3.12 J3=SWDIO J4=P1.10 J5=P1.30 J6=P2.09 J7=P1.00 J8=P1.27 J9=P1.26 "
+    "K1=GND K2=P3.10 K3=SWDCLK K4=P1.12 K5=P3.00 K6=P2.08 K7=P3.09 K8=P1.06 K9=P1.31").split())
+# Clock-capable GPIOs (Nordic nRF54LM20 pin table). SPI and I2C clocks must use one of them.
+CLOCK_PINS = set("P0.03 P0.04 P0.06 P0.07 P1.03 P1.04 P1.07 P1.13 P1.14 P1.17 P1.18 P1.23 P1.24 "
+                 "P2.01 P2.06 P3.03 P3.04".split())
+# Each serial bus must keep its clock and data on one GPIO port.
+BUSES = {"I2C": ("I2C_SCL", "I2C_SDA"), "ADC SPI": ("ADC_SCK", "ADC_MOSI", "ADC_MISO"),
+         "pod SPI": ("SPI_SCK", "SPI_MOSI", "SPI_MISO"), "storage SPI": ("AUX_SCK", "AUX_MOSI", "AUX_MISO")}
+# Port 2 has no interrupt (GPIOTE) instance, so interrupt inputs must be on ports 0, 1 or 3.
+INTERRUPTS = ("ADC_DRDY", "INT_PMIC", "INT_POD", "INT_PPG", "IMU_INT")
+REMOVED = ("AE1", "X1", "X2", "L1", "L2", "L3", "L4", "FB1", "R2", "C3", "C4", "C5", "C6", "C7", "C8",
+           "C9", "C10", "C11")
+
+
+def check_module(nets, counts):
+    """Every module pad is accounted for, and the GPIO choice follows Nordic's port rules."""
+    pad_net = {pin[3:]: name for name, pins in nets.items() for pin in pins if pin.startswith("U1.")}
+    if set(pad_net) != set(MODULE):
+        raise ValueError(f"module pads differ: {sorted(set(pad_net) ^ set(MODULE))}")
+    gpio_of = {}
+    for pad, function in MODULE.items():
+        net = pad_net[pad]
+        unused = net.startswith("unconnected-(U1-")
+        if function == "GND" and net != "GND" or function == "VDD" and net != "/VDD_MOD":
+            raise ValueError(f"U1.{pad} ({function}) is on {net}")
+        if function == "NC" and not unused:
+            raise ValueError(f"U1.{pad} is a no-connect pad but is on {net}")
+        if function.startswith("P") and function[1].isdigit() and not unused:
+            gpio_of[net] = function
+        counts["module pads"] += 1
+    if len(gpio_of) != 28:
+        raise ValueError(f"expected 28 GPIO signals on the module, found {len(gpio_of)}")
+    for bus, signals in BUSES.items():
+        ports = {gpio_of[s][:2] for s in signals}
+        if len(ports) != 1:
+            raise ValueError(f"{bus} spans ports {sorted(ports)}")
+        if gpio_of[signals[0]] not in CLOCK_PINS:
+            raise ValueError(f"{bus} clock {signals[0]} is on {gpio_of[signals[0]]}, not a clock pin")
+        counts["module bus rules"] += 1
+    if gpio_of["I2C_SCL"][:2] != "P0" or gpio_of["AUX_SCK"][:2] != "P2":
+        raise ValueError("I2C belongs on port 0 and the storage bus on port 2")
+    for signal in INTERRUPTS:
+        if gpio_of[signal].startswith("P2"):
+            raise ValueError(f"{signal} is on {gpio_of[signal]}; port 2 has no interrupts")
+        counts["module bus rules"] += 1
+
+
 def check_connections(netlist):
     nets, parts = netlist
     counts = Counter()
@@ -213,7 +273,7 @@ def check_connections(netlist):
     for index, device in enumerate(("PRESS1", "PRESS2", "PRESS3", "PRESS4", "ACC1", "ACC2")):
         require("pod selects", "CS_" + device, f"J2.{47 + index} U8.{15 - index} R{311 + index}.2")
     for signal, mcu_pin, decoder_pin, pull in (
-        ("A", 39, 1, 318), ("B", 40, 2, 319), ("C", 41, 3, 320), ("EN", 7, 6, 321)
+        ("A", "E8", 1, 318), ("B", "F8", 2, 319), ("C", "G8", 3, 320), ("EN", "H9", 6, 321)
     ):
         require("pod decoder", "POD_SEL_" + signal, f"U1.{mcu_pin} U8.{decoder_pin} R{pull}.1")
         value(f"R{pull}", "47 kR")
@@ -222,14 +282,22 @@ def check_connections(netlist):
             exact=False)
     for pin, function in ((7, "O7"), (9, "O6")):
         require("pod decoder", f"unconnected-(U8-{function}-Pad{pin})", f"U8.{pin}")
-    for pin, gpio in ((47, "P1.19"), (50, "P1.24")):
-        require("freed GPIOs", f"unconnected-(U1D-{gpio}-Pad{pin})", f"U1.{pin}")
+    check_module(nets, counts)
     value("U8", "SN74LVC138ADGVR")
     value("C306", "100 nF")
     for name, pins in CONTROLS.items():
         require("control nets", name, pins)
     for name, pins in SUPPLIES.items():
         require("supply and RF nets", name, pins, exact=False)
+    for ref in REMOVED:
+        if ref in parts:
+            raise ValueError(f"{ref} only served the bare chip and must be gone")
+    value("U1", "BM20BC")
+    # Fanstel's supply note: a ferrite in series and at least 47 uF at the module's VDD pads.
+    value("FB2", "120R@100MHz 2A")
+    require("module supply filter", "/VDD_MOD", "U1.B8 U1.C7 U1.C8 C1.2 C2.1 C13.2 FB2.2")
+    if parts["C13"].findtext("footprint") != "Capacitor_SMD:C_0805_2012Metric":
+        raise ValueError("C13 must be the 47 uF 0805 capacitor")
     value("R103", "47k")
     value("R104", "150k")
     for ref, part in parts.items():
@@ -240,8 +308,8 @@ def check_connections(netlist):
         "L101": "Devkit:INDC2016X10N",
         "L102": "Devkit:INDC2016X10N",
         "J1": "Connector_Wire:SolderWire-0.1sqmm_1x03_P3.6mm_D0.4mm_OD1mm",
-        "AE1": "RF_Antenna:Texas_SWRA117D_2.4GHz_Right",
-        "SW1": "Button_Switch_SMD:SW_SPST_PTS810",
+        "U1": "Devkit:Fanstel_BM20BC",
+        "SW1": "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A",
     }.items():
         actual = parts[ref].findtext("footprint")
         if actual != expected:
@@ -297,8 +365,9 @@ def check_board_anchors(directory):
         footprints = {row["Ref"]: row for row in csv.DictReader(stream)}
     # KiCad's placement-file Y is Cartesian, the negative of the editor coordinate.
     anchors = {
-        "AE1": (103.8, 90.15, 0, "top"),
-        "J1": (88.0, 112.9, 0, "bottom"),  # Clears the J3 cable connector.
+        "U1": (104.6, 92.25, 0, "top"),    # module with its antenna end on the proximal board edge
+        "J3": (85.1, 99.65, 90, "bottom"),  # joint connector at the hinge edge, unchanged
+        "J1": (115.8, 112.2, 90, "top"),   # the cell's three wires at the right edge
     }
     for index in range(4):
         anchors[f"TP{index + 1}"] = (round(86.8 + 2.54 * index, 2), 87.7, 0, "bottom")

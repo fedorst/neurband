@@ -26607,7 +26607,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Button_Switch_SMD:SW_SPST_PTS810"
+		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
 			(at 74.93 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -26640,7 +26640,18 @@
 				)
 			)
 		)
-		(property "MPN" "PTS810 SJM 250 SMTR LFS"
+		(property "MPN" "TS-1187A-B-A-B"
+			(at 74.93 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C318884"
 			(at 74.93 151.13 0)
 			(hide yes)
 			(show_name no)

@@ -10,7 +10,8 @@
   "features": {
     "width_mm": 34.4,
     "height_mm": 31.7,
-    "min_drill_mm": 0.3
+    "min_drill_mm": 0.2
   },
-  "note": "Partially routed six-layer centre board, 1.0 mm nominal. The QFN32 power stage still has old copper at its new pads. The pod decoder beside J3 is routed. KiCad reports 99 unconnected items across the board after ground fill. Confirm the dielectric schedule and the 50 Ω antenna feed with the fab before ordering."
+  "note": "Fully routed six-layer centre board with the Fanstel BM20BC radio module and the QFN32 nPM1300. KiCad reports no errors, no open connections and no differences from the schematic. Not ready to order. Before ordering, confirm that the fab builds six layers at 1.0 mm, because the board file holds the fab's 1.2 mm stack JLC06121H-3313 as a placeholder. Also check the module footprint against Fanstel's own footprint or a real module, buy the module and supply it to the fab, and move the vias out of pads TP6, TP7 and TP10.",
+  "order": false
 }
