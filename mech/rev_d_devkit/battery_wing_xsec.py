@@ -25,9 +25,9 @@ def box(ax, seg, u0, u1, h0, h1, colour):
 
 
 report = {}
-fig, axs = plt.subplots(2, 3, figsize=(15, 7.4))
+fig, axs = plt.subplots(2, 4, figsize=(19, 7.4))
 for r, name in enumerate(["today", "wing"]):
-    for c, w in enumerate(["S", "M", "L"]):
+    for c, w in enumerate(["S", "M", "L", "XL"]):
         ax = axs[r][c]
         a, b = G.WRISTS[w]
         pts = G.skin(a, b, 400)
@@ -53,7 +53,8 @@ for r, name in enumerate(["today", "wing"]):
             box(ax, centre, 23.0, 31.0, T, T + 0.9, "#2a2a30")       # other parts
             top = G.CLEAR + T + MODULE[1]
             e = wing[1]
-            report[w] = {"wing_outer_end_x_mm": round(e[0], 1), "wrist_half_width_mm": a,
+            report[w] = {"wing_outer_end_x_mm": round(e[0], 1), "side_board_outer_end_x_mm": round(side[0][0], 1),
+                         "wrist_half_width_mm": a,
                          "wing_fold_between_deg": info["angles_between_boards_deg"],
                          "top_of_stack_above_wrist_mm": round(top, 2)}
         ax.axhline(top, color="crimson", lw=0.8, ls="--")
@@ -61,13 +62,13 @@ for r, name in enumerate(["today", "wing"]):
         for p in {p for s in segs for p in s if sum(p in t for t in segs) > 1}:
             ax.plot(p[0], p[1] + T / 2, "o", color="#f08c1a", ms=6)
         if r == 0:
-            ax.set_title(f"wrist {w}: {2*a:.0f} mm wide, {2*b:.0f} mm deep", fontsize=11)
+            ax.set_title(f"{w}: {G.CIRCUMFERENCES[w]:.0f} mm around, {2*a:.0f} mm wide, {2*b:.0f} mm thick", fontsize=11)
         if c == 0:
             ax.set_ylabel(("Today: the cell lies on the centre board" if name == "today"
                            else "Proposed: the cell sits on its own wing") + "\nheight (mm)", fontsize=9)
         ax.set_xlim(-38, 38); ax.set_ylim(-22, 8); ax.set_aspect("equal"); ax.grid(alpha=.25)
 fig.text(0.01, 0.005, "Green: boards. Grey: the 2.5 mm cell. Blue: radio module (2.0 mm). Dark: chips and connectors. "
-         "Beige: case floor under the cell. Orange: joints. Tan: wrist (assumed ellipse).", fontsize=9)
+         "Beige: case floor under the cell. Orange: joints. Tan: wrist (superellipse sized from ANSUR II circumferences: women 5th, men 5th, 50th, 95th percentile).", fontsize=9)
 fig.tight_layout(rect=(0, 0.02, 1, 1))
 fig.savefig(OUT, dpi=105)
 print(json.dumps(report))
