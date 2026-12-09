@@ -1,5 +1,5 @@
 (kicad_sch
-	(version 20260830)
+	(version 20261025)
 	(generator "eeschema")
 	(generator_version "10.99")
 	(uuid "f258e6e0-fc69-455f-88f5-de54725768e9")
@@ -4946,6 +4946,12 @@
 		(uuid "37a1c989-e8aa-404e-9ab1-497b6780f984")
 	)
 	(junction
+		(at 266.7 210.82)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "38f370a3-c3f8-5581-8395-ddba71b74bab")
+	)
+	(junction
 		(at 256.54 229.87)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6692,6 +6698,7 @@
 		(uuid "087c07a2-07a1-4743-9f2c-0f25bb0d59a7")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6738,6 +6745,7 @@
 		(uuid "0b4c59b3-bb17-4da3-8ad1-2691fdef3b89")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6832,6 +6840,7 @@
 		(uuid "1a31ba3a-5d40-41f0-b30d-75968f9977e2")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6854,6 +6863,7 @@
 		(uuid "226980ed-da34-414f-8556-968b16556c55")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6948,6 +6958,7 @@
 		(uuid "2e364c6c-dc3f-4bbe-89f8-07f870018f01")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7138,6 +7149,7 @@
 		(uuid "3e9153dd-93cd-409d-a426-2999ee308196")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7568,6 +7580,7 @@
 		(uuid "6994df40-31f8-49a8-9063-4e2f0104bdce")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7902,6 +7915,7 @@
 		(uuid "a7e1d4cb-8218-4bf6-8d02-8940da2c9292")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7924,6 +7938,7 @@
 		(uuid "a919d923-0de3-436f-ab2e-a88485b865d6")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7994,6 +8009,7 @@
 		(uuid "b19a79f1-9188-46e3-9d54-115b98f17981")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8160,6 +8176,7 @@
 		(uuid "c40200e7-9eca-4552-bd3d-f15661f5b4dd")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8302,6 +8319,7 @@
 		(uuid "cf06e2ea-ee82-4753-83b9-a1d007630ec2")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8372,6 +8390,7 @@
 		(uuid "d1411d6b-b774-4b1c-a4d4-a6c5c28ae855")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8418,6 +8437,7 @@
 		(uuid "d2d0a386-5281-494a-8ef8-5945524b7c57")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8536,6 +8556,7 @@
 		(uuid "ea4428c2-2de1-4609-8824-fa68c6218687")
 		(property "Intersheetrefs" ""
 			(at 0 0 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8785,6 +8806,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "2"
 			(uuid "8abe68e5-ff91-45f7-972f-bed22a25dfca")
@@ -9080,6 +9106,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "2"
 			(uuid "39dcbe6b-a4f4-499e-a398-23859cc36d7b")
@@ -10383,6 +10414,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "1"
 			(uuid "12cca084-8a24-49f9-b6ed-e0de0f71c3a7")
@@ -10471,6 +10507,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "1"
 			(uuid "08d68a5c-5c08-4266-b532-11e56f62052a")
@@ -11682,6 +11723,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "2"
 			(uuid "abdbf463-2100-4d8b-88df-1d7bab438c92")
@@ -13228,18 +13274,33 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Manufacturer" "Texas Instruments"
 			(at 266.7 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "LCSC" "C2867218"
 			(at 266.7 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "6"
 			(uuid "d4fc3e34-624b-4eae-8fca-4cfc6a6ed53f")

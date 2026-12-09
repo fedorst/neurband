@@ -1,5 +1,5 @@
 (kicad_sch
-	(version 20260830)
+	(version 20261025)
 	(generator "eeschema")
 	(generator_version "10.99")
 	(uuid "a07e34ca-e448-4476-ac1f-5e58f4e83b69")
@@ -3852,6 +3852,12 @@
 		(uuid "31ddbc97-39b0-4671-8c4e-a8df5a04dcc5")
 	)
 	(junction
+		(at 88.9 82.55)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3567d015-16b9-5975-be3e-29ebb3cc6007")
+	)
+	(junction
 		(at 88.9 80.01)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3868,6 +3874,18 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "41c2175d-dc11-49c4-8b8d-b7e4a6830b09")
+	)
+	(junction
+		(at 198.12 120.65)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4356be35-0ccd-5e76-b887-d9056f950060")
+	)
+	(junction
+		(at 172.72 64.77)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5785b741-a029-5c63-911e-ac1dfff39349")
 	)
 	(junction
 		(at 213.36 148.59)
@@ -3898,6 +3916,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ac25bd28-a93b-4b2e-9ef4-c9fc80886ed7")
+	)
+	(junction
+		(at 198.12 95.25)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ac760ab1-6a28-512f-8ddc-8e7f7831310b")
 	)
 	(junction
 		(at 193.04 110.49)
