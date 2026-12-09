@@ -96,7 +96,7 @@ SUPPLIES = {
     "VBUSIN": "TP1.1 R1.2 U2.21",
     "/VBUS": "U1.H7 R1.1 C12.2",
     "/VDD_MOD": "U1.B8 U1.C7 U1.C8 C1.2 C2.1 C13.2 FB2.2",
-    "VOUT1": "FB2.1 U2.1 U2.28 U2.12 U3.48 U4.48 U3.50 U4.50 Y1.4 U5.5 U5.8 U6.1 TP8.1 R238.1 R239.1 R240.1",
+    "VOUT1": "R3.1 U2.1 U2.28 U2.12 U3.48 U4.48 U3.50 U4.50 Y1.4 U5.5 U5.8 U6.1 TP8.1 R238.1 R239.1 R240.1",
     "VOUT2": "U2.32 U6.11 U7.8 R237.1",
     "/Electrode front ends/AVDD_AFE": "R237.2 U3.19 U4.19 U4.62 U3.17 U3.18 U4.17 U4.18",
     "VOUTLDO1": "U2.29 J2.41",
@@ -294,8 +294,14 @@ def check_connections(netlist):
             raise ValueError(f"{ref} only served the bare chip and must be gone")
     value("U1", "BM20BC")
     # Fanstel's supply note: a ferrite in series and at least 47 uF at the module's VDD pads.
+    # R3 (0.33 ohm) in series damps the resonance of FB2 with C13, C1 and C2 near 41 kHz
+    # (sim/rev_d/module_supply.cir). The chain is VOUT1, R3, FB2, VDD_MOD.
     value("FB2", "120R@100MHz 2A")
+    value("R3", "0.33R")
+    require("module supply filter", "Net-(FB2-Pad1)", "R3.2 FB2.1")
     require("module supply filter", "/VDD_MOD", "U1.B8 U1.C7 U1.C8 C1.2 C2.1 C13.2 FB2.2")
+    if "R3.1" not in nets["VOUT1"] or parts["R3"].findtext("footprint") != "Resistor_SMD:R_0402_1005Metric":
+        raise ValueError("R3 must be an 0402 resistor fed from VOUT1")
     if parts["C13"].findtext("footprint") != "Capacitor_SMD:C_0805_2012Metric":
         raise ValueError("C13 must be the 47 uF 0805 capacitor")
     value("R103", "47k")

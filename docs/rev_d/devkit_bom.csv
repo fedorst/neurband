@@ -1,6 +1,7 @@
 "Block","Part","MPN","Fab part","Qty","Unit price USD","Status"
-"Radio module U1","Fanstel BM20BC (nRF54LM20B, crystals and chip antenna inside), 10.0 x 16.2 x 2.0 mm, 90 LGA pads","BM20BC","","1","8.00","not in the fab's stock: bought from Fanstel or a distributor and supplied to the fab"
+"Radio module U1","Fanstel BM20BC (nRF54LM20B, crystals and chip antenna inside), 10.0 x 16.2 x 2.0 mm, 90 LGA pads","BM20BC","C55288626","1","8.00","the fab lists it with 0 in stock at 31.49: bought from Fanstel or a distributor at 8.00 and supplied to the fab"
 "Module supply ferrite FB2","ferrite bead 120 Ohm at 100 MHz, 2 A, 0603","BLM18PG121SN1D","C14709","1","0.0151","in stock (basic)"
+"Module supply damping resistor R3","0.33 Ohm 1% 0402, in series with FB2","RL0402FR-070R33L","C852188","1","0.0104","in stock (extended)"
 "Module supply capacitor C13","47 uF 6.3 V X5R 0805","CL21A476MQYNNNE","C16780","1","0.0375","in stock (basic)"
 "Wake button SW1","tactile switch 5.1 x 5.1 mm, 1.5 mm tall","TS-1187A-B-A-B","C318884","1","0.0197","in stock (basic)"
 "EMG front end","ADS1298 NFBGA-64 8x8 mm, side board","ADS1298CZXGR","C882723","2","22.33","in stock, rated 0 to 70 C"

@@ -166,7 +166,13 @@ The radio module U1 is a Fanstel BM20BC with an nRF54LM20B inside. Its 90 pads a
 | IMU_INT (IMU INT1) | P1.06 | K8 |
 | IMU_SYNC_REF, through R309 (4.7 kΩ) to IMU INT2 | P1.27 | J8 |
 
-The dedicated pads are USB D+ on G7, USB D− on G6, VBUS on H7, SWDIO on J3, SWDCLK on K3 and reset on G2. The supply pads B8, C7 and C8 take 1.8 V from BUCK1 through ferrite FB2, with C13 (47 µF), C1 and C2 at the module. Fanstel's supply note asks for that ferrite and capacitor on a switching supply. Ground is all of row 1 plus B7, A9, B9 and H8.
+The dedicated pads are USB D+ on G7, USB D− on G6, VBUS on H7, SWDIO on J3, SWDCLK on K3 and reset on G2. Ground is all of row 1 plus B7, A9, B9 and H8.
+
+### Module supply filter
+
+The supply pads B8, C7 and C8 are on the net VDD_MOD. VOUT1 reaches it through R3 (0.33 Ω, 0402) and ferrite FB2 in series, and C13 (47 µF), C1 (10 µF) and C2 (100 nF) sit on VDD_MOD at the module. Fanstel's supply note asks for the ferrite and the 47 µF on a switching supply. R3 is there because an ngspice simulation of FB2 with the three capacitors shows a resonance that peaks by 5.6 dB at about 41 kHz, and the nPM1300's buck can ripple in that range at light load. With 0.33 Ω in series the simulated response has no peak. [Circuit](../../sim/rev_d/module_supply.cir) · [Result](../../sim/rev_d/out/module_supply.json) · [Damped run](../../sim/rev_d/out/module_supply_damp033_ac.txt)
+
+VOUT1 is set to 1.8 V by R103 (47 kΩ) on the nPM1300's VSET1 pin, and the module needs at least 1.7 V. R3 drops 4.3 mV and FB2 0.7 mV at 13 mA. Nordic specifies the buck output within ±5 %, so the lowest VOUT1 is 1.71 V and the module then sees about 1.705 V. That leaves about 5 mV above the module's minimum in the worst case and about 95 mV at the nominal 1.8 V. Firmware can raise BUCK1 over I²C if bench measurements show the margin is too small. The VSET table and the output accuracy are in the BUCK chapter of the [nPM1300 product specification](https://www.nordicsemi.com/Products/nPM1300/Development-resources).
 
 Nordic's pin rules set three limits on this map. A serial bus keeps all its pins on one port. An SPI or I²C clock uses a pin that Nordic marks as a clock pin. Port 2 has no interrupt hardware, so every interrupt input is on port 0, 1 or 3. The checker enforces all three.
 
@@ -251,8 +257,19 @@ LD1 pin 1 is the common anode on VSYS. Pins 2, 3 and 4 go to the red, blue and g
 ## Before ordering
 
 1. Ask the fab whether it builds six layers at 1.0 mm. Its capability page lists 1.0 mm, and its impedance page has no six-layer stack below 1.2 mm. Put the confirmed stack into both board files.
-2. Check the module footprint Devkit:Fanstel_BM20BC against Fanstel's own footprint file or a real module. Pad A1's position and the antenna direction come from one drawing in the specification, and a mirrored footprint cannot be reworked.
-3. Move the vias out of the contact pads TP6, TP7 and TP10. A probe or a soldered wire needs a flat pad there.
-4. Read the heights of D1, L101 and L102 from their datasheets and measure the solder and wire height at J1. The top limit is 2.0 mm.
-5. Recalculate the USB pair's width and gap for 90 Ω on the confirmed stack. The pair is 0.14 mm wide with a 0.13 mm gap on B.Cu over the In4 ground plane, estimated for a 0.0994 mm prepreg.
+2. Check the module footprint on a real module. The check against Fanstel's own library is done, as recorded below.
+3. Read the heights of D1, L101 and L102 from their datasheets and measure the solder and wire height at J1. The top limit is 2.0 mm.
+4. Recalculate the USB pair's width and gap for 90 Ω on the confirmed stack. The pair is 0.14 mm wide with a 0.13 mm gap on B.Cu over the In4 ground plane, estimated for a 0.0994 mm prepreg.
+5. Measure VDD_MOD at the module with the radio transmitting, because the worst-case margin above 1.7 V is about 5 mV.
 6. Test the radio range with the case closed and the band on a wrist.
+
+Done on 9 Dec 2026: the vias that sat in the contact pads TP6, TP7 and TP10 now sit beside those pads.
+
+### Module footprint check against Fanstel's library
+
+On 9 Dec 2026 the footprint Devkit.pretty/Fanstel_BM20BC.kicad_mod was compared with Fanstel's EAGLE library BM20C-V7-LIB.lbr from [BM20-library260729.zip](https://www.fanstel.com/s/BM20-library260729.zip), dated 29 July 2026.
+
+- All 90 pad names exist in both. The footprint equals Fanstel's turned by 90 degrees with no mirroring, so the orientation risk is closed against Fanstel's library.
+- Pads in rows 1 to 8 agree within 0.016 mm. Fanstel's pitch is 0.889 mm (35 mil) and the footprint's is 0.9 mm.
+- Row 9 differs in drawing only. Fanstel draws two round 0.4064 mm pads per position, named A9 to K9 and 91 to 100, with the second pad 0.254 mm further out. The footprint has one 0.4 × 1.0 mm pad that covers both and reaches 0.35 mm further out.
+- Fanstel's library connects only A9 to K9 to symbol pins. Pads 91 to 100 have no entry in the symbol's pin table, so the library does not state their signals. Each of them overlaps its row 9 partner in copper, which joins the two on any board made from that library.
