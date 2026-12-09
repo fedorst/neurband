@@ -11519,7 +11519,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "0.33 ohm 1% 0402, damps the FB2 and C13 resonance"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -11535,7 +11535,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "7e361bcf-8ccb-421a-a991-d12c8bbc8814")
+			(uuid "9f0879d1-8bab-410f-a358-0d40d676d8dc")
 			(effects
 				(font
 					(size 1 1)
@@ -11548,7 +11548,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "b3c4fbd5-8ffe-44b2-9607-19b5701b07f4")
+			(uuid "cea7d114-fc1a-4321-8f53-b7a83001b8a9")
 			(effects
 				(font
 					(size 1 1)
@@ -19243,7 +19243,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Ferrite bead, 120 Ohm at 100 MHz, 2 A, 50 mOhm, 0603"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19259,7 +19259,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "c9528e75-70a9-4902-9cf4-9714be0c81ab")
+			(uuid "1ba178e8-c4a2-4853-bc16-57768656be33")
 			(effects
 				(font
 					(size 1 1)
@@ -19272,7 +19272,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "cb66fb95-1667-4d4f-a4c0-abb90ee541b3")
+			(uuid "fa135a4f-9b54-4621-8361-9af414a0a1c9")
 			(effects
 				(font
 					(size 1 1)
