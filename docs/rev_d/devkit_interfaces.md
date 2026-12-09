@@ -174,6 +174,8 @@ The supply pads B8, C7 and C8 are on the net VDD_MOD. VOUT1 reaches it through R
 
 VOUT1 is set to 1.8 V by R103 (47 kΩ) on the nPM1300's VSET1 pin, and the module needs at least 1.7 V. R3 drops 4.3 mV and FB2 0.7 mV at 13 mA. Nordic specifies the buck output within ±5 %, so the lowest VOUT1 is 1.71 V and the module then sees about 1.705 V. That leaves about 5 mV above the module's minimum in the worst case and about 95 mV at the nominal 1.8 V. Firmware can raise BUCK1 over I²C if bench measurements show the margin is too small. The VSET table and the output accuracy are in the BUCK chapter of the [nPM1300 product specification](https://www.nordicsemi.com/Products/nPM1300/Development-resources).
 
+**Firmware rule for this rail.** At start-up the firmware sets BUCK1 to 1.9 V over I2C, before it switches the radio on. The module then sees at least 1.8 V in the worst case. It starts safely at the resistor-set 1.8 V, because it draws little current until the radio transmits. The switched pod rail VOUTLDO1 follows VOUT1 through a load switch, so the pod sensors and the optical module also see 1.9 V, and up to 1.995 V at the +5 % tolerance. Fedor approved the 1.9 V setting on 9 December 2026. The optical module's maximum supply voltage has not been read from its datasheet yet, and that check is in the list under "Before ordering".
+
 Nordic's pin rules set three limits on this map. A serial bus keeps all its pins on one port. An SPI or I²C clock uses a pin that Nordic marks as a clock pin. Port 2 has no interrupt hardware, so every interrupt input is on port 0, 1 or 3. The checker enforces all three.
 
 Firmware notes:
@@ -198,6 +200,7 @@ For motion recordings with hardware sync, have the MCU count EMG data-ready edge
 
 ### Power, storage and dock
 
+- Read the MAXM86161's maximum VDD from its datasheet and confirm that 1.995 V (BUCK1 at 1.9 V plus 5 %) is inside it. If it is not, run LDO1 as a regulator at 1.8 V for the pod rail, or keep BUCK1 at 1.8 V and measure the module's supply margin.
 - BUCK1 supplies 1.8 V to the MCU, IMU, ADC digital pins and I²C pull-ups. BUCK2 supplies 3.0 V to the SD NAND and the filtered ADC analog rail. A TXU0304 translates the storage SPI signals. Its output enable follows IMU_CS so the translator releases the MCU-side MISO during IMU access. [TI TXU0304](https://www.ti.com/lit/ds/symlink/txu0304.pdf)
 - U2 is the 5 × 5 mm nPM1300-QEAA-R7 on the top side. Its two buck converters are laid out after Nordic's QFN32 reference. Its 0.5 mm pitch perimeter pads carry the power and control signals. Exposed pad 33 is ground. GPIO1 (pin 8) carries INT_PMIC, SDA is pin 13, and SCL is pin 14. [Nordic QFN32 pin assignments](https://docs.nordicsemi.com/r/bundle/ps_npm1300/page/pin.html-qfn32)
 - LSOUT1 switches the 1.8 V pod rail. LSOUT2 switches VSYS to the optical LEDs. Verify the optical module's 3.0 V minimum at the end of discharge under an LED pulse. [Optical module](https://www.analog.com/en/products/maxm86161.html) · [PMIC reference circuit](https://www.nordicsemi.com/Products/nPM1300/Development-resources)
