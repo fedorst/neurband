@@ -85,7 +85,7 @@ The table uses 32 EMG lines, 1 bias line, 6 analog grounds, 4 digital grounds, 2
 sensor bus (3 shared wires, 6 select lines and 1 interrupt) and 3 lines for the optical module.
 That leaves 3 pins spare.
 
-The four BMP581s and two LIS2DW12s share SPI with six direct chip selects. The optical module shares the PMIC's I²C bus. AGND and DGND contacts meet the same electrical ground on the side board, which joins the centre board ground through the seven ground contacts of the joint cable. Preserve the indicated analog and digital return paths in the flex layout. Pod daughterboards must isolate push-pull interrupt outputs before joining INT_POD and prevent back-powering when their supply is off.
+The four BMP581s and two LIS2DW12s share SPI. Centre-board decoder U8 drives the six active-low chip selects that cross J3. The optical module shares the PMIC's I²C bus. AGND and DGND contacts meet the same electrical ground on the side board, which joins the centre board ground through the seven ground contacts of the joint cable. Preserve the indicated analog and digital return paths in the flex layout. Pod daughterboards must isolate push-pull interrupt outputs before joining INT_POD and prevent back-powering when their supply is off.
 
 ## 1a. Joint connectors J3 and J4: what crosses between the two boards
 
@@ -133,7 +133,7 @@ Seven of the 32 contacts are ground. Each contact is rated for 0.5 A, which cove
 
 ## 2. MCU pin assignments
 
-The QGAA package has 32 GPIOs. The devkit uses 30 for signals and two for the 32.768 kHz crystal. The nPM1300 drives the status LED and reads the wake button on SHPHLD. Firmware receives the button event through the PMIC interrupt. Enable GPIO operation on the two NFC pins before accessing the ADCs. USB, SWD and RF use dedicated pins. [Nordic QGAA reference circuit](https://www.nordicsemi.com/Products/nRF54LM20B/Reference-layout) · [Nordic pin assignments](https://docs.nordicsemi.com/r/bundle/ps_nrf54lm20a/page/chapters/pin.html)
+The QGAA package has 32 GPIOs. The devkit uses 28 for signals and two for the 32.768 kHz crystal. P1.19 (pin 47) and P1.24 (pin 50) are spare. The nPM1300 drives the status LED and reads the wake button on SHPHLD. Firmware receives the button event through the PMIC interrupt. Enable GPIO operation on the two NFC pins before accessing the ADCs. USB, SWD and RF use dedicated pins. [Nordic QGAA reference circuit](https://www.nordicsemi.com/Products/nRF54LM20B/Reference-layout) · [Nordic pin assignments](https://docs.nordicsemi.com/r/bundle/ps_nrf54lm20a/page/chapters/pin.html)
 
 | Function | MCU port and signal |
 |---|---|
@@ -142,9 +142,15 @@ The QGAA package has 32 GPIOs. The devkit uses 30 for signals and two for the 32
 | ADS1298 SPI | P1.01 CS1, P1.02 CS2, P1.03 MOSI, P1.04 SCK, P1.05 MISO |
 | ADS1298 control | P1.00 DRDY from U3, P1.30 START, P1.31 RESET, P2.05 PWDN |
 | Pod SPI | P1.06 MISO, P1.07 SCK, P1.09 MOSI |
-| Pod selects | P1.15, P1.16, P1.18, P1.19 for pressure sensors 1–4. P1.26 and P1.29 for accelerometers 1 and 2 |
+| Pod decoder | P1.15 = A (least significant bit), P1.16 = B, P1.18 = C, P1.29 = EN (active high) |
 | IMU and SD NAND SPI | P2.00 IMU CS, P2.01 SCK, P2.02 MOSI, P2.03 SD CS, P2.04 MISO. IMU INT1 goes to P1.08 |
 | Low-frequency crystal | P1.20 XL1, P1.21 XL2 |
+
+### Selecting a pod in firmware
+
+U8 (SN74LVC138ADGVR) and the existing chip-select pull-ups run from the switched 1.8 V pod rail, VOUTLDO1. R318–R321 pull A, B, C and EN low during processor reset. With EN low and the rail on, all six selects are high. Codes 0–3 select PRESS1–PRESS4, code 4 selects ACC1, and code 5 selects ACC2. Outputs for codes 6 and 7 are unconnected. The joint cable carries the same six select signals as before.
+
+Keep EN low while changing the address. Once the rail and address have settled, assert EN, meet the sensor’s chip-select setup time and start SPI. Finish the last clock and meet the sensor’s hold time before clearing EN. Take all four controls low before switching the pod rail off and keep them low until it is powered again. The dedicated IMU sync pulse stays on P0.09. [TI decoder truth table and timing](https://www.ti.com/lit/ds/symlink/sn74lvc138a.pdf)
 
 ### Acquisition and recording modes
 
@@ -157,6 +163,7 @@ For motion recordings with hardware sync, have the MCU count EMG data-ready edge
 ### Power, storage and dock
 
 - BUCK1 supplies 1.8 V to the MCU, IMU, ADC digital pins and I²C pull-ups. BUCK2 supplies 3.0 V to the SD NAND and the filtered ADC analog rail. A TXU0304 translates the storage SPI signals. Its output enable follows IMU_CS so the translator releases the MCU-side MISO during IMU access. [TI TXU0304](https://www.ti.com/lit/ds/symlink/txu0304.pdf)
+- U2 is the 5 × 5 mm nPM1300-QEAA-R7 on the underside. Its 0.5 mm pitch perimeter pads carry the power and control signals. Exposed pad 33 is ground. GPIO1 (pin 8) carries INT_PMIC, SDA is pin 13, and SCL is pin 14. [Nordic QFN32 pin assignments](https://docs.nordicsemi.com/r/bundle/ps_npm1300/page/pin.html-qfn32)
 - LSOUT1 switches the 1.8 V pod rail. LSOUT2 switches VSYS to the optical LEDs. Verify the optical module's 3.0 V minimum at the end of discharge under an LED pulse. [Optical module](https://www.analog.com/en/products/maxm86161.html) · [PMIC reference circuit](https://www.nordicsemi.com/Products/nPM1300/Development-resources)
 - The off-wrist clip contacts are TP1 VBUS, TP2 USB D−, TP3 USB D+ and TP4 ground. D1 clamps both data lines. TP5–TP8 provide SWCLK, SWDIO, reset and target voltage for a separate debug fixture.
 
@@ -168,13 +175,13 @@ For motion recordings with hardware sync, have the MCU count EMG data-ready edge
 | Side board | W_side = 20.0 mm across the wrist x 31.7 mm along the arm, 1.0 mm thick, corners rounded with a 2.1 mm radius. KiCad outline x 62.8 to 82.8 mm, y 84.15 to 115.85 mm, with the hinge edge at x = 82.8 mm. [segment_geom.py](../../mech/rev_d_devkit/segment_geom.py) with layout D at a 20 mm side board folds it 128° to 138° to the centre board on the S, M and L wrists |
 | Side board underside | the gap to the skin, at its smallest over the S, M and L wrists, is 3.66 mm at the hinge edge, 2.32 mm 4 mm in, 1.35 mm 8 mm in, 0.78 mm 12 mm in, 0.74 mm 14 mm in, 0.83 mm 16 mm in and 1.46 mm at the outer edge. With 0.2 mm margin, parts 1.0 mm tall fit within about 8 mm of the hinge, 0402 resistors (0.40 mm) fit everywhere, and 0402 capacitors (0.55 mm) fit everywhere except 12.5 to 15.5 mm from the hinge |
 | Hinge | the centre board's left edge (x = 82.8 mm) and the side board's inner edge. J3 sits on the centre board's underside at that edge and J4 on the side board's underside at its inner edge, so the flat cable bends on the wrist side of the hinge. The flatter wrist model gives 3.7 to 4.3 mm under the centre board's edges |
-| Centre board layer stack | The standard 1.0 mm four-layer stack (JLC04101H-7628) uses 35 µm outer copper, 0.2104 mm 7628 prepreg (Er 4.4), 15.2 µm inner copper, 0.5 mm core (Er 4.6), 15.2 µm, 0.2104 mm prepreg, 35 µm. [The fab's impedance page](https://jlcpcb.com/impedance) |
+| Centre board layer stack | Six copper layers, 1.0 mm nominal thickness, with ground on In1.Cu. The physical dielectric schedule needs confirmation from the fab. |
 | Side board layer stack | Six copper layers, 1.0 mm nominal finished thickness. In1.Cu carries ground. The saved KiCad material stack still contains the four-layer dielectric schedule and needs the fab’s six-layer values before fabrication. |
-| Antenna feed | a 50 Ω line on the top layer over the In1.Cu ground: 0.38 mm wide with a 0.25 mm gap to the top-layer ground pour. The closed-form models give 49.5 Ω as a plain microstrip and about 50 Ω with the coplanar ground |
+| Antenna feed | The 50 Ω target uses a 0.38 mm top-layer feed over In1.Cu, retained from the four-layer design. Verify the width and coplanar clearance for the final six-layer stack. |
 | Module | 37 x 34.3 mm, 9.2 mm above the skin at the top, curved underside carrying the pads of pods 3 to 6 |
 | Electrode connector J2 | on the side board, along the arm at its outer edge. The flex tail enters it from the side of the module |
 | Cell | DNK 251522, 80 mAh. Reserve 25 × 15 × 2.5 mm on the left side, plus 0.30 mm for swelling and 0.25 mm beneath for retention and insulation. The pack outline includes the folded tabs and protection board. |
-| Antenna zone | TI SWRA117D printed antenna along the proximal right edge. The copper exclusion spans all four layers. Characterize and tune the antenna with the enclosure, flex, cell and a wrist present. |
+| Antenna zone | TI SWRA117D printed antenna along the proximal right edge. The copper exclusion spans all six layers. Characterize and tune the antenna with the enclosure, flex, cell and a wrist present. |
 | Under the cell | Top-side component exclusion over the entire pack on the centre board. The two ADCs are on the side board. |
 | Centre board underside | with the flatter wrist model, the gap to the skin, at its smallest over the S, M and L wrists, is 3.66 mm at the left edge, 2.21 mm 5 mm in, 1.26 mm 10 mm in, 0.75 mm in the middle (17 mm in), 1.20 mm 24 mm in and 3.52 mm at the right edge. With 0.2 mm margin: 0402 parts fit everywhere, 0.8 mm parts fit within 12 mm of the left edge (x ≤ 94.8 mm) or from x ≥ 105.3 mm, and 1.0 mm parts fit within 10.5 mm of the left edge (x ≤ 93.3 mm) or from x ≥ 106.8 mm |
 | Charge and USB clip | four pads on the underside at the proximal end, outside the antenna zone (power, ground, USB D+ and D-). A printed clip with four spring pins snaps onto the module's proximal end, which it can only do with the band off the wrist |

@@ -71,9 +71,9 @@ CONTROLS = {
     "SPI_SCK": "J2.44 U1.22",
     "SPI_MOSI": "J2.45 U1.24",
     "SPI_MISO": "J2.46 U1.16",
-    "I2C_SCL": "J2.56 U1.25 U2.E3 R101.1",
-    "I2C_SDA": "J2.55 U1.26 U2.E5 R102.1",
-    "INT_PMIC": "U1.28 U2.E6",
+    "I2C_SCL": "J2.56 U1.25 U2.14 R101.1",
+    "I2C_SDA": "J2.55 U1.26 U2.13 R102.1",
+    "INT_PMIC": "U1.28 U2.8",
     "IMU_INT": "U1.23 U5.4",
     "INT_PPG": "J2.57 U1.27 R310.2",
     "INT_POD": "J2.53 U1.29 R317.2",
@@ -82,22 +82,22 @@ CONTROLS = {
     "/NRESET": "TP7.1 U1.33",
     "/SWDCLK": "TP5.1 U1.31",
     "/SWDIO": "TP6.1 U1.32",
-    "/Battery and regulators/LED0": "LD1.3 U2.A1",
-    "/Battery and regulators/LED1": "LD1.4 U2.A2",
-    "/Battery and regulators/LED2": "LD1.2 U2.A3",
+    "/Battery and regulators/LED0": "LD1.3 U2.25",
+    "/Battery and regulators/LED1": "LD1.4 U2.26",
+    "/Battery and regulators/LED2": "LD1.2 U2.27",
 }
 
 SUPPLIES = {
     "GND": "U1.53 D1.3 TP4.1 X1.2 X1.4 J2.1 J2.10 J2.19 J2.29 J2.38 J2.39 J2.40 J2.43 J2.54 J2.58 U3.41 U4.41 U3.52 U4.52 R241.1 R242.1 AE1.2 J1.1 U3.42 U3.44 U3.45 U3.46 U4.42 U4.44 U4.45 U4.46",
-    "VBAT": "J1.3 U2.D1 U2.D2",
-    "VBUSIN": "TP1.1 R1.2 U2.B1 U2.B2",
+    "VBAT": "J1.3 U2.19",
+    "VBUSIN": "TP1.1 R1.2 U2.21",
     "/VBUS": "U1.17 R1.1",
-    "VOUT1": "U1.6 U1.42 U1.51 U2.B6 U2.B4 U2.E4 U3.48 U4.48 U3.50 U4.50 Y1.4 U5.5 U5.8 U6.1 TP8.1 R238.1 R239.1 R240.1",
-    "VOUT2": "U2.C6 U6.11 U7.8 R237.1",
+    "VOUT1": "U1.6 U1.42 U1.51 U2.1 U2.28 U2.12 U3.48 U4.48 U3.50 U4.50 Y1.4 U5.5 U5.8 U6.1 TP8.1 R238.1 R239.1 R240.1",
+    "VOUT2": "U2.32 U6.11 U7.8 R237.1",
     "/Electrode front ends/AVDD_AFE": "R237.2 U3.19 U4.19 U4.62 U3.17 U3.18 U4.17 U4.18",
-    "VOUTLDO1": "U2.A4 J2.41",
-    "VOUTLDO2": "U2.A5 J2.42",
-    "VSYS": "U2.C1 U2.C2 U2.B5 LD1.1",
+    "VOUTLDO1": "U2.29 J2.41",
+    "VOUTLDO2": "U2.31 J2.42",
+    "VSYS": "U2.20 U2.30 LD1.1",
     "/RF": "AE1.1 L3.2",
 }
 
@@ -141,6 +141,33 @@ def join_boards(centre, side):
     return nets, parts
 
 
+# Nordic nPM1300 QEAA pin assignments, including the exposed ground pad (33).
+# A leading slash below denotes a local power-sheet net.
+PMIC_NETS = (
+    "VOUT1", "PVSS1", "/SW1", "VSYS", "/SW2", "PVSS2", "NC:GPIO0", "INT_PMIC",
+    "NC:GPIO2", "NC:GPIO3", "NC:GPIO4", "VOUT1", "I2C_SDA", "I2C_SCL", "/SHPHLD",
+    "/VSET2", "/VSET1", "/NTC", "VBAT", "VSYS", "VBUSIN", "VBUSOUT", "NC:CC1", "NC:CC2",
+    "/LED0", "/LED1", "/LED2", "VOUT1", "VOUTLDO1", "VSYS", "VOUTLDO2", "VOUT2", "GND",
+)
+
+
+def check_pmic(nets):
+    expected = {}
+    for pin, net in enumerate(PMIC_NETS, 1):
+        if net.startswith("/"):
+            net = "/Battery and regulators" + net
+        elif net.startswith("NC:"):
+            net = f"unconnected-(U2-{net[3:]}-Pad{pin})"
+            if nets.get(net) != {f"U2.{pin}"}:
+                raise ValueError(f"U2.{pin} must be a marked, unused pin")
+        expected[f"U2.{pin}"] = net
+    actual = {pin: name for name, pins in nets.items() for pin in pins if pin.startswith("U2.")}
+    if actual != expected:
+        differing = sorted(pin for pin in actual.keys() | expected.keys()
+                           if actual.get(pin) != expected.get(pin))
+        raise ValueError(f"QFN32 PMIC net mismatch at {', '.join(differing)}")
+
+
 def check_connections(netlist):
     nets, parts = netlist
     counts = Counter()
@@ -181,9 +208,24 @@ def check_connections(netlist):
             if side == 0 and index % 2 == 0:
                 value(array, "10 kR x4")
 
-    selects = zip(("PRESS1", "PRESS2", "PRESS3", "PRESS4", "ACC1", "ACC2"), (39, 40, 41, 47, 50, 7))
-    for index, (device, pin) in enumerate(selects):
-        require("pod selects", "CS_" + device, f"J2.{47 + index} U1.{pin} R{311 + index}.2")
+    # U8 selects one pod only while its active-high enable is asserted.
+    # Outputs Y0..Y5 go to the original six cable contacts. Y6 and Y7 are unused.
+    for index, device in enumerate(("PRESS1", "PRESS2", "PRESS3", "PRESS4", "ACC1", "ACC2")):
+        require("pod selects", "CS_" + device, f"J2.{47 + index} U8.{15 - index} R{311 + index}.2")
+    for signal, mcu_pin, decoder_pin, pull in (
+        ("A", 39, 1, 318), ("B", 40, 2, 319), ("C", 41, 3, 320), ("EN", 7, 6, 321)
+    ):
+        require("pod decoder", "POD_SEL_" + signal, f"U1.{mcu_pin} U8.{decoder_pin} R{pull}.1")
+        value(f"R{pull}", "47 kR")
+    require("pod decoder", "GND", "U8.4 U8.5 U8.8 C306.2 R318.2 R319.2 R320.2 R321.2", exact=False)
+    require("pod decoder", "VOUTLDO1", "U8.16 C306.1 R311.1 R312.1 R313.1 R314.1 R315.1 R316.1",
+            exact=False)
+    for pin, function in ((7, "O7"), (9, "O6")):
+        require("pod decoder", f"unconnected-(U8-{function}-Pad{pin})", f"U8.{pin}")
+    for pin, gpio in ((47, "P1.19"), (50, "P1.24")):
+        require("freed GPIOs", f"unconnected-(U1D-{gpio}-Pad{pin})", f"U1.{pin}")
+    value("U8", "SN74LVC138ADGVR")
+    value("C306", "100 nF")
     for name, pins in CONTROLS.items():
         require("control nets", name, pins)
     for name, pins in SUPPLIES.items():
@@ -282,6 +324,8 @@ def main():
     with tempfile.TemporaryDirectory() as directory:
         centre, centre_erc = export(SCHEMATIC, directory, "centre")
         side, side_erc = export(SIDE_SCHEMATIC, directory, "side")
+        check_pmic(centre[0])
+        print("U2 QFN32 verified: 27 connected pads and 6 explicit no-connects.")
         netlist = join_boards(centre, side)
         counts = check_connections(netlist)
         check_erc(centre_erc, allow_adc_warnings=False)
