@@ -9123,7 +9123,7 @@
 	)
 	(symbol
 		(lib_id "Devkit:Nordic_Rail_VOUT1")
-		(at 7.62 53.34 180)
+		(at 17.78 52.07 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9133,7 +9133,7 @@
 		(dnp no)
 		(uuid "9eb171ae-a974-43a3-a734-986cc0d0c74a")
 		(property "Reference" "#PWR032"
-			(at 7.62 53.34 0)
+			(at 17.78 52.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9144,7 +9144,7 @@
 			)
 		)
 		(property "Value" "VOUT1"
-			(at 7.62 49.53 0)
+			(at 17.78 48.26 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9154,7 +9154,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 7.62 53.34 0)
+			(at 17.78 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9164,7 +9164,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 7.62 53.34 0)
+			(at 17.78 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9174,7 +9174,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 7.62 53.34 0)
+			(at 17.78 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
