@@ -2755,179 +2755,6 @@
 			)
 		)
 	)
-	(footprint "Inductor_SMD:L_0603_1608Metric"
-		(layer "F.Cu")
-		(uuid "3ea0ea5d-a19f-56db-adb0-083b2c6c1761")
-		(transform
-			(translate 98.2 103.85)
-			(rotate 0)
-			(scale 1 1)
-		)
-		(descr "Inductor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
-		(tags "inductor")
-		(property "Reference" "FB2"
-			(at 0 -1.43 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "d79b0743-8a33-4319-ad90-62ea187a6c55")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "120R@100MHz 2A"
-			(at 0 1.43 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3da09d5b-b0a1-4d5b-9cf4-debbfd8f4694")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "85cf0d33-6c8f-4606-aadc-4ae93373e210")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" "Ferrite bead, 120 Ohm at 100 MHz, 2 A, 50 mOhm, 0603"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "959b9803-bb3a-4b8a-9070-4096482cb69b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "MPN" "BLM18PG121SN1D"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "1fb2386f-94bf-4468-a7f9-e6df839e5d3d")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "LCSC" "C14709"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5f039d70-792a-41c3-bca9-2a843b05b8dc")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/46a1dbee-fb10-5be7-a846-07eea3d3c449")
-		(sheetname "/")
-		(sheetfile "neurband_d_devkit.kicad_sch")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.162779 -0.51)
-			(end 0.162779 -0.51)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "920c96fa-96af-4060-b79d-c2ad012a5e76")
-		)
-		(fp_line
-			(start -0.162779 0.51)
-			(end 0.162779 0.51)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "516f2c0d-89bb-41f7-a3df-b860d3189b8d")
-		)
-		(fp_rect
-			(start -1.48 -0.73)
-			(end 1.48 0.73)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "0cd8ce77-a5a6-4ef3-98a4-0decb9cb8d4d")
-		)
-		(fp_rect
-			(start -0.8 -0.4)
-			(end 0.8 0.4)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "fdbe9c2b-7792-4171-ac3f-90e1967fac9b")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "e99d5930-79bd-4d2f-8268-2077ac6bc64d")
-			(effects
-				(font
-					(size 0.4 0.4)
-					(thickness 0.06)
-				)
-			)
-		)
-		(pad "1" smd roundrect
-			(at -0.7875 0)
-			(size 0.875 0.95)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.25)
-			(net "VOUT1")
-			(pinfunction "1_1")
-			(pintype "passive")
-			(uuid "d6b708ca-6084-43d0-9063-4e823e0f9ca6")
-		)
-		(pad "2" smd roundrect
-			(at 0.7875 0)
-			(size 0.875 0.95)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.25)
-			(net "/VDD_MOD")
-			(pinfunction "2_2")
-			(pintype "passive")
-			(uuid "db43d773-2bee-47e8-be58-e95de69abd01")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_0603_1608Metric.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "3f3b373c-d04a-5af3-b0d6-21da274c289e")
@@ -23680,14 +23507,6 @@
 		(uuid "8261dffd-ba99-4d22-b94b-be11654cb6a7")
 	)
 	(segment
-		(start 97.4125 104.4875)
-		(end 97.4125 103.85)
-		(width 0.3)
-		(layer "F.Cu")
-		(net "VOUT1")
-		(uuid "98b33927-b87a-4916-b953-2b032e790f1b")
-	)
-	(segment
 		(start 99.525 106.6)
 		(end 98.4437 107.6813)
 		(width 0.3)
@@ -23726,14 +23545,6 @@
 		(layer "F.Cu")
 		(net "VOUT1")
 		(uuid "ae7fc845-5b10-4cf4-926b-7008fadafdbe")
-	)
-	(segment
-		(start 99.525 106.6)
-		(end 97.4125 104.4875)
-		(width 0.3)
-		(layer "F.Cu")
-		(net "VOUT1")
-		(uuid "af71c993-cecb-460c-b651-71fd753d0808")
 	)
 	(segment
 		(start 92.92 90.18)
