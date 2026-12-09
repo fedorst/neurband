@@ -14,11 +14,11 @@ The numbers come from [band_layout.py](../../mech/rev_d_devkit/electrode_band/ba
 
 ## Summary
 
-1. The module covers 78 to 82 mm of skin on every wrist size, measured between the outer walls of the two side shells. Nine pods lie under it on sizes S, L and XL, and eight on size M. The other seven or eight sit on the strap.
+1. The module covers 78 to 82 mm of skin on every wrist size, measured between the outer walls of the two side shells. Pods 1 to 9 lie under it on every size, and on size S pod 10 does too. The other six or seven sit on the strap. A pod counts as under the module when any part of its pads is under a shell.
 2. Under the module the shells carry the pads. Where the room is 1.3 mm or less, the flex is glued to the shell's underside with a foam dot behind each pad. Where the room is larger, a soft printed spacer fills it. Each pod on the strap has its own printed body, as in rev C.
-3. The chain runs one way round the wrist. Pod 1 is under the EMG shell beside J2, and pod 16 is the free end beside the EMG shell's strap lug. The flex is then one straight strip, 171 mm long and 30 mm wide at a 9.5 mm pitch, with no branches.
+3. The chain runs one way round the wrist. Pod 1 is under the EMG shell beside J2, and pod 16 is the free end beside the EMG shell's strap lug. The flex is then one straight strip with no branches. At a 9.5 mm pitch it is 171 mm long and 30 mm wide.
 4. One flex with a 9.5 mm pitch fits sizes M, L and XL. Size S needs its own flex with an 8.2 mm pitch, and that one is at the limit of what the flex can bend.
-5. No arrangement keeps the sensor pods named in the J2 pin table (2, 7, 11, 14, 1, 16 and 9). The proposal moves all seven sensors to pods 10 to 16, which are on the strap on every size. The boards do not change, because the nets are named by sensor and the pod numbers appear only in the documentation.
+5. No arrangement keeps the sensor pods named in the J2 pin table (2, 7, 11, 14, 1, 16 and 9). The proposal moves all seven sensors to pods 10 to 16. Those are on the strap on sizes M, L and XL. On size S pod 10 sits under the battery shell's outer wall, where the room is 3.8 mm and its pressure board needs 2.4 mm. The boards do not change, because the nets are named by sensor and the pod numbers appear only in the documentation.
 6. The proximal pad row under the centre shell lies under the radio module's antenna area and over the four holes for the charge clip. The proposal shifts the three pad rows 4.5 mm toward the hand to clear both.
 
 ![Size M cross-section](../../mech/rev_d_devkit/electrode_band/renders/band_xsec_M.png)
@@ -29,12 +29,12 @@ Arc position is measured along the skin from the top of the wrist, positive towa
 
 | Size | Wrist | Pitch | Under the EMG shell | Under the hinges and the centre shell | Under the battery shell | On the strap | Skin left clear at the closure |
 |---|---|---|---|---|---|---|---|
-| S | 142 mm | 8.2 mm | pods 1, 2 | pods 3 to 8 | pod 9 | pods 10 to 16 | 8.7 mm |
-| M | 162 mm | 9.5 mm | pods 1, 2 | pods 3 to 7 | pod 8 | pods 9 to 16 | 8.8 mm |
+| S | 142 mm | 8.2 mm | pods 1, 2 | pods 3 to 8 | pods 9, 10 | pods 11 to 16 | 8.7 mm |
+| M | 162 mm | 9.5 mm | pods 1, 2 | pods 3 to 7 | pods 8, 9 | pods 10 to 16 | 8.8 mm |
 | L | 176 mm | 9.5 mm | pods 1, 2 | pods 3 to 7 | pods 8, 9 | pods 10 to 16 | 22.8 mm |
 | XL | 191 mm | 9.5 mm | pods 1, 2 | pods 3 to 7 | pods 8, 9 | pods 10 to 16 | 38.1 mm |
 
-On every size one pod falls under or beside each hinge barrel. The hinge zone is about 12.5 mm wide and the pitch is 9.5 mm, so no placement avoids it.
+On every size one pod falls under or beside each hinge barrel. A pad stays clear of a hinge only if its centre is outside a zone about 12 mm wide, which is an estimate from the room figures. The pitch is 9.5 mm, so no placement avoids both hinges.
 
 ### How the pads reach the skin
 
@@ -44,11 +44,11 @@ The pad is copper on the skin face of the flex. Behind the flex sits a foam dot,
 |---|---|---|
 | Middle of the centre shell (pods 4 to 6) | 0.75 to 1.5 mm | The flex is glued to the shell's underside. A foam dot sits behind each pad, thicker where the room is above 0.75 mm. |
 | Edges of the centre shell and under the hinge barrels (pods 3 and 7, and pod 8 on size S) | 0.8 to 2.7 mm | A printed spacer in soft plastic (TPU), up to 1.7 mm thick, fixed to the centre shell. The barrel's underside is a cylinder round the hinge axis, so it stays at the same place at every fold angle, and the spacer can reach under it. |
-| Lowest part of each side shell (pod 2, and pod 8 or 9) | 0.76 to 1.8 mm | The flex is glued to the shell's underside, with a thin spacer at the pad edge where the room passes 1.3 mm. |
-| Outer end of each side shell (pod 1, and pod 9 on sizes L and XL) | 1.4 to 5.5 mm across one pod | A wedge-shaped printed spacer, 0.7 to 4.8 mm thick, fixed to the side shell. |
-| Strap (pods 9 or 10 to 16) | open | A printed pod body 4.9 mm tall on the strap, as in rev C. |
+| Lowest part of each side shell (pods 2 and 8, and pod 9 on size S) | 0.76 to 1.8 mm | The flex is glued to the shell's underside, with a thin spacer at the pad edge where the room passes 1.3 mm. |
+| Outer end of each side shell (pods 1 and 9, and pod 10 on size S) | 1.4 to 6.1 mm across one pod | A wedge-shaped printed spacer, 0.65 to 5.3 mm thick, fixed to the side shell. The last pod under the battery shell reaches under its strap lug. |
+| Strap (pods 10 to 16, or 11 to 16 on size S) | open | A printed pod body 4.9 mm tall on the strap, as in rev C. |
 
-The spacers are small printed parts and differ by size. The room under the EMG hinge barrel is 3.28 mm on size S and 1.65 mm on size XL ([fit_report.json](../../mech/rev_d_devkit/wrist_module/fit_report.json)), so one spacer shape cannot serve all four sizes. Sizes M, L and XL are within 0.5 mm of each other at pods 1 to 6 and differ by 1.2 mm at pod 7. The table per size in band_layout.md lists the spacer thickness at both edges of every pad.
+The spacers are small printed parts and differ by size. A spacer thinner than 0.6 mm does not print, so each spacer ends where it would be thinner, and a thicker foam dot takes up the rest. The room under the EMG hinge barrel is 3.28 mm on size S and 1.65 mm on size XL ([fit_report.json](../../mech/rev_d_devkit/wrist_module/fit_report.json)), so one spacer shape cannot serve all four sizes. Sizes M, L and XL are within 0.5 mm of each other at pods 1 to 6 and differ by 1.2 mm at pod 7. The table per size in band_layout.md lists the spacer thickness at both edges of every pad.
 
 A sprung carrier was considered and left out. It needs moving parts in 1 to 3 mm of height, and the foam dots already give 0.35 mm of travel.
 
@@ -65,7 +65,7 @@ A sprung carrier was considered and left out. It needs moving parts in 1 to 3 mm
 
 The pad rows in the earlier concept sit at 10 mm proximal, 0 and 10 mm distal of the band's centre line. With the band centred on the module, the proximal pads under the centre shell reach 13.25 mm from the centre line. The antenna area of the centre board starts at 9.35 mm, and the clip holes are at 12.3 mm. Gold pads and flex copper 2 mm under the antenna would reduce radio range, and pads over the clip holes would block the charge clip.
 
-Shifting all three rows 4.5 mm toward the hand puts the proximal pad edge at 8.75 mm, which is 0.6 mm outside the antenna area. The distal pad edge then reaches 0.6 mm beyond the shell's distal end, and the flex 2.35 mm beyond it. The flex's ground copper has to stop at the same line.
+Shifting all three rows 4.5 mm toward the hand puts the proximal pad edge at 8.75 mm, which is 0.6 mm outside the antenna area. The distal pad edge then reaches 0.6 mm beyond the shell's distal end, and the flex 2.35 mm beyond it. The proximal edge of the 30 mm flex is then at 10.5 mm. That is 1.15 mm inside the antenna area and 0.7 mm from the clip holes. The flex carries no copper past the pad edge there, and it can be cut back to 9.2 mm under the centre shell.
 
 ## 2. Sizes
 
@@ -89,13 +89,13 @@ Size S needs the 8.2 mm flex. Between two 7.0 mm pods it leaves a flat link of o
 
 ### Outline
 
-Unrolled, the flex is one strip. It starts with a tail 18.6 mm wide that goes into J2, widens to 30 mm after the bends at the outer wall, and runs straight for 16 pods. The 9.5 mm flex is 171 mm long and the 8.2 mm flex is about 151 mm. The fab's largest flex is 234 × 490 mm.
+Unrolled, the flex is one strip. The figure shows it from outside the band, so the pads are on the far face and the J2 contacts on the near face. It starts with a tail 18.6 mm wide that goes into J2, widens to 30 mm after the bends at the outer wall, and runs straight for 16 pods. The 9.5 mm flex is 171 mm long and the 8.2 mm flex is about 151 mm. The fab's largest flex is 234 × 490 mm.
 
 ### Path from J2 to the skin
 
 J2 sits on top of the EMG side board at its outer edge, and its contacts touch the lower face of the flex (the connector drawing calls this "contacts type: lower"). The flex leaves through the slot in the outer wall, bends down with a 2.0 mm radius, runs 6.1 mm down past the wall and the wedge spacer on size M, and bends back under the shell with a second 2.0 mm radius. From J2 to the centre of pod 1 it is 23.9 mm. After the two bends the face with the pads looks at the skin, and the J2 contacts are on the opposite face.
 
-The brief asked for a path round the wrist in both directions from J2. A two-way chain needs a branch at the outer wall, exactly where the tail comes down and where a pod would sit. Unrolled, the outward branch folds back over the tail, so it would have to split into two 5 mm rails that pass either side of the tail. The one-way chain avoids the branch and puts the closure beside the EMG shell's lug. Its cost is wire length. The pair for pod 16 is about 166 mm long on the 9.5 mm flex, against about 115 mm for the longest pair of a two-way chain.
+The brief asked for a path round the wrist in both directions from J2. A two-way chain needs a branch at the outer wall, exactly where the tail comes down and where a pod would sit. Unrolled, the outward branch folds back over the tail, so it would have to split into two 5 mm rails that pass either side of the tail. The one-way chain avoids the branch and puts the closure beside the EMG shell's lug. Its cost is wire length. On the 9.5 mm flex on size M, pod 16 is 147 mm from the outer wall along the skin, and the farthest pod of a two-way chain centred on the top of the wrist is 112 mm from it. With the 20 mm from J2 down to the skin, the longest pair is about 166 mm one way and about 132 mm two ways.
 
 ### Bend radii
 
@@ -141,7 +141,7 @@ J2 accepts a flex 0.20 ± 0.03 mm thick and 18.6 ± 0.05 mm wide, with contacts 
 
 ### Which pod carries which sensor
 
-Any eight or nine pods in a row are under the module, and the pin table's sensor pods (1, 2, 7, 9, 11, 14, 16) are never more than four apart. Some of them therefore always fall under a shell where the room is about 1 mm, and the lowest sensor stack needs 2.25 mm. The proposal uses the pods that are on the strap on all four sizes.
+Nine or ten pods in a row are under the module, and the pin table's sensor pods (1, 2, 7, 9, 11, 14, 16) are never more than four apart. Some of them therefore always fall under a shell where the room is about 1 mm, and the lowest sensor stack needs 2.25 mm. The proposal uses the pods that are on the strap on all four sizes.
 
 | Net on J2 | Sensor | Pod in the pin table today | Proposed pod | Where that is on size M |
 |---|---|---|---|---|
@@ -161,7 +161,7 @@ Each sensor sits on a small rigid board, about 6 × 8 mm and 0.8 mm thick, insid
 
 | Board | Parts | Height needed from the skin | Available in a strap pod |
 |---|---|---|---|
-| Pressure | BMP581 facing the skin behind a silicone face, two 100 nF capacitors, the interrupt transistor | 2.8 mm | 4.9 mm |
+| Pressure | BMP581 facing the skin behind a silicone face, two 100 nF capacitors, the interrupt transistor | 2.8 mm, of which 0.4 mm is the pod body over the parts | 4.9 mm. Pod 10 on size S has 3.8 mm under the battery shell. |
 | Accelerometer | LIS2DW12, two 100 nF capacitors, the interrupt transistor | 2.25 mm | 4.9 mm |
 | Optical | MAXM86161 facing the skin through a window, two 1 µF capacitors on its VLDO and VREF pins, a capacitor on VLED | 3.35 mm | 4.9 mm |
 
@@ -172,7 +172,7 @@ The six SPI sensors share the interrupt line INT_POD, which is active low. Each 
 The pod rail is 1.9 V and can reach 1.995 V.
 
 - The BMP581 runs from 1.65 to 3.6 V on VDD and 1.08 to 3.6 V on VDDIO. [Bosch product page](https://www.bosch-sensortec.com/products/environmental-sensors/pressure-sensors/bmp581/)
-- The LIS2DW12 runs from 1.62 to 3.6 V. [ST product page](https://www.st.com/en/mems-and-sensors/lis2dw12.html)
+- The LIS2DW12 runs from 1.62 to 3.6 V. This figure comes from a search result that quotes ST's page, because the page itself did not load. [ST product page](https://www.st.com/en/mems-and-sensors/lis2dw12.html)
 - The MAXM86161 has no 1.8 V supply pin. It runs from VLED at 3.0 to 5.5 V and makes 1.8 V with its own regulator, whose output pin VLDO must not be driven above 2.2 V. Its enable pin LDO_EN has to be pulled high on the pod board and tolerates 6.0 V. [Datasheet](../datasheets/maxm86161.pdf)
 
 All three are inside their ranges at 1.995 V. The absolute maximum ratings of the BMP581 and the LIS2DW12 were not read. Their operating maximum of 3.6 V is far above the rail.
@@ -186,7 +186,7 @@ One strap of 20 mm woven elastic, as in rev C. It is fixed to the battery shell'
 | Decision | Options | Recommendation |
 |---|---|---|
 | Chain direction | One way from the EMG shell, or both ways from J2 with a branch | One way. The flex is a plain strip and the closure falls at the EMG lug. Check the 166 mm wire length on the first flex by measuring noise on pod 16 against pod 1. |
-| Sensor pods | Keep pods 2, 7, 11, 14, 1, 16 and 9, or move the sensors to pods 10 to 16 | Move them. The old map cannot be built under this module. Only the descriptions in devkit_interfaces.md and devkit_bom.md change. |
+| Sensor pods | Keep pods 2, 7, 11, 14, 1, 16 and 9, or move the sensors to pods 10 to 16 | Move them. The old map cannot be built under this module. The pod numbers then change in the J2 and J3 tables of devkit_interfaces.md and in the pressure trial section of field-guide.html, which names pod 2. |
 | Pad row position | Centred on the module, or shifted 4.5 mm toward the hand | Shift. It clears the antenna area and the clip holes. The alternative is to move the clip pads on the centre board and accept copper under the antenna. |
 | Flex sizes | One flex at 9.5 mm, or more | Build the 9.5 mm flex first for wrists from 160 to 191 mm. Decide on the S flex after a bend test of a 1.2 mm link. |
 | Layers | 2 or 4 | 4 layers at 0.2 mm, if the fab confirms the thickness at the J2 contacts. |

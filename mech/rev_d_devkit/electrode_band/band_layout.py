@@ -42,6 +42,7 @@ BEND_FACTOR = 10            # the fab asks for a bend radius of 10 x thickness o
 FOAM_WORN = 0.55            # foam dot behind each pad, compressed
 STANDOFF = FLEX_T + FOAM_WORN   # skin to the face that carries the pad, 0.75
 DIRECT_MAX = 1.30           # up to this room the pad sits on the shell with a thicker foam dot
+SPACER_MIN = 0.6            # thinnest spacer that prints; below it the spacer ends and thicker foam takes over
 POD_H = 4.9                 # height of a free pod on the strap (rev C pod)
 ROOT_INSET = 4.25           # pod 1 centre, measured inward from the EMG shell's outer wall
 CLOSURE_MIN = 8.0           # least clear skin between pod 16 and the EMG strap lug
@@ -149,6 +150,9 @@ def module(wrist):
                 under.append((x, z, hinge if u < P.U_IN0 + 2.0 else label + " shell"))
         w_end = prof[-1][1]
         u_lug = u_out + P.LUG_SLOT + P.LUG_BAR
+        for k in range(0, 46):                              # the strap lug beyond the outer wall
+            x, z = P.side_to_world(side, f, u_out + (u_lug - u_out) * k / 45, w_end)
+            under.append((x, z, label + " shell, at the strap lug"))
         tray = [(P.U_TRAY0, P.lerp_profile(prof, P.U_TRAY0))] + [p for p in prof if p[0] > P.U_TRAY0] + \
                [(u_out, w_top), (P.U_TRAY0, w_top)]
         u_bar = u_out + P.LUG_SLOT                         # only the bar is drawn, so the strap opening shows
@@ -190,7 +194,7 @@ def layout(size, pitch=None):
     for n in range(1, N_PODS + 1):
         s = s1 + (n - 1) * pitch
         ss = signed(s, wrist.C)
-        under = e["s_wall"] <= s <= bt["s_wall"]
+        under = e["s_wall"] <= s and s - PAD_D / 2 < bt["s_wall"]      # a pad that starts under the shell stays with it
         row = {"pod": n, "s_mm": round(ss, 1), "sensor": kind_of.get(n)}
         (x, z), _, _ = wrist.at(s)
         row["x_mm"], row["z_mm"] = round(x, 1), round(z, 1)
@@ -205,16 +209,16 @@ def layout(size, pitch=None):
                 row["spacer_mm"] = None
             else:
                 row["carrier"] = "printed spacer under the shell"
-                row["spacer_mm"] = [round(max(r - STANDOFF, 0.0), 2) for r in (rooms[0], rooms[2])]
+                row["spacer_mm"] = [round(r - STANDOFF, 2) if r - STANDOFF >= SPACER_MIN else 0.0 for r in (rooms[0], rooms[2])]
         else:
-            lug = bt["s_wall"] < s <= bt["s_lug"] + POD_W / 2
-            row["zone"] = "free band, beside the battery lug" if lug else "free band"
+            row["zone"] = "free band"
             row["room_mm"] = POD_H
             row["carrier"] = "pod on the strap"
             row["spacer_mm"] = None
         if row["sensor"]:
-            row["sensor_needs_mm"] = NEED[row["sensor"]]
-            row["sensor_fits"] = row["room_mm"] >= NEED[row["sensor"]]
+            need = NEED[row["sensor"]] - (COVER if under else 0.0)      # under a shell the spacer is the cover
+            row["sensor_needs_mm"] = round(need, 2)
+            row["sensor_fits"] = row["room_mm"] >= need
         pods.append(row)
     # the free links: a flat link between two stiff pods takes the whole turn of the skin between them
     link = pitch - POD_W
@@ -246,6 +250,9 @@ def layout(size, pitch=None):
         "covered_by_electrodes_pct": round(100 * (wrist.C - closure - (e["s_wall"] - e["s_lug"])) / wrist.C, 0),
         "largest_pitch_that_closes_mm": round(fits[0], 2),
         "chain_length_pad_edge_to_pad_edge_mm": round((N_PODS - 1) * pitch + PAD_D, 1),
+        # a chain centred on the top of the wrist and fed from the same wall: its farthest pod, measured from the wall
+        "two_way_farthest_pod_from_emg_wall_mm": round((N_PODS - 1) / 2 * pitch - e["s_wall"], 1),
+        "one_way_farthest_pod_from_emg_wall_mm": round(ROOT_INSET + (N_PODS - 1) * pitch, 1),
     }
     return wrist, mod, out
 
@@ -406,7 +413,7 @@ def figures(results):
                (x_end, yc + FLEX_HALF_L), (x_neck + 2.0, yc + FLEX_HALF_L), (x_neck, TAIL_W / 2), (0, TAIL_W / 2)]
     ax.add_patch(Polygon(outline, closed=True, fc="#f0c58f", ec=FLEX, lw=1.2))
     ax.add_patch(Polygon([(0, -TAIL_W / 2), (3.5, -TAIL_W / 2), (3.5, TAIL_W / 2), (0, TAIL_W / 2)], closed=True, fc="#d9d2c0", ec="none"))
-    ax.text(1.75, TAIL_W / 2 + 1.2, "61 contacts\nfor J2, on\nthe far face", fontsize=7, ha="center", va="bottom", color=INK)
+    ax.text(1.75, TAIL_W / 2 + 1.2, "61 contacts\nfor J2, on\nthis face", fontsize=7, ha="center", va="bottom", color=INK)
     ax.add_patch(Polygon([(3.5, -TAIL_W / 2), (x_neck, -TAIL_W / 2), (x_neck, TAIL_W / 2), (3.5, TAIL_W / 2)], closed=True,
                          fc="none", ec=INK, lw=0.6, ls="--"))
     ax.text((3.5 + x_neck) / 2, -TAIL_W / 2 - 1.2, "Bends round the\nouter wall", fontsize=7, ha="center", va="top", color=INK)
@@ -432,8 +439,8 @@ def figures(results):
     ax.set_ylim(yc - FLEX_HALF_L - 9.5, yc + FLEX_HALF_L + 9)
     ax.set_aspect("equal")
     ax.axis("off")
-    ax.set_title(f"The pitch {pitch} mm flex unrolled flat, seen from the skin side: {x_end:.0f} mm long and {2 * FLEX_HALF_L:.0f} mm wide. "
-                 f"The proximal side (toward the elbow) is up.\nThe bars show what each pod is under on size M. "
+    ax.set_title(f"The pitch {pitch} mm flex unrolled flat, seen from outside the band, so the pads are on the far face: "
+                 f"{x_end:.0f} mm long and {2 * FLEX_HALF_L:.0f} mm wide.\nThe proximal side (toward the elbow) is up. The bars show what each pod is under on size M. "
                  f"Coloured squares mark the flex tabs for the sensor boards.", fontsize=9, color=INK)
     fig.savefig(os.path.join(out_dir, "flex_unrolled.png"), bbox_inches="tight", facecolor="white")
     plt.close(fig)
@@ -452,10 +459,10 @@ def tables(report):
                   f"The closure leaves {r['clear_skin_at_closure_mm']} mm of skin clear. "
                   f"The tightest free link bends at {r['tightest_free_link']['bend_radius_mm']} mm "
                   f"(the limit is {r['tightest_free_link']['limit_mm']} mm).", "",
-                  "| Pod | Arc position | Where | Room to the shell | What carries the pads | Spacer thickness | Sensor | Sensor needs |",
+                  "| Pod | Arc position | Where | Room to the shell | What carries the pads | Spacer thickness at the two pad edges | Sensor | Sensor needs |",
                   "|---|---|---|---|---|---|---|---|"]
         for p in r["pods"]:
-            sp = "" if not p["spacer_mm"] else f"{p['spacer_mm'][0]} to {p['spacer_mm'][1]}"
+            sp = "" if not p["spacer_mm"] else " to ".join("none" if v == 0 else str(v) for v in p["spacer_mm"])
             sen = "" if not p["sensor"] else SENSOR_NAME[p["sensor"]]
             need = "" if not p["sensor"] else f"{p['sensor_needs_mm']} ({'fits' if p['sensor_fits'] else 'does not fit'})"
             room = "open" if p["carrier"] == "pod on the strap" else p["room_mm"]
@@ -478,7 +485,7 @@ def tables(report):
 def main():
     results = {s: layout(s) for s in SIZES}
     report = {"parameters": {"pods": N_PODS, "pod_width": POD_W, "pad_diameter": PAD_D, "flex_thickness": FLEX_T,
-                             "bend_radius_limit": BEND_FACTOR * FLEX_T, "standoff": STANDOFF, "direct_max": DIRECT_MAX,
+                             "bend_radius_limit": BEND_FACTOR * FLEX_T, "standoff": STANDOFF, "direct_max": DIRECT_MAX, "spacer_min": SPACER_MIN,
                              "root_inset": ROOT_INSET, "closure_min": CLOSURE_MIN, "row_shift_y": ROW_SHIFT_Y,
                              "sensor_pods": SENSORS, "sensor_stack": STACK, "sensor_needs": NEED},
               "sizes": {s: r[2] for s, r in results.items()},
