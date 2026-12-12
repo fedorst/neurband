@@ -714,6 +714,10 @@
         "pattern": "*BIAS"
       },
       {
+        "netclass": "Analog ground",
+        "pattern": "AGND"
+      },
+      {
         "netclass": "Pod SPI",
         "pattern": "*SPI_*"
       },
@@ -734,20 +738,16 @@
         "pattern": "*INT_PPG"
       },
       {
-        "netclass": "Power",
-        "pattern": "VLED"
-      },
-      {
-        "netclass": "Power",
+        "netclass": "Pod supplies",
         "pattern": "VDD_POD"
       },
       {
-        "netclass": "Power",
-        "pattern": "DGND"
+        "netclass": "Pod supplies",
+        "pattern": "VLED"
       },
       {
-        "netclass": "Power",
-        "pattern": "AGND"
+        "netclass": "Digital ground",
+        "pattern": "DGND"
       }
     ]
   },
