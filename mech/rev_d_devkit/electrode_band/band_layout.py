@@ -39,15 +39,17 @@ ROW_SHIFT_Y = -4.5          # the pad rows sit this far from the module's centre
 FLEX_HALF_L = 15.0          # half-length of the flex along the arm
 FLEX_T = 0.20               # four copper layers, the thinnest build the fab lists
 BEND_FACTOR = 10            # the fab asks for a bend radius of 10 x thickness on a multilayer flex
-FOAM_WORN = 0.55            # foam dot behind each pad, compressed
-STANDOFF = FLEX_T + FOAM_WORN   # skin to the face that carries the pad, 0.75
+FOAM_WORN = 0.55            # compliant backing behind each pad-bearing region, compressed, bond line included
+STANDOFF = FLEX_T + FOAM_WORN   # skin to the shell or spacer face behind the backing, 0.75
+FLEX_MID = FLEX_T / 2       # the gold pads are part of the flex's skin face, so the flex lies on the skin
+STRAIGHT_LUG = 8.3          # the first EMG lug with two openings in a row, kept as the failing closure baseline
 DIRECT_MAX = 1.30           # up to this room the pad sits on the shell with a thicker foam dot
 SPACER_MIN = 0.6            # thinnest spacer that prints; below it the spacer ends and thicker foam takes over
 POD_H = 4.9                 # height of a free pod on the strap (rev C pod)
 ROOT_INSET = 4.25           # pod 1 centre, measured inward from the EMG shell's outer wall
 CLOSURE_MIN = 8.0           # least clear skin between pod 16 and the EMG strap lug
 FLEX_PITCH = {"S": 8.2, "M": 9.5, "L": 9.5, "XL": 9.5}   # pod pitch of the flex drawn for each size
-ROOT_BEND_R = 2.0           # both bends of the flex round the EMG shell's outer wall
+ROOT_BEND_R = P.FLEX_BEND_R # both bends of the flex round the EMG shell's outer wall
 TAIL_W = 18.6               # flex width at J2: 61 x 0.3 + 0.3 mm (connector drawing)
 TAIL_T = 0.20               # flex thickness J2 accepts, +/- 0.03
 
@@ -149,21 +151,25 @@ def module(wrist):
                 x, z = P.side_to_world(side, f, u, w)
                 under.append((x, z, hinge if u < P.U_IN0 + 2.0 else label + " shell"))
         w_end = prof[-1][1]
-        u_lug = u_out + P.LUG_SLOT + P.LUG_BAR
-        for k in range(0, 46):                              # the strap lug beyond the outer wall
-            x, z = P.side_to_world(side, f, u_out + (u_lug - u_out) * k / 45, w_end)
+        lug = P.lug_polys(kind)
+        edge = P._sample(P.lug_under(kind), 0.1)           # the lug's skin-facing edge, wall to tip
+        for u, w in edge:
+            x, z = P.side_to_world(side, f, u, w)
             under.append((x, z, label + " shell, at the strap lug"))
         tray = [(P.U_TRAY0, P.lerp_profile(prof, P.U_TRAY0))] + [p for p in prof if p[0] > P.U_TRAY0] + \
                [(u_out, w_top), (P.U_TRAY0, w_top)]
-        u_bar = u_out + P.LUG_SLOT                         # only the bar is drawn, so the strap opening shows
-        lug = [(u_bar, w_end), (u_lug, w_end), (u_lug, w_end + P.LUG_T), (u_bar, w_end + P.LUG_T)]
         barrel = [(P.BARREL_R * math.cos(math.radians(d)), P.BARREL_R * math.sin(math.radians(d))) for d in range(0, 360, 10)]
-        for name, poly in (("tray", tray), ("lug", lug), ("barrel", barrel)):
+        polys = [("tray", tray), ("barrel", barrel)] + [("lug " + n, pl) for n, pl in lug.items() if n != "cheek"]
+        for name, poly in polys:
             m["poly"][kind + " " + name] = [P.side_to_world(side, f, u, w) for u, w in poly]
         wall = P.side_to_world(side, f, u_out, w_end)
-        tip = P.side_to_world(side, f, u_lug, w_end)
+        # the lug's footprint on the skin: the farthest skin point that any point of the lug is nearest to
+        foot = [(side * wrist.s_of(P.side_to_world(side, f, u, w)), (u, w)) for u, w in edge]
+        s_far, uw_far = max(foot)
+        tip = P.side_to_world(side, f, *uw_far)
+        straight = P.side_to_world(side, f, u_out + STRAIGHT_LUG, w_end)
         m[kind] = {"side": side, "fold": f, "u_out": u_out, "w_end": w_end,
-                   "s_wall": wrist.s_of(wall), "s_lug": wrist.s_of(tip),
+                   "s_wall": wrist.s_of(wall), "s_lug": side * s_far, "s_lug_straight": wrist.s_of(straight),
                    "room_wall": G.gap(wall, skin), "room_lug": G.gap(tip, skin)}
     half = list(P.C_UNDER) + [(P.SOCKET_BLOCK_X, P.SOCKET_BLOCK_Z0), (P.SOCKET_BLOCK_X, P.Z_C_TOP)]
     m["poly"]["centre"] = [(-x, z) for x, z in half[::-1]] + half[1:]
@@ -232,6 +238,11 @@ def layout(size, pitch=None):
         radii.append((link / turn if turn > 1e-6 else 999.0, n))
     r_min, n_min = min(radii)
     closure = (e["s_lug"] + wrist.C) - (s1 + (N_PODS - 1) * pitch + POD_W / 2)
+    closure_straight = (e["s_lug_straight"] + wrist.C) - (s1 + (N_PODS - 1) * pitch + POD_W / 2)
+    (x16, z16), n16, t16 = wrist.at(s1 + (N_PODS - 1) * pitch)
+    body = [(x16 + a * t16[0] + b * n16[0], z16 + a * t16[1] + b * n16[1]) for a in (-POD_W / 2, POD_W / 2) for b in (0.0, POD_H)]
+    bar = [P.side_to_world(-1, e["fold"], u, w) for u, w in P._sample(P.lug_polys("emg")["bar"] + P.lug_polys("emg")["bar"][:1], 0.1)]
+    body_to_bar = min(math.hypot(c[0] - q[0], c[1] - q[1]) for c in body for q in bar)
     fits = [(wrist.C + e["s_lug"] - e["s_wall"] - ROOT_INSET - POD_W / 2 - CLOSURE_MIN) / (N_PODS - 1)]
     out = {
         "size": size, "circumference_mm": wrist.C, "flex_pitch_mm": pitch,
@@ -247,6 +258,10 @@ def layout(size, pitch=None):
         "tightest_free_link": {"bend_radius_mm": round(r_min, 2), "between_pods": [n_min, n_min + 1],
                                "limit_mm": BEND_FACTOR * FLEX_T, "ok": r_min >= BEND_FACTOR * FLEX_T},
         "clear_skin_at_closure_mm": round(closure, 1),
+        "closure_minimum_mm": CLOSURE_MIN,
+        "closure_with_straight_8.3_mm_lug_mm": round(closure_straight, 1),
+        "pod16_body_to_emg_strap_bar_mm": round(body_to_bar, 1),
+        "emg_lug_length_mm": round(P.lug_length("emg"), 2),
         "covered_by_electrodes_pct": round(100 * (wrist.C - closure - (e["s_wall"] - e["s_lug"])) / wrist.C, 0),
         "largest_pitch_that_closes_mm": round(fits[0], 2),
         "chain_length_pad_edge_to_pad_edge_mm": round((N_PODS - 1) * pitch + PAD_D, 1),
@@ -258,28 +273,41 @@ def layout(size, pitch=None):
 
 
 def root_path(wrist, mod, s_first):
-    """Centre line of the flex from J2 out through the wall slot, down round the wall and in to pod 1."""
+    """Centre line of the flex from J2 out through the wall slot, over the bend former, down through the
+    lug's flex opening, round the nose of the spacer and along the skin to arc position s_first.
+    The flex lies on the skin, so its centre line is FLEX_MID outside it."""
     e = mod["emg"]
-    w_slot = P.E_W_BOARD + P.BOARD_T + 0.3
-    r = ROOT_BEND_R
-    # the point where the flex has come down to the skin: on the standoff line, straight below the wall
-    cand = []
-    for k in range(-80, 81):
-        s = e["s_wall"] + k * 0.1
-        (x, z), _, _ = wrist.at(s, STANDOFF - FLEX_T / 2)
-        u, w = to_side(-1, e["fold"], x, z)
-        cand.append((abs(u - e["u_out"]), s, w))
-    _, s_low, w_low = min(cand)
-    uw = [(e["u_out"] - 3.5, w_slot), (e["u_out"], w_slot)]
-    uw += [(e["u_out"] + r * math.sin(math.radians(d)), w_slot - r + r * math.cos(math.radians(d))) for d in range(0, 91, 10)]
-    uw += [(e["u_out"] + r * math.cos(math.radians(d)), w_low + r - r * math.sin(math.radians(d))) for d in range(0, 91, 10)]
-    pts = [P.side_to_world(-1, e["fold"], u, w) for u, w in uw]
+    r, f, u0 = ROOT_BEND_R, e["fold"], e["u_out"]
+    w_slot = P.E_W_FLEX_EXIT
+    skin = [p for p in wrist.pts[::6] if p[0] < 0]
+    # centre of the lower bend: straight below the wall (u = u0), r + FLEX_MID from the skin
+    hi = 0.0
+    while G.gap(P.side_to_world(-1, f, u0, hi - 0.25), skin) >= r + FLEX_MID:   # walk down until the next step is too close
+        hi -= 0.25
+    lo = hi - 0.25
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if G.gap(P.side_to_world(-1, f, u0, mid), skin) < r + FLEX_MID else (lo, mid)
+    w_c = (lo + hi) / 2
+    c = P.side_to_world(-1, f, u0, w_c)
+    s_low = wrist.s_of(c)                                  # where the flex meets the skin
+    foot = wrist.at(s_low, FLEX_MID)[0]
+    fu, fw = to_side(-1, f, *foot)
+    a_end = math.degrees(math.atan2(fw - w_c, fu - u0))    # direction from the bend centre to the skin, shell frame
+    turn = -a_end                                          # the bend starts pointing along +u (0 degrees) and turns down
+    uw = [(u0 - 3.5, w_slot), (u0, w_slot)]
+    uw += [(u0 + r * math.sin(math.radians(d)), w_slot - r + r * math.cos(math.radians(d))) for d in range(0, 91, 5)]
+    n = max(2, int(turn / 5))
+    uw += [(u0 + r * math.cos(math.radians(turn * k / n)), w_c - r * math.sin(math.radians(turn * k / n))) for k in range(n + 1)]
+    pts = [P.side_to_world(-1, f, u, w) for u, w in uw]
     n = max(2, int(abs(s_first - s_low) / 0.5))
-    pts += [wrist.at(s_low + (s_first - s_low) * k / n, STANDOFF - FLEX_T / 2)[0] for k in range(1, n + 1)]
-    drop = (w_slot - r) - (w_low + r)                      # straight run down the wall between the two bends
-    length = 3.5 + math.pi * r + drop + abs(s_first - s_low)
+    pts += [wrist.at(s_low + (s_first - s_low) * k / n, FLEX_MID)[0] for k in range(1, n + 1)]
+    drop = (w_slot - r) - w_c                              # straight run down between the two bends
+    length = 3.5 + math.pi / 2 * r + drop + math.radians(turn) * r + abs(s_first - s_low)
     return pts, {"straight_run_down_the_wall_mm": round(drop, 2), "j2_to_pod1_centre_mm": round(length, 1),
-                 "reach_beyond_wall_mm": r, "lug_opening_mm": P.LUG_SLOT}
+                 "reach_beyond_wall_mm": r, "lug_opening_mm": P.E_LUG_FLEX, "lower_bend_turn_deg": round(turn, 1),
+                 "lower_bend_centre_w_mm": round(w_c, 2), "flex_meets_skin_at_s_mm": round(s_low, 2),
+                 "wall_slot_to_skin_contact_mm": round(math.pi / 2 * r + drop + math.radians(turn) * r, 2)}
 
 
 def row_checks():
@@ -330,7 +358,7 @@ def figures(results):
                         for a, b in ((-w / 2, STANDOFF), (w / 2, STANDOFF), (w / 2, h), (-w / 2, h))]
             ax.add_patch(Polygon(quad, closed=True, fc=CARRIER[row["carrier"]], ec=INK, lw=0.5, zorder=4))
             pad = [(lo[0] + a * t[0] + b * n[0], lo[1] + a * t[1] + b * n[1])
-                   for a, b in ((-PAD_D / 2, 0.0), (PAD_D / 2, 0.0), (PAD_D / 2, 0.3), (-PAD_D / 2, 0.3))]
+                   for a, b in ((-PAD_D / 2, 0.0), (PAD_D / 2, 0.0), (PAD_D / 2, FLEX_T), (-PAD_D / 2, FLEX_T))]
             ax.add_patch(Polygon(pad, closed=True, fc=PAD, ec="none", zorder=6))
             if row["sensor"]:
                 c, _, _ = wrist.at(s, min(h, POD_H) * 0.55 if h > 1.5 else 0.5)
@@ -342,7 +370,7 @@ def figures(results):
         root, _ = root_path(wrist, mod, s1 - POD_W / 2)
         end = s1 + (N_PODS - 1) * pitch + POD_W / 2
         n = int((end - s1 + POD_W / 2) / 0.5)
-        line = root + [wrist.at(s1 - POD_W / 2 + (end - s1 + POD_W / 2) * k / n, STANDOFF - FLEX_T / 2)[0] for k in range(n + 1)]
+        line = root + [wrist.at(s1 - POD_W / 2 + (end - s1 + POD_W / 2) * k / n, FLEX_MID)[0] for k in range(n + 1)]
         ax.plot([p[0] for p in line], [p[1] for p in line], color=FLEX, lw=1.6 if not zoom else 2.4, zorder=7)
         ax.set_aspect("equal")
         ax.axis("off")
@@ -395,7 +423,8 @@ def figures(results):
     note("J2 on the EMG side board", P.E_U_BOARD0 + 17.5, 2.7, -1.0, 5.5)
     note("Slot in the outer wall", e["u_out"] - 0.5, 2.0, -5.5, 2.0)
     note(f"The flex turns down here\nwith a {ROOT_BEND_R:.0f} mm radius.", e["u_out"] + 1.6, 1.2, -6.5, -2.5)
-    note("Bar of the strap lug. The flex comes\ndown through the lug's opening.", e["u_out"] + 3.6, -0.2, -5.0, -5.5)
+    note("Rib between the flex opening\nand the strap opening", e["u_out"] + P.E_LUG_FLEX + 0.5, -0.5, -7.5, -4.0)
+    note("Strap bar, raised to the lid's height", e["u_out"] + P.lug_length("emg") - 1.0, P.E_W_TOP, -9.5, 3.5)
     note("Printed spacer\nunder pod 1", e["u_out"] - 2.0, -3.6, 1.5, -9.5)
     ax.set_title("Size M: the flex from J2 round the EMG shell's outer wall to pod 1 (enlarged).", fontsize=9, color=INK)
     fig.savefig(os.path.join(out_dir, "band_root_M.png"), bbox_inches="tight", facecolor="white")
@@ -407,7 +436,7 @@ def figures(results):
     L_root = root["j2_to_pod1_centre_mm"]
     fig, ax = plt.subplots(figsize=(13.0, 4.6), dpi=150)
     x_end = L_root + (N_PODS - 1) * pitch + POD_W / 2 + 1.0
-    x_neck = 3.5 + math.pi * ROOT_BEND_R + root["straight_run_down_the_wall_mm"] + 2.0
+    x_neck = 3.5 + root["wall_slot_to_skin_contact_mm"]
     yc = ROW_SHIFT_Y
     outline = [(0, -TAIL_W / 2), (x_neck, -TAIL_W / 2), (x_neck + 2.0, yc - FLEX_HALF_L), (x_end, yc - FLEX_HALF_L),
                (x_end, yc + FLEX_HALF_L), (x_neck + 2.0, yc + FLEX_HALF_L), (x_neck, TAIL_W / 2), (0, TAIL_W / 2)]
@@ -496,7 +525,8 @@ def main():
             r = layout(s, pitch)[2]
             row[s] = {"closes": r["clear_skin_at_closure_mm"] >= CLOSURE_MIN,
                       "clear_skin_at_closure_mm": r["clear_skin_at_closure_mm"],
-                      "tightest_link_radius_mm": r["tightest_free_link"]["bend_radius_mm"],
+                      "clear_skin_with_straight_8.3_mm_lug_mm": r["closure_with_straight_8.3_mm_lug_mm"],
+                     "tightest_link_radius_mm": r["tightest_free_link"]["bend_radius_mm"],
                       "pods_under_module": r["pods_under_module"]}
         report["pitch_on_each_size"][str(pitch)] = row
     try:

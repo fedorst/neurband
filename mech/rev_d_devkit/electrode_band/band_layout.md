@@ -4,7 +4,7 @@ band_layout.py writes this file, and all lengths in it are in mm.
 
 ## Size S: wrist 142 mm, pod pitch 8.2 mm
 
-The module covers the skin from -39.9 to 38.1 mm (78.0 mm). 10 pods are under it and 6 are on the strap. The closure leaves 8.7 mm of skin clear. The tightest free link bends at 2.16 mm (the limit is 2.0 mm).
+The module covers the skin from -39.9 to 38.1 mm (78.0 mm). 10 pods are under it and 6 are on the strap. The closure leaves 8.4 mm of skin clear. The tightest free link bends at 2.16 mm (the limit is 2.0 mm).
 
 | Pod | Arc position | Where | Room to the shell | What carries the pads | Spacer thickness at the two pad edges | Sensor | Sensor needs |
 |---|---|---|---|---|---|---|---|
@@ -27,7 +27,7 @@ The module covers the skin from -39.9 to 38.1 mm (78.0 mm). 10 pods are under it
 
 ## Size M: wrist 162 mm, pod pitch 9.5 mm
 
-The module covers the skin from -40.9 to 39.0 mm (79.9 mm). 9 pods are under it and 7 are on the strap. The closure leaves 8.8 mm of skin clear. The tightest free link bends at 4.2 mm (the limit is 2.0 mm).
+The module covers the skin from -40.9 to 39.0 mm (79.9 mm). 9 pods are under it and 7 are on the strap. The closure leaves 8.4 mm of skin clear. The tightest free link bends at 4.2 mm (the limit is 2.0 mm).
 
 | Pod | Arc position | Where | Room to the shell | What carries the pads | Spacer thickness at the two pad edges | Sensor | Sensor needs |
 |---|---|---|---|---|---|---|---|
@@ -50,7 +50,7 @@ The module covers the skin from -40.9 to 39.0 mm (79.9 mm). 9 pods are under it 
 
 ## Size L: wrist 176 mm, pod pitch 9.5 mm
 
-The module covers the skin from -41.3 to 39.7 mm (81.0 mm). 9 pods are under it and 7 are on the strap. The closure leaves 22.8 mm of skin clear. The tightest free link bends at 4.63 mm (the limit is 2.0 mm).
+The module covers the skin from -41.3 to 39.7 mm (81.0 mm). 9 pods are under it and 7 are on the strap. The closure leaves 22.3 mm of skin clear. The tightest free link bends at 4.63 mm (the limit is 2.0 mm).
 
 | Pod | Arc position | Where | Room to the shell | What carries the pads | Spacer thickness at the two pad edges | Sensor | Sensor needs |
 |---|---|---|---|---|---|---|---|
@@ -73,7 +73,7 @@ The module covers the skin from -41.3 to 39.7 mm (81.0 mm). 9 pods are under it 
 
 ## Size XL: wrist 191 mm, pod pitch 9.5 mm
 
-The module covers the skin from -41.9 to 40.4 mm (82.3 mm). 9 pods are under it and 7 are on the strap. The closure leaves 38.1 mm of skin clear. The tightest free link bends at 4.84 mm (the limit is 2.0 mm).
+The module covers the skin from -41.9 to 40.4 mm (82.3 mm). 9 pods are under it and 7 are on the strap. The closure leaves 37.8 mm of skin clear. The tightest free link bends at 4.84 mm (the limit is 2.0 mm).
 
 | Pod | Arc position | Where | Room to the shell | What carries the pads | Spacer thickness at the two pad edges | Sensor | Sensor needs |
 |---|---|---|---|---|---|---|---|
@@ -98,9 +98,9 @@ The module covers the skin from -41.9 to 40.4 mm (82.3 mm). 9 pods are under it 
 
 | Flex pitch | Size S | Size M | Size L | Size XL |
 |---|---|---|---|---|
-| 8.2 | 8.7 clear, link radius 2.16 | 28.3 clear, link radius 2.33 | 42.3 clear, link radius 2.47 | 57.6 clear, link radius 2.83 |
-| 8.6 | does not close | 22.3 clear, link radius 2.96 | 36.3 clear, link radius 3.25 | 51.6 clear, link radius 3.38 |
-| 9.0 | does not close | 16.3 clear, link radius 3.63 | 30.3 clear, link radius 3.79 | 45.6 clear, link radius 4.33 |
-| 9.5 | does not close | 8.8 clear, link radius 4.2 | 22.8 clear, link radius 4.63 | 38.1 clear, link radius 4.84 |
-| 10.4 | does not close | does not close | 9.3 clear, link radius 6.29 | 24.6 clear, link radius 6.01 |
-| 11.3 | does not close | does not close | does not close | 11.1 clear, link radius 7.23 |
+| 8.2 | 8.4 clear, link radius 2.16 | 27.9 clear, link radius 2.33 | 41.8 clear, link radius 2.47 | 57.3 clear, link radius 2.83 |
+| 8.6 | does not close | 21.9 clear, link radius 2.96 | 35.8 clear, link radius 3.25 | 51.3 clear, link radius 3.38 |
+| 9.0 | does not close | 15.9 clear, link radius 3.63 | 29.8 clear, link radius 3.79 | 45.3 clear, link radius 4.33 |
+| 9.5 | does not close | 8.4 clear, link radius 4.2 | 22.3 clear, link radius 4.63 | 37.8 clear, link radius 4.84 |
+| 10.4 | does not close | does not close | 8.8 clear, link radius 6.29 | 24.3 clear, link radius 6.01 |
+| 11.3 | does not close | does not close | does not close | 10.8 clear, link radius 7.23 |

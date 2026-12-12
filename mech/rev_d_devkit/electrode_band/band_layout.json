@@ -106,7 +106,7 @@
     "battery": 66.6
    },
    "module_on_skin_mm": {
-    "emg_lug": -42.4,
+    "emg_lug": -42.7,
     "emg_wall": -39.9,
     "battery_wall": 38.1,
     "battery_lug": 41.0,
@@ -381,9 +381,13 @@
     "limit_mm": 2.0,
     "ok": true
    },
-   "clear_skin_at_closure_mm": 8.7,
+   "clear_skin_at_closure_mm": 8.4,
+   "closure_minimum_mm": 8.0,
+   "closure_with_straight_8.3_mm_lug_mm": 7.1,
+   "pod16_body_to_emg_strap_bar_mm": 15.8,
+   "emg_lug_length_mm": 7.7,
    "covered_by_electrodes_pct": 92.0,
-   "largest_pitch_that_closes_mm": 8.25,
+   "largest_pitch_that_closes_mm": 8.23,
    "chain_length_pad_edge_to_pad_edge_mm": 129.5,
    "two_way_farthest_pod_from_emg_wall_mm": 101.4,
    "one_way_farthest_pod_from_emg_wall_mm": 127.2
@@ -397,7 +401,7 @@
     "battery": 55.2
    },
    "module_on_skin_mm": {
-    "emg_lug": -43.8,
+    "emg_lug": -44.3,
     "emg_wall": -40.9,
     "battery_wall": 39.0,
     "battery_lug": 42.3,
@@ -665,9 +669,13 @@
     "limit_mm": 2.0,
     "ok": true
    },
-   "clear_skin_at_closure_mm": 8.8,
+   "clear_skin_at_closure_mm": 8.4,
+   "closure_minimum_mm": 8.0,
+   "closure_with_straight_8.3_mm_lug_mm": 6.9,
+   "pod16_body_to_emg_strap_bar_mm": 15.9,
+   "emg_lug_length_mm": 7.7,
    "covered_by_electrodes_pct": 93.0,
-   "largest_pitch_that_closes_mm": 9.55,
+   "largest_pitch_that_closes_mm": 9.52,
    "chain_length_pad_edge_to_pad_edge_mm": 149.0,
    "two_way_farthest_pod_from_emg_wall_mm": 112.2,
    "one_way_farthest_pod_from_emg_wall_mm": 146.8
@@ -681,7 +689,7 @@
     "battery": 48.5
    },
    "module_on_skin_mm": {
-    "emg_lug": -44.2,
+    "emg_lug": -44.7,
     "emg_wall": -41.3,
     "battery_wall": 39.7,
     "battery_lug": 42.7,
@@ -946,9 +954,13 @@
     "limit_mm": 2.0,
     "ok": true
    },
-   "clear_skin_at_closure_mm": 22.8,
+   "clear_skin_at_closure_mm": 22.3,
+   "closure_minimum_mm": 8.0,
+   "closure_with_straight_8.3_mm_lug_mm": 20.5,
+   "pod16_body_to_emg_strap_bar_mm": 30.1,
+   "emg_lug_length_mm": 7.7,
    "covered_by_electrodes_pct": 85.0,
-   "largest_pitch_that_closes_mm": 10.49,
+   "largest_pitch_that_closes_mm": 10.45,
    "chain_length_pad_edge_to_pad_edge_mm": 149.0,
    "two_way_farthest_pod_from_emg_wall_mm": 112.5,
    "one_way_farthest_pod_from_emg_wall_mm": 146.8
@@ -962,7 +974,7 @@
     "battery": 42.3
    },
    "module_on_skin_mm": {
-    "emg_lug": -44.6,
+    "emg_lug": -44.8,
     "emg_wall": -41.9,
     "battery_wall": 40.4,
     "battery_lug": 43.2,
@@ -1224,9 +1236,13 @@
     "limit_mm": 2.0,
     "ok": true
    },
-   "clear_skin_at_closure_mm": 38.1,
+   "clear_skin_at_closure_mm": 37.8,
+   "closure_minimum_mm": 8.0,
+   "closure_with_straight_8.3_mm_lug_mm": 36.0,
+   "pod16_body_to_emg_strap_bar_mm": 43.5,
+   "emg_lug_length_mm": 7.7,
    "covered_by_electrodes_pct": 79.0,
-   "largest_pitch_that_closes_mm": 11.5,
+   "largest_pitch_that_closes_mm": 11.49,
    "chain_length_pad_edge_to_pad_edge_mm": 149.0,
    "two_way_farthest_pod_from_emg_wall_mm": 113.2,
    "one_way_farthest_pod_from_emg_wall_mm": 146.8
@@ -1252,25 +1268,29 @@
   "8.2": {
    "S": {
     "closes": true,
-    "clear_skin_at_closure_mm": 8.7,
+    "clear_skin_at_closure_mm": 8.4,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 7.1,
     "tightest_link_radius_mm": 2.16,
     "pods_under_module": 10
    },
    "M": {
     "closes": true,
-    "clear_skin_at_closure_mm": 28.3,
+    "clear_skin_at_closure_mm": 27.9,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 26.4,
     "tightest_link_radius_mm": 2.33,
     "pods_under_module": 10
    },
    "L": {
     "closes": true,
-    "clear_skin_at_closure_mm": 42.3,
+    "clear_skin_at_closure_mm": 41.8,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 40.0,
     "tightest_link_radius_mm": 2.47,
     "pods_under_module": 10
    },
    "XL": {
     "closes": true,
-    "clear_skin_at_closure_mm": 57.6,
+    "clear_skin_at_closure_mm": 57.3,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 55.5,
     "tightest_link_radius_mm": 2.83,
     "pods_under_module": 10
    }
@@ -1278,25 +1298,29 @@
   "8.6": {
    "S": {
     "closes": false,
-    "clear_skin_at_closure_mm": 2.7,
+    "clear_skin_at_closure_mm": 2.4,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 1.1,
     "tightest_link_radius_mm": 2.57,
     "pods_under_module": 9
    },
    "M": {
     "closes": true,
-    "clear_skin_at_closure_mm": 22.3,
+    "clear_skin_at_closure_mm": 21.9,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 20.4,
     "tightest_link_radius_mm": 2.96,
     "pods_under_module": 10
    },
    "L": {
     "closes": true,
-    "clear_skin_at_closure_mm": 36.3,
+    "clear_skin_at_closure_mm": 35.8,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 34.0,
     "tightest_link_radius_mm": 3.25,
     "pods_under_module": 10
    },
    "XL": {
     "closes": true,
-    "clear_skin_at_closure_mm": 51.6,
+    "clear_skin_at_closure_mm": 51.3,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 49.5,
     "tightest_link_radius_mm": 3.38,
     "pods_under_module": 10
    }
@@ -1304,25 +1328,29 @@
   "9.0": {
    "S": {
     "closes": false,
-    "clear_skin_at_closure_mm": -3.3,
+    "clear_skin_at_closure_mm": -3.6,
+    "clear_skin_with_straight_8.3_mm_lug_mm": -4.9,
     "tightest_link_radius_mm": 3.14,
     "pods_under_module": 9
    },
    "M": {
     "closes": true,
-    "clear_skin_at_closure_mm": 16.3,
+    "clear_skin_at_closure_mm": 15.9,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 14.4,
     "tightest_link_radius_mm": 3.63,
     "pods_under_module": 9
    },
    "L": {
     "closes": true,
-    "clear_skin_at_closure_mm": 30.3,
+    "clear_skin_at_closure_mm": 29.8,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 28.0,
     "tightest_link_radius_mm": 3.79,
     "pods_under_module": 9
    },
    "XL": {
     "closes": true,
-    "clear_skin_at_closure_mm": 45.6,
+    "clear_skin_at_closure_mm": 45.3,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 43.5,
     "tightest_link_radius_mm": 4.33,
     "pods_under_module": 10
    }
@@ -1330,25 +1358,29 @@
   "9.5": {
    "S": {
     "closes": false,
-    "clear_skin_at_closure_mm": -10.8,
+    "clear_skin_at_closure_mm": -11.1,
+    "clear_skin_with_straight_8.3_mm_lug_mm": -12.4,
     "tightest_link_radius_mm": 3.67,
     "pods_under_module": 9
    },
    "M": {
     "closes": true,
-    "clear_skin_at_closure_mm": 8.8,
+    "clear_skin_at_closure_mm": 8.4,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 6.9,
     "tightest_link_radius_mm": 4.2,
     "pods_under_module": 9
    },
    "L": {
     "closes": true,
-    "clear_skin_at_closure_mm": 22.8,
+    "clear_skin_at_closure_mm": 22.3,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 20.5,
     "tightest_link_radius_mm": 4.63,
     "pods_under_module": 9
    },
    "XL": {
     "closes": true,
-    "clear_skin_at_closure_mm": 38.1,
+    "clear_skin_at_closure_mm": 37.8,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 36.0,
     "tightest_link_radius_mm": 4.84,
     "pods_under_module": 9
    }
@@ -1356,25 +1388,29 @@
   "10.4": {
    "S": {
     "closes": false,
-    "clear_skin_at_closure_mm": -24.3,
+    "clear_skin_at_closure_mm": -24.6,
+    "clear_skin_with_straight_8.3_mm_lug_mm": -25.9,
     "tightest_link_radius_mm": 4.65,
     "pods_under_module": 8
    },
    "M": {
     "closes": false,
-    "clear_skin_at_closure_mm": -4.7,
+    "clear_skin_at_closure_mm": -5.1,
+    "clear_skin_with_straight_8.3_mm_lug_mm": -6.6,
     "tightest_link_radius_mm": 5.17,
     "pods_under_module": 8
    },
    "L": {
     "closes": true,
-    "clear_skin_at_closure_mm": 9.3,
+    "clear_skin_at_closure_mm": 8.8,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 7.0,
     "tightest_link_radius_mm": 6.29,
     "pods_under_module": 8
    },
    "XL": {
     "closes": true,
-    "clear_skin_at_closure_mm": 24.6,
+    "clear_skin_at_closure_mm": 24.3,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 22.5,
     "tightest_link_radius_mm": 6.01,
     "pods_under_module": 8
    }
@@ -1382,38 +1418,46 @@
   "11.3": {
    "S": {
     "closes": false,
-    "clear_skin_at_closure_mm": -37.8,
+    "clear_skin_at_closure_mm": -38.1,
+    "clear_skin_with_straight_8.3_mm_lug_mm": -39.4,
     "tightest_link_radius_mm": 5.42,
     "pods_under_module": 7
    },
    "M": {
     "closes": false,
-    "clear_skin_at_closure_mm": -18.2,
+    "clear_skin_at_closure_mm": -18.6,
+    "clear_skin_with_straight_8.3_mm_lug_mm": -20.1,
     "tightest_link_radius_mm": 6.6,
     "pods_under_module": 7
    },
    "L": {
     "closes": false,
-    "clear_skin_at_closure_mm": -4.2,
+    "clear_skin_at_closure_mm": -4.7,
+    "clear_skin_with_straight_8.3_mm_lug_mm": -6.5,
     "tightest_link_radius_mm": 6.77,
     "pods_under_module": 8
    },
    "XL": {
     "closes": true,
-    "clear_skin_at_closure_mm": 11.1,
+    "clear_skin_at_closure_mm": 10.8,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 9.0,
     "tightest_link_radius_mm": 7.23,
     "pods_under_module": 8
    }
   }
  },
  "flex": {
-  "flex_length_mm": 170.9,
+  "flex_length_mm": 171.2,
   "flex_width_mm": 30.0,
   "root": {
-   "straight_run_down_the_wall_mm": 6.14,
-   "j2_to_pod1_centre_mm": 23.9,
+   "straight_run_down_the_wall_mm": 6.25,
+   "j2_to_pod1_centre_mm": 24.2,
    "reach_beyond_wall_mm": 2.0,
-   "lug_opening_mm": 2.5
+   "lug_opening_mm": 2.4,
+   "lower_bend_turn_deg": 127.8,
+   "lower_bend_centre_w_mm": -6.25,
+   "flex_meets_skin_at_s_mm": -43.48,
+   "wall_slot_to_skin_contact_mm": 13.85
   }
  }
 }

@@ -34,7 +34,7 @@ for size in ("S", "M", "L", "XL"):
         pts = [P.side_to_world(side, f, u, w) for u, w in P.side_outline(kind)]
         under = P.E_UNDER if kind == "emg" else P.B_UNDER
         u_out, w_top = (P.E_U_OUT, P.E_W_TOP) if kind == "emg" else (P.B_U_OUT, P.B_W_TOP)
-        tip = P.side_to_world(side, f, u_out + P.LUG_SLOT + P.LUG_BAR, under[-1][1])     # outer lower corner of the strap lug
+        tip = P.side_to_world(side, f, *P.lug_under(kind)[2])     # outer lower corner of the strap lug
         lid_corner = P.side_to_world(side, f, u_out, w_top)                              # outer top corner of the lid
         near = [q for q in skin if q[0] * side > 0]
         gaps = [G.gap(q, near) for q in pts]

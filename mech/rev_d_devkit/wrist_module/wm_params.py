@@ -97,12 +97,26 @@ B_W_TOP = B_W_LID_IN + LID                               # 3.3
 B_CELL_Y0 = -Y_HALF_IN + 0.2                 # the cell sits at the distal end, away from the antenna
 B_UNDER = [(U_WEB0, W_LOW), (B_U_OUT, W_LOW)]
 
-# strap lugs (concept): a loop at the outer end of each side shell for a 22 mm strap
-LUG_SLOT = 2.5             # opening the strap passes through
-LUG_BAR = 2.0
-LUG_T = 2.5
-LUG_Y_SLOT = 11.0          # half-length of the opening along the arm
-LUG_Y_OUT = 13.0
+# strap lugs: a loop at the outer end of each side shell for 20 mm webbing, centred on the module (y = 0)
+LUG_SLOT = 2.5             # battery lug: opening the strap passes through
+LUG_BAR = 2.0              # bar the strap wraps, measured along the shell
+LUG_T = 2.5                # bar height, measured normal to the shell
+LUG_Y_SLOT = 11.0          # half-length of the strap opening along the arm (22 mm opening)
+LUG_Y_OUT = 14.2           # half-length of the lug: 3.2 mm cheeks, which hold the spacer sockets with 1.0 mm round them
+WEB_W = 20.0               # strap webbing
+WEB_T = 1.2
+# EMG lug: the electrode flex comes down through an opening beside the wall, and the strap wraps a bar
+# that is raised to the lid's height, so that the lug's footprint on the skin stays short (see lug_tip_points)
+E_LUG_FLEX = 2.4           # flex opening, wall to rib: 2.0 mm bend radius, 0.2 mm flex and 0.3 mm of air
+E_LUG_RIB = 1.0            # wall between the flex and the strap
+E_LUG_STRAP = 2.3          # strap opening
+E_LUG_BAR = 2.0            # strap bar, the same section as the battery lug's
+E_LUG_W_BAR = E_W_TOP - LUG_T                # underside of the raised bar, 1.5
+E_LUG_Y_FLEX = 11.0        # half-length of the flex opening (the tail is 18.6 mm wide)
+FLEX_BEND_R = 2.0          # centre-line radius of both bends of the flex at the outer wall (10 x 0.2 mm)
+FLEX_T = 0.20
+E_FORMER_R = FLEX_BEND_R - FLEX_T / 2        # rounded bead under the wall slot that the flex bends over
+E_W_FLEX_EXIT = E_FORMER_R + FLEX_T / 2      # centre line of the flex where it leaves the wall slot, 2.0
 WIRE_OD = 0.8
 
 
@@ -132,13 +146,40 @@ def _sample(poly, step=0.25):
     return pts
 
 
+def lug_length(kind):
+    """How far a side shell's strap lug reaches beyond its outer wall, measured along the shell."""
+    return E_LUG_FLEX + E_LUG_RIB + E_LUG_STRAP + E_LUG_BAR if kind == "emg" else LUG_SLOT + LUG_BAR
+
+
+def lug_polys(kind):
+    """Cross-sections (u, w) of a strap lug: name -> closed polygon. The cheeks are solid over the whole
+    section at the two ends of the lug; rib, bar and former run between the cheeks."""
+    if kind == "emg":
+        u0, w0, L = E_U_OUT, E_UNDER[-1][1], lug_length("emg")
+        u_rib = u0 + E_LUG_FLEX
+        n = 9
+        former = [(u0, 0.0)] + [(u0 + E_FORMER_R * math.sin(math.radians(90 * k / n)),
+                                 E_FORMER_R * math.cos(math.radians(90 * k / n))) for k in range(n + 1)]
+        return {"cheek": [(u0, w0), (u_rib + E_LUG_RIB, w0), (u0 + L, E_LUG_W_BAR), (u0 + L, E_W_TOP), (u0, E_W_TOP)],
+                "rib": [(u_rib, w0), (u_rib + E_LUG_RIB, w0), (u_rib + E_LUG_RIB, E_W_TOP), (u_rib, E_W_TOP)],
+                "bar": [(u0 + L - E_LUG_BAR, E_LUG_W_BAR), (u0 + L, E_LUG_W_BAR), (u0 + L, E_W_TOP), (u0 + L - E_LUG_BAR, E_W_TOP)],
+                "former": former}
+    u0, w0, L = B_U_OUT, B_UNDER[-1][1], lug_length("battery")
+    return {"cheek": [(u0, w0), (u0 + L, w0), (u0 + L, w0 + LUG_T), (u0, w0 + LUG_T)],
+            "bar": [(u0 + LUG_SLOT, w0), (u0 + L, w0), (u0 + L, w0 + LUG_T), (u0 + LUG_SLOT, w0 + LUG_T)]}
+
+
+def lug_under(kind):
+    """The skin-facing edge of a lug's cheek, from the outer wall to the tip and up the tip's face."""
+    c = lug_polys(kind)["cheek"]
+    return c[:4] if kind == "emg" else c[:3]
+
+
 def side_outline(kind):
     """Sample points (u, w) on the skin-facing outline of a side shell: barrel, floor and strap lug."""
-    under, u_out = (E_UNDER, E_U_OUT) if kind == "emg" else (B_UNDER, B_U_OUT)
-    w_lug = under[-1][1]
-    u_lug = u_out + LUG_SLOT + LUG_BAR
+    under = E_UNDER if kind == "emg" else B_UNDER
     arc = [(BARREL_R * math.cos(math.radians(d)), BARREL_R * math.sin(math.radians(d))) for d in range(180, 361, 5)]
-    return arc + _sample(list(under) + [(u_lug, w_lug), (u_lug, w_lug + LUG_T)])
+    return arc + _sample(list(under) + lug_under(kind)[1:])
 
 
 def centre_outline():
