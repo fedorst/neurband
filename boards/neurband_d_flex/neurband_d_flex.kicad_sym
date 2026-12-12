@@ -1481,7 +1481,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "SensorLand_PPG"
+	(symbol "SensorTab_PPG"
 		(pin_names
 			(offset 1.016)
 		)
@@ -1489,22 +1489,22 @@
 		(in_bom no)
 		(on_board yes)
 		(property "Reference" "TB"
-			(at 0 19.05 0)
+			(at 0 8.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "SensorLand_PPG"
-			(at 0 -19.05 0)
+		(property "Value" "SensorTab_PPG"
+			(at 0 -8.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "neurband_d_flex:SensorLand_1x07_P0.8"
+		(property "Footprint" "neurband_d_flex:SensorTab_PPG_1x05_P0.8"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -1522,7 +1522,7 @@
 				)
 			)
 		)
-		(property "Description" "Solder lands for the optical pod board (MAXM86161, I2C)."
+		(property "Description" "Five solder lands on the pod 13 tab for the optical board (MAXM86161, I2C)."
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -1531,10 +1531,10 @@
 				)
 			)
 		)
-		(symbol "SensorLand_PPG_0_1"
+		(symbol "SensorTab_PPG_0_1"
 			(rectangle
-				(start -11.43 16.51)
-				(end 11.43 -16.51)
+				(start -11.43 6.35)
+				(end 11.43 -6.35)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -1544,29 +1544,11 @@
 				)
 			)
 		)
-		(symbol "SensorLand_PPG_1_1"
+		(symbol "SensorTab_PPG_1_1"
 			(pin passive line
-				(at -15.24 15.24 0)
+				(at -15.24 5.08 0)
 				(length 3.81)
-				(name "INT_PPG"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -15.24 12.7 0)
-				(length 3.81)
-				(name "I2C_SCL"
+				(name "I2C_SDA"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1582,9 +1564,9 @@
 				)
 			)
 			(pin passive line
-				(at -15.24 10.16 0)
+				(at -15.24 2.54 0)
 				(length 3.81)
-				(name "I2C_SDA"
+				(name "I2C_SCL"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1600,9 +1582,9 @@
 				)
 			)
 			(pin passive line
-				(at 15.24 15.24 180)
+				(at -15.24 0.0 0)
 				(length 3.81)
-				(name "VDD_POD"
+				(name "INT_PPG"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1627,7 +1609,7 @@
 						)
 					)
 				)
-				(number "6"
+				(number "2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1646,24 +1628,6 @@
 					)
 				)
 				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 15.24 -15.24 180)
-				(length 3.81)
-				(name "DGND"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "7"
 					(effects
 						(font
 							(size 1.27 1.27)
