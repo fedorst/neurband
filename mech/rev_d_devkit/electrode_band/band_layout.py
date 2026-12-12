@@ -52,7 +52,7 @@ FLEX_PITCH = {"S": 8.2, "M": 9.5, "L": 9.5, "XL": 9.5}   # pod pitch of the flex
 ROOT_BEND_R = P.FLEX_BEND_R # both bends of the flex round the EMG shell's outer wall
 TAIL_W = 18.6               # flex width at J2: 61 x 0.3 + 0.3 mm (connector drawing)
 TAIL_T = 0.20               # flex thickness J2 accepts, +/- 0.03
-TAPER_START = 8.5           # station where the 18.6 mm tail starts to widen: 0.5 mm below the lug on its way down
+TAPER_START_FROM_WALL = 5.0 # the 18.6 mm tail starts to widen this far past the wall face: 0.5 mm below the lug on its way down
 TAPER_END_BEFORE_POD1 = 3.55    # the flex is 30 mm wide from this far before pod 1's centre (0.3 mm before the pad edge)
 NOTCH_Y = 9.2               # proximal edge of the flex under the centre shell
 NOTCH_D = (15.5, 60.5)      # flat part of that notch, measured from pod 1's centre
@@ -278,7 +278,10 @@ def layout(size, pitch=None):
     return wrist, mod, out
 
 
-J2_DATUM_TO_WALL = 3.5      # flex tip (the J2 datum of this model) to the outer face of the EMG shell's wall
+J2_DATUM_TO_WALL = 4.4      # tip of the flex tail, seated in J2, to the outer face of the EMG shell's wall. The CAX drawing
+                            # puts the flex stop 2.13 mm behind the housing front, which is at KiCad x = 63.7; the wall face
+                            # is at x = 61.5. Read off a drawing, so it is good to about +/-0.4 mm (boards/neurband_d_flex TIP_INSET).
+WALL_TO_POD1 = 22.0         # flex length from the wall face to pod 1's centre on every size that shares the flex
 SHARED_TAIL_SIZES = ("M", "L", "XL")   # these sizes share one flex, so one length from the datum to pod 1
 _TAIL = {}
 
@@ -333,15 +336,15 @@ def pod1_station(wrist, mod, slide=0.0):
 
 
 def shared_tail():
-    """One datum-to-pod-1 length for the sizes that share a flex: the longest of their shortest paths."""
-    if "len" not in _TAIL:
+    """Tip-to-pod-1 length of the shared flex, and the shortest wall-to-pod-1 path on each size that shares it."""
+    if "nat" not in _TAIL:
         nat = {}
         for size in SHARED_TAIL_SIZES:
             w, m, _ = layout(size)
-            nat[size] = pod1_station(w, m)[0]
-        _TAIL["natural"] = nat
-        _TAIL["len"] = math.ceil(max(nat.values()) * 10) / 10
-    return _TAIL["len"], _TAIL["natural"]
+            nat[size] = pod1_station(w, m)[0] - J2_DATUM_TO_WALL
+        _TAIL["nat"] = nat
+        assert max(nat.values()) <= WALL_TO_POD1, nat
+    return J2_DATUM_TO_WALL + WALL_TO_POD1, _TAIL["nat"]
 
 
 def root(wrist, mod):
@@ -368,7 +371,7 @@ def root_path(wrist, mod, s_first):
     n = max(2, int(abs(s_first - g["s_contact"]) / 0.5))
     pts += [wrist.at(g["s_contact"] + (s_first - g["s_contact"]) * k / n, FLEX_MID)[0] for k in range(1, n + 1)]
     st = g["stations"]
-    return pts, {"j2_datum": "flex tip, %.1f mm inside the outer face of the EMG shell's wall" % J2_DATUM_TO_WALL,
+    return pts, {"j2_datum": "tip of the flex tail, %.1f mm inside the outer face of the EMG shell's wall" % J2_DATUM_TO_WALL,
                  "j2_to_pod1_centre_mm": round(g["pod1_station"], 2),
                  "shortest_j2_to_pod1_centre_mm": round(g["natural_pod1_station"], 2),
                  "nose_slide_mm": round(g["slide"], 2),
@@ -506,7 +509,7 @@ def figures(results):
     L_root = root["j2_to_pod1_centre_mm"]
     fig, ax = plt.subplots(figsize=(13.0, 4.6), dpi=150)
     x_end = L_root + (N_PODS - 1) * pitch + POD_W / 2 + 1.0
-    x_neck = TAPER_START
+    x_neck = J2_DATUM_TO_WALL + TAPER_START_FROM_WALL
     yc = ROW_SHIFT_Y
     x_full = L_root - TAPER_END_BEFORE_POD1
     outline = [(0, -TAIL_W / 2), (x_neck, -TAIL_W / 2), (x_full, yc - FLEX_HALF_L), (x_end, yc - FLEX_HALF_L),
@@ -551,8 +554,10 @@ def figures(results):
     for size, (w_, m_, _) in results.items():
         roots[size] = root_path(w_, m_, m_["emg"]["s_wall"] + ROOT_INSET)[1]
     return {"flex_length_mm": round(x_end, 1), "flex_width_mm": 2 * FLEX_HALF_L,
-            "shared_j2_to_pod1_centre_mm": tail, "shortest_path_per_size_mm": {k: round(v, 2) for k, v in nat.items()},
-            "taper_start_station_mm": TAPER_START, "full_width_from_station_mm": round(tail - TAPER_END_BEFORE_POD1, 2),
+            "tip_to_wall_face_mm": J2_DATUM_TO_WALL, "wall_face_to_pod1_centre_mm": WALL_TO_POD1,
+            "shared_j2_to_pod1_centre_mm": tail, "shortest_wall_to_pod1_per_size_mm": {k: round(v, 2) for k, v in nat.items()},
+            "path_headroom_per_size_mm": {k: round(WALL_TO_POD1 - v, 2) for k, v in nat.items()},
+            "taper_start_station_mm": J2_DATUM_TO_WALL + TAPER_START_FROM_WALL, "full_width_from_station_mm": round(tail - TAPER_END_BEFORE_POD1, 2),
             "notch": {"edge_y_mm": NOTCH_Y, "flat_from_pod1_centre_mm": list(NOTCH_D), "blend_mm": NOTCH_BLEND, "corner_radius_mm": NOTCH_R},
             "root": roots}
 
