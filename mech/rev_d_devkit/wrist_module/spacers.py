@@ -54,8 +54,11 @@ def build(size, shells, log, band=None):
         # keep clear of the side shell, which turns on this hinge: its barrel, and its tray at the fitted fold and a little past it
         kind = "emg" if sgn < 0 else "battery"
         body = body.cut(C.cyl_y(P.BARREL_R + B.MOVING_CLEAR, -30, 30, sgn * P.X_HINGE, P.Z_HINGE))
-        for more in (0.0, 0.7, 1.4):
-            body = body.cut(C.place_side(shells[kind], sgn, b["fold"][kind] + more))
+        for more in (0.0, 0.7):
+            for du, dw in ((0.0, 0.0), (0.0, -B.MOVING_CLEAR), (B.MOVING_CLEAR, -B.MOVING_CLEAR), (-B.MOVING_CLEAR, -B.MOVING_CLEAR)):
+                tray = shells[kind].copy()                   # the tray moved toward the spacer by the clearance
+                tray.translate(C.V(sgn * du, 0, dw))
+                body = body.cut(C.place_side(tray, sgn, b["fold"][kind] + more))
         body = max(body.Solids, key=lambda x: x.Volume)
         z_ear = P.Z_HINGE - P.BARREL_R
         pegs = [C.cyl_z(B.PEG_D / 2, z_ear - 0.8, z_ear + B.PEG_L - 0.3, sgn * P.X_HINGE, sy * B.PEG_Y_CENTRE) for sy in (-1, 1)]

@@ -208,9 +208,9 @@ def check(size, parts, b, shell_items, wrist, loc, log):
         side = [C.place_side(s, sign, hi) for s in local + [mine]]
         sp_c = Bd["spacer_centre_" + kind]
         g_tray, g_sp = side[0].distToShape(wrist)[0], side[-1].distToShape(wrist)[0]
-        limit[kind] = {"fold_deg": hi, "tray_to_skin_mm": round(g_tray, 2), "wedge_spacer_to_skin_mm": round(g_sp, 2),
+        limit[kind] = {"fold_deg": hi, "tray_to_skin_mm": round(g_tray, 2),
+                       "wedge_spacer_nearest_point_to_skin_mm": round(g_sp, 2),     # the nose (EMG) or a lip (battery), not the pad face
                        "backing_left_under_tray_mm": round(g_tray - B.FLEX_T - B.BOND_T, 2),
-                       "backing_left_under_wedge_spacer_mm": round(g_sp - B.FLEX_T - B.BOND_T, 2),
                        "hinge_spacer_to_side_shell_mm": gap(sp_c, side[0]), "hinge_spacer_to_wedge_spacer_mm": gap(sp_c, side[-1])}
     res["hinge_sweep_with_spacers"] = sweep
     res["most_closed_held_fold"] = limit

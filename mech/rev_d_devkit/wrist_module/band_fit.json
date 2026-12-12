@@ -152,9 +152,9 @@
     },
     {
      "pod": 7,
-     "body_above_pad_centre": "battery",
+     "body_above_pad_centre": "centre",
      "world_x_mm": 19.62,
-     "shell_u_mm": 3.0,
+     "shell_u_mm": null,
      "on_spacer_at_pad_edges_and_centre": [
       true,
       true,
@@ -298,6 +298,8 @@
     "hinge_spacer_nearest_clip_hole_x_mm": 5.9
    },
    "webbing": {
+    "battery_lug_tip_to_pod10_body_along_skin_mm": 2.39,
+    "battery_strap_bar_underside_above_skin_mm": 7.41,
     "width_mm": 20.0,
     "thickness_mm": 1.2,
     "lug_opening_along_arm_mm": 22.0,
@@ -529,7 +531,7 @@
      "thickness_under_axis_mm": 1.04,
      "thickness_range_mm": [
       0.61,
-      1.82
+      2.01
      ]
     },
     "centre_battery": {
@@ -540,7 +542,7 @@
      "thickness_under_axis_mm": 1.13,
      "thickness_range_mm": [
       0.61,
-      1.82
+      2.01
      ]
     }
    }
@@ -599,13 +601,13 @@
      ],
      "gap_under_pad_mm": [
       0.75,
-      1.23
+      1.19
      ],
      "backing_thickness_mm": [
       0.5,
-      0.98
+      0.94
      ],
-     "largest_step_in_gap_mm": 0.48
+     "largest_step_in_gap_mm": 0.39
     },
     {
      "pod": 4,
@@ -679,13 +681,13 @@
      ],
      "gap_under_pad_mm": [
       0.75,
-      1.22
+      1.19
      ],
      "backing_thickness_mm": [
       0.5,
-      0.97
+      0.94
      ],
-     "largest_step_in_gap_mm": 0.47
+     "largest_step_in_gap_mm": 0.38
     },
     {
      "pod": 8,
@@ -815,6 +817,8 @@
     "hinge_spacer_nearest_clip_hole_x_mm": 5.9
    },
    "webbing": {
+    "battery_lug_tip_to_pod10_body_along_skin_mm": 1.73,
+    "battery_strap_bar_underside_above_skin_mm": 7.59,
     "width_mm": 20.0,
     "thickness_mm": 1.2,
     "lug_opening_along_arm_mm": 22.0,
@@ -1040,24 +1044,24 @@
     },
     "centre_emg": {
      "s": [
-      -18.52,
+      -19.32,
       -23.52
      ],
      "thickness_under_axis_mm": 1.01,
      "thickness_range_mm": [
-      0.62,
-      1.46
+      0.65,
+      1.54
      ]
     },
     "centre_battery": {
      "s": [
-      18.52,
+      19.32,
       23.72
      ],
      "thickness_under_axis_mm": 1.06,
      "thickness_range_mm": [
-      0.62,
-      1.47
+      0.65,
+      1.54
      ]
     }
    }
@@ -1116,13 +1120,13 @@
      ],
      "gap_under_pad_mm": [
       0.75,
-      1.19
+      1.1
      ],
      "backing_thickness_mm": [
       0.5,
-      0.94
+      0.85
      ],
-     "largest_step_in_gap_mm": 0.44
+     "largest_step_in_gap_mm": 0.35
     },
     {
      "pod": 4,
@@ -1195,14 +1199,14 @@
       true
      ],
      "gap_under_pad_mm": [
-      0.75,
-      1.17
+      0.74,
+      1.09
      ],
      "backing_thickness_mm": [
-      0.5,
-      0.92
+      0.49,
+      0.84
      ],
-     "largest_step_in_gap_mm": 0.42
+     "largest_step_in_gap_mm": 0.34
     },
     {
      "pod": 8,
@@ -1332,6 +1336,8 @@
     "hinge_spacer_nearest_clip_hole_x_mm": 5.9
    },
    "webbing": {
+    "battery_lug_tip_to_pod10_body_along_skin_mm": 0.54,
+    "battery_strap_bar_underside_above_skin_mm": 7.45,
     "width_mm": 20.0,
     "thickness_mm": 1.2,
     "lug_opening_along_arm_mm": 22.0,
@@ -1557,23 +1563,23 @@
     },
     "centre_emg": {
      "s": [
-      -19.54,
+      -20.14,
       -23.54
      ],
      "thickness_under_axis_mm": 0.95,
      "thickness_range_mm": [
-      0.63,
+      0.6,
       1.17
      ]
     },
     "centre_battery": {
      "s": [
-      19.54,
+      20.14,
       23.74
      ],
      "thickness_under_axis_mm": 0.99,
      "thickness_range_mm": [
-      0.63,
+      0.6,
       1.19
      ]
     }

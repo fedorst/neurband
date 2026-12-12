@@ -110,6 +110,9 @@ def ray(p, n, polys, t_min=0.02):
 def module_polys(mod):
     """The module's solid cross-sections in world coordinates, each named by the body it belongs to."""
     polys = [("centre", mod["poly"]["centre"])]
+    for sx in (-1, 1):                                        # the ears at the two ends of each hinge reach lower than the hinge block
+        polys.append(("centre", [(sx * (P.C_X_OUT - 0.1), P.Z_HINGE - P.BARREL_R), (sx * P.X_HINGE, P.Z_HINGE - P.BARREL_R),
+                                 (sx * P.X_HINGE, P.Z_HINGE + P.BARREL_R), (sx * (P.C_X_OUT - 0.1), P.Z_HINGE + P.BARREL_R)]))
     for kind, side, under, u_out, w_lid in (("emg", -1, P.E_UNDER, P.E_U_OUT, P.E_W_LID_IN), ("battery", 1, P.B_UNDER, P.B_U_OUT, P.B_W_LID_IN)):
         f = mod[kind]["fold"]
         tray = [(P.U_TRAY0, P.lerp_profile(under, P.U_TRAY0))] + [p for p in under if p[0] > P.U_TRAY0] + [(u_out, w_lid), (P.U_TRAY0, w_lid)]
@@ -375,7 +378,9 @@ def band(size):
     gw = WEB_WRAP
     ub = P.B_U_OUT + P.LUG_SLOT
     Lb = P.lug_length("battery")
-    bat = [(ub - gw, wb - 5.0), (ub - gw, wb + P.LUG_T + gw), (P.B_U_OUT + Lb + gw, wb + P.LUG_T + gw), (P.B_U_OUT + Lb + gw, wb - 1.0)]
+    # battery lug: the end is sewn on the outside of the bar; the strap goes over the bar, down through the opening on
+    # the inside of the bar and on to pod 10. Leaving from the outside of the bar would double back into pod 10 on XL.
+    bat = [(P.B_U_OUT + Lb + gw, wb - 3.0), (P.B_U_OUT + Lb + gw, wb + P.LUG_T + gw), (ub - gw, wb + P.LUG_T + gw), (ub - gw, wb - 1.0)]
     main = [P.side_to_world(1, fb, u, w) for u, w in bat]
     main.append(wrist.at(s_pod[9] + POD_D[0] - 1.5, WEB_MID)[0])            # the webbing runs straight into and out of a sleeve
     for i in range(9, BL.N_PODS):
@@ -389,7 +394,10 @@ def band(size):
     ret = [main[-1], wrist.at(s_pod[15] + POD_W / 2, over)[0]] + \
           [wrist.at(s_pod[15] + POD_W / 2 - k, over)[0] for k in range(1, int(POD_W + pitch) + 1)]
     out["web"] = {"main": main, "return": ret}
-    rep["webbing"] = {"width_mm": P.WEB_W, "thickness_mm": P.WEB_T, "lug_opening_along_arm_mm": 2 * P.LUG_Y_SLOT,
+    s_lug_b = bt["s_lug"]
+    rep["webbing"] = {
+        "battery_lug_tip_to_pod10_body_along_skin_mm": round(s_pod[9] + POD_D[0] - s_lug_b, 2),
+        "battery_strap_bar_underside_above_skin_mm": round(bt["room_lug"], 2),"width_mm": P.WEB_W, "thickness_mm": P.WEB_T, "lug_opening_along_arm_mm": 2 * P.LUG_Y_SLOT,
                       "side_play_in_lug_mm": round(P.LUG_Y_SLOT - P.WEB_W / 2, 2),
                       "emg_strap_opening_mm": P.E_LUG_STRAP, "battery_strap_opening_mm": P.LUG_SLOT,
                       "sleeve_centre_to_pad_centre_mm": -BL.ROW_SHIFT_Y, "sleeve_opening_along_arm_mm": 2 * SLEEVE_HALF_Y,
