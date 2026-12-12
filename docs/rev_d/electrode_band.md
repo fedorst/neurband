@@ -1,6 +1,6 @@
 # Rev D devkit electrode band (concept)
 
-Written on 10 Dec 2026. This note proposes where the 16 electrode pods sit around the wrist under and beside the three-shell wrist module, and what the electrode flex and the pod sensor boards look like. It is a concept, so no flex is drawn in KiCad, and no board file or wrist module script was changed for it.
+Written on 10 Dec 2026. This note proposes where the 16 electrode pods sit around the wrist under and beside the three-shell wrist module, and what the electrode flex and the pod sensor boards look like. The [M/L/XL flex KiCad project](../../boards/neurband_d_flex/README.md) implements the approved geometry. At the 12 December placement milestone it had 16 electrode triplets, seven sensor land rows, and 58 connected tail fingers with tracks extending into the band. The schematic passed ERC. Body routing remained open at 105 connections.
 
 The numbers come from [band_layout.py](../../mech/rev_d_devkit/electrode_band/band_layout.py). It imports the wrist outline from [segment_geom.py](../../mech/rev_d_devkit/segment_geom.py) and the shells from [wm_params.py](../../mech/rev_d_devkit/wrist_module/wm_params.py), and it writes [band_layout.md](../../mech/rev_d_devkit/electrode_band/band_layout.md) with one table per wrist size, [band_layout.json](../../mech/rev_d_devkit/electrode_band/band_layout.json) and the figures below.
 
