@@ -79,12 +79,21 @@ def build(size, loc, log, band=None):
     pods = []
     for n, body, sleeve, y0, y1 in b["pods"]:
         pod = C.extrude_xz(body, y0, y1).cut(C.extrude_xz(sleeve, -B.SLEEVE_HALF_Y, B.SLEEVE_HALF_Y))
-        if n == B.WING_POD:                                   # candidate window for the optical module, clear of flex and webbing
-            (x0, z0), (x1, z1) = body[0], body[1]
-            cx, cz = (x0 + x1) / 2, (z0 + z1) / 2
-            nx, nz = (body[3][0] - x0), (body[3][1] - z0)
-            k = math.hypot(nx, nz)
-            pod = pod.cut(Part.makeCylinder(B.WING_WINDOW[1] / 2, 1.2, V(cx - nx / k * 0.2, B.WING_WINDOW[0], cz - nz / k * 0.2), V(nx / k, 0, nz / k)))
+        if n == B.WING_POD:                                   # candidate wing for the optical board, clear of flex and webbing
+            (cx, cz), _, (tx, tz) = b["wing"]
+            wing = C.box(B.WING_D[0], B.WING_D[1], B.WING_Y[0], B.WING_Y[1], 0.0, B.WING_H)
+            d0, d1, y0, y1, z0, z1 = B.WING_BOARD
+            cuts = [C.box(d0, d1, y0, y1, z0, z1), C.box(B.WING_POCKET[0], B.WING_POCKET[1], B.WING_POCKET[2], B.WING_POCKET[3], -1.0, z1),
+                    C.box(B.WING_TAB[0], B.WING_TAB[1], B.WING_TAB[2] - 0.1, B.WING_TAB[3], -1.0, B.WING_TAB[4])]
+
+            def place(sh):
+                sh.rotate(V(0, 0, 0), V(0, 1, 0), -math.degrees(math.atan2(tz, tx)))
+                sh.translate(V(cx, 0, cz))
+                return sh
+            pod = pod.fuse(place(wing))
+            for c in cuts:
+                pod = pod.cut(place(c))
+            pod = pod.removeSplitter()
         pods.append(pod)
     out["strap_pods"] = (Part.makeCompound(pods), C_POD)
     out["webbing"] = (ribbon(b["web"]["main"], P.WEB_T / 2, -P.WEB_W / 2, P.WEB_W / 2), C_WEB)

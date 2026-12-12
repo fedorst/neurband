@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "neurband_d_pod_acc")(type "KiCad")(uri "${KIPRJMOD}/neurband_d_pod_acc.kicad_sym")(options "")(descr "Pod accelerometer board symbols"))
+)

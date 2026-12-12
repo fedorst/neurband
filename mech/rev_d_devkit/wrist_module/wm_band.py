@@ -46,9 +46,16 @@ BOND_RELIEF = 1.0              # beside a hinge the flex is left unbonded to the
 POD_W = BL.POD_W               # 7.0
 POD_H = BL.POD_H               # 4.9
 POD_Y = (-18.5, 11.5)          # strap pod body: the pad rows plus the strap sleeve, which sits 4.5 mm proximal
-WING_POD = 13                  # candidate: the optical board sits in a wing on the proximal side of pod 13,
-WING_Y1 = 17.5                 # beyond the flex edge (y = +10.5) and the webbing (y = +10)
-WING_WINDOW = (14.0, 5.0)      # window in the wing's skin face: centre y and diameter
+# Candidate, agreed with the pod sensor board thread (boards/neurband_d_pod_ppg/fit_proposal.json, rev 2): the optical board
+# sits in a wing on the proximal side of pod 13, beyond the flex edge (y = +10.5) and the webbing (y = +10).
+# d runs round the wrist from pod 13's centre, toward pod 14; z is the height above the skin.
+WING_POD = 13
+WING_D = (-4.1, 4.1)           # 6.2 mm board plus 1.0 mm walls
+WING_Y = (10.5, 18.25)         # board at y 11.0 to 17.25, 1.0 mm wall at the proximal end
+WING_H = 2.85                  # board top at z 1.85 plus a 1.0 mm lid
+WING_BOARD = (-3.1, 3.1, 11.0, 17.25, 0.85, 1.85)      # d0, d1, y0, y1, z0, z1: board, and capacitors down to z 0.9
+WING_POCKET = (-2.35, 0.75, 12.35, 16.85)             # through-pocket for the module, 3.1 x 4.5 mm, flush with the skin face
+WING_TAB = (1.55, 3.15, 10.5, 13.4, 1.45)             # channel where the flex tab rises to the board: d0, d1, y0, y1, top z
 SLEEVE = (3.2, 4.6)            # strap sleeve in a pod, as heights above the skin
 SLEEVE_HALF_Y = 10.5
 WEB_MID = (SLEEVE[0] + SLEEVE[1]) / 2
@@ -357,8 +364,9 @@ def band(size):
         a, b = s_pod[i] - POD_W / 2, s_pod[i] + POD_W / 2
         body = [wrist.at(a, STANDOFF)[0], wrist.at(b, STANDOFF)[0], wrist.at(b, POD_H)[0], wrist.at(a, POD_H)[0]]
         sleeve = [wrist.at(a, SLEEVE[0])[0], wrist.at(b, SLEEVE[0])[0], wrist.at(b, SLEEVE[1])[0], wrist.at(a, SLEEVE[1])[0]]
-        pods.append((i + 1, body, sleeve, POD_Y[0], WING_Y1 if i + 1 == WING_POD else POD_Y[1]))
+        pods.append((i + 1, body, sleeve, POD_Y[0], POD_Y[1]))
     out["pods"] = pods
+    out["wing"] = wrist.at(s_pod[WING_POD - 1])               # centre on the skin, outward normal and tangent of pod 13
     gw = WEB_WRAP
     ub = P.B_U_OUT + P.LUG_SLOT
     Lb = P.lug_length("battery")
