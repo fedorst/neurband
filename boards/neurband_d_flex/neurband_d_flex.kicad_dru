@@ -9,3 +9,8 @@
 	(condition "A.Type == 'Track' && A.NetName == 'AGND' && A.Layer == 'B.Cu'")
 	(constraint edge_clearance (min 0.2mm))
 )
+
+(rule "No inner or back copper pour behind the P and N skin pads (capacitance balance)"
+	(condition "A.Type == 'Pad' && A.memberOfFootprint('E*') && A.Pad_Number != '2' && B.Type == 'Zone'")
+	(constraint physical_clearance (min 0.1mm))
+)

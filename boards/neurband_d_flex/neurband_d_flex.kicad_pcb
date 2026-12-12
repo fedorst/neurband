@@ -6381,7 +6381,7 @@
 		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu")
 		(uuid "34d7efed-842d-4b57-a56b-7e2a231edb35")
 		(name "No vias: hinge link between pods 7 and 8")
-		(hatch edge 0)
+		(hatch edge 0.1)
 		(connect_pads
 			(clearance 0)
 		)
@@ -6412,7 +6412,7 @@
 		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu")
 		(uuid "75f716d4-54cc-4511-b729-c1679246d80a")
 		(name "No copper: notch flat beyond the pad edge (antenna and clip clearance)")
-		(hatch edge 0)
+		(hatch edge 0.1)
 		(connect_pads
 			(clearance 0)
 		)
@@ -6443,7 +6443,7 @@
 		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu")
 		(uuid "983d0ef8-ec17-48e7-9c23-ce5707a17671")
 		(name "No vias: hinge link between pods 2 and 3")
-		(hatch edge 0)
+		(hatch edge 0.1)
 		(connect_pads
 			(clearance 0)
 		)
@@ -6474,7 +6474,7 @@
 		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu")
 		(uuid "e2c69736-0bcb-4b9b-8b5d-c57449d30755")
 		(name "No vias: tail and both bends (to 20.5 mm from the tip)")
-		(hatch edge 0)
+		(hatch edge 0.1)
 		(connect_pads
 			(clearance 0)
 		)
@@ -6505,7 +6505,7 @@
 		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu")
 		(uuid "fb63cda5-64c2-4dfd-9e1a-67df52d31e5c")
 		(name "No vias: strap links from pod 9 to pod 16 (one area per link)")
-		(hatch edge 0)
+		(hatch edge 0.1)
 		(connect_pads
 			(clearance 0)
 		)
@@ -6529,6 +6529,50 @@
 		(polygon
 			(pts
 				(xy 126.4 39.5) (xy 128.9 39.5) (xy 128.9 71.5) (xy 126.4 71.5)
+			)
+		)
+	)
+	(zone
+		(net "DGND")
+		(layer "In1.Cu")
+		(uuid "6fbc6ae7-a6cf-40c6-bc23-099ed59dfae9")
+		(name "DGND under the digital lane")
+		(hatch edge 0)
+		(priority 1)
+		(connect_pads yes
+			(clearance 0.12)
+		)
+		(min_thickness 0.12)
+		(fill
+			(thermal_gap 0)
+			(thermal_bridge_width 0)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 40.9 40.6) (xy 193.7 40.6) (xy 193.7 52.75) (xy 43.25 52.75) (xy 43.25 53.6) (xy 40.9 53.6)
+			)
+		)
+	)
+	(zone
+		(net "AGND")
+		(layer "In1.Cu")
+		(uuid "ebd7cae9-1fe3-4339-9a18-603528d05d05")
+		(name "AGND shield under the analog bundles")
+		(hatch edge 0)
+		(priority 1)
+		(connect_pads yes
+			(clearance 0.12)
+		)
+		(min_thickness 0.12)
+		(fill
+			(thermal_gap 0)
+			(thermal_bridge_width 0)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 40.9 53.75) (xy 43.4 53.75) (xy 43.4 52.9) (xy 193.7 52.9) (xy 193.7 70.4) (xy 40.9 70.4)
 			)
 		)
 	)
