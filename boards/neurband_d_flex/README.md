@@ -67,13 +67,13 @@ Connections not routed: 105 before the body routing, 51 after it. DRC shows 0 ru
 
 ### What the editor could not do
 
-- Stackup. The board file still reads four 35 um copper layers and three 80 um dielectrics, 0.40 mm in total (GetBoardStackup). The creation call refused 0.2 mm with four layers, and this KiCad's IPC has GetBoardStackup but no command to set a stackup. The target is the fab's 0.20 mm four-layer build with 18 um copper.
-- Pour cutouts behind the P and N pads. A cross-layer rule (physical_clearance between those pads and zones) was accepted but the zone filler did not apply it, so the In1 pour is solid behind the pads today. The cutouts are prepared as one rule area with 32 octagons (pad plus 0.1 mm) in build/flex_d/ops_voids.json and still have to be applied.
+- The stackup is not set. The board file still reads four 35 um copper layers and three 80 um dielectrics, 0.40 mm in total (GetBoardStackup). The creation call refused 0.2 mm with four layers, and this KiCad's IPC has GetBoardStackup but no command to set a stackup. The target is the fab's 0.20 mm four-layer build with 18 um copper.
+- The pour cutouts behind the P and N pads are missing. A cross-layer rule (physical_clearance between those pads and zones) was accepted but the zone filler did not apply it, so the In1 pour is solid behind the pads today. The cutouts are prepared as one rule area with 32 octagons (pad plus 0.1 mm) in build/flex_d/ops_voids.json and still have to be applied.
 
 ## Still to route
 
-1. Sensor bus. The four shared lines (SCK, MOSI, MISO, INT_POD) and VDD_POD need a tap at each of the six SPI pods. A tap is a through via, and each tapped net needs its own height in the 3.1 mm lane, 0.5 mm from the next. Six heights fill the lane, so the six select lines have to leave it. The order of the tail pins puts the select lines between the optical lines above and the shared lines below, which means they can leave only after the lines above them have changed layer. That takes staged layer changes under the module (allowed there), which are not drawn yet.
-2. Pod 13 tab. Agreed with the pod board and case threads and recorded in flex_d_params.PPG_TAB: 2.4 mm wide, on the proximal edge, five lands on B.Cu, one copper layer and no vias. The lane lands TB13 are replaced by it in the schematic and on the board.
+1. The sensor bus is open. The four shared lines (SCK, MOSI, MISO, INT_POD) and VDD_POD need a tap at each of the six SPI pods. A tap is a through via, and each tapped net needs its own height in the 3.1 mm lane, 0.5 mm from the next. Six heights fill the lane, so the six select lines have to leave it. The order of the tail pins puts the select lines between the optical lines above and the shared lines below, which means they can leave only after the lines above them have changed layer. That takes staged layer changes under the module (allowed there), which are not drawn yet.
+2. The pod 13 tab is agreed with the pod board and case threads and recorded in flex_d_params.PPG_TAB: 2.4 mm wide, on the proximal edge, five lands on B.Cu, one copper layer and no vias. The lane lands TB13 are replaced by it in the schematic and on the board.
 3. VLED and digital ground to the tab along the proximal edge from pod 9, crossing from the digital lane on F.Cu between pods 8 and 9 above the In1 shield.
 
 ## Open points
