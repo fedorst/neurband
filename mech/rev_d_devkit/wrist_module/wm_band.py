@@ -262,6 +262,7 @@ def band(size):
     for n in range(9):
         ss = [s_pod[n] - BACKING_W / 2 + BACKING_W * k / 30 for k in range(31)]
         gap = [STANDOFF if covered(s) else room(s)[0] for s in ss]
+        gap = [min(gap[max(i - 1, 0):i + 2]) for i in range(len(gap))]      # a step in the carrier is taken at its low side
         lo = [wrist.at(s, FLEX_T)[0] for s in ss]
         hi = [wrist.at(s, gg - BOND_T)[0] for s, gg in zip(ss, gap)]
         backing.append((n + 1, lo + hi[::-1]))
@@ -376,8 +377,10 @@ def band(size):
     Lb = P.lug_length("battery")
     bat = [(ub - gw, wb - 5.0), (ub - gw, wb + P.LUG_T + gw), (P.B_U_OUT + Lb + gw, wb + P.LUG_T + gw), (P.B_U_OUT + Lb + gw, wb - 1.0)]
     main = [P.side_to_world(1, fb, u, w) for u, w in bat]
+    main.append(wrist.at(s_pod[9] + POD_D[0] - 1.5, WEB_MID)[0])            # the webbing runs straight into and out of a sleeve
     for i in range(9, BL.N_PODS):
         main += [wrist.at(s_pod[i] + POD_D[0], WEB_MID)[0], wrist.at(s_pod[i] + POD_D[1], WEB_MID)[0]]
+    main.append(wrist.at(s_pod[15] + POD_D[1] + 1.5, WEB_MID)[0])
     ue = P.E_U_OUT + P.lug_length("emg")
     u_open = ue - P.E_LUG_BAR - gw
     lug = [(u_open, P.E_LUG_W_BAR - 1.5), (u_open, P.E_W_TOP + gw), (ue + gw, P.E_W_TOP + gw), (ue + gw, P.E_LUG_W_BAR - 1.0)]
@@ -390,7 +393,7 @@ def band(size):
                       "side_play_in_lug_mm": round(P.LUG_Y_SLOT - P.WEB_W / 2, 2),
                       "emg_strap_opening_mm": P.E_LUG_STRAP, "battery_strap_opening_mm": P.LUG_SLOT,
                       "sleeve_centre_to_pad_centre_mm": -BL.ROW_SHIFT_Y, "sleeve_opening_along_arm_mm": 2 * SLEEVE_HALF_Y,
-                      "pod16_to_emg_bar_free_span_mm": round(math.dist(main[-5], main[-4]), 1)}
+                      "pod16_to_emg_bar_free_span_mm": round(math.dist(main[-5], main[-4]) + 1.5, 1)}
 
     # ---- hinge locks and the flex across each hinge
     def closure_at(fold):
@@ -449,12 +452,32 @@ def band(size):
                 "bow_radius_at_most_closed_held_fold_mm": None if bow(hi_f)[1] is None else round(bow(hi_f)[1], 1),
                 "bow_height_at_most_closed_held_fold_mm": round(bow(hi_f)[0], 2)})
             continue
+        face = []                                           # the wedge spacer's face under its pod, in the shell's frame
+        n_wedge = 0 if kind == "emg" else 8
+        for k in range(-13, 14):
+            sx = s_pod[n_wedge] + k * 0.25
+            face.append(BL.to_side(side, fold, *wrist.at(sx, STANDOFF)[0]))
+
+        def face_gap(deg):
+            g_ = [G.gap(P.side_to_world(side, deg, u, w), near) for u, w in face]
+            return [round(min(g_), 2), round(max(g_), 2)]
+        nose_uw = spacers["emg"]["profile"] if kind == "emg" else None
+        natural = free - chord(fold)
         hinge[kind] = {
+            "slack_as_bonded_mm": round(natural, 3),
+            "after_bonding_at_the_open_end_of_the_backlash": {
+                "hinge_can_only_close_by_deg": round(backlash, 2), "slack_then_mm": round(natural + chord(fold) - chord(fold + backlash), 3),
+                "bow_height_mm": round(bow(fold + backlash)[0], 2), "bow_radius_mm": None if bow(fold + backlash)[1] is None else round(bow(fold + backlash)[1], 1)},
+            "if_bonded_at_the_closed_end_instead": {
+                "hinge_can_open_by_deg": round(backlash, 2), "flex_would_stretch_by_mm": round(max(0.0, chord(fold - backlash) - chord(fold) - natural), 3)},
+            "gap_under_wedge_spacer_face_mm": {"at_fitted_fold": face_gap(fold), "at_most_closed_held_fold": face_gap(hi_f), "at_most_open_held_fold": face_gap(lo_f)},
+            "backing_under_wedge_spacer_mm": {"at_most_closed_held_fold": round(face_gap(hi_f)[0] - FLEX_T - BOND_T, 2),
+                                              "at_most_open_held_fold": round(face_gap(lo_f)[1] - FLEX_T - BOND_T, 2)},
+            "shell_to_skin_mm": {"at_fitted_fold": round(gap(fold), 2), "at_most_closed_held_fold": round(gap(hi_f), 2)},
+            "backing_under_plain_shell_at_most_closed_held_fold_mm": round(gap(hi_f) - FLEX_T - BOND_T, 2),
             "bond_edge_limits": [],
             "plate_backlash_deg": round(backlash, 2), "plate_position_accuracy_deg": round(play - backlash / 2, 2),
-            "bonded_at_open_end_of_backlash_then_closed_by_backlash": {
-                "slack_added_mm": round(chord(lo_f) - chord(lo_f + backlash), 3), "bow_height_mm": round(bow(lo_f + backlash)[0], 2),
-                "bow_radius_mm": None if bow(lo_f + backlash)[1] is None else round(bow(lo_f + backlash)[1], 1)},
+
             "worn_fold_deg": fold, "plate_made_for_fold_deg": round(fold + P.LOCK_BIAS_DEG, 1),
             "side_stud_radius_mm": round(math.hypot(*P.stud_uw(kind)), 1), "stud_position_tolerance_mm": P.LINK_TOL,
             "plate_play_deg": round(play, 2),

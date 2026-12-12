@@ -132,7 +132,8 @@ LINK_TOL = 0.15            # where a side stud can sit in its hole: 0.05 mm clea
 C_STUD = (10.0, 3.2)       # centre shell studs at (+/-x, z) on the distal end wall
 E_STUD = (22.0, 1.2)       # EMG shell stud at (u, w)
 B_STUD = (20.5, 0.6)       # battery shell stud at (u, w)
-LOCK_BIAS_DEG = 0.5        # the plate is made for the fitted fold plus this, so that its play never opens a hinge past the fitted fold
+LOCK_BIAS_DEG = 0.0        # the plate is made for the fitted fold. The pad regions are bonded with each hinge at the open end
+                           # of the plate's backlash, so later movement can only add slack to the flex across the hinge.
 
 
 def stud_uw(kind):

@@ -296,12 +296,15 @@ try:
             band_parts = parts
             extra = {}
             for cn in ("flat_cable", "cell", "cell_wires", "centre_board", "emg_board"):
-                for bn in ("_flex_root", "spacer_emg", "spacer_battery", "spacer_centre_emg", "spacer_centre_battery", "fit_plate"):
+                for bn in ("spacer_emg", "spacer_battery", "spacer_centre_emg", "spacer_centre_battery", "fit_plate"):
                     v = band_cad.vol(contents[cn], parts[bn][0])
                     if v > 1e-4:
                         extra[f"{cn} in {bn}"] = round(v, 4)
             checks["band"][size]["contents_overlaps_mm3"] = extra
-            checks["band"][size]["flex_root_to_emg_board_parts_mm"] = band_cad.gap(parts["_flex_root"][0], contents["emg_board"])
+            others = Part.makeCompound([emg_world] + [sh for n, sh in emg_px if not n.startswith("J2")])
+            checks["band"][size]["flex_root_in_emg_board_and_parts_other_than_j2_mm3"] = round(band_cad.vol(parts["_flex_root"][0], others), 4)
+            checks["band"][size]["flex_root_to_emg_board_and_parts_other_than_j2_mm"] = band_cad.gap(parts["_flex_root"][0], others)
+            checks["band"][size]["flex_tail_inside_j2_envelope_mm3"] = round(band_cad.vol(parts["_flex_root"][0], dict(emg_px)["J2_electrode_connector"]), 3)
         log(f"band {size}: " + json.dumps(checks["band"][size]))
     json.dump(checks, open(os.path.join(HERE, 'assembly_checks.json'), 'w'), indent=1)
     log(json.dumps(checks, indent=1))

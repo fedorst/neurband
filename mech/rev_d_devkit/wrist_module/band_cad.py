@@ -110,7 +110,9 @@ def build(size, loc, log, band=None):
     out["webbing_return"] = (ribbon(b["web"]["return"][1:], P.WEB_T / 2, -P.WEB_W / 2, P.WEB_W / 2), C_WEB)
     # fit plate on the distal end faces: bars from stud to hinge axis to stud, with a hole for each of the four studs
     se, sb = P.side_to_world(-1, fe, *P.E_STUD), P.side_to_world(1, fb, *P.B_STUD)
-    path = [se, (-P.X_HINGE, P.Z_HINGE), (-P.C_STUD[0], P.C_STUD[1]), (P.C_STUD[0], P.C_STUD[1]), (P.X_HINGE, P.Z_HINGE), sb]
+    # the bars turn at a point beside each hinge axis on the side shell's end face, above its underside
+    je, jb = P.side_to_world(-1, fe, 0.3, 0.9), P.side_to_world(1, fb, 0.3, 0.6)
+    path = [se, je, (-P.C_STUD[0], P.C_STUD[1]), (P.C_STUD[0], P.C_STUD[1]), jb, sb]
     y1 = -P.Y_HALF_OUT - 0.02
     plate = ribbon(path, P.LINK_W / 2, y1 - P.LINK_T, y1)
     plate = C.fuse([plate, C.cyl_y(P.LINK_W / 2, y1 - P.LINK_T, y1, *path[0]), C.cyl_y(P.LINK_W / 2, y1 - P.LINK_T, y1, *path[-1])])

@@ -37,7 +37,7 @@ def build(log):
 
     def m(poly):
         return [(SIGN * u, w) for u, w in poly]
-    cheek = [(u0 - 0.1, w0)] + lug['cheek'][1:-1] + [(u0 - 0.1, P.E_W_TOP)]
+    cheek = lug['cheek']
     former = [(u0 - 0.1, 0.0)] + lug['former'][1:] + [(u0 - 0.1, P.E_FORMER_R)]
     parts = [C.extrude_xz(m(cheek), yf, P.LUG_Y_OUT), C.extrude_xz(m(cheek), -P.LUG_Y_OUT, -yf),
              C.extrude_xz(m(lug['rib']), -yf - 0.05, yf + 0.05), C.extrude_xz(m(lug['bar']), -yf - 0.05, yf + 0.05),
