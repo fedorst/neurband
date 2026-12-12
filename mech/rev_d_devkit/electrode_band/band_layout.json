@@ -101,6 +101,26 @@
    "size": "S",
    "circumference_mm": 141.98999293069036,
    "flex_pitch_mm": 8.2,
+   "pod_arc_positions_mm": [
+    -35.621,
+    -27.463,
+    -19.321,
+    -11.156,
+    -2.975,
+    5.215,
+    13.392,
+    21.551,
+    29.691,
+    37.858,
+    46.004,
+    54.152,
+    62.322,
+    70.508,
+    78.696,
+    86.868
+   ],
+   "pod16_nearer_j2_than_skin_pitch_mm": 0.51,
+   "closure_if_pitch_were_on_the_skin_mm": 8.42,
    "fold_deg": {
     "emg": 68.4,
     "battery": 66.6
@@ -137,60 +157,60 @@
     },
     {
      "pod": 2,
-     "s_mm": -27.4,
+     "s_mm": -27.5,
      "sensor": null,
-     "x_mm": -23.9,
-     "z_mm": -9.9,
+     "x_mm": -24.0,
+     "z_mm": -10.0,
      "zone": "EMG shell",
      "room_mm": 0.8,
      "room_at_pad_edges_mm": [
       1.02,
-      0.96
+      0.95
      ],
      "carrier": "pad on the shell's underside",
      "spacer_mm": null
     },
     {
      "pod": 3,
-     "s_mm": -19.2,
+     "s_mm": -19.3,
      "sensor": null,
      "x_mm": -18.6,
      "z_mm": -3.9,
      "zone": "EMG hinge",
-     "room_mm": 2.69,
+     "room_mm": 2.75,
      "room_at_pad_edges_mm": [
-      1.55,
-      1.74
+      1.51,
+      1.76
      ],
      "carrier": "printed spacer under the shell",
      "spacer_mm": [
-      0.8,
-      0.99
+      0.76,
+      1.01
      ]
     },
     {
      "pod": 4,
-     "s_mm": -11.0,
+     "s_mm": -11.2,
      "sensor": null,
-     "x_mm": -11.0,
+     "x_mm": -11.1,
      "z_mm": -0.9,
      "zone": "centre shell",
-     "room_mm": 1.16,
+     "room_mm": 1.18,
      "room_at_pad_edges_mm": [
-      1.46,
+      1.48,
       0.95
      ],
      "carrier": "printed spacer under the shell",
      "spacer_mm": [
-      0.71,
+      0.73,
       0.0
      ]
     },
     {
      "pod": 5,
-     "s_mm": -2.8,
+     "s_mm": -3.0,
      "sensor": null,
-     "x_mm": -2.8,
+     "x_mm": -3.0,
      "z_mm": -0.0,
      "zone": "centre shell",
      "room_mm": 0.78,
@@ -203,99 +223,99 @@
     },
     {
      "pod": 6,
-     "s_mm": 5.4,
+     "s_mm": 5.2,
      "sensor": null,
-     "x_mm": 5.4,
+     "x_mm": 5.2,
      "z_mm": -0.1,
      "zone": "centre shell",
-     "room_mm": 0.9,
+     "room_mm": 0.89,
      "room_at_pad_edges_mm": [
-      0.77,
-      0.98
+      0.76,
+      0.97
      ],
      "carrier": "pad on the shell's underside",
      "spacer_mm": null
     },
     {
      "pod": 7,
-     "s_mm": 13.6,
+     "s_mm": 13.4,
      "sensor": null,
-     "x_mm": 13.4,
-     "z_mm": -1.6,
+     "x_mm": 13.3,
+     "z_mm": -1.5,
      "zone": "centre shell",
-     "room_mm": 1.39,
+     "room_mm": 1.37,
      "room_at_pad_edges_mm": [
-      1.09,
-      1.92
+      1.07,
+      1.88
      ],
      "carrier": "printed spacer under the shell",
      "spacer_mm": [
       0.0,
-      1.17
+      1.13
      ]
     },
     {
      "pod": 8,
-     "s_mm": 21.8,
+     "s_mm": 21.6,
      "sensor": null,
-     "x_mm": 20.6,
-     "z_mm": -5.4,
+     "x_mm": 20.4,
+     "z_mm": -5.3,
      "zone": "battery hinge",
-     "room_mm": 2.04,
+     "room_mm": 2.14,
      "room_at_pad_edges_mm": [
-      2.39,
-      1.02
+      2.32,
+      1.07
      ],
      "carrier": "printed spacer under the shell",
      "spacer_mm": [
-      1.64,
+      1.57,
       0.0
      ]
     },
     {
      "pod": 9,
-     "s_mm": 30.0,
+     "s_mm": 29.7,
      "sensor": null,
-     "x_mm": 24.8,
-     "z_mm": -12.3,
+     "x_mm": 24.7,
+     "z_mm": -12.1,
      "zone": "battery shell",
-     "room_mm": 0.95,
+     "room_mm": 0.91,
      "room_at_pad_edges_mm": [
-      0.79,
-      1.78
+      0.81,
+      1.69
      ],
      "carrier": "printed spacer under the shell",
      "spacer_mm": [
       0.0,
-      1.03
+      0.94
      ]
     },
     {
      "pod": 10,
-     "s_mm": 38.2,
+     "s_mm": 37.9,
      "sensor": "press",
      "x_mm": 25.2,
-     "z_mm": -20.5,
+     "z_mm": -20.2,
      "zone": "battery shell",
-     "room_mm": 3.78,
+     "room_mm": 3.63,
      "room_at_pad_edges_mm": [
-      2.41,
-      5.56
+      2.28,
+      5.36
      ],
      "carrier": "printed spacer under the shell",
      "spacer_mm": [
-      1.66,
-      4.81
+      1.53,
+      4.61
      ],
      "sensor_needs_mm": 2.4,
      "sensor_fits": true
     },
     {
      "pod": 11,
-     "s_mm": 46.4,
+     "s_mm": 46.0,
      "sensor": "acc",
-     "x_mm": 22.5,
-     "z_mm": -28.1,
+     "x_mm": 22.7,
+     "z_mm": -27.8,
      "zone": "free band",
      "room_mm": 4.9,
      "carrier": "pod on the strap",
@@ -305,10 +325,10 @@
     },
     {
      "pod": 12,
-     "s_mm": 54.6,
+     "s_mm": 54.2,
      "sensor": "press",
-     "x_mm": 16.1,
-     "z_mm": -33.1,
+     "x_mm": 16.5,
+     "z_mm": -32.9,
      "zone": "free band",
      "room_mm": 4.9,
      "carrier": "pod on the strap",
@@ -318,10 +338,10 @@
     },
     {
      "pod": 13,
-     "s_mm": 62.8,
+     "s_mm": 62.3,
      "sensor": "ppg",
-     "x_mm": 8.2,
-     "z_mm": -35.2,
+     "x_mm": 8.7,
+     "z_mm": -35.1,
      "zone": "free band",
      "room_mm": 4.9,
      "carrier": "pod on the strap",
@@ -331,9 +351,9 @@
     },
     {
      "pod": 14,
-     "s_mm": 71.0,
+     "s_mm": 70.5,
      "sensor": "press",
-     "x_mm": 0.0,
+     "x_mm": 0.5,
      "z_mm": -35.6,
      "zone": "free band",
      "room_mm": 4.9,
@@ -344,10 +364,10 @@
     },
     {
      "pod": 15,
-     "s_mm": -62.8,
+     "s_mm": -63.3,
      "sensor": "acc",
-     "x_mm": -8.2,
-     "z_mm": -35.2,
+     "x_mm": -7.7,
+     "z_mm": -35.3,
      "zone": "free band",
      "room_mm": 4.9,
      "carrier": "pod on the strap",
@@ -357,10 +377,10 @@
     },
     {
      "pod": 16,
-     "s_mm": -54.6,
+     "s_mm": -55.1,
      "sensor": "press",
-     "x_mm": -16.1,
-     "z_mm": -33.1,
+     "x_mm": -15.6,
+     "z_mm": -33.3,
      "zone": "free band",
      "room_mm": 4.9,
      "carrier": "pod on the strap",
@@ -373,7 +393,7 @@
    "pods_on_strap": 6,
    "link_between_free_pods_mm": 1.2,
    "tightest_free_link": {
-    "bend_radius_mm": 2.16,
+    "bend_radius_mm": 2.21,
     "between_pods": [
      10,
      11
@@ -381,10 +401,10 @@
     "limit_mm": 2.0,
     "ok": true
    },
-   "clear_skin_at_closure_mm": 8.4,
+   "clear_skin_at_closure_mm": 8.93,
    "closure_minimum_mm": 8.0,
-   "closure_with_straight_8.3_mm_lug_mm": 7.1,
-   "pod16_body_to_emg_strap_bar_mm": 15.8,
+   "closure_with_straight_8.3_mm_lug_mm": 7.58,
+   "pod16_body_to_emg_strap_bar_mm": 16.5,
    "emg_lug_length_mm": 7.7,
    "covered_by_electrodes_pct": 92.0,
    "largest_pitch_that_closes_mm": 8.23,
@@ -396,6 +416,26 @@
    "size": "M",
    "circumference_mm": 161.97238743840757,
    "flex_pitch_mm": 9.5,
+   "pod_arc_positions_mm": [
+    -36.664,
+    -27.222,
+    -17.771,
+    -8.298,
+    1.19,
+    10.674,
+    20.142,
+    29.587,
+    39.036,
+    48.499,
+    57.939,
+    67.401,
+    76.88,
+    86.371,
+    95.848,
+    105.307
+   ],
+   "pod16_nearer_j2_than_skin_pitch_mm": 0.53,
+   "closure_if_pitch_were_on_the_skin_mm": 8.35,
    "fold_deg": {
     "emg": 56.3,
     "battery": 55.2
@@ -437,10 +477,10 @@
      "x_mm": -25.1,
      "z_mm": -7.9,
      "zone": "EMG shell",
-     "room_mm": 0.78,
+     "room_mm": 0.79,
      "room_at_pad_edges_mm": [
-      1.02,
-      1.32
+      1.03,
+      1.3
      ],
      "carrier": "printed spacer under the shell",
      "spacer_mm": [
@@ -450,42 +490,42 @@
     },
     {
      "pod": 3,
-     "s_mm": -17.7,
+     "s_mm": -17.8,
      "sensor": null,
-     "x_mm": -17.4,
-     "z_mm": -2.5,
+     "x_mm": -17.5,
+     "z_mm": -2.6,
      "zone": "centre shell",
-     "room_mm": 1.51,
+     "room_mm": 1.53,
      "room_at_pad_edges_mm": [
-      2.45,
-      1.13
+      2.4,
+      1.14
      ],
      "carrier": "printed spacer under the shell",
      "spacer_mm": [
-      1.7,
+      1.65,
       0.0
      ]
     },
     {
      "pod": 4,
-     "s_mm": -8.2,
+     "s_mm": -8.3,
      "sensor": null,
-     "x_mm": -8.2,
-     "z_mm": -0.3,
+     "x_mm": -8.3,
+     "z_mm": -0.4,
      "zone": "centre shell",
      "room_mm": 0.88,
      "room_at_pad_edges_mm": [
-      1.02,
-      0.85
+      1.04,
+      0.86
      ],
      "carrier": "pad on the shell's underside",
      "spacer_mm": null
     },
     {
      "pod": 5,
-     "s_mm": 1.3,
+     "s_mm": 1.2,
      "sensor": null,
-     "x_mm": 1.3,
+     "x_mm": 1.2,
      "z_mm": -0.0,
      "zone": "centre shell",
      "room_mm": 0.75,
@@ -498,12 +538,12 @@
     },
     {
      "pod": 6,
-     "s_mm": 10.8,
+     "s_mm": 10.7,
      "sensor": null,
-     "x_mm": 10.8,
+     "x_mm": 10.6,
      "z_mm": -0.7,
      "zone": "centre shell",
-     "room_mm": 0.98,
+     "room_mm": 0.97,
      "room_at_pad_edges_mm": [
       0.88,
       1.11
@@ -513,64 +553,64 @@
     },
     {
      "pod": 7,
-     "s_mm": 20.3,
+     "s_mm": 20.1,
      "sensor": null,
-     "x_mm": 19.8,
-     "z_mm": -3.6,
+     "x_mm": 19.6,
+     "z_mm": -3.5,
      "zone": "battery hinge",
-     "room_mm": 2.44,
+     "room_mm": 2.35,
      "room_at_pad_edges_mm": [
-      1.42,
-      1.54
+      1.39,
+      1.6
      ],
      "carrier": "printed spacer under the shell",
      "spacer_mm": [
-      0.67,
-      0.79
+      0.64,
+      0.85
      ]
     },
     {
      "pod": 8,
-     "s_mm": 29.8,
+     "s_mm": 29.6,
      "sensor": null,
-     "x_mm": 26.6,
-     "z_mm": -10.0,
+     "x_mm": 26.5,
+     "z_mm": -9.8,
      "zone": "battery shell",
-     "room_mm": 0.81,
+     "room_mm": 0.79,
      "room_at_pad_edges_mm": [
-      0.89,
-      1.43
+      0.92,
+      1.36
      ],
      "carrier": "printed spacer under the shell",
      "spacer_mm": [
       0.0,
-      0.68
+      0.61
      ]
     },
     {
      "pod": 9,
-     "s_mm": 39.3,
+     "s_mm": 39.0,
      "sensor": null,
      "x_mm": 28.9,
-     "z_mm": -19.2,
+     "z_mm": -18.9,
      "zone": "battery shell",
-     "room_mm": 4.2,
+     "room_mm": 4.03,
      "room_at_pad_edges_mm": [
-      2.55,
-      6.08
+      2.42,
+      5.89
      ],
      "carrier": "printed spacer under the shell",
      "spacer_mm": [
-      1.8,
-      5.33
+      1.67,
+      5.14
      ]
     },
     {
      "pod": 10,
-     "s_mm": 48.8,
+     "s_mm": 48.5,
      "sensor": "press",
-     "x_mm": 27.6,
-     "z_mm": -28.5,
+     "x_mm": 27.8,
+     "z_mm": -28.2,
      "zone": "free band",
      "room_mm": 4.9,
      "carrier": "pod on the strap",
@@ -580,10 +620,10 @@
     },
     {
      "pod": 11,
-     "s_mm": 58.3,
+     "s_mm": 57.9,
      "sensor": "acc",
-     "x_mm": 21.8,
-     "z_mm": -35.8,
+     "x_mm": 22.1,
+     "z_mm": -35.6,
      "zone": "free band",
      "room_mm": 4.9,
      "carrier": "pod on the strap",
@@ -593,10 +633,10 @@
     },
     {
      "pod": 12,
-     "s_mm": 67.8,
+     "s_mm": 67.4,
      "sensor": "press",
-     "x_mm": 13.1,
-     "z_mm": -39.5,
+     "x_mm": 13.5,
+     "z_mm": -39.4,
      "zone": "free band",
      "room_mm": 4.9,
      "carrier": "pod on the strap",
@@ -606,9 +646,9 @@
     },
     {
      "pod": 13,
-     "s_mm": 77.3,
+     "s_mm": 76.9,
      "sensor": "ppg",
-     "x_mm": 3.6,
+     "x_mm": 4.1,
      "z_mm": -40.6,
      "zone": "free band",
      "room_mm": 4.9,
@@ -619,9 +659,9 @@
     },
     {
      "pod": 14,
-     "s_mm": -75.1,
+     "s_mm": -75.6,
      "sensor": "press",
-     "x_mm": -5.8,
+     "x_mm": -5.4,
      "z_mm": -40.5,
      "zone": "free band",
      "room_mm": 4.9,
@@ -632,10 +672,10 @@
     },
     {
      "pod": 15,
-     "s_mm": -65.6,
+     "s_mm": -66.1,
      "sensor": "acc",
-     "x_mm": -15.2,
-     "z_mm": -38.9,
+     "x_mm": -14.7,
+     "z_mm": -39.1,
      "zone": "free band",
      "room_mm": 4.9,
      "carrier": "pod on the strap",
@@ -645,10 +685,10 @@
     },
     {
      "pod": 16,
-     "s_mm": -56.1,
+     "s_mm": -56.7,
      "sensor": "press",
-     "x_mm": -23.5,
-     "z_mm": -34.5,
+     "x_mm": -23.1,
+     "z_mm": -34.8,
      "zone": "free band",
      "room_mm": 4.9,
      "carrier": "pod on the strap",
@@ -669,12 +709,12 @@
     "limit_mm": 2.0,
     "ok": true
    },
-   "clear_skin_at_closure_mm": 8.4,
+   "clear_skin_at_closure_mm": 8.88,
    "closure_minimum_mm": 8.0,
-   "closure_with_straight_8.3_mm_lug_mm": 6.9,
-   "pod16_body_to_emg_strap_bar_mm": 15.9,
+   "closure_with_straight_8.3_mm_lug_mm": 7.43,
+   "pod16_body_to_emg_strap_bar_mm": 16.6,
    "emg_lug_length_mm": 7.7,
-   "covered_by_electrodes_pct": 93.0,
+   "covered_by_electrodes_pct": 92.0,
    "largest_pitch_that_closes_mm": 9.52,
    "chain_length_pad_edge_to_pad_edge_mm": 149.0,
    "two_way_farthest_pod_from_emg_wall_mm": 112.2,
@@ -684,6 +724,26 @@
    "size": "L",
    "circumference_mm": 175.996947566657,
    "flex_pitch_mm": 9.5,
+   "pod_arc_positions_mm": [
+    -37.003,
+    -27.559,
+    -18.101,
+    -8.625,
+    0.864,
+    10.351,
+    19.824,
+    29.279,
+    38.724,
+    48.196,
+    57.643,
+    67.095,
+    76.567,
+    86.052,
+    95.542,
+    105.02
+   ],
+   "pod16_nearer_j2_than_skin_pitch_mm": 0.48,
+   "closure_if_pitch_were_on_the_skin_mm": 22.27,
    "fold_deg": {
     "emg": 49.2,
     "battery": 48.5
@@ -720,7 +780,7 @@
     },
     {
      "pod": 2,
-     "s_mm": -27.5,
+     "s_mm": -27.6,
      "sensor": null,
      "x_mm": -25.9,
      "z_mm": -7.1,
@@ -728,7 +788,7 @@
      "room_mm": 0.78,
      "room_at_pad_edges_mm": [
       1.08,
-      1.32
+      1.3
      ],
      "carrier": "printed spacer under the shell",
      "spacer_mm": [
@@ -738,42 +798,42 @@
     },
     {
      "pod": 3,
-     "s_mm": -18.0,
+     "s_mm": -18.1,
      "sensor": null,
-     "x_mm": -17.8,
+     "x_mm": -17.9,
      "z_mm": -2.3,
      "zone": "centre shell",
-     "room_mm": 1.24,
+     "room_mm": 1.25,
      "room_at_pad_edges_mm": [
-      2.21,
+      2.23,
       0.96
      ],
      "carrier": "printed spacer under the shell",
      "spacer_mm": [
-      1.46,
+      1.48,
       0.0
      ]
     },
     {
      "pod": 4,
-     "s_mm": -8.5,
+     "s_mm": -8.6,
      "sensor": null,
-     "x_mm": -8.5,
-     "z_mm": -0.3,
+     "x_mm": -8.6,
+     "z_mm": -0.4,
      "zone": "centre shell",
      "room_mm": 0.84,
      "room_at_pad_edges_mm": [
-      0.95,
-      0.85
+      0.96,
+      0.86
      ],
      "carrier": "pad on the shell's underside",
      "spacer_mm": null
     },
     {
      "pod": 5,
-     "s_mm": 1.0,
+     "s_mm": 0.9,
      "sensor": null,
-     "x_mm": 1.0,
+     "x_mm": 0.9,
      "z_mm": -0.0,
      "zone": "centre shell",
      "room_mm": 0.75,
@@ -786,76 +846,76 @@
     },
     {
      "pod": 6,
-     "s_mm": 10.5,
+     "s_mm": 10.4,
      "sensor": null,
-     "x_mm": 10.5,
+     "x_mm": 10.3,
      "z_mm": -0.6,
      "zone": "centre shell",
-     "room_mm": 0.88,
+     "room_mm": 0.87,
      "room_at_pad_edges_mm": [
       0.85,
-      0.94
+      0.93
      ],
      "carrier": "pad on the shell's underside",
      "spacer_mm": null
     },
     {
      "pod": 7,
-     "s_mm": 20.0,
+     "s_mm": 19.8,
      "sensor": null,
-     "x_mm": 19.6,
+     "x_mm": 19.5,
      "z_mm": -3.0,
      "zone": "battery hinge",
-     "room_mm": 1.84,
+     "room_mm": 1.77,
      "room_at_pad_edges_mm": [
-      1.09,
-      1.67
+      1.08,
+      1.72
      ],
      "carrier": "printed spacer under the shell",
      "spacer_mm": [
       0.0,
-      0.92
+      0.97
      ]
     },
     {
      "pod": 8,
-     "s_mm": 29.5,
+     "s_mm": 29.3,
      "sensor": null,
-     "x_mm": 27.3,
-     "z_mm": -8.5,
+     "x_mm": 27.1,
+     "z_mm": -8.4,
      "zone": "battery shell",
-     "room_mm": 0.76,
+     "room_mm": 0.75,
      "room_at_pad_edges_mm": [
-      0.98,
-      1.15
+      1.02,
+      1.1
      ],
      "carrier": "pad on the shell's underside",
      "spacer_mm": null
     },
     {
      "pod": 9,
-     "s_mm": 39.0,
+     "s_mm": 38.7,
      "sensor": null,
-     "x_mm": 31.1,
-     "z_mm": -17.1,
+     "x_mm": 31.0,
+     "z_mm": -16.8,
      "zone": "battery shell",
-     "room_mm": 3.6,
+     "room_mm": 3.45,
      "room_at_pad_edges_mm": [
-      2.07,
-      5.53
+      1.97,
+      5.35
      ],
      "carrier": "printed spacer under the shell",
      "spacer_mm": [
-      1.32,
-      4.78
+      1.22,
+      4.6
      ]
     },
     {
      "pod": 10,
-     "s_mm": 48.5,
+     "s_mm": 48.2,
      "sensor": "press",
-     "x_mm": 31.1,
-     "z_mm": -26.6,
+     "x_mm": 31.2,
+     "z_mm": -26.3,
      "zone": "free band",
      "room_mm": 4.9,
      "carrier": "pod on the strap",
@@ -865,10 +925,10 @@
     },
     {
      "pod": 11,
-     "s_mm": 58.0,
+     "s_mm": 57.6,
      "sensor": "acc",
-     "x_mm": 27.6,
-     "z_mm": -35.3,
+     "x_mm": 27.8,
+     "z_mm": -35.0,
      "zone": "free band",
      "room_mm": 4.9,
      "carrier": "pod on the strap",
@@ -878,10 +938,10 @@
     },
     {
      "pod": 12,
-     "s_mm": 67.5,
+     "s_mm": 67.1,
      "sensor": "press",
-     "x_mm": 20.1,
-     "z_mm": -40.9,
+     "x_mm": 20.4,
+     "z_mm": -40.8,
      "zone": "free band",
      "room_mm": 4.9,
      "carrier": "pod on the strap",
@@ -891,9 +951,9 @@
     },
     {
      "pod": 13,
-     "s_mm": 77.0,
+     "s_mm": 76.6,
      "sensor": "ppg",
-     "x_mm": 11.0,
+     "x_mm": 11.4,
      "z_mm": -43.5,
      "zone": "free band",
      "room_mm": 4.9,
@@ -904,9 +964,9 @@
     },
     {
      "pod": 14,
-     "s_mm": 86.5,
+     "s_mm": 86.1,
      "sensor": "press",
-     "x_mm": 1.5,
+     "x_mm": 1.9,
      "z_mm": -44.2,
      "zone": "free band",
      "room_mm": 4.9,
@@ -917,9 +977,9 @@
     },
     {
      "pod": 15,
-     "s_mm": -80.0,
+     "s_mm": -80.5,
      "sensor": "acc",
-     "x_mm": -8.0,
+     "x_mm": -7.5,
      "z_mm": -43.9,
      "zone": "free band",
      "room_mm": 4.9,
@@ -930,10 +990,10 @@
     },
     {
      "pod": 16,
-     "s_mm": -70.5,
+     "s_mm": -71.0,
      "sensor": "press",
-     "x_mm": -17.3,
-     "z_mm": -42.0,
+     "x_mm": -16.8,
+     "z_mm": -42.2,
      "zone": "free band",
      "room_mm": 4.9,
      "carrier": "pod on the strap",
@@ -946,7 +1006,7 @@
    "pods_on_strap": 7,
    "link_between_free_pods_mm": 2.5,
    "tightest_free_link": {
-    "bend_radius_mm": 4.63,
+    "bend_radius_mm": 4.71,
     "between_pods": [
      10,
      11
@@ -954,10 +1014,10 @@
     "limit_mm": 2.0,
     "ok": true
    },
-   "clear_skin_at_closure_mm": 22.3,
+   "clear_skin_at_closure_mm": 22.75,
    "closure_minimum_mm": 8.0,
-   "closure_with_straight_8.3_mm_lug_mm": 20.5,
-   "pod16_body_to_emg_strap_bar_mm": 30.1,
+   "closure_with_straight_8.3_mm_lug_mm": 20.97,
+   "pod16_body_to_emg_strap_bar_mm": 30.5,
    "emg_lug_length_mm": 7.7,
    "covered_by_electrodes_pct": 85.0,
    "largest_pitch_that_closes_mm": 10.45,
@@ -969,6 +1029,26 @@
    "size": "XL",
    "circumference_mm": 190.9761497896191,
    "flex_pitch_mm": 9.5,
+   "pod_arc_positions_mm": [
+    -37.654,
+    -28.205,
+    -18.741,
+    -9.263,
+    0.227,
+    9.716,
+    19.194,
+    28.657,
+    38.106,
+    47.57,
+    57.036,
+    66.484,
+    75.947,
+    85.424,
+    94.913,
+    104.403
+   ],
+   "pod16_nearer_j2_than_skin_pitch_mm": 0.44,
+   "closure_if_pitch_were_on_the_skin_mm": 37.82,
    "fold_deg": {
     "emg": 42.9,
     "battery": 42.3
@@ -1007,13 +1087,13 @@
      "pod": 2,
      "s_mm": -28.2,
      "sensor": null,
-     "x_mm": -26.8,
+     "x_mm": -26.9,
      "z_mm": -6.6,
      "zone": "EMG shell",
      "room_mm": 0.79,
      "room_at_pad_edges_mm": [
       1.13,
-      1.2
+      1.18
      ],
      "carrier": "pad on the shell's underside",
      "spacer_mm": null
@@ -1022,30 +1102,30 @@
      "pod": 3,
      "s_mm": -18.7,
      "sensor": null,
-     "x_mm": -18.4,
-     "z_mm": -2.2,
+     "x_mm": -18.5,
+     "z_mm": -2.3,
      "zone": "centre shell",
-     "room_mm": 1.02,
+     "room_mm": 1.05,
      "room_at_pad_edges_mm": [
-      1.94,
-      0.8
+      1.97,
+      0.81
      ],
      "carrier": "printed spacer under the shell",
      "spacer_mm": [
-      1.19,
+      1.22,
       0.0
      ]
     },
     {
      "pod": 4,
-     "s_mm": -9.2,
+     "s_mm": -9.3,
      "sensor": null,
-     "x_mm": -9.1,
+     "x_mm": -9.3,
      "z_mm": -0.4,
      "zone": "centre shell",
-     "room_mm": 0.79,
+     "room_mm": 0.8,
      "room_at_pad_edges_mm": [
-      0.84,
+      0.83,
       0.87
      ],
      "carrier": "pad on the shell's underside",
@@ -1053,9 +1133,9 @@
     },
     {
      "pod": 5,
-     "s_mm": 0.3,
+     "s_mm": 0.2,
      "sensor": null,
-     "x_mm": 0.3,
+     "x_mm": 0.2,
      "z_mm": -0.0,
      "zone": "centre shell",
      "room_mm": 0.75,
@@ -1068,76 +1148,76 @@
     },
     {
      "pod": 6,
-     "s_mm": 9.8,
+     "s_mm": 9.7,
      "sensor": null,
-     "x_mm": 9.8,
+     "x_mm": 9.7,
      "z_mm": -0.4,
      "zone": "centre shell",
      "room_mm": 0.8,
      "room_at_pad_edges_mm": [
       0.85,
-      0.81
+      0.82
      ],
      "carrier": "pad on the shell's underside",
      "spacer_mm": null
     },
     {
      "pod": 7,
-     "s_mm": 19.3,
+     "s_mm": 19.2,
      "sensor": null,
-     "x_mm": 19.1,
+     "x_mm": 19.0,
      "z_mm": -2.4,
      "zone": "battery hinge",
-     "room_mm": 1.24,
+     "room_mm": 1.2,
      "room_at_pad_edges_mm": [
-      0.83,
-      1.84
+      0.82,
+      1.88
      ],
      "carrier": "printed spacer under the shell",
      "spacer_mm": [
       0.0,
-      1.09
+      1.13
      ]
     },
     {
      "pod": 8,
-     "s_mm": 28.8,
+     "s_mm": 28.7,
      "sensor": null,
-     "x_mm": 27.4,
-     "z_mm": -7.0,
+     "x_mm": 27.2,
+     "z_mm": -6.9,
      "zone": "battery shell",
      "room_mm": 0.78,
      "room_at_pad_edges_mm": [
-      1.12,
-      0.94
+      1.16,
+      0.92
      ],
      "carrier": "pad on the shell's underside",
      "spacer_mm": null
     },
     {
      "pod": 9,
-     "s_mm": 38.3,
+     "s_mm": 38.1,
      "sensor": null,
      "x_mm": 32.7,
-     "z_mm": -14.7,
+     "z_mm": -14.5,
      "zone": "battery shell",
-     "room_mm": 2.85,
+     "room_mm": 2.74,
      "room_at_pad_edges_mm": [
-      1.6,
-      4.6
+      1.53,
+      4.45
      ],
      "carrier": "printed spacer under the shell",
      "spacer_mm": [
-      0.85,
-      3.85
+      0.78,
+      3.7
      ]
     },
     {
      "pod": 10,
-     "s_mm": 47.8,
+     "s_mm": 47.6,
      "sensor": "press",
      "x_mm": 34.0,
-     "z_mm": -24.1,
+     "z_mm": -23.8,
      "zone": "free band",
      "room_mm": 4.9,
      "carrier": "pod on the strap",
@@ -1147,10 +1227,10 @@
     },
     {
      "pod": 11,
-     "s_mm": 57.3,
+     "s_mm": 57.0,
      "sensor": "acc",
-     "x_mm": 32.7,
-     "z_mm": -33.4,
+     "x_mm": 32.8,
+     "z_mm": -33.1,
      "zone": "free band",
      "room_mm": 4.9,
      "carrier": "pod on the strap",
@@ -1160,10 +1240,10 @@
     },
     {
      "pod": 12,
-     "s_mm": 66.8,
+     "s_mm": 66.5,
      "sensor": "press",
-     "x_mm": 27.2,
-     "z_mm": -41.1,
+     "x_mm": 27.5,
+     "z_mm": -40.8,
      "zone": "free band",
      "room_mm": 4.9,
      "carrier": "pod on the strap",
@@ -1173,10 +1253,10 @@
     },
     {
      "pod": 13,
-     "s_mm": 76.3,
+     "s_mm": 75.9,
      "sensor": "ppg",
-     "x_mm": 18.9,
-     "z_mm": -45.6,
+     "x_mm": 19.3,
+     "z_mm": -45.4,
      "zone": "free band",
      "room_mm": 4.9,
      "carrier": "pod on the strap",
@@ -1186,9 +1266,9 @@
     },
     {
      "pod": 14,
-     "s_mm": 85.8,
+     "s_mm": 85.4,
      "sensor": "press",
-     "x_mm": 9.6,
+     "x_mm": 10.0,
      "z_mm": -47.5,
      "zone": "free band",
      "room_mm": 4.9,
@@ -1199,9 +1279,9 @@
     },
     {
      "pod": 15,
-     "s_mm": 95.3,
+     "s_mm": 94.9,
      "sensor": "acc",
-     "x_mm": 0.1,
+     "x_mm": 0.6,
      "z_mm": -47.9,
      "zone": "free band",
      "room_mm": 4.9,
@@ -1212,9 +1292,9 @@
     },
     {
      "pod": 16,
-     "s_mm": -86.1,
+     "s_mm": -86.6,
      "sensor": "press",
-     "x_mm": -9.3,
+     "x_mm": -8.9,
      "z_mm": -47.6,
      "zone": "free band",
      "room_mm": 4.9,
@@ -1228,7 +1308,7 @@
    "pods_on_strap": 7,
    "link_between_free_pods_mm": 2.5,
    "tightest_free_link": {
-    "bend_radius_mm": 4.84,
+    "bend_radius_mm": 4.85,
     "between_pods": [
      11,
      12
@@ -1236,12 +1316,12 @@
     "limit_mm": 2.0,
     "ok": true
    },
-   "clear_skin_at_closure_mm": 37.8,
+   "clear_skin_at_closure_mm": 38.26,
    "closure_minimum_mm": 8.0,
-   "closure_with_straight_8.3_mm_lug_mm": 36.0,
-   "pod16_body_to_emg_strap_bar_mm": 43.5,
+   "closure_with_straight_8.3_mm_lug_mm": 36.39,
+   "pod16_body_to_emg_strap_bar_mm": 43.9,
    "emg_lug_length_mm": 7.7,
-   "covered_by_electrodes_pct": 79.0,
+   "covered_by_electrodes_pct": 78.0,
    "largest_pitch_that_closes_mm": 11.49,
    "chain_length_pad_edge_to_pad_edge_mm": 149.0,
    "two_way_farthest_pod_from_emg_wall_mm": 113.2,
@@ -1268,180 +1348,180 @@
   "8.2": {
    "S": {
     "closes": true,
-    "clear_skin_at_closure_mm": 8.4,
-    "clear_skin_with_straight_8.3_mm_lug_mm": 7.1,
-    "tightest_link_radius_mm": 2.16,
+    "clear_skin_at_closure_mm": 8.93,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 7.58,
+    "tightest_link_radius_mm": 2.21,
     "pods_under_module": 10
    },
    "M": {
     "closes": true,
-    "clear_skin_at_closure_mm": 27.9,
-    "clear_skin_with_straight_8.3_mm_lug_mm": 26.4,
-    "tightest_link_radius_mm": 2.33,
+    "clear_skin_at_closure_mm": 28.32,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 26.87,
+    "tightest_link_radius_mm": 2.37,
     "pods_under_module": 10
    },
    "L": {
     "closes": true,
-    "clear_skin_at_closure_mm": 41.8,
-    "clear_skin_with_straight_8.3_mm_lug_mm": 40.0,
-    "tightest_link_radius_mm": 2.47,
+    "clear_skin_at_closure_mm": 42.21,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 40.44,
+    "tightest_link_radius_mm": 2.48,
     "pods_under_module": 10
    },
    "XL": {
     "closes": true,
-    "clear_skin_at_closure_mm": 57.3,
-    "clear_skin_with_straight_8.3_mm_lug_mm": 55.5,
-    "tightest_link_radius_mm": 2.83,
+    "clear_skin_at_closure_mm": 57.74,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 55.87,
+    "tightest_link_radius_mm": 2.82,
     "pods_under_module": 10
    }
   },
   "8.6": {
    "S": {
     "closes": false,
-    "clear_skin_at_closure_mm": 2.4,
-    "clear_skin_with_straight_8.3_mm_lug_mm": 1.1,
-    "tightest_link_radius_mm": 2.57,
+    "clear_skin_at_closure_mm": 2.97,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 1.61,
+    "tightest_link_radius_mm": 2.58,
     "pods_under_module": 9
    },
    "M": {
     "closes": true,
-    "clear_skin_at_closure_mm": 21.9,
-    "clear_skin_with_straight_8.3_mm_lug_mm": 20.4,
+    "clear_skin_at_closure_mm": 22.33,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 20.88,
     "tightest_link_radius_mm": 2.96,
     "pods_under_module": 10
    },
    "L": {
     "closes": true,
-    "clear_skin_at_closure_mm": 35.8,
-    "clear_skin_with_straight_8.3_mm_lug_mm": 34.0,
-    "tightest_link_radius_mm": 3.25,
+    "clear_skin_at_closure_mm": 36.22,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 34.44,
+    "tightest_link_radius_mm": 3.3,
     "pods_under_module": 10
    },
    "XL": {
     "closes": true,
-    "clear_skin_at_closure_mm": 51.3,
-    "clear_skin_with_straight_8.3_mm_lug_mm": 49.5,
-    "tightest_link_radius_mm": 3.38,
+    "clear_skin_at_closure_mm": 51.74,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 49.88,
+    "tightest_link_radius_mm": 3.39,
     "pods_under_module": 10
    }
   },
   "9.0": {
    "S": {
     "closes": false,
-    "clear_skin_at_closure_mm": -3.6,
-    "clear_skin_with_straight_8.3_mm_lug_mm": -4.9,
-    "tightest_link_radius_mm": 3.14,
+    "clear_skin_at_closure_mm": -2.99,
+    "clear_skin_with_straight_8.3_mm_lug_mm": -4.34,
+    "tightest_link_radius_mm": 3.21,
     "pods_under_module": 9
    },
    "M": {
     "closes": true,
-    "clear_skin_at_closure_mm": 15.9,
-    "clear_skin_with_straight_8.3_mm_lug_mm": 14.4,
-    "tightest_link_radius_mm": 3.63,
+    "clear_skin_at_closure_mm": 16.35,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 14.9,
+    "tightest_link_radius_mm": 3.7,
     "pods_under_module": 9
    },
    "L": {
     "closes": true,
-    "clear_skin_at_closure_mm": 29.8,
-    "clear_skin_with_straight_8.3_mm_lug_mm": 28.0,
+    "clear_skin_at_closure_mm": 30.23,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 28.45,
     "tightest_link_radius_mm": 3.79,
     "pods_under_module": 9
    },
    "XL": {
     "closes": true,
-    "clear_skin_at_closure_mm": 45.3,
-    "clear_skin_with_straight_8.3_mm_lug_mm": 43.5,
-    "tightest_link_radius_mm": 4.33,
+    "clear_skin_at_closure_mm": 45.75,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 43.89,
+    "tightest_link_radius_mm": 4.41,
     "pods_under_module": 10
    }
   },
   "9.5": {
    "S": {
     "closes": false,
-    "clear_skin_at_closure_mm": -11.1,
-    "clear_skin_with_straight_8.3_mm_lug_mm": -12.4,
-    "tightest_link_radius_mm": 3.67,
+    "clear_skin_at_closure_mm": -11.08,
+    "clear_skin_with_straight_8.3_mm_lug_mm": -12.43,
+    "tightest_link_radius_mm": 3.7,
     "pods_under_module": 9
    },
    "M": {
     "closes": true,
-    "clear_skin_at_closure_mm": 8.4,
-    "clear_skin_with_straight_8.3_mm_lug_mm": 6.9,
+    "clear_skin_at_closure_mm": 8.88,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 7.43,
     "tightest_link_radius_mm": 4.2,
     "pods_under_module": 9
    },
    "L": {
     "closes": true,
-    "clear_skin_at_closure_mm": 22.3,
-    "clear_skin_with_straight_8.3_mm_lug_mm": 20.5,
-    "tightest_link_radius_mm": 4.63,
+    "clear_skin_at_closure_mm": 22.75,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 20.97,
+    "tightest_link_radius_mm": 4.71,
     "pods_under_module": 9
    },
    "XL": {
     "closes": true,
-    "clear_skin_at_closure_mm": 37.8,
-    "clear_skin_with_straight_8.3_mm_lug_mm": 36.0,
-    "tightest_link_radius_mm": 4.84,
+    "clear_skin_at_closure_mm": 38.26,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 36.39,
+    "tightest_link_radius_mm": 4.85,
     "pods_under_module": 9
    }
   },
   "10.4": {
    "S": {
     "closes": false,
-    "clear_skin_at_closure_mm": -24.6,
-    "clear_skin_with_straight_8.3_mm_lug_mm": -25.9,
-    "tightest_link_radius_mm": 4.65,
+    "clear_skin_at_closure_mm": -24.49,
+    "clear_skin_with_straight_8.3_mm_lug_mm": -25.85,
+    "tightest_link_radius_mm": 4.69,
     "pods_under_module": 8
    },
    "M": {
     "closes": false,
-    "clear_skin_at_closure_mm": -5.1,
-    "clear_skin_with_straight_8.3_mm_lug_mm": -6.6,
-    "tightest_link_radius_mm": 5.17,
+    "clear_skin_at_closure_mm": -4.54,
+    "clear_skin_with_straight_8.3_mm_lug_mm": -5.99,
+    "tightest_link_radius_mm": 5.2,
     "pods_under_module": 8
    },
    "L": {
     "closes": true,
-    "clear_skin_at_closure_mm": 8.8,
-    "clear_skin_with_straight_8.3_mm_lug_mm": 7.0,
-    "tightest_link_radius_mm": 6.29,
+    "clear_skin_at_closure_mm": 9.31,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 7.53,
+    "tightest_link_radius_mm": 6.27,
     "pods_under_module": 8
    },
    "XL": {
     "closes": true,
-    "clear_skin_at_closure_mm": 24.3,
-    "clear_skin_with_straight_8.3_mm_lug_mm": 22.5,
-    "tightest_link_radius_mm": 6.01,
+    "clear_skin_at_closure_mm": 24.79,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 22.93,
+    "tightest_link_radius_mm": 6.04,
     "pods_under_module": 8
    }
   },
   "11.3": {
    "S": {
     "closes": false,
-    "clear_skin_at_closure_mm": -38.1,
-    "clear_skin_with_straight_8.3_mm_lug_mm": -39.4,
-    "tightest_link_radius_mm": 5.42,
+    "clear_skin_at_closure_mm": -37.93,
+    "clear_skin_with_straight_8.3_mm_lug_mm": -39.29,
+    "tightest_link_radius_mm": 5.46,
     "pods_under_module": 7
    },
    "M": {
     "closes": false,
     "clear_skin_at_closure_mm": -18.6,
-    "clear_skin_with_straight_8.3_mm_lug_mm": -20.1,
-    "tightest_link_radius_mm": 6.6,
-    "pods_under_module": 7
+    "clear_skin_with_straight_8.3_mm_lug_mm": -20.05,
+    "tightest_link_radius_mm": 6.75,
+    "pods_under_module": 8
    },
    "L": {
     "closes": false,
-    "clear_skin_at_closure_mm": -4.7,
-    "clear_skin_with_straight_8.3_mm_lug_mm": -6.5,
-    "tightest_link_radius_mm": 6.77,
+    "clear_skin_at_closure_mm": -4.13,
+    "clear_skin_with_straight_8.3_mm_lug_mm": -5.91,
+    "tightest_link_radius_mm": 6.75,
     "pods_under_module": 8
    },
    "XL": {
     "closes": true,
-    "clear_skin_at_closure_mm": 10.8,
-    "clear_skin_with_straight_8.3_mm_lug_mm": 9.0,
-    "tightest_link_radius_mm": 7.23,
+    "clear_skin_at_closure_mm": 11.36,
+    "clear_skin_with_straight_8.3_mm_lug_mm": 9.49,
+    "tightest_link_radius_mm": 7.32,
     "pods_under_module": 8
    }
   }

@@ -46,6 +46,9 @@ BOND_RELIEF = 1.0              # beside a hinge the flex is left unbonded to the
 POD_W = BL.POD_W               # 7.0
 POD_H = BL.POD_H               # 4.9
 POD_Y = (-18.5, 11.5)          # strap pod body: the pad rows plus the strap sleeve, which sits 4.5 mm proximal
+WING_POD = 13                  # candidate: the optical board sits in a wing on the proximal side of pod 13,
+WING_Y1 = 17.5                 # beyond the flex edge (y = +10.5) and the webbing (y = +10)
+WING_WINDOW = (14.0, 5.0)      # window in the wing's skin face: centre y and diameter
 SLEEVE = (3.2, 4.6)            # strap sleeve in a pod, as heights above the skin
 SLEEVE_HALF_Y = 10.5
 WEB_MID = (SLEEVE[0] + SLEEVE[1]) / 2
@@ -72,6 +75,8 @@ CLIP_HOLES, CLIP_HOLE_D = BL.CLIP_HOLES, BL.CLIP_HOLE_D
 TOL_FLEX_OUTLINE = 0.10        # the fab's standard outline tolerance (0.05 on request)
 TOL_FLEX_PLACING = 0.30        # where the flex ends up along the arm when it is bonded by hand to a printed seat
 TOL_PRINT = 0.15               # printed shell and spacer features
+TOL_BOND_EDGE = 0.30           # where a bond edge ends up beside a hinge
+LINK_CLEARANCE = 0.05          # radial clearance of a stud in its hole in the fit plate
 COPPER_TO_EDGE = 0.30          # copper kept back from a cut edge on all layers
 
 
@@ -158,7 +163,7 @@ def band(size):
     e, bt = mod["emg"], mod["battery"]
     f, fb = e["fold"], bt["fold"]
     s1 = e["s_wall"] + BL.ROOT_INSET
-    s_pod = [s1 + n * pitch for n in range(BL.N_PODS)]
+    s_pod = [s1 + (v - lay["pod_arc_positions_mm"][0]) for v in lay["pod_arc_positions_mm"]]   # pads at the pitch of the flex's neutral line
     out = {"size": size, "wrist": wrist, "mod": mod, "layout": lay, "s_pod": s_pod, "fold": mod["fold"], "report": {}}
     rep = out["report"]
 
@@ -310,7 +315,8 @@ def band(size):
         "smallest_radius_under_module_mm": round(r_skin, 1), "limit_mm": BL.BEND_FACTOR * FLEX_T,
         "tightest_strap_link": lay["tightest_free_link"],
         "notch_flat_world_x_mm": [round(wrist.at(s_pod[0] + BL.NOTCH_D[0])[0][0], 2), round(wrist.at(s_pod[0] + BL.NOTCH_D[1])[0][0], 2)],
-        "pod16_station_on_neutral_line_minus_15_pitches_mm": round(neutral_p16 - 15 * pitch, 2),
+        "pod16_neutral_line_station_minus_15_pitches_mm": round(neutral_p16 - 15 * pitch, 3),
+        "pod16_nearer_j2_than_skin_pitch_mm": lay["pod16_nearer_j2_than_skin_pitch_mm"],
         "seated_depth": {"nominal_mm": BL.J2_DATUM_TO_WALL, "deepest_mm": BL.J2_DEPTH_RANGE[1],
                          "with_the_nominal_spacer_at_deepest_seat": "the path round bead and nose is already the shortest, so the whole band sits %.2f mm nearer J2 on the skin" % dep,
                          "pad_edge_to_backing_edge_then_mm": round((BACKING_W - PAD_D) / 2 - dep, 2),
@@ -351,7 +357,7 @@ def band(size):
         a, b = s_pod[i] - POD_W / 2, s_pod[i] + POD_W / 2
         body = [wrist.at(a, STANDOFF)[0], wrist.at(b, STANDOFF)[0], wrist.at(b, POD_H)[0], wrist.at(a, POD_H)[0]]
         sleeve = [wrist.at(a, SLEEVE[0])[0], wrist.at(b, SLEEVE[0])[0], wrist.at(b, SLEEVE[1])[0], wrist.at(a, SLEEVE[1])[0]]
-        pods.append((i + 1, body, sleeve))
+        pods.append((i + 1, body, sleeve, POD_Y[0], WING_Y1 if i + 1 == WING_POD else POD_Y[1]))
     out["pods"] = pods
     gw = WEB_WRAP
     ub = P.B_U_OUT + P.LUG_SLOT
@@ -382,11 +388,13 @@ def band(size):
 
     skin = wrist.pts[::6]
     hinge = {}
-    for kind, side, n_side, n_centre in (("emg", -1, 1, 2), ("battery", 1, 7, 6)):
+    cases = [(kind, side, a, b, rel) for kind, side, a, b in (("emg", -1, 1, 2), ("battery", 1, 7, 6))
+             for rel in (BOND_RELIEF, BOND_RELIEF - TOL_BOND_EDGE, BOND_RELIEF + TOL_BOND_EDGE)]
+    for kind, side, n_side, n_centre, relief in cases:
         fold = mod[kind]["fold"]
         # bond edges: the pad regions next to the hinge, less the unbonded relief
-        sa = s_pod[n_side] - side * (PAD_D / 2 - BOND_RELIEF)
-        sc = s_pod[n_centre] + side * (PAD_D / 2 - BOND_RELIEF)
+        sa = s_pod[n_side] - side * (PAD_D / 2 - relief)
+        sc = s_pod[n_centre] + side * (PAD_D / 2 - relief)
         free = BL.neutral_length(wrist, sa, sc)
         a_uw = BL.to_side(side, fold, *wrist.at(sa, BL.FLEX_MID)[0])
         c_xy = wrist.at(sc, BL.FLEX_MID)[0]
@@ -420,7 +428,21 @@ def band(size):
 
         def gap(deg):
             return P.min_gap([P.side_to_world(side, deg, u, w) for u, w in outline], near)
+        backlash = math.degrees(2 * LINK_CLEARANCE / math.hypot(*P.stud_uw(kind)))
+        if relief != BOND_RELIEF:                           # the bond edges at the two ends of their tolerance
+            hinge[kind]["bond_edge_limits"].append({
+                "relief_each_side_mm": round(relief, 2), "free_neutral_length_mm": round(free, 3),
+                "slack_at_most_open_held_fold_mm": round(free - chord(lo_f), 3),
+                "slack_at_most_closed_held_fold_mm": round(free - chord(hi_f), 3),
+                "bow_radius_at_most_closed_held_fold_mm": None if bow(hi_f)[1] is None else round(bow(hi_f)[1], 1),
+                "bow_height_at_most_closed_held_fold_mm": round(bow(hi_f)[0], 2)})
+            continue
         hinge[kind] = {
+            "bond_edge_limits": [],
+            "plate_backlash_deg": round(backlash, 2), "plate_position_accuracy_deg": round(play - backlash / 2, 2),
+            "bonded_at_open_end_of_backlash_then_closed_by_backlash": {
+                "slack_added_mm": round(chord(lo_f) - chord(lo_f + backlash), 3), "bow_height_mm": round(bow(lo_f + backlash)[0], 2),
+                "bow_radius_mm": None if bow(lo_f + backlash)[1] is None else round(bow(lo_f + backlash)[1], 1)},
             "worn_fold_deg": fold, "plate_made_for_fold_deg": round(fold + P.LOCK_BIAS_DEG, 1),
             "side_stud_radius_mm": round(math.hypot(*P.stud_uw(kind)), 1), "stud_position_tolerance_mm": P.LINK_TOL,
             "plate_play_deg": round(play, 2),
@@ -438,24 +460,29 @@ def band(size):
     rep["hinge_locks"] = hinge
     he = hinge["emg"]["fold_range_held_deg"]
     c_nom = closure_at(f)
+    dep = BL.J2_DEPTH_RANGE[1] - BL.J2_DATUM_TO_WALL
+    len_tol = 0.001 * 15 * pitch                               # 0.1 % on the length of the flex between pods 1 and 16
+    lug_tol = TOL_PRINT * 0.5                                  # 0.15 mm on the lug moves its footprint by half of that
+
+    def bar_gap(fold, shift):
+        """Straight distance from pod 16's body to the strap bar, with the band shifted along the skin."""
+        (x16, z16), n16, t16 = wrist.at(s_pod[15] + shift)
+        body = [(x16 + a * t16[0] + b * n16[0], z16 + a * t16[1] + b * n16[1]) for a in (-POD_W / 2, POD_W / 2) for b in (0.0, POD_H)]
+        bar = [P.side_to_world(-1, fold, u, w) for u, w in P._sample(P.lug_polys("emg")["bar"] + P.lug_polys("emg")["bar"][:1], 0.1)]
+        return min(math.dist(c, q) for c in body for q in bar)
+    worst = closure_at(he[1]) - len_tol - lug_tol              # most closed held fold, long flex, long lug, shallow seat
+    best = closure_at(he[0]) + len_tol + lug_tol + dep         # most open held fold, short flex, short lug, deep seat
     rep["closure"] = {
-        "minimum_mm": BL.CLOSURE_MIN, "clear_skin_nominal_mm": round(c_nom, 2), "nominal_margin_mm": round(c_nom - BL.CLOSURE_MIN, 2),
+        "minimum_mm": BL.CLOSURE_MIN, "pads_placed_at": "the 9.5 mm pitch of the flex's neutral line",
+        "clear_skin_nominal_mm": round(c_nom, 2), "nominal_margin_mm": round(c_nom - BL.CLOSURE_MIN, 2),
+        "if_the_pitch_were_on_the_skin_mm": lay["closure_if_pitch_were_on_the_skin_mm"],
         "with_straight_8.3_mm_lug_mm": lay["closure_with_straight_8.3_mm_lug_mm"],
-        "pod16_body_to_strap_bar_mm": lay["pod16_body_to_emg_strap_bar_mm"],
-        "changes_mm": {
-            "emg_hinge_at_most_open_held_fold": round(closure_at(he[0]) - c_nom, 2),
-            "emg_hinge_at_most_closed_held_fold": round(closure_at(he[1]) - c_nom, 2),
-            "pad_pitch_9.5_on_the_neutral_line": round(15 * pitch - neutral_p16, 2) * -1,
-            "tail_seated_at_deepest": round(dep, 2),
-            "lug_print_tolerance": [-round(TOL_PRINT * 0.5, 2), round(TOL_PRINT * 0.5, 2)],
-            "flex_length_tolerance_0.1_pct": [-round(0.001 * 15 * pitch, 2), round(0.001 * 15 * pitch, 2)],
-            "wrist_1_mm_smaller_than_nominal": -1.0}}
-    cl = rep["closure"]["changes_mm"]
-    worst = c_nom + min(cl["emg_hinge_at_most_open_held_fold"], cl["emg_hinge_at_most_closed_held_fold"]) + cl["lug_print_tolerance"][0] + cl["flex_length_tolerance_0.1_pct"][0]
-    best_sys = cl["pad_pitch_9.5_on_the_neutral_line"]
-    rep["closure"]["worst_case_without_systematic_gain_mm"] = round(worst, 2)
-    rep["closure"]["worst_case_with_neutral_line_gain_mm"] = round(worst + best_sys, 2)
-    rep["closure"]["wrist_circumference_that_just_closes_mm"] = round(wrist.C - (worst + best_sys - BL.CLOSURE_MIN), 1)
+        "limit_cases_mm": {"emg_hinge_most_open_held_fold": round(closure_at(he[0]), 2), "emg_hinge_most_closed_held_fold": round(closure_at(he[1]), 2),
+                           "flex_length_tolerance": round(len_tol, 2), "lug_print_tolerance": round(lug_tol, 2), "deep_seat_adds": round(dep, 2)},
+        "worst_case_mm": round(worst, 2), "worst_case_margin_mm": round(worst - BL.CLOSURE_MIN, 2), "best_case_mm": round(best, 2),
+        "smallest_wrist_that_keeps_the_minimum_mm": round(wrist.C - (worst - BL.CLOSURE_MIN), 1),
+        "pod16_body_to_strap_bar_mm": {"nominal": round(bar_gap(f, 0.0), 2), "worst_case": round(bar_gap(he[1], len_tol), 2),
+                                       "best_case": round(bar_gap(he[0], -len_tol - dep), 2)}}
     rep["spacers"] = {k: {kk: ([round(x, 2) for x in vv] if isinstance(vv, tuple) else vv) for kk, vv in v.items()
                           if kk not in ("profile", "lip", "arm", "frame")} for k, v in spacers.items()}
     return out

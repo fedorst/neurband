@@ -193,6 +193,23 @@ def room_at(wrist, mod, s):
 _CACHE = {}
 
 
+def pod_arcs(wrist, s1, pitch):
+    """Arc positions of the 16 pod centres. The pad pitch is made on the flex's neutral line, which lies
+    FLEX_MID outside the skin, so on the skin each step is shorter by FLEX_MID times the turn of the skin."""
+    def heading(s):
+        _, _, t = wrist.at(s)
+        return math.atan2(t[1], t[0])
+    h1 = heading(s1)
+    out = []
+    for n in range(N_PODS):
+        s = s1 + n * pitch
+        for _ in range(4):
+            turn = (h1 - heading(s)) % (2 * math.pi) if n else 0.0     # the loop runs clockwise, so the heading falls
+            s = s1 + n * pitch - FLEX_MID * turn
+        out.append(s)
+    return out
+
+
 def layout(size, pitch=None):
     if size not in _CACHE:                                 # the folds do not depend on the pitch
         w = Wrist(size)
@@ -203,8 +220,9 @@ def layout(size, pitch=None):
     s1 = e["s_wall"] + ROOT_INSET
     kind_of = {n: k for k, ns in SENSORS.items() for n in ns}
     pods = []
+    pos = pod_arcs(wrist, s1, pitch)
     for n in range(1, N_PODS + 1):
-        s = s1 + (n - 1) * pitch
+        s = pos[n - 1]
         ss = signed(s, wrist.C)
         under = e["s_wall"] <= s and s - PAD_D / 2 < bt["s_wall"]      # a pad that starts under the shell stays with it
         row = {"pod": n, "s_mm": round(ss, 1), "sensor": kind_of.get(n)}
@@ -238,20 +256,24 @@ def layout(size, pitch=None):
     for n in range(1, N_PODS):
         if pods[n - 1]["carrier"] != "pod on the strap" and pods[n]["carrier"] != "pod on the strap":
             continue
-        _, _, t0 = wrist.at(s1 + (n - 1) * pitch)
-        _, _, t1 = wrist.at(s1 + n * pitch)
+        _, _, t0 = wrist.at(pos[n - 1])
+        _, _, t1 = wrist.at(pos[n])
         turn = abs(math.atan2(t0[0] * t1[1] - t0[1] * t1[0], t0[0] * t1[0] + t0[1] * t1[1]))
         radii.append((link / turn if turn > 1e-6 else 999.0, n))
     r_min, n_min = min(radii)
-    closure = (e["s_lug"] + wrist.C) - (s1 + (N_PODS - 1) * pitch + POD_W / 2)
-    closure_straight = (e["s_lug_straight"] + wrist.C) - (s1 + (N_PODS - 1) * pitch + POD_W / 2)
-    (x16, z16), n16, t16 = wrist.at(s1 + (N_PODS - 1) * pitch)
+    closure = (e["s_lug"] + wrist.C) - (pos[-1] + POD_W / 2)
+    closure_straight = (e["s_lug_straight"] + wrist.C) - (pos[-1] + POD_W / 2)
+    closure_skin_pitch = (e["s_lug"] + wrist.C) - (s1 + (N_PODS - 1) * pitch + POD_W / 2)
+    (x16, z16), n16, t16 = wrist.at(pos[-1])
     body = [(x16 + a * t16[0] + b * n16[0], z16 + a * t16[1] + b * n16[1]) for a in (-POD_W / 2, POD_W / 2) for b in (0.0, POD_H)]
     bar = [P.side_to_world(-1, e["fold"], u, w) for u, w in P._sample(P.lug_polys("emg")["bar"] + P.lug_polys("emg")["bar"][:1], 0.1)]
     body_to_bar = min(math.hypot(c[0] - q[0], c[1] - q[1]) for c in body for q in bar)
     fits = [(wrist.C + e["s_lug"] - e["s_wall"] - ROOT_INSET - POD_W / 2 - CLOSURE_MIN) / (N_PODS - 1)]
     out = {
         "size": size, "circumference_mm": wrist.C, "flex_pitch_mm": pitch,
+        "pod_arc_positions_mm": [round(v, 3) for v in pos],
+        "pod16_nearer_j2_than_skin_pitch_mm": round(s1 + (N_PODS - 1) * pitch - pos[-1], 2),
+        "closure_if_pitch_were_on_the_skin_mm": round(closure_skin_pitch, 2),
         "fold_deg": mod["fold"],
         "module_on_skin_mm": {"emg_lug": round(e["s_lug"], 1), "emg_wall": round(e["s_wall"], 1),
                               "battery_wall": round(bt["s_wall"], 1), "battery_lug": round(bt["s_lug"], 1),
@@ -263,9 +285,9 @@ def layout(size, pitch=None):
         "link_between_free_pods_mm": round(link, 2),
         "tightest_free_link": {"bend_radius_mm": round(r_min, 2), "between_pods": [n_min, n_min + 1],
                                "limit_mm": BEND_FACTOR * FLEX_T, "ok": r_min >= BEND_FACTOR * FLEX_T},
-        "clear_skin_at_closure_mm": round(closure, 1),
+        "clear_skin_at_closure_mm": round(closure, 2),
         "closure_minimum_mm": CLOSURE_MIN,
-        "closure_with_straight_8.3_mm_lug_mm": round(closure_straight, 1),
+        "closure_with_straight_8.3_mm_lug_mm": round(closure_straight, 2),
         "pod16_body_to_emg_strap_bar_mm": round(body_to_bar, 1),
         "emg_lug_length_mm": round(P.lug_length("emg"), 2),
         "covered_by_electrodes_pct": round(100 * (wrist.C - closure - (e["s_wall"] - e["s_lug"])) / wrist.C, 0),
@@ -418,7 +440,7 @@ def figures(results):
         s1 = mod["emg"]["s_wall"] + ROOT_INSET
         pitch = res["flex_pitch_mm"]
         for row in res["pods"]:
-            s = s1 + (row["pod"] - 1) * pitch
+            s = res["pod_arc_positions_mm"][row["pod"] - 1]
             h = POD_H if row["carrier"] == "pod on the strap" else row["room_mm"]
             lo, n, t = wrist.at(s, 0.0)
             w = POD_W if row["carrier"] != "pad on the shell's underside" else PAD_D
@@ -441,7 +463,7 @@ def figures(results):
             ax.text(lab[0], lab[1], str(row["pod"]), ha="center", va="center", fontsize=8, color=INK, zorder=9, clip_on=True)
         # the flex: the root round the EMG wall, then the standoff line through all pods
         root, _ = root_path(wrist, mod, s1 - POD_W / 2)
-        end = s1 + (N_PODS - 1) * pitch + POD_W / 2
+        end = res["pod_arc_positions_mm"][-1] + POD_W / 2
         n = int((end - s1 + POD_W / 2) / 0.5)
         line = root + [wrist.at(s1 - POD_W / 2 + (end - s1 + POD_W / 2) * k / n, FLEX_MID)[0] for k in range(n + 1)]
         ax.plot([p[0] for p in line], [p[1] for p in line], color=FLEX, lw=1.6 if not zoom else 2.4, zorder=7)
