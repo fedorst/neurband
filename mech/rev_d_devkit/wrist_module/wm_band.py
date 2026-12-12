@@ -51,15 +51,22 @@ POD_Y = (-18.5, 11.5)          # strap pod body: the pad rows plus the strap sle
 # sits in a wing on the proximal side of pod 13, beyond the flex edge (y = +10.5) and the webbing (y = +10).
 # d runs round the wrist from pod 13's centre, toward pod 14; z is the height above the skin.
 WING_POD = 13
-WING_D = (-4.1, 5.15)          # 6.2 mm board, the 2.4 mm flex tab on the d+ side, and 1.0 mm walls
-WING_RELIEF = (4.65, 11.6)     # the d+ wall is 0.5 mm up to this Y, where pod 14's body lies beside it
-WING_Y = (10.5, 18.5)          # board at y 11.0 to 17.40, tab to 17.50, 1.0 mm wall at the proximal end
+WING_TOL = 0.30                # flex cut 0.05, tab soldered to the board 0.10, printed wing 0.15
+WING_RELIEF = 0.35             # clearance drawn round the tab, so 0.05 mm is left at full tolerance
+WING_BOARD_PLAY = 0.10         # clearance round the 6.2 x 6.4 mm board
+TAB = (1.65, 4.10, 17.50)      # the routed flex tab: d0, d1 and the Y of its tip
+BOARD = (-3.1, 3.1, 11.0, 17.40)
+WING_BOARD = (BOARD[0] - WING_BOARD_PLAY, BOARD[1] + WING_BOARD_PLAY, BOARD[2] - WING_BOARD_PLAY, BOARD[3] + WING_BOARD_PLAY, 1.45, 1.85)
+WING_TAB = (TAB[0] - WING_RELIEF, TAB[1] + WING_RELIEF, 10.5, 13.4, TAB[2] + WING_RELIEF, 1.07)   # channel d0, d1; open to the skin
+                                                      # from y0 to y1 (the rise); from y1 to y2 a floor with its top at the last z
+WING_D = (WING_BOARD[0] - 1.0, WING_TAB[1] + 1.0)     # 1.0 mm walls: d -4.2 to +5.45
+WING_Y = (10.5, WING_TAB[4] + 1.0)                    # 1.0 mm wall past the tab's tip: Y to +18.85
+WING_WALL_FROM_Y = 11.8        # the d+ wall starts here, 0.3 mm proximal of pod 14's body, and the channel is open sideways before it
 WING_H = 2.85                  # board top at z 1.85 plus a 1.0 mm lid
-WING_BOARD = (-3.1, 3.1, 11.0, 17.40, 1.45, 1.85)     # d0, d1, y0, y1, z0, z1 of the board
-WING_FLOOR = (-3.1, 1.55, 0.85)                       # under the board from d0 to d1 the floor's top is at this z (capacitors)
+WING_FLOOR = 0.85              # floor top under the board (the pod thread's stack)
+WING_FLOOR_LOW = (12.35, 0.65) # up to this Y the floor top is lower, under the two 10 uF capacitors
+WING_LEDGE_Y = 17.1            # the board's proximal edge rests on a ledge from here
 WING_POCKET = (-2.35, 0.75, 12.35, 16.85)             # through-pocket for the module, 3.1 x 4.5 mm, flush with the skin face
-WING_TAB = (1.55, 4.15, 10.5, 13.4, 17.50, 1.07)      # tab channel d0, d1; open to the skin from y0 to y1 (the rise);
-                                                      # from y1 to y2 a floor carries the tab, with its top at the last z
 SLEEVE = (3.2, 4.6)            # strap sleeve in a pod, as heights above the skin
 SLEEVE_HALF_Y = 10.5
 WEB_MID = (SLEEVE[0] + SLEEVE[1]) / 2
@@ -376,6 +383,21 @@ def band(size):
         pods.append((i + 1, body, sleeve, POD_Y[0], POD_Y[1]))
     out["pods"] = pods
     out["wing"] = wrist.at(s_pod[WING_POD - 1])               # centre on the skin, outward normal and tangent of pod 13
+    pod14_edge = pitch + POD_D[0]
+    rep["pod13_wing"] = {
+        "wing_d_mm": [round(WING_D[0], 2), round(WING_D[1], 2)], "wing_y_mm": [WING_Y[0], round(WING_Y[1], 2)], "wing_height_mm": WING_H,
+        "tolerance_mm": WING_TOL,
+        "tab_to_channel_mm": {"inner_side": [round(TAB[0] - WING_TAB[0], 2), round(TAB[0] - WING_TAB[0] - WING_TOL, 2)],
+                              "outer_side": [round(WING_TAB[1] - TAB[1], 2), round(WING_TAB[1] - TAB[1] - WING_TOL, 2)],
+                              "tip": [round(WING_TAB[4] - TAB[2], 2), round(WING_TAB[4] - TAB[2] - WING_TOL, 2)]},
+        "walls_mm": {"d_plus_from_y_%.1f" % WING_WALL_FROM_Y: round(WING_D[1] - WING_TAB[1], 2), "proximal_end": round(WING_Y[1] - WING_TAB[4], 2),
+                     "d_minus": round(WING_BOARD[0] - WING_D[0], 2), "lid": round(WING_H - WING_BOARD[5], 2)},
+        "floors_under_the_board_mm": [WING_FLOOR, WING_FLOOR_LOW[1]],
+        "pod14_body": {"near_edge_d_mm": round(pod14_edge, 2), "ends_at_y_mm": POD_Y[1],
+                       "gap_round_the_wrist_to_wing_mm": [round(pod14_edge - WING_D[1], 2), round(pod14_edge - WING_D[1] - 2 * TOL_PRINT, 2)],
+                       "gap_along_the_arm_to_the_wing_wall_mm": [round(WING_WALL_FROM_Y - POD_Y[1], 2), round(WING_WALL_FROM_Y - POD_Y[1] - 2 * TOL_PRINT, 2)]},
+        "pod12_body_gap_mm": round(pitch - POD_D[1] + WING_D[0], 2),
+        "webbing_edge_with_side_play_y_mm": P.LUG_Y_SLOT, "tab_top_under_sleeve_floor_mm": round(SLEEVE[0] - 1.45, 2)}
     gw = WEB_WRAP
     ub = P.B_U_OUT + P.LUG_SLOT
     Lb = P.lug_length("battery")

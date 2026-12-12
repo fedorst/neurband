@@ -297,6 +297,57 @@
     ],
     "hinge_spacer_nearest_clip_hole_x_mm": 5.6
    },
+   "pod13_wing": {
+    "wing_d_mm": [
+     -4.2,
+     5.45
+    ],
+    "wing_y_mm": [
+     10.5,
+     18.85
+    ],
+    "wing_height_mm": 2.85,
+    "tolerance_mm": 0.3,
+    "tab_to_channel_mm": {
+     "inner_side": [
+      0.35,
+      0.05
+     ],
+     "outer_side": [
+      0.35,
+      0.05
+     ],
+     "tip": [
+      0.35,
+      0.05
+     ]
+    },
+    "walls_mm": {
+     "d_plus_from_y_11.8": 1.0,
+     "proximal_end": 1.0,
+     "d_minus": 1.0,
+     "lid": 1.0
+    },
+    "floors_under_the_board_mm": [
+     0.85,
+     0.65
+    ],
+    "pod14_body": {
+     "near_edge_d_mm": 5.7,
+     "ends_at_y_mm": 11.5,
+     "gap_round_the_wrist_to_wing_mm": [
+      0.25,
+      -0.05
+     ],
+     "gap_along_the_arm_to_the_wing_wall_mm": [
+      0.3,
+      0.0
+     ]
+    },
+    "pod12_body_gap_mm": 1.8,
+    "webbing_edge_with_side_play_y_mm": 11.0,
+    "tab_top_under_sleeve_floor_mm": 1.75
+   },
    "webbing": {
     "battery_lug_tip_to_pod10_body_along_skin_mm": 2.39,
     "battery_strap_bar_underside_above_skin_mm": 7.41,
@@ -816,6 +867,57 @@
     ],
     "hinge_spacer_nearest_clip_hole_x_mm": 5.6
    },
+   "pod13_wing": {
+    "wing_d_mm": [
+     -4.2,
+     5.45
+    ],
+    "wing_y_mm": [
+     10.5,
+     18.85
+    ],
+    "wing_height_mm": 2.85,
+    "tolerance_mm": 0.3,
+    "tab_to_channel_mm": {
+     "inner_side": [
+      0.35,
+      0.05
+     ],
+     "outer_side": [
+      0.35,
+      0.05
+     ],
+     "tip": [
+      0.35,
+      0.05
+     ]
+    },
+    "walls_mm": {
+     "d_plus_from_y_11.8": 1.0,
+     "proximal_end": 1.0,
+     "d_minus": 1.0,
+     "lid": 1.0
+    },
+    "floors_under_the_board_mm": [
+     0.85,
+     0.65
+    ],
+    "pod14_body": {
+     "near_edge_d_mm": 5.7,
+     "ends_at_y_mm": 11.5,
+     "gap_round_the_wrist_to_wing_mm": [
+      0.25,
+      -0.05
+     ],
+     "gap_along_the_arm_to_the_wing_wall_mm": [
+      0.3,
+      0.0
+     ]
+    },
+    "pod12_body_gap_mm": 1.8,
+    "webbing_edge_with_side_play_y_mm": 11.0,
+    "tab_top_under_sleeve_floor_mm": 1.75
+   },
    "webbing": {
     "battery_lug_tip_to_pod10_body_along_skin_mm": 1.73,
     "battery_strap_bar_underside_above_skin_mm": 7.59,
@@ -1334,6 +1436,57 @@
      5.13
     ],
     "hinge_spacer_nearest_clip_hole_x_mm": 5.6
+   },
+   "pod13_wing": {
+    "wing_d_mm": [
+     -4.2,
+     5.45
+    ],
+    "wing_y_mm": [
+     10.5,
+     18.85
+    ],
+    "wing_height_mm": 2.85,
+    "tolerance_mm": 0.3,
+    "tab_to_channel_mm": {
+     "inner_side": [
+      0.35,
+      0.05
+     ],
+     "outer_side": [
+      0.35,
+      0.05
+     ],
+     "tip": [
+      0.35,
+      0.05
+     ]
+    },
+    "walls_mm": {
+     "d_plus_from_y_11.8": 1.0,
+     "proximal_end": 1.0,
+     "d_minus": 1.0,
+     "lid": 1.0
+    },
+    "floors_under_the_board_mm": [
+     0.85,
+     0.65
+    ],
+    "pod14_body": {
+     "near_edge_d_mm": 5.7,
+     "ends_at_y_mm": 11.5,
+     "gap_round_the_wrist_to_wing_mm": [
+      0.25,
+      -0.05
+     ],
+     "gap_along_the_arm_to_the_wing_wall_mm": [
+      0.3,
+      0.0
+     ]
+    },
+    "pod12_body_gap_mm": 1.8,
+    "webbing_edge_with_side_play_y_mm": 11.0,
+    "tab_top_under_sleeve_floor_mm": 1.75
    },
    "webbing": {
     "battery_lug_tip_to_pod10_body_along_skin_mm": 0.54,

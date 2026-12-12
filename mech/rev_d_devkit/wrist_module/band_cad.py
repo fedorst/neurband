@@ -91,10 +91,15 @@ def build(size, loc, log, band=None):
             wing = C.box(B.WING_D[0], B.WING_D[1], B.WING_Y[0], B.WING_Y[1], 0.0, B.WING_H)
             d0, d1, y0, y1, z0, z1 = B.WING_BOARD
             t0, t1, ty0, ty1, ty2, tz = B.WING_TAB
-            cuts = [C.box(d0, d1, y0, y1, z0, z1), C.box(B.WING_FLOOR[0], B.WING_FLOOR[1], y0, y1, B.WING_FLOOR[2], z0 + 0.01),
-                    C.box(B.WING_POCKET[0], B.WING_POCKET[1], B.WING_POCKET[2], B.WING_POCKET[3], -1.0, z0 + 0.01),
-                    C.box(t0, t1, ty0 - 0.1, ty1, -1.0, z0 + 0.01), C.box(t0, t1, ty1, ty2, tz, z0 + 0.01),
-                    C.box(B.WING_RELIEF[0], B.WING_D[1] + 0.1, B.WING_Y[0] - 0.1, B.WING_RELIEF[1], -1.0, B.WING_H + 1.0)]
+            pk = B.WING_POCKET
+            cuts = [C.box(d0, d1, y0, y1, z0, z1),                                             # the board
+                    C.box(d0, t0, y0, B.WING_LEDGE_Y, B.WING_FLOOR, z0 + 0.01),               # room under the board
+                    C.box(d0, t0, y0, B.WING_FLOOR_LOW[0], B.WING_FLOOR_LOW[1], z0 + 0.01),   # deeper under the tall capacitors
+                    C.box(pk[0], pk[1], pk[2], pk[3], -1.0, z0 + 0.01),                       # module pocket, through
+                    C.box(pk[1] - 0.01, t0 + 0.01, pk[2], ty1, -1.0, z0 + 0.01),              # the sliver between pocket and channel is left out
+                    C.box(t0, t1, ty0 - 0.1, ty1, -1.0, z0 + 0.01),                           # tab channel over the rise, open to the skin
+                    C.box(t0, t1, ty1, ty2, tz, z0 + 0.01),                                   # tab channel over its floor
+                    C.box(t1, B.WING_D[1] + 0.1, B.WING_Y[0] - 0.1, B.WING_WALL_FROM_Y, -1.0, B.WING_H + 1.0)]   # no d+ wall beside pod 14
 
             def place(sh):
                 sh.rotate(V(0, 0, 0), V(0, 1, 0), -math.degrees(math.atan2(tz, tx)))
