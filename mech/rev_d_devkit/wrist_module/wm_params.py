@@ -107,9 +107,9 @@ WEB_W = 20.0               # strap webbing
 WEB_T = 1.2
 # EMG lug: the electrode flex comes down through an opening beside the wall, and the strap wraps a bar
 # that is raised to the lid's height, so that the lug's footprint on the skin stays short (see lug_tip_points)
-E_LUG_FLEX = 2.4           # flex opening, wall to rib: 2.0 mm bend radius, 0.2 mm flex and 0.3 mm of air
+E_LUG_FLEX = 2.5           # flex opening, wall to rib: 2.0 mm bend radius, 0.1 mm half flex, the lean of the run and 0.2 mm of air
 E_LUG_RIB = 1.0            # wall between the flex and the strap
-E_LUG_STRAP = 2.3          # strap opening
+E_LUG_STRAP = 2.2          # strap opening for 1.2 mm webbing
 E_LUG_BAR = 2.0            # strap bar, the same section as the battery lug's
 E_LUG_W_BAR = E_W_TOP - LUG_T                # underside of the raised bar, 1.5
 E_LUG_Y_FLEX = 11.0        # half-length of the flex opening (the tail is 18.6 mm wide)
