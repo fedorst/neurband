@@ -10,19 +10,21 @@
 		(in_bom yes)
 		(on_board yes)
 		(property "Reference" "U"
-			(at 0 1.27 0)
+			(at -15.24 16.509999999999998 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "LIS2DW12"
-			(at 0 -1.27 0)
+			(at -15.24 13.969999999999999 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Package_LGA:LGA-12_2x2mm_P0.5mm"
@@ -294,19 +296,21 @@
 		(in_bom no)
 		(on_board yes)
 		(property "Reference" "J"
-			(at 0 1.27 0)
+			(at -12.7 16.509999999999998 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "PodLand_SPI"
-			(at 0 -1.27 0)
+			(at -12.7 13.969999999999999 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "neurband_d_pod_acc:PodLand_1x07_P0.8_Bottom"
