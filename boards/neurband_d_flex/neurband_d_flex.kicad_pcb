@@ -3513,5 +3513,184 @@
 		(layer "Edge.Cuts")
 		(uuid "d86e3ca9-ba26-44da-90bd-133983700bee")
 	)
+	(via
+		(at 41 60)
+		(size 0.55)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "AGND")
+		(uuid "a78f8582-bb18-4d8b-a809-3783d4b13b1c")
+	)
+	(via
+		(at 40.4 60)
+		(size 0.55)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "AGND")
+		(uuid "acb9acc6-e548-48a1-a766-aed2fa130023")
+	)
+	(segment
+		(start 70 69)
+		(end 72 69)
+		(width 0.1)
+		(layer "In2.Cu")
+		(net "AGND")
+		(uuid "a5b201be-fedb-40e4-8488-56ab43deeb9a")
+	)
+	(zone
+		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu")
+		(uuid "34d7efed-842d-4b57-a56b-7e2a231edb35")
+		(name "No vias: hinge link between pods 7 and 8")
+		(hatch edge 0)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 107.15 39.5) (xy 110.15 39.5) (xy 110.15 71.5) (xy 107.15 71.5)
+			)
+		)
+	)
+	(zone
+		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu")
+		(uuid "75f716d4-54cc-4511-b729-c1679246d80a")
+		(name "No copper: notch flat beyond the pad edge (antenna and clip clearance)")
+		(hatch edge 0)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 59.9 68.755) (xy 109.9 68.755) (xy 109.9 71.5) (xy 59.9 71.5)
+			)
+		)
+	)
+	(zone
+		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu")
+		(uuid "983d0ef8-ec17-48e7-9c23-ce5707a17671")
+		(name "No vias: hinge link between pods 2 and 3")
+		(hatch edge 0)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 59.65 39.5) (xy 62.65 39.5) (xy 62.65 71.5) (xy 59.65 71.5)
+			)
+		)
+	)
+	(zone
+		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu")
+		(uuid "e2c69736-0bcb-4b9b-8b5d-c57449d30755")
+		(name "No vias: tail and both bends (to 20.5 mm from the tip)")
+		(hatch edge 0)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 19.5 39.5) (xy 40.5 39.5) (xy 40.5 71.5) (xy 19.5 71.5)
+			)
+		)
+	)
+	(zone
+		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu")
+		(uuid "fb63cda5-64c2-4dfd-9e1a-67df52d31e5c")
+		(name "No vias: strap links from pod 9 to pod 16 (one area per link)")
+		(hatch edge 0)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 126.4 39.5) (xy 128.9 39.5) (xy 128.9 71.5) (xy 126.4 71.5)
+			)
+		)
+	)
 	(embedded_fonts no)
 )
