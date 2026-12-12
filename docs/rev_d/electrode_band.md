@@ -177,7 +177,7 @@ Radial means the thumb side of the wrist and ulnar the little-finger side. Those
 
 ### Boards and attachment
 
-The optical board sits in a proximal wing on pod 13. Its five flex lands, in order, carry DGND, VLED, SDA, SCL and the optical interrupt. The electrical drawings agree on all five. The routed tab is 2.45 mm wide and ends at y = +17.50 mm. The last 0.25 mm projects past the proposed rigid board. The mating fit and optical window clearance are being checked in the assembly.
+The optical board sits in a proximal wing on pod 13. Its five flex lands, in order, carry DGND, VLED, SDA, SCL and the optical interrupt. The electrical drawings agree on all five. The routed tab is 2.45 mm wide and ends at y = +17.50 mm. The last 0.25 mm projects past the proposed rigid board. The saved assembly reports no band-body overlaps on M, L or XL. The nominal clearance from the outer tab edge to the channel wall is 0.05 mm. The positive flex-cut tolerance alone can consume that clearance. The case fit check must also account for the printed channel and the tab position.
 
 Each of the six SPI pods instead has a seven-land attachment in the flex lane. The pressure board’s mechanical seat depends on the single-pod silicone seal trial.
 

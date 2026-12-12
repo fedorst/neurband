@@ -98,7 +98,7 @@ The fab lists 12, 18 and 35 um copper for four-layer flex and 0.20 mm as the thi
 - Fab: the five optical tab lands are 0.27 mm from the tab's end corner, where the fab lists 0.3 mm copper to edge. The pod board fixes their position.
 - Fab: the pin 1 ground line runs 0.25 mm from the tail edge, as the connector's 0.3 mm pitch dictates. The fab lists 0.3 mm copper to edge and 0.2 mm for contact pads.
 - Fab: through vias sit inside lands 4 and 5 and touch lands 3 and 6 of the six SPI pods. Ask whether it can plug them.
-- Fab: +/- 0.05 mm outline tolerance on the tail and along the notch.
+- Fab: confirm ±0.05 mm outline tolerance on the J2 tail, antenna notch and pod 13 optical tab. The tab currently has 0.05 mm nominal clearance to the outer channel wall. A tab cut 0.05 mm outward uses that entire clearance before print and assembly tolerances.
 - Stackup in the board file (see above).
 - The pressure sensor boards keep the seven lane lands for now. Their seat stays open until the single-pod seal trial is measured.
 - The VLED loop is about 1.45 ohm with 12 um copper, above the 1.0 ohm the optical board asked for. The pod board's firmware rule (31 mA LED range unless VSYS under load is at least 3.3 V) covers it. Lowering it further needs 18 um copper or a wider proximal edge.
