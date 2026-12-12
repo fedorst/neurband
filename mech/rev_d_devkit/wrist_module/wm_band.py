@@ -2,8 +2,9 @@
 
 For one wrist size this file works out, in the plane across the wrist, the printed spacers, the
 path of the electrode flex from J2 to pod 16, the compliant backing behind each pad-bearing region,
-the strap pods and the path of the webbing. spacers.py and assembly.py extrude these outlines, and
-band_fit.py writes the checks. Pod positions come from ../electrode_band/band_layout.py.
+the strap pods, the path of the webbing and the hinge locks. spacers.py and assembly.py extrude
+these outlines. Run as a script it writes band_fit.json. Pod positions and the root of the flex
+come from ../electrode_band/band_layout.py (one function, root(), gives every station).
 
 Stack in the worn section, from the skin outward: gold pads on the skin face of the 0.20 mm flex,
 the compliant backing with its bond line (0.55 mm in the 0.75 mm gap), then a spacer or the shell.
@@ -12,6 +13,7 @@ The flex is not glued to a shell. It lies on the skin and the backing holds it t
 Frames as wm_params.py: world X across the wrist, Z up; side shell (u, w) from its hinge axis.
 Along the arm, +Y is proximal. All lengths in mm.
 """
+import json
 import math
 import os
 import sys
@@ -36,13 +38,11 @@ PAD_D = BL.PAD_D               # 6.5
 PAD_T = 0.05                   # gold pad drawn as part of the flex's skin face
 ROW_Y = [y + BL.ROW_SHIFT_Y for y in BL.PAD_Y]          # pad rows at y = -14.5, -4.5 and +5.5
 FLEX_Y = (BL.ROW_SHIFT_Y - BL.FLEX_HALF_L, BL.ROW_SHIFT_Y + BL.FLEX_HALF_L)   # -19.5 to +10.5
-NOTCH_Y = 9.2                  # proximal flex edge under the centre shell (antenna area and clip holes)
-NOTCH_D = (15.5, 60.5)         # flat part of the notch, measured along the flex from the centre of pod 1
-NOTCH_BLEND = 2.5              # length of each rounded transition, outside the flat part
-NOTCH_R = 1.0                  # radius of both corners of a transition
 TAIL_HALF = BL.TAIL_W / 2      # 9.3
-NECK_AFTER_BEND = 2.0          # the tail starts to widen this far after the lower bend
+TAPER_STEPS = 6                # the 3D flex widens in this many steps between the two taper stations
+BACKING_W = 7.5                # backing region round the wrist: the 6.5 mm pads, 0.4 mm of seated-depth shift and 0.1 mm
 BACKING_Y = (ROW_Y[0] - PAD_D / 2 - 0.15, ROW_Y[2] + PAD_D / 2 + 0.15)   # -17.9 to +8.9
+BOND_RELIEF = 1.0              # beside a hinge the flex is left unbonded to the backing over this much of the pad region
 POD_W = BL.POD_W               # 7.0
 POD_H = BL.POD_H               # 4.9
 POD_Y = (-18.5, 11.5)          # strap pod body: the pad rows plus the strap sleeve, which sits 4.5 mm proximal
@@ -51,7 +51,9 @@ SLEEVE_HALF_Y = 10.5
 WEB_MID = (SLEEVE[0] + SLEEVE[1]) / 2
 WEB_WRAP = 0.2 + P.WEB_T / 2   # centre line of webbing wrapped on a bar
 SPACER_Y = (FLEX_Y[0] - 0.1 - LIP_W, 13.3)              # side spacers: distal lip to the proximal peg
-CENTRE_SPACER_Y = (FLEX_Y[0] - 0.1 - LIP_W, NOTCH_Y + 0.1 + LIP_W)
+SEAT_Y = (FLEX_Y[0] - 0.1, FLEX_Y[1] + 0.1)
+CENTRE_SPACER_Y = (FLEX_Y[0] - 0.1 - LIP_W, BL.NOTCH_Y + 0.1 + LIP_W)
+CENTRE_SEAT_Y = (FLEX_Y[0] - 0.1, BL.NOTCH_Y + 0.1)
 ARM_Y1 = 16.6                  # the hinge spacers' arm to the proximal ear
 ARM_HALF_X = 1.5
 PEG_D, PEG_L = 1.0, 1.3
@@ -61,9 +63,16 @@ PEG_Y_SIDE = 12.6              # in the lug cheeks
 PEG_Y_CENTRE = 15.6            # in the centre shell's ears
 E_PEG_U = P.E_U_OUT + 1.2
 B_PEG_U = P.B_U_OUT + 1.25
-EAR_U1 = P.B_U_OUT + 2.0       # the battery spacer's two ears under the lug cheeks
+EAR_U = (P.B_U_OUT - 0.6, P.B_U_OUT + 2.0)   # the battery spacer's two ears under the lug cheeks
 EAR_T = 1.5
 EAR_Y = (11.4, 13.3)
+ANTENNA_AREA = BL.ANTENNA_AREA
+CLIP_HOLES, CLIP_HOLE_D = BL.CLIP_HOLES, BL.CLIP_HOLE_D
+# tolerances used in the margins below
+TOL_FLEX_OUTLINE = 0.10        # the fab's standard outline tolerance (0.05 on request)
+TOL_FLEX_PLACING = 0.30        # where the flex ends up along the arm when it is bonded by hand to a printed seat
+TOL_PRINT = 0.15               # printed shell and spacer features
+COPPER_TO_EDGE = 0.30          # copper kept back from a cut edge on all layers
 
 
 def ray(p, n, polys, t_min=0.02):
@@ -95,51 +104,39 @@ def module_polys(mod):
     return polys
 
 
-def path_length(pts):
-    return sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:]))
+def stations(pts):
+    acc = [0.0]
+    for a, b in zip(pts, pts[1:]):
+        acc.append(acc[-1] + math.dist(a, b))
+    return acc
 
 
 def cut_path(pts, d0, d1):
     """The part of a polyline between path lengths d0 and d1."""
-    out, acc = [], 0.0
-    for a, b in zip(pts, pts[1:]):
-        seg = math.hypot(b[0] - a[0], b[1] - a[1])
-        for d in (d0, d1):
-            if acc < d < acc + seg or (d == d0 and not out and abs(acc - d) < 1e-9):
-                k = (d - acc) / seg
-                out.append((a[0] + k * (b[0] - a[0]), a[1] + k * (b[1] - a[1])))
-        if d0 < acc + seg <= d1 + 1e-9 and (not out or out[-1] != b):
-            out.append(b)
-        acc += seg
-    return out
+    acc = stations(pts)
 
-
-def strip(pts, lo, hi):
-    """Closed outline of a strip along a polyline, from lo to hi on the left of the direction of travel."""
-    left, right = [], []
-    for i, (x, z) in enumerate(pts):
-        (xa, za), (xb, zb) = pts[max(i - 1, 0)], pts[min(i + 1, len(pts) - 1)]
-        n = math.hypot(xb - xa, zb - za) or 1e-9
-        nx, nz = -(zb - za) / n, (xb - xa) / n
-        left.append((x + nx * hi, z + nz * hi))
-        right.append((x + nx * lo, z + nz * lo))
-    return right + left[::-1]
+    def at(d):
+        for i in range(len(pts) - 1):
+            if acc[i] <= d <= acc[i + 1] + 1e-9:
+                k = (d - acc[i]) / ((acc[i + 1] - acc[i]) or 1e-9)
+                return (pts[i][0] + k * (pts[i + 1][0] - pts[i][0]), pts[i][1] + k * (pts[i + 1][1] - pts[i][1]))
+        return pts[-1]
+    d1 = min(d1, acc[-1])
+    return [at(d0)] + [p for p, a in zip(pts, acc) if d0 + 1e-6 < a < d1 - 1e-6] + [at(d1)]
 
 
 def min_radius(pts, span=1.0):
     """Smallest radius of a polyline, from the turn over about span mm of path either side of each point."""
-    acc = [0.0]
-    for a, b in zip(pts, pts[1:]):
-        acc.append(acc[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
+    acc = stations(pts)
     best, where = 1e9, None
+    j = k = 0
     for i in range(1, len(pts) - 1):
-        j = i
-        while j > 0 and acc[i] - acc[j] < span:
-            j -= 1
-        k = i
+        while acc[i] - acc[j] > span and j < i - 1:
+            j += 1
+        k = max(k, i + 1)
         while k < len(pts) - 1 and acc[k] - acc[i] < span:
             k += 1
-        a, b, c = pts[j], pts[i], pts[k]
+        a, b, c = pts[max(j - 1, 0)], pts[i], pts[k]
         cross = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
         la, lb, lc = math.dist(a, b), math.dist(b, c), math.dist(a, c)
         if abs(cross) > 1e-9 and la > 0.3 and lb > 0.3:
@@ -159,13 +156,14 @@ def band(size):
     polys = module_polys(mod)
     pitch = lay["flex_pitch_mm"]
     e, bt = mod["emg"], mod["battery"]
+    f, fb = e["fold"], bt["fold"]
     s1 = e["s_wall"] + BL.ROOT_INSET
     s_pod = [s1 + n * pitch for n in range(BL.N_PODS)]
     out = {"size": size, "wrist": wrist, "mod": mod, "layout": lay, "s_pod": s_pod, "fold": mod["fold"], "report": {}}
     rep = out["report"]
 
     def room(s, owner=None):
-        """Height available above the skin at s: to the module, less the clearance to bodies the spacer is not fixed to."""
+        """Height above the skin at s up to the module, less the clearance to bodies the spacer is not fixed to."""
         p, n, _ = wrist.at(s)
         t, who = ray(p, n, polys)
         if t is None:
@@ -182,72 +180,62 @@ def band(size):
             last, s = s, s + step
         return last
 
-    def profile(owner, sa, sb, ds=0.2):
-        """Outline between the spacer face (STANDOFF above the skin) and the module, from sa to sb."""
+    def face(sa, sb, off=STANDOFF, ds=0.2):
         n = max(2, int(round(abs(sb - sa) / ds)))
-        ss = [sa + (sb - sa) * k / n for k in range(n + 1)]
-        bottom = [wrist.at(s, STANDOFF)[0] for s in ss]
-        top = []
-        for s in ss:
-            p, nn, _ = wrist.at(s)
-            r, _ = room(s, owner)
-            top.append(None if r is None else (p[0] + nn[0] * r, p[1] + nn[1] * r))
-        return bottom, top, ss
+        return [wrist.at(sa + (sb - sa) * k / n, off)[0] for k in range(n + 1)]
+
+    def top_at(s, owner):
+        p, nn, _ = wrist.at(s)
+        r, _ = room(s, owner)
+        return (p[0] + nn[0] * r, p[1] + nn[1] * r)
 
     def lip(sa, sb):
-        pts = [wrist.at(sa + (sb - sa) * k / 40, 0.0)[0] for k in range(41)]
-        return [wrist.at(sa + (sb - sa) * k / 40, STANDOFF - SEAT_DEPTH)[0] for k in range(41)] + \
-               [wrist.at(sa + (sb - sa) * k / 40, STANDOFF + 0.1)[0] for k in range(40, -1, -1)], pts
+        return face(sa, sb, STANDOFF - SEAT_DEPTH) + face(sb, sa, STANDOFF + 0.1)
 
     spacers = {}
     # ---- EMG wedge spacer: from the nose the flex bends round, inward to where it would be thinner than SPACER_MIN
-    root_pts, root = BL.root_path(wrist, mod, s_pod[-1] + POD_W / 2 + 1.0)
-    f = e["fold"]
-    u0, w_c = P.E_U_OUT, root["lower_bend_centre_w_mm"]
+    g = BL.root(wrist, mod)
     r_nose = P.FLEX_BEND_R - FLEX_T / 2
-    a_end = -root["lower_bend_turn_deg"]
-    a_j = a_end - math.degrees(math.acos((P.FLEX_BEND_R + FLEX_T / 2 - STANDOFF) / r_nose))   # where the nose meets the spacer face
-    s_in = run("emg", e["s_wall"] + 0.5, 0.2, s_pod[1])
-    junction = P.side_to_world(-1, f, u0 + r_nose * math.cos(math.radians(a_j)), w_c + r_nose * math.sin(math.radians(a_j)))
-    s_j = wrist.s_of(junction)
-    bottom, top, _ = profile("emg", s_in, s_j)
-    nose = [(u0 + r_nose * math.cos(math.radians(a_j + (0 - a_j) * k / 24)), w_c + r_nose * math.sin(math.radians(a_j + (0 - a_j) * k / 24)))
-            for k in range(25)]
+    c2, h_run = g["c2"], g["h_run"]
+    extra = math.acos((P.FLEX_BEND_R + FLEX_T / 2 - STANDOFF) / r_nose)        # from the skin contact on to the spacer face
+    nose = g["arc"](c2, h_run, g["turn2"] + extra, r_nose, 30)                 # from the straight run round to the spacer face
     w0 = P.E_UNDER[-1][1]
-    inner_top = BL.to_side(-1, f, *top[0])
-    outline = to_side_pts(-1, f, bottom) + nose + [(u0 + r_nose, w0), (inner_top[0], P.lerp_profile(P.E_UNDER, inner_top[0]))]
-    lip_poly, _ = lip(s_in, s_j)
-    spacers["emg"] = {"frame": "emg", "profile": outline, "lip": to_side_pts(-1, f, lip_poly), "s": (s_j, s_in),
+    k = (nose[0][1] - w0) / math.sin(h_run)
+    top_out = (nose[0][0] - k * math.cos(h_run), w0)                           # the outer face follows the flex up to the lug
+    s_in = run("emg", e["s_wall"] + 0.5, 0.2, s_pod[1])
+    s_j = wrist.s_of(P.side_to_world(-1, f, *nose[-1]))
+    inner_top = BL.to_side(-1, f, *top_at(s_in, "emg"))
+    outline = to_side_pts(-1, f, face(s_in, s_j)) + nose[::-1] + [top_out, (inner_top[0], P.lerp_profile(P.E_UNDER, inner_top[0]))]
+    spacers["emg"] = {"frame": "emg", "profile": outline, "lip": to_side_pts(-1, f, lip(s_in, s_j)), "s": (s_j, s_in),
+                      "nose_centre_uw": [round(c2[0], 2), round(c2[1], 2)], "nose_radius_mm": r_nose,
+                      "nose_slide_mm": round(g["slide"], 2), "outer_face_reaches_u_mm": round(max(p[0] for p in nose), 2),
                       "thickness_at_wall_mm": round(room(e["s_wall"] + 0.3, "emg")[0] - STANDOFF, 2)}
-    # ---- battery wedge spacer: from where it is thick enough, outward to the outer edge of pod 9's region
-    fb = bt["fold"]
-    # Its outer end is the outer edge of pod 9's region. Seen along the skin's normal that edge is past the
-    # lug, so the outline is closed in the shell's frame: the end face runs straight up to the underside.
-    s_out = s_pod[8] + POD_W / 2
+    # ---- battery wedge spacer: from where it is thick enough, outward to the outer edge of pod 9's region.
+    # Seen along the skin's normal that edge is past the lug, so the outline is closed in the shell's frame.
+    s_out = s_pod[8] + BACKING_W / 2
     s_in_b = run("battery", bt["s_wall"] - 0.3, -0.2, s_pod[7] - POD_W / 2)
-    bottom, top, _ = profile("battery", s_in_b, s_out)
-    in_top = BL.to_side(1, fb, *top[0])
+    in_top = BL.to_side(1, fb, *top_at(s_in_b, "battery"))
     wb = P.B_UNDER[-1][1]
-    low = to_side_pts(1, fb, bottom)
+    low = to_side_pts(1, fb, face(s_in_b, s_out))
     u_end = min(low[-1][0], P.B_U_OUT + 0.5)
-    outline = low + [(u_end, wb), (in_top[0], wb)]
-    out_top = (u_end, wb)
-    lip_poly, _ = lip(s_in_b, s_out)
-    spacers["battery"] = {"frame": "battery", "profile": outline, "lip": to_side_pts(1, fb, lip_poly), "s": (s_in_b, s_out),
-                          "outer_end_u_mm": round(out_top[0], 2),
+    spacers["battery"] = {"frame": "battery", "profile": low + [(u_end, wb), (in_top[0], wb)], "lip": to_side_pts(1, fb, lip(s_in_b, s_out)),
+                          "s": (s_in_b, s_out), "outer_end_u_mm": round(u_end, 2),
                           "thickness_at_wall_mm": round(room(bt["s_wall"] - 0.3, "battery")[0] - STANDOFF, 2)}
     # ---- hinge spacers, fixed to the centre shell: under pod 3 (EMG hinge) and pod 7 (battery hinge)
     for name, sgn, n_pod in (("centre_emg", -1, 2), ("centre_battery", 1, 6)):
         s_axis = wrist.s_of((sgn * P.X_HINGE, P.Z_HINGE - 6.0))
-        s_far = max(sgn * (s_pod[n_pod] + sgn * POD_W / 2), sgn * wrist.s_of((sgn * (P.X_HINGE + ARM_HALF_X), P.Z_HINGE - 6.0))) * sgn
+        s_far = sgn * max(sgn * (s_pod[n_pod] + sgn * BACKING_W / 2), sgn * wrist.s_of((sgn * (P.X_HINGE + ARM_HALF_X), P.Z_HINGE - 6.0)))
         s_outer = run("centre", s_axis, 0.2 * sgn, s_far)
-        s_inner = run("centre", s_axis, -0.2 * sgn, s_pod[n_pod] - sgn * POD_W / 2)
-        bottom, top, ss = profile("centre", s_inner, s_outer)
+        s_inner = run("centre", s_axis, -0.2 * sgn, s_pod[n_pod] - sgn * BACKING_W / 2)
+        n = max(2, int(round(abs(s_outer - s_inner) / 0.2)))
+        ss = [s_inner + (s_outer - s_inner) * i / n for i in range(n + 1)]
+        bottom, top = [wrist.at(s, STANDOFF)[0] for s in ss], [top_at(s, "centre") for s in ss]
         arm = [(b, t) for b, t in zip(bottom, top) if abs(b[0] - sgn * P.X_HINGE) <= ARM_HALF_X]
-        lip_poly, _ = lip(s_inner, s_outer)
-        spacers[name] = {"frame": "world", "profile": bottom + top[::-1], "lip": lip_poly, "s": (s_inner, s_outer),
+        spacers[name] = {"frame": "world", "profile": bottom + top[::-1], "lip": lip(s_inner, s_outer), "s": (s_inner, s_outer),
                          "arm": [b for b, _ in arm] + [t for _, t in arm][::-1],
-                         "thickness_under_axis_mm": round(room(s_axis, "centre")[0] - STANDOFF, 2)}
+                         "thickness_under_axis_mm": round(room(s_axis, "centre")[0] - STANDOFF, 2),
+                         "thickness_range_mm": [round(min(math.dist(b, t) for b, t in zip(bottom, top)), 2),
+                                                round(max(math.dist(b, t) for b, t in zip(bottom, top)), 2)]}
     out["spacers"] = spacers
 
     def covered(s):
@@ -256,121 +244,232 @@ def band(size):
     # ---- backing behind each pad-bearing region under the module, and what the pads land on
     backing, landing = [], []
     for n in range(9):
-        ss = [s_pod[n] - POD_W / 2 + POD_W * k / 28 for k in range(29)]
+        ss = [s_pod[n] - BACKING_W / 2 + BACKING_W * k / 30 for k in range(31)]
         gap = [STANDOFF if covered(s) else room(s)[0] for s in ss]
         lo = [wrist.at(s, FLEX_T)[0] for s in ss]
-        hi = [wrist.at(s, g - BOND_T)[0] for s, g in zip(ss, gap)]
+        hi = [wrist.at(s, gg - BOND_T)[0] for s, gg in zip(ss, gap)]
         backing.append((n + 1, lo + hi[::-1]))
-        pad = [g for s, g in zip(ss, gap) if abs(s - s_pod[n]) <= PAD_D / 2 + 1e-6]
+        pad = [gg for s, gg in zip(ss, gap) if abs(s - s_pod[n]) <= PAD_D / 2 + 1e-6]
         who = room(s_pod[n])[1]
         (x, z), _, _ = wrist.at(s_pod[n])
-        if who == "centre":
-            where = (round(x, 2), None)
-        else:
-            where = (None, round(BL.to_side(-1 if who == "emg" else 1, mod[who]["fold"], x, z)[0], 2))
-        landing.append({"pod": n + 1, "carrier_body": who, "world_x_mm": where[0], "shell_u_mm": where[1],
-                        "on_spacer": [covered(s_pod[n] - PAD_D / 2), covered(s_pod[n]), covered(s_pod[n] + PAD_D / 2)],
+        u = None if who == "centre" else round(BL.to_side(-1 if who == "emg" else 1, mod[who]["fold"], x, z)[0], 2)
+        landing.append({"pod": n + 1, "body_above_pad_centre": who, "world_x_mm": round(x, 2), "shell_u_mm": u,
+                        "on_spacer_at_pad_edges_and_centre": [covered(s_pod[n] - PAD_D / 2), covered(s_pod[n]), covered(s_pod[n] + PAD_D / 2)],
                         "gap_under_pad_mm": [round(min(pad), 2), round(max(pad), 2)],
                         "backing_thickness_mm": [round(min(pad) - FLEX_T - BOND_T, 2), round(max(pad) - FLEX_T - BOND_T, 2)],
                         "largest_step_in_gap_mm": round(max(abs(a - b) for a, b in zip(gap, gap[1:])), 2)})
     out["backing"], rep["pad_landing"] = backing, landing
 
-    # ---- the flex: one strip from J2 to 1 mm past pod 16, lying on the skin
-    acc = path_length(root_pts)
-    d_wall = 3.5                                              # J2 contact datum to the wall's outer face
-    d_contact = d_wall + root["wall_slot_to_skin_contact_mm"]
-    d_pod1 = acc - (s_pod[-1] + POD_W / 2 + 1.0 - s_pod[0])
-    d_neck = d_contact + NECK_AFTER_BEND
-    n0, n1 = d_pod1 + NOTCH_D[0] - NOTCH_BLEND / 2, d_pod1 + NOTCH_D[1] + NOTCH_BLEND / 2
-    out["flex"] = {"centre_line": root_pts,
-                   "sections": [(cut_path(root_pts, 0.0, d_neck), -TAIL_HALF, TAIL_HALF),
-                                (cut_path(root_pts, d_neck, n0), FLEX_Y[0], FLEX_Y[1]),
-                                (cut_path(root_pts, n0, n1), FLEX_Y[0], NOTCH_Y),
-                                (cut_path(root_pts, n1, acc), FLEX_Y[0], FLEX_Y[1])]}
+    # ---- the flex: one strip from the tail tip to 1 mm past pod 16, lying on the skin
+    s_end = s_pod[-1] + POD_W / 2 + 1.0
+    n = int(abs(s_end - g["s_contact"]) / 0.25)
+    line = [P.side_to_world(-1, f, u, w) for u, w in g["uw"]] + \
+           [wrist.at(g["s_contact"] + (s_end - g["s_contact"]) * k / n, BL.FLEX_MID)[0] for k in range(1, n + 1)]
+    length = stations(line)[-1]
+    d_pod1 = g["pod1_station"]
+    st = g["stations"]
+    ta, tb = BL.J2_DATUM_TO_WALL + BL.TAPER_START_FROM_WALL, d_pod1 - BL.TAPER_END_BEFORE_POD1
+    n0, n1 = d_pod1 + BL.NOTCH_D[0] - BL.NOTCH_BLEND / 2, d_pod1 + BL.NOTCH_D[1] + BL.NOTCH_BLEND / 2
+    sections = [(cut_path(line, 0.0, ta), -TAIL_HALF, TAIL_HALF)]
+    for i in range(TAPER_STEPS):
+        k = (i + 0.5) / TAPER_STEPS
+        sections.append((cut_path(line, ta + (tb - ta) * i / TAPER_STEPS, ta + (tb - ta) * (i + 1) / TAPER_STEPS),
+                         -TAIL_HALF + (FLEX_Y[0] + TAIL_HALF) * k, TAIL_HALF + (FLEX_Y[1] - TAIL_HALF) * k))
+    sections += [(cut_path(line, tb, n0), FLEX_Y[0], FLEX_Y[1]), (cut_path(line, n0, n1), FLEX_Y[0], BL.NOTCH_Y),
+                 (cut_path(line, n1, length), FLEX_Y[0], FLEX_Y[1])]
+    out["flex"] = {"centre_line": line, "sections": sections}
     pads = []
-    for n in range(BL.N_PODS):
-        ss = [s_pod[n] - PAD_D / 2 - 0.2 + (PAD_D + 0.4) * k / 16 for k in range(17)]
+    for i in range(BL.N_PODS):
+        ss = [s_pod[i] - PAD_D / 2 - 0.2 + (PAD_D + 0.4) * k / 16 for k in range(17)]
         seg = [wrist.at(s, 0.0)[0] for s in ss] + [wrist.at(s, PAD_T)[0] for s in ss[::-1]]
-        c, nn, _ = wrist.at(s_pod[n])
-        pads.append((n + 1, seg, c, nn))
+        c, nn, _ = wrist.at(s_pod[i])
+        pads.append((i + 1, seg, c, nn))
     out["pads"] = pads
-    r_skin, d_r = min_radius(cut_path(root_pts, d_contact + 1.0, d_pod1 + 8 * pitch + POD_W / 2), 1.5)
+    under = cut_path(line, st["skin_contact"] + 0.5, d_pod1 + 8 * pitch + POD_W / 2)
+    r_skin, d_r = min_radius(under, 1.5)
+    r_root, d_root = min_radius(cut_path(line, 0.0, st["skin_contact"] + 0.5), 0.6)
+    rib_u = P.E_U_OUT + P.E_LUG_FLEX
+    run_pts = [p for p in g["uw"] if w0 - 0.05 <= p[1] <= P.E_W_TOP]
+    neutral_p16 = BL.neutral_length(wrist, s_pod[0], s_pod[15])
+    dep = BL.J2_DEPTH_RANGE[1] - BL.J2_DATUM_TO_WALL
     rep["flex"] = {
-        "length_mm": round(acc, 1), "j2_datum_to_wall_face_mm": d_wall,
-        "j2_datum_to_skin_contact_mm": round(d_contact, 2), "j2_datum_to_pod1_centre_mm": round(d_pod1, 2),
-        "tail_starts_to_widen_at_mm": round(d_neck, 2), "full_width_needed_by_mm": round(d_pod1 - PAD_D / 2, 2),
-        "upper_bend": {"radius_mm": P.FLEX_BEND_R, "turn_deg": 90.0, "formed_by": "the bead under the wall slot, radius %.1f" % P.E_FORMER_R},
-        "lower_bend": {"radius_mm": P.FLEX_BEND_R, "turn_deg": root["lower_bend_turn_deg"],
+        "length_mm": round(length, 2),
+        "stations_from_tail_tip_mm": {**{k: round(v, 2) for k, v in st.items()}, "pod1_centre": round(d_pod1, 2),
+                                      "taper_start": round(ta, 2), "full_width_from": round(tb, 2),
+                                      "notch_flat": [round(d_pod1 + BL.NOTCH_D[0], 2), round(d_pod1 + BL.NOTCH_D[1], 2)]},
+        "pod1_station_check_mm": round(stations(cut_path(line, 0.0, 1e9))[-1] - (length - d_pod1) - d_pod1, 3),
+        "shortest_wall_to_pod1_mm": round(g["natural_pod1_station"] - BL.J2_DATUM_TO_WALL, 2), "wall_to_pod1_mm": BL.WALL_TO_POD1,
+        "nose_take_up_mm": round(g["slide"], 2),
+        "upper_bend": {"centre_line_radius_mm": P.FLEX_BEND_R, "turn_deg": round(math.degrees(g["turn1"]), 1),
+                       "formed_by": "the bead under the wall slot, radius %.1f" % P.E_FORMER_R},
+        "lower_bend": {"centre_line_radius_mm": P.FLEX_BEND_R, "turn_deg": round(math.degrees(g["turn2"]), 1),
                        "formed_by": "the nose of the EMG wedge spacer, radius %.1f" % r_nose},
-        "straight_run_between_bends_mm": root["straight_run_down_the_wall_mm"],
-        "smallest_radius_under_module_mm": round(r_skin, 1), "at_mm_from_j2_datum": round(d_r, 1),
-        "limit_mm": BL.BEND_FACTOR * FLEX_T,
+        "straight_run_between_bends_mm": round(g["span"], 2), "run_leans_outward_deg": round(90 - math.degrees(g["turn1"]), 1),
+        "flex_to_rib_mm": round(rib_u - max(p[0] for p in run_pts) - FLEX_T / 2, 2),
+        "smallest_radius_sampled_at_root_mm": round(r_root, 2),
+        "smallest_radius_under_module_mm": round(r_skin, 1), "limit_mm": BL.BEND_FACTOR * FLEX_T,
         "tightest_strap_link": lay["tightest_free_link"],
-        "notch": {"edge_y_mm": NOTCH_Y, "flat_from_pod1_centre_mm": list(NOTCH_D), "blend_length_mm": NOTCH_BLEND, "corner_radius_mm": NOTCH_R,
-                  "flat_from_j2_datum_mm": [round(d_pod1 + NOTCH_D[0], 2), round(d_pod1 + NOTCH_D[1], 2)],
-                  "flat_world_x_mm": [round(wrist.at(s_pod[0] + NOTCH_D[0])[0][0], 2), round(wrist.at(s_pod[0] + NOTCH_D[1])[0][0], 2)]}}
+        "notch_flat_world_x_mm": [round(wrist.at(s_pod[0] + BL.NOTCH_D[0])[0][0], 2), round(wrist.at(s_pod[0] + BL.NOTCH_D[1])[0][0], 2)],
+        "pod16_station_on_neutral_line_minus_15_pitches_mm": round(neutral_p16 - 15 * pitch, 2),
+        "seated_depth": {"nominal_mm": BL.J2_DATUM_TO_WALL, "deepest_mm": BL.J2_DEPTH_RANGE[1],
+                         "with_the_nominal_spacer_at_deepest_seat": "the path round bead and nose is already the shortest, so the whole band sits %.2f mm nearer J2 on the skin" % dep,
+                         "pad_edge_to_backing_edge_then_mm": round((BACKING_W - PAD_D) / 2 - dep, 2),
+                         "path_headroom_at_deepest_seat_mm": round(BL.WALL_TO_POD1 - dep - (g["natural_pod1_station"] - BL.J2_DATUM_TO_WALL), 2),
+                         "nose_take_up_for_a_spacer_made_for_the_deepest_seat_mm": None}}
+    lo_, hi_ = 0.0, 6.0
+    if BL.WALL_TO_POD1 - dep >= g["natural_pod1_station"] - BL.J2_DATUM_TO_WALL:
+        for _ in range(40):
+            mid = (lo_ + hi_) / 2
+            lo_, hi_ = (mid, hi_) if BL.pod1_station(wrist, mod, mid)[0] - BL.J2_DATUM_TO_WALL < BL.WALL_TO_POD1 - dep else (lo_, mid)
+        rep["flex"]["seated_depth"]["nose_take_up_for_a_spacer_made_for_the_deepest_seat_mm"] = round(lo_, 2)
+
+    # ---- margins along the arm: antenna area, clip holes, pads against the cut edge
+    y_pad = ROW_Y[2] + PAD_D / 2
+    stack = TOL_FLEX_OUTLINE + TOL_FLEX_PLACING + TOL_PRINT
+    hole_edge = CLIP_HOLES[0][1] - CLIP_HOLE_D / 2
+    flat = rep["flex"]["notch_flat_world_x_mm"]
+    rep["proximal_edge"] = {
+        "flex_cut_y_mm": BL.NOTCH_Y, "pad_edge_y_mm": y_pad, "pad_to_cut_mm": round(BL.NOTCH_Y - y_pad, 2),
+        "pad_to_cut_at_outline_tolerance_mm": round(BL.NOTCH_Y - y_pad - TOL_FLEX_OUTLINE, 2),
+        "copper_limit_y_mm": round(BL.NOTCH_Y - COPPER_TO_EDGE, 2),
+        "antenna_area_starts_y_mm": ANTENNA_AREA[2],
+        "antenna_to_film_mm": round(ANTENNA_AREA[2] - BL.NOTCH_Y, 2), "antenna_to_pad_mm": round(ANTENNA_AREA[2] - y_pad, 2),
+        "antenna_to_other_copper_mm": round(ANTENNA_AREA[2] - (BL.NOTCH_Y - COPPER_TO_EDGE), 2),
+        "tolerance_stack_mm": round(stack, 2),
+        "antenna_to_pad_worst_case_mm": round(ANTENNA_AREA[2] - y_pad - stack, 2),
+        "antenna_to_film_worst_case_mm": round(ANTENNA_AREA[2] - BL.NOTCH_Y - stack, 2),
+        "clip_hole_edge_y_mm": hole_edge, "clip_hole_to_film_mm": round(hole_edge - BL.NOTCH_Y, 2),
+        "clip_hole_to_film_worst_case_mm": round(hole_edge - BL.NOTCH_Y - stack, 2),
+        "clip_hole_to_spacer_lip_mm": round(hole_edge - CENTRE_SPACER_Y[1], 2),
+        "notch_flat_past_clip_holes_x_mm": [round(CLIP_HOLES[0][0] - CLIP_HOLE_D / 2 - flat[0], 2), round(flat[1] - (CLIP_HOLES[-1][0] + CLIP_HOLE_D / 2), 2)],
+        "notch_flat_past_antenna_area_x_mm": [round(ANTENNA_AREA[0] - flat[0], 2), round(flat[1] - ANTENNA_AREA[1], 2)],
+        "hinge_spacer_nearest_clip_hole_x_mm": round(abs(-P.X_HINGE + ARM_HALF_X - (CLIP_HOLES[0][0] - CLIP_HOLE_D / 2)), 2)}
 
     # ---- strap pods 10 to 16 and the webbing
     pods = []
-    for n in range(9, BL.N_PODS):
-        a, b = s_pod[n] - POD_W / 2, s_pod[n] + POD_W / 2
+    for i in range(9, BL.N_PODS):
+        a, b = s_pod[i] - POD_W / 2, s_pod[i] + POD_W / 2
         body = [wrist.at(a, STANDOFF)[0], wrist.at(b, STANDOFF)[0], wrist.at(b, POD_H)[0], wrist.at(a, POD_H)[0]]
         sleeve = [wrist.at(a, SLEEVE[0])[0], wrist.at(b, SLEEVE[0])[0], wrist.at(b, SLEEVE[1])[0], wrist.at(a, SLEEVE[1])[0]]
-        pods.append((n + 1, body, sleeve))
+        pods.append((i + 1, body, sleeve))
     out["pods"] = pods
-    g = WEB_WRAP
-    bw = P.B_UNDER[-1][1]
+    gw = WEB_WRAP
     ub = P.B_U_OUT + P.LUG_SLOT
-    L = P.lug_length("battery")
-    bat = [(ub - g, bw - 5.0), (ub - g, bw + P.LUG_T + g), (P.B_U_OUT + L + g, bw + P.LUG_T + g), (P.B_U_OUT + L + g, bw - 1.0)]
+    Lb = P.lug_length("battery")
+    bat = [(ub - gw, wb - 5.0), (ub - gw, wb + P.LUG_T + gw), (P.B_U_OUT + Lb + gw, wb + P.LUG_T + gw), (P.B_U_OUT + Lb + gw, wb - 1.0)]
     main = [P.side_to_world(1, fb, u, w) for u, w in bat]
-    for n in range(9, BL.N_PODS):
-        main += [wrist.at(s_pod[n] - POD_W / 2, WEB_MID)[0], wrist.at(s_pod[n] + POD_W / 2, WEB_MID)[0]]
+    for i in range(9, BL.N_PODS):
+        main += [wrist.at(s_pod[i] - POD_W / 2, WEB_MID)[0], wrist.at(s_pod[i] + POD_W / 2, WEB_MID)[0]]
     ue = P.E_U_OUT + P.lug_length("emg")
-    u_open = ue - P.E_LUG_BAR - g
-    lug = [(u_open, P.E_LUG_W_BAR - 1.5), (u_open, P.E_W_TOP + g), (ue + g, P.E_W_TOP + g), (ue + g, P.E_LUG_W_BAR - 1.0)]
+    u_open = ue - P.E_LUG_BAR - gw
+    lug = [(u_open, P.E_LUG_W_BAR - 1.5), (u_open, P.E_W_TOP + gw), (ue + gw, P.E_W_TOP + gw), (ue + gw, P.E_LUG_W_BAR - 1.0)]
     main += [P.side_to_world(-1, f, u, w) for u, w in lug]
     over = POD_H + 0.2 + P.WEB_T / 2
     ret = [main[-1], wrist.at(s_pod[15] + POD_W / 2, over)[0]] + \
           [wrist.at(s_pod[15] + POD_W / 2 - k, over)[0] for k in range(1, int(POD_W + pitch) + 1)]
     out["web"] = {"main": main, "return": ret}
     rep["webbing"] = {"width_mm": P.WEB_W, "thickness_mm": P.WEB_T, "lug_opening_along_arm_mm": 2 * P.LUG_Y_SLOT,
+                      "side_play_in_lug_mm": round(P.LUG_Y_SLOT - P.WEB_W / 2, 2),
                       "emg_strap_opening_mm": P.E_LUG_STRAP, "battery_strap_opening_mm": P.LUG_SLOT,
                       "sleeve_centre_to_pad_centre_mm": -BL.ROW_SHIFT_Y, "sleeve_opening_along_arm_mm": 2 * SLEEVE_HALF_Y,
                       "pod16_to_emg_bar_free_span_mm": round(math.dist(main[-5], main[-4]), 1)}
 
-    # ---- the flex across each hinge: free length between the two regions the backing holds, against the fold
+    # ---- hinge locks and the flex across each hinge
+    def closure_at(fold):
+        edge = P._sample(P.lug_under("emg"), 0.1)
+        s_far = max(-wrist.s_of(P.side_to_world(-1, fold, u, w)) for u, w in edge)
+        return (-s_far + wrist.C) - (s_pod[15] + POD_W / 2)
+
+    skin = wrist.pts[::6]
     hinge = {}
-    for name, side, n_side, n_centre, kind in (("emg", -1, 1, 2, "emg"), ("battery", 1, 7, 6, "battery")):
+    for kind, side, n_side, n_centre in (("emg", -1, 1, 2), ("battery", 1, 7, 6)):
         fold = mod[kind]["fold"]
-        sa = s_pod[n_side] + (PAD_D / 2 if side < 0 else -PAD_D / 2)
-        sc = s_pod[n_centre] + (-PAD_D / 2 if side < 0 else PAD_D / 2)
-        free = abs(sc - sa)
-        a_uw = BL.to_side(side, fold, *wrist.at(sa, FLEX_T / 2)[0])
-        c_xy = wrist.at(sc, FLEX_T / 2)[0]
+        # bond edges: the pad regions next to the hinge, less the unbonded relief
+        sa = s_pod[n_side] - side * (PAD_D / 2 - BOND_RELIEF)
+        sc = s_pod[n_centre] + side * (PAD_D / 2 - BOND_RELIEF)
+        free = BL.neutral_length(wrist, sa, sc)
+        a_uw = BL.to_side(side, fold, *wrist.at(sa, BL.FLEX_MID)[0])
+        c_xy = wrist.at(sc, BL.FLEX_MID)[0]
 
         def chord(deg):
             return math.dist(P.side_to_world(side, deg, *a_uw), c_xy)
-        open_deg = fold
-        while open_deg > 0 and chord(open_deg - 0.1) < free:
-            open_deg -= 0.1
-        hinge[name] = {"free_flex_between_pad_regions_mm": round(free, 2), "chord_at_worn_fold_mm": round(chord(fold), 2),
-                       "slack_at_worn_fold_mm": round(free - chord(fold), 2),
-                       "flex_goes_taut_when_opened_by_deg": round(fold - open_deg, 1),
-                       "chord_laid_flat_mm": round(chord(0.0), 2),
-                       "chord_folded_5_deg_further_mm": round(chord(fold + 5.0), 2),
-                       "skin_side_distance_below_axis_mm": round(P.Z_HINGE - wrist.at((sa + sc) / 2)[0][1], 1)}
-    rep["flex_across_hinges"] = hinge
-    rep["closure"] = {"clear_skin_mm": lay["clear_skin_at_closure_mm"], "minimum_mm": BL.CLOSURE_MIN,
-                      "with_straight_8.3_mm_lug_mm": lay["closure_with_straight_8.3_mm_lug_mm"],
-                      "pod16_body_to_strap_bar_mm": lay["pod16_body_to_emg_strap_bar_mm"]}
-    rep["spacers"] = {k: {kk: (vv if not isinstance(vv, tuple) else [round(x, 2) for x in vv]) for kk, vv in v.items()
+
+        def bow(deg):
+            """Height and radius of the bow a slack free length takes (circular arc)."""
+            c = chord(deg)
+            if c >= free:
+                return 0.0, None
+            lo, hi = 1e-4, math.pi
+            for _ in range(60):
+                mid = (lo + hi) / 2
+                lo, hi = (mid, hi) if math.sin(mid) / mid > c / free else (lo, mid)
+            half = (lo + hi) / 2
+            rad = free / (2 * half)
+            return rad * (1 - math.cos(half)), rad
+        play = P.lock_play_deg(kind)
+        lo_f, hi_f = fold + P.LOCK_BIAS_DEG - play, fold + P.LOCK_BIAS_DEG + play
+        taut = fold
+        while chord(taut) < free and taut > 0:
+            taut -= 0.01
+        tight = fold
+        while tight < fold + 30 and (bow(tight + 0.1)[1] is None or bow(tight + 0.1)[1] >= BL.BEND_FACTOR * FLEX_T):
+            tight += 0.1
+        room_mid = room((sa + sc) / 2)[0]
+        outline = P.side_outline(kind)
+        near = [p for p in skin if p[0] * side > 0]
+
+        def gap(deg):
+            return P.min_gap([P.side_to_world(side, deg, u, w) for u, w in outline], near)
+        hinge[kind] = {
+            "worn_fold_deg": fold, "plate_made_for_fold_deg": round(fold + P.LOCK_BIAS_DEG, 1),
+            "side_stud_radius_mm": round(math.hypot(*P.stud_uw(kind)), 1), "stud_position_tolerance_mm": P.LINK_TOL,
+            "plate_play_deg": round(play, 2),
+            "fold_range_held_deg": [round(lo_f, 2), round(hi_f, 2)],
+            "free_neutral_length_between_bond_edges_mm": round(free, 3), "unbonded_relief_each_side_mm": BOND_RELIEF,
+            "chord_at_worn_fold_mm": round(chord(fold), 3), "slack_at_worn_fold_mm": round(free - chord(fold), 3),
+            "flex_goes_taut_at_fold_deg": round(taut, 2), "opening_allowed_past_worn_fold_deg": round(fold - taut, 2),
+            "slack_at_most_open_held_fold_mm": round(free - chord(lo_f), 3),
+            "slack_at_most_closed_held_fold_mm": round(free - chord(hi_f), 3),
+            "bow_at_most_closed_held_fold_mm": {"height": round(bow(hi_f)[0], 2), "radius": None if bow(hi_f)[1] is None else round(bow(hi_f)[1], 1),
+                                                "room_above_flex_mm": round(room_mid - FLEX_T, 2)},
+            "closing_allowed_before_2_mm_radius_deg": round(tight - fold, 1),
+            "shell_to_skin_at_worn_fold_mm": round(gap(fold), 2), "shell_to_skin_at_most_closed_held_fold_mm": round(gap(hi_f), 2),
+            "laid_flat_chord_mm": round(chord(0.0), 2)}
+    rep["hinge_locks"] = hinge
+    he = hinge["emg"]["fold_range_held_deg"]
+    c_nom = closure_at(f)
+    rep["closure"] = {
+        "minimum_mm": BL.CLOSURE_MIN, "clear_skin_nominal_mm": round(c_nom, 2), "nominal_margin_mm": round(c_nom - BL.CLOSURE_MIN, 2),
+        "with_straight_8.3_mm_lug_mm": lay["closure_with_straight_8.3_mm_lug_mm"],
+        "pod16_body_to_strap_bar_mm": lay["pod16_body_to_emg_strap_bar_mm"],
+        "changes_mm": {
+            "emg_hinge_at_most_open_held_fold": round(closure_at(he[0]) - c_nom, 2),
+            "emg_hinge_at_most_closed_held_fold": round(closure_at(he[1]) - c_nom, 2),
+            "pad_pitch_9.5_on_the_neutral_line": round(15 * pitch - neutral_p16, 2) * -1,
+            "tail_seated_at_deepest": round(dep, 2),
+            "lug_print_tolerance": [-round(TOL_PRINT * 0.5, 2), round(TOL_PRINT * 0.5, 2)],
+            "flex_length_tolerance_0.1_pct": [-round(0.001 * 15 * pitch, 2), round(0.001 * 15 * pitch, 2)],
+            "wrist_1_mm_smaller_than_nominal": -1.0}}
+    cl = rep["closure"]["changes_mm"]
+    worst = c_nom + min(cl["emg_hinge_at_most_open_held_fold"], cl["emg_hinge_at_most_closed_held_fold"]) + cl["lug_print_tolerance"][0] + cl["flex_length_tolerance_0.1_pct"][0]
+    best_sys = cl["pad_pitch_9.5_on_the_neutral_line"]
+    rep["closure"]["worst_case_without_systematic_gain_mm"] = round(worst, 2)
+    rep["closure"]["worst_case_with_neutral_line_gain_mm"] = round(worst + best_sys, 2)
+    rep["closure"]["wrist_circumference_that_just_closes_mm"] = round(wrist.C - (worst + best_sys - BL.CLOSURE_MIN), 1)
+    rep["spacers"] = {k: {kk: ([round(x, 2) for x in vv] if isinstance(vv, tuple) else vv) for kk, vv in v.items()
                           if kk not in ("profile", "lip", "arm", "frame")} for k, v in spacers.items()}
     return out
 
 
 if __name__ == "__main__":
-    import json
-    for size in SIZES:
-        b = band(size)
-        print(size, json.dumps(b["report"], indent=1))
+    report = {"parameters": {"flex_t": FLEX_T, "bond_t": BOND_T, "standoff": STANDOFF, "spacer_min": SPACER_MIN, "seat_depth": SEAT_DEPTH,
+                             "backing_region_w": BACKING_W, "bond_relief": BOND_RELIEF, "emg_lug": {"flex_opening": P.E_LUG_FLEX, "rib": P.E_LUG_RIB,
+                             "strap_opening": P.E_LUG_STRAP, "bar": [P.E_LUG_BAR, P.LUG_T], "length": P.lug_length("emg"), "bar_raised_by": P.E_LUG_W_BAR - P.E_UNDER[-1][1]},
+                             "tolerances": {"flex_outline": TOL_FLEX_OUTLINE, "flex_placing": TOL_FLEX_PLACING, "print": TOL_PRINT, "copper_to_edge": COPPER_TO_EDGE,
+                                            "fit_plate_stud_position": P.LINK_TOL, "lock_bias_deg": P.LOCK_BIAS_DEG}},
+              "sizes": {s: band(s)["report"] for s in SIZES}}
+    with open(os.path.join(HERE, "band_fit.json"), "w") as fh:
+        json.dump(report, fh, indent=1)
+    for s in SIZES:
+        r = report["sizes"][s]
+        print(s, json.dumps({k: r[k] for k in ("flex", "hinge_locks", "closure", "proximal_edge", "spacers")}))

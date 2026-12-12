@@ -119,136 +119,26 @@ E_FORMER_R = FLEX_BEND_R - FLEX_T / 2        # rounded bead under the wall slot 
 E_W_FLEX_EXIT = E_FORMER_R + FLEX_T / 2      # centre line of the flex where it leaves the wall slot, 2.0
 WIRE_OD = 0.8
 
-
-def lerp_profile(profile, t):
-    """Height of a polyline profile [(t0, h0), ...] at t."""
-    for (t0, h0), (t1, h1) in zip(profile, profile[1:]):
-        if t0 <= t <= t1:
-            return h0 + (h1 - h0) * (t - t0) / (t1 - t0)
-    return profile[-1][1] if t > profile[-1][0] else profile[0][1]
-
-
-def centre_under(x):
-    return lerp_profile(C_UNDER, abs(x))
-
-
-def side_to_world(side, fold_deg, u, w):
-    """World (x, z) of a point (u, w) of a side shell folded fold_deg below horizontal. side is -1 (EMG) or +1."""
-    a = math.radians(fold_deg)
-    return (side * (X_HINGE + u * math.cos(a) + w * math.sin(a)), Z_HINGE - u * math.sin(a) + w * math.cos(a))
+# hinge lock: one fit plate per wrist size on the distal end faces. Two studs on the centre shell fix the plate,
+# and one stud on each side shell sits in a hole of the plate, which holds that shell's fold both ways.
+STUD_D = 2.0
+STUD_L = 1.3               # shank, which carries the 1.2 mm plate
+STUD_HEAD_D = 2.8
+STUD_HEAD_T = 0.5
+LINK_T = 1.2
+LINK_W = 4.0
+LINK_HOLE_D = 2.1
+LINK_TOL = 0.15            # where a side stud can sit in its hole: 0.05 mm clearance plus 0.1 mm print tolerance of the hole position
+C_STUD = (10.0, 3.2)       # centre shell studs at (+/-x, z) on the distal end wall
+E_STUD = (22.0, 1.2)       # EMG shell stud at (u, w)
+B_STUD = (20.5, 0.6)       # battery shell stud at (u, w)
+LOCK_BIAS_DEG = 0.5        # the plate is made for the fitted fold plus this, so that its play never opens a hinge past the fitted fold
 
 
-def _sample(poly, step=0.25):
-    pts = []
-    for (a0, b0), (a1, b1) in zip(poly, poly[1:]):
-        n = max(1, int(math.hypot(a1 - a0, b1 - b0) / step))
-        pts += [(a0 + (a1 - a0) * k / n, b0 + (b1 - b0) * k / n) for k in range(n + 1)]
-    return pts
+def stud_uw(kind):
+    return E_STUD if kind == "emg" else B_STUD
 
 
-def lug_length(kind):
-    """How far a side shell's strap lug reaches beyond its outer wall, measured along the shell."""
-    return E_LUG_FLEX + E_LUG_RIB + E_LUG_STRAP + E_LUG_BAR if kind == "emg" else LUG_SLOT + LUG_BAR
-
-
-def lug_polys(kind):
-    """Cross-sections (u, w) of a strap lug: name -> closed polygon. The cheeks are solid over the whole
-    section at the two ends of the lug; rib, bar and former run between the cheeks."""
-    if kind == "emg":
-        u0, w0, L = E_U_OUT, E_UNDER[-1][1], lug_length("emg")
-        u_rib = u0 + E_LUG_FLEX
-        n = 9
-        former = [(u0, 0.0)] + [(u0 + E_FORMER_R * math.sin(math.radians(90 * k / n)),
-                                 E_FORMER_R * math.cos(math.radians(90 * k / n))) for k in range(n + 1)]
-        return {"cheek": [(u0, w0), (u_rib + E_LUG_RIB, w0), (u0 + L, E_LUG_W_BAR), (u0 + L, E_W_TOP), (u0, E_W_TOP)],
-                "rib": [(u_rib, w0), (u_rib + E_LUG_RIB, w0), (u_rib + E_LUG_RIB, E_W_TOP), (u_rib, E_W_TOP)],
-                "bar": [(u0 + L - E_LUG_BAR, E_LUG_W_BAR), (u0 + L, E_LUG_W_BAR), (u0 + L, E_W_TOP), (u0 + L - E_LUG_BAR, E_W_TOP)],
-                "former": former}
-    u0, w0, L = B_U_OUT, B_UNDER[-1][1], lug_length("battery")
-    return {"cheek": [(u0, w0), (u0 + L, w0), (u0 + L, w0 + LUG_T), (u0, w0 + LUG_T)],
-            "bar": [(u0 + LUG_SLOT, w0), (u0 + L, w0), (u0 + L, w0 + LUG_T), (u0 + LUG_SLOT, w0 + LUG_T)]}
-
-
-def lug_under(kind):
-    """The skin-facing edge of a lug's cheek, from the outer wall to the tip and up the tip's face."""
-    c = lug_polys(kind)["cheek"]
-    return c[:4] if kind == "emg" else c[:3]
-
-
-def side_outline(kind):
-    """Sample points (u, w) on the skin-facing outline of a side shell: barrel, floor and strap lug."""
-    under = E_UNDER if kind == "emg" else B_UNDER
-    arc = [(BARREL_R * math.cos(math.radians(d)), BARREL_R * math.sin(math.radians(d))) for d in range(180, 361, 5)]
-    return arc + _sample(list(under) + lug_under(kind)[1:])
-
-
-def centre_outline():
-    """Sample points (x, z) on the skin-facing outline of the centre shell, with its hinge blocks and ears."""
-    half = _sample(C_UNDER + [(SOCKET_BLOCK_X, SOCKET_BLOCK_Z0)])
-    ear = [(X_HINGE + BARREL_R * math.cos(math.radians(d)), Z_HINGE + BARREL_R * math.sin(math.radians(d)))
-           for d in range(180, 361, 5)]
-    return [(s * x, z) for s in (-1, 1) for x, z in half + ear]
-
-
-def min_gap(points, skin):
-    return min(G.gap(p, skin) for p in points)
-
-
-def shell_fold(kind, side, skin, clear=CLEAR, step=0.1, limit=89.0):
-    """Steepest fold (degrees below horizontal) at which the whole underside of a side shell stays
-    clear of the skin. The search walks down from flat and stops at the first contact."""
-    outline = side_outline(kind)
-    near = [p for p in skin if p[0] * side > 0]
-
-    def ok(d):
-        return min_gap([side_to_world(side, d, u, w) for u, w in outline], near) >= clear
-
-    if not ok(0.0):
-        return None
-    d = 0.0
-    while d + 1.0 <= limit and ok(d + 1.0):       # whole degrees first
-        d += 1.0
-    while d + step <= limit and ok(d + step):     # then tenths
-        d += step
-    return round(d, 1)
-
-
-def line_fold(hinge, width, side, skin, step=0.1):
-    """The same walk for a bare board line hinged at a point, to compare with segment_geom.fold()."""
-    near = [p for p in skin if p[0] * side > 0]
-
-    def ok(d):
-        a = math.radians(d)
-        return min_gap([(hinge[0] + side * width * k / 40 * math.cos(a), hinge[1] - width * k / 40 * math.sin(a))
-                        for k in range(1, 41)], near) >= CLEAR
-
-    d = 0.0
-    while d + 1.0 <= 89.0 and ok(d + 1.0):
-        d += 1.0
-    while d + step <= 89.0 and ok(d + step):
-        d += step
-    return round(d, 1)
-
-
-def cable_path(fold_deg, bend_r=1.5, n=24):
-    """Centre line (x, z) of the flat cable from J3's mouth to J4's mouth on the EMG side (x < 0).
-    Two straight runs meet at the hinge axis and a bend of radius bend_r rounds the corner."""
-    a = math.radians(fold_deg)
-    p0 = (-CB_HALF_W, Z_HINGE)
-    p1 = side_to_world(-1, fold_deg, E_U_BOARD0, 0.0)
-    ax = (-X_HINGE, Z_HINGE)
-    t = bend_r * math.tan(a / 2)
-    q0 = (ax[0] + t, ax[1])                                         # tangent point on the centre side
-    c = (q0[0], q0[1] - bend_r)                                     # bend centre, below the cable
-    arc = [(c[0] - bend_r * math.sin(a * k / n), c[1] + bend_r * math.cos(a * k / n)) for k in range(n + 1)]
-    pts = [p0] + arc + [p1]
-    length = sum(math.hypot(x1 - x0, z1 - z0) for (x0, z0), (x1, z1) in zip(pts, pts[1:]))
-    return pts, length
-
-
-def wrist_skin(size, n=1000):
-    """The whole wrist outline. segment_geom.skin() gives the upper half, and the lower half mirrors it,
-    because a side shell on the S wrist reaches below the widest point."""
-    a, b = G.WRISTS[size]
-    top = G.skin(a, b, n)
-    return top + [(x, -2 * b - z) for x, z in top[1:-1]]
+def lock_play_deg(kind):
+    """Half-range of fold that the plate's hole lets a side shell move through."""
+    return math.degrees(LINK_TOL / math.hypot(*stud_uw(kind)))
