@@ -177,7 +177,7 @@ Radial means the thumb side of the wrist and ulnar the little-finger side. Those
 
 ### Boards and attachment
 
-The optical board sits in a proximal wing on pod 13. Its five flex lands, in order, carry DGND, VLED, SDA, SCL and the optical interrupt. The electrical drawings agree on all five. The routed tab is 2.45 mm wide and ends at y = +17.50 mm. The last 0.25 mm projects past the proposed rigid board. The saved assembly reports no band-body overlaps on M, L or XL. The nominal clearance from the outer tab edge to the channel wall is 0.05 mm. The positive flex-cut tolerance alone can consume that clearance. The case fit check must also account for the printed channel and the tab position.
+The optical board sits in a proximal wing on pod 13. Its five flex lands, in order, carry DGND, VLED, SDA, SCL and the optical interrupt. The electrical drawings agree on all five. The routed tab is 2.45 mm wide and ends at y = +17.50 mm. The 6.2 × 6.4 × 0.4 mm rigid board ends at y = +17.40 mm, so the tab projects 0.10 mm past it. The saved assembly reports no band-body overlaps on M, L or XL. The revised channel leaves 0.35 mm at both sides and the tip of the tab. The model gives 0.05 mm at each edge after the combined 0.30 mm tolerance allowance.
 
 Each of the six SPI pods instead has a seven-land attachment in the flex lane. The pressure board’s mechanical seat depends on the single-pod silicone seal trial.
 
@@ -185,7 +185,7 @@ Each of the six SPI pods instead has a seven-land attachment in the flex lane. T
 |---|---|---|---|
 | Pressure | BMP581 facing the skin behind a silicone face, two 100 nF capacitors, the interrupt transistor | 2.8 mm, of which 0.4 mm is the pod body over the parts | 4.9 mm. Pod 10 on size S has 3.8 mm under the battery shell. |
 | Accelerometer | LIS2DW12, two 100 nF capacitors, the interrupt transistor | 2.25 mm | 4.9 mm |
-| Optical | MAXM86161 facing the skin through a window, two 1 µF capacitors on its VLDO and VREF pins, a capacitor on VLED | 3.35 mm | 4.9 mm |
+| Optical | MAXM86161 facing the skin through a window, two 1 µF capacitors on its VLDO and VREF pins, two 10 µF capacitors on VLED | 3.35 mm | 4.9 mm |
 
 The six SPI sensors share the interrupt line INT_POD, which is active low. Each board needs a small transistor between the sensor's interrupt pin and that line, so that a sensor whose pin rests low after reset does not hold the shared line down. The sensor's pin is then set active high in firmware.
 
@@ -197,7 +197,7 @@ The pod rail is 1.9 V and can reach 1.995 V.
 - The LIS2DW12 runs from 1.62 to 3.6 V. This figure comes from a search result that quotes ST's page, because the page itself did not load. [ST product page](https://www.st.com/en/mems-and-sensors/lis2dw12.html)
 - The MAXM86161 has no 1.8 V supply pin. It runs from VLED at 3.0 to 5.5 V and makes 1.8 V with its own regulator, whose output pin VLDO must not be driven above 2.2 V. Its enable pin LDO_EN has to be pulled high on the pod board and tolerates 6.0 V. [Datasheet](../datasheets/maxm86161.pdf)
 
-All three are inside their ranges at 1.995 V. The absolute maximum ratings of the BMP581 and the LIS2DW12 were not read. Their operating maximum of 3.6 V is far above the rail.
+The pressure sensors and accelerometers operate within their supply ranges at 1.995 V. Check the optical supply separately at the module during LED pulses near the end of battery discharge.
 
 ## 5. The strap
 
