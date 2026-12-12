@@ -69,7 +69,7 @@ Layer changes of the digital lines sit in the links between pods 1 and 2, 3 and 
 
 - Earliest via: land edge at 20.725 mm from the tip (centre 21.0 mm). The limit is 20.5 mm.
 - Notch, 39.9 to 89.9 mm from the tip: no track or via lies beyond y = +3.975. The pour ends at y = +8.745. The pad edge and the limit are at +8.750.
-- VLED from the tail contact to tab land 2: 1.17 ohm of track with 12 um copper, 0.78 ohm with 18 um. Ground from the In1 pour to tab land 1: 0.44 ohm with 12 um, 0.30 ohm with 18 um. At 124 mA and 12 um that is about 0.2 V of drop in total.
+- VLED loop for the optical board, computed from the routed track lengths and widths for 12 um copper, which is an assumption until the fab states the copper of its 0.20 mm build: VLED track from the J2 contact to tab land 2 is 0.91 ohm (1.17 ohm before it was widened on 13 Dec), ground track from the In1 pour to tab land 1 is 0.44 ohm, the four tail ground lines in parallel are 0.09 ohm and the pour between them about 0.01 ohm. The loop is about 1.45 ohm (1.71 ohm before), which is 0.18 V at 124 mA and 0.045 V at 31 mA. With 18 um copper every figure is two thirds of that. The pod board thread asked for 1.0 ohm or less. That is not reached with 12 um copper, because the 45 mm along the proximal edge is 1.25 mm wide in total and is full.
 - SDA, SCL and INT_PPG: 2.5 ohm each with 12 um copper.
 - In each pair the P line is up to 11.7 mm longer than the N line, because the P line crosses to the far pad row on F.Cu. Over the In1 pour that is about 1 to 2 pF more on P than on N.
 - The tab has copper on B.Cu only and no via.
@@ -89,17 +89,18 @@ Layer changes of the digital lines sit in the links between pods 1 and 2, 3 and 
 
 ### Copper thickness
 
-The fab lists 12, 18 and 35 um copper for four-layer flex and 0.20 mm as the thinnest four-layer build, but no stack table per thickness. Four 18 um layers, three 25 um films with their adhesive and two cover films add up to about 0.23 mm, and four 12 um layers to about 0.21 mm. The design therefore assumes 12 um copper, which is also what J2's 0.20 +/- 0.03 mm needs. The 0.09 mm track and gap is inside the fab's limit for 12 um (0.075 mm). The fab has to confirm the copper of its 0.20 mm build.
+The fab lists 12, 18 and 35 um copper for four-layer flex and 0.20 mm as the thinnest four-layer build, but no stack table per thickness. Four 18 um layers, three 25 um films with their adhesive and two cover films add up to about 0.23 mm, and four 12 um layers to about 0.21 mm. The resistance figures and the 0.09 mm track rule are therefore worked out for 12 um copper as the more likely case. This is an estimate from nominal thicknesses and not a confirmed stack. The 0.09 mm track and gap is inside the fab's limit for 12 um (0.075 mm). The fab has to confirm the copper of its 0.20 mm build.
 
 ## Open points
 
 - Fab: hard gold on the 48 skin pads, while its listed flex finish is ENIG.
 - Fab: finished thickness 0.20 +/- 0.03 mm at the tail contacts for this artwork, and the copper thickness of that build.
+- Fab: the five optical tab lands are 0.27 mm from the tab's end corner, where the fab lists 0.3 mm copper to edge. The pod board fixes their position.
 - Fab: the pin 1 ground line runs 0.25 mm from the tail edge, as the connector's 0.3 mm pitch dictates. The fab lists 0.3 mm copper to edge and 0.2 mm for contact pads.
 - Fab: through vias sit inside lands 4 and 5 and touch lands 3 and 6 of the six SPI pods. Ask whether it can plug them.
 - Fab: +/- 0.05 mm outline tolerance on the tail and along the notch.
 - Stackup in the board file (see above).
 - The pressure sensor boards keep the seven lane lands for now. Their seat stays open until the single-pod seal trial is measured.
-- VLED is 1.17 ohm with 12 um copper. It can be lowered by widening the In1 run and the neck at the crossing if the optical board needs more LED headroom.
+- The VLED loop is about 1.45 ohm with 12 um copper, above the 1.0 ohm the optical board asked for. The pod board's firmware rule (31 mA LED range unless VSYS under load is at least 3.3 V) covers it. Lowering it further needs 18 um copper or a wider proximal edge.
 - The P and N lines of a pair differ by up to 11.7 mm. Lengthening the N stubs would balance them.
 - Size S is deferred until the 9.5 mm flex has been tested.
