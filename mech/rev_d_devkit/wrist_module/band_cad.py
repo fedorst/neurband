@@ -90,7 +90,7 @@ def build(size, loc, log, band=None):
             (cx, cz), _, (tx, tz) = b["wing"]
             wing = C.box(B.WING_D[0], B.WING_D[1], B.WING_Y[0], B.WING_Y[1], 0.0, B.WING_H)
             d0, d1, y0, y1, z0, z1 = B.WING_BOARD
-            t0, t1, ty0, ty1, ty2, tz = B.WING_TAB
+            t0, t1, ty0, ty1, ty2, tab_z = B.WING_TAB
             pk = B.WING_POCKET
             cuts = [C.box(d0, d1, y0, y1, z0, z1),                                             # the board
                     C.box(d0, t0, y0, B.WING_LEDGE_Y, B.WING_FLOOR, z0 + 0.01),               # room under the board
@@ -98,7 +98,7 @@ def build(size, loc, log, band=None):
                     C.box(pk[0], pk[1], pk[2], pk[3], -1.0, z0 + 0.01),                       # module pocket, through
                     C.box(pk[1] - 0.01, t0 + 0.01, pk[2], ty1, -1.0, z0 + 0.01),              # the sliver between pocket and channel is left out
                     C.box(t0, t1, ty0 - 0.1, ty1, -1.0, z0 + 0.01),                           # tab channel over the rise, open to the skin
-                    C.box(t0, t1, ty1, ty2, tz, z0 + 0.01),                                   # tab channel over its floor
+                    C.box(t0, t1, ty1, ty2, tab_z, z0 + 0.01),                                   # tab channel over its floor
                     C.box(t1, B.WING_D[1] + 0.1, B.WING_Y[0] - 0.1, B.WING_WALL_FROM_Y, -1.0, B.WING_H + 1.0)]   # no d+ wall beside pod 14
 
             def place(sh):
@@ -109,8 +109,28 @@ def build(size, loc, log, band=None):
             for c in cuts:
                 pod = pod.cut(place(c))
             pod = pod.removeSplitter()
+        if n in B.ACC_PODS:                                   # cavity for the accelerometer board, open at both ends round the wrist
+            (cx, cz), _, (tx, tz) = b["pod_frames"][n]
+            cav = C.box(B.ACC_CAVITY[0] - 1.0, B.ACC_CAVITY[1] + 1.0, B.ACC_CAVITY[2], B.ACC_CAVITY[3], 0.0, B.ACC_CAVITY[4])
+            cav.rotate(V(0, 0, 0), V(0, 1, 0), -math.degrees(math.atan2(tz, tx)))
+            cav.translate(V(cx, 0, cz))
+            pod = pod.cut(cav)
         pods.append(pod)
     out["strap_pods"] = (Part.makeCompound(pods), C_POD)
+    # the finished pod boards as drawn, placed in their pods
+    def in_pod(n, sh):
+        (cx, cz), _, (tx, tz) = b["pod_frames"][n]
+        sh.rotate(V(0, 0, 0), V(0, 1, 0), -math.degrees(math.atan2(tz, tx)))
+        sh.translate(V(cx, 0, cz))
+        return sh
+    bd, m = B.BOARD, B.PPG_MODULE
+    ppg = [C.box(bd[0], bd[1], bd[2], bd[3], B.PPG_BOARD_Z[0], B.PPG_BOARD_Z[1]), C.box(m[0], m[1], m[2], m[3], m[4], m[5])]
+    ppg += [C.box(c[0], c[1], c[2], c[3], B.PPG_BOARD_Z[0] - c[4], B.PPG_BOARD_Z[0]) for c in B.PPG_CAPS]
+    ppg.append(C.box(B.TAB[0], B.TAB[1], B.WING_TAB[3], B.TAB[2], B.WING_TAB[5], B.WING_TAB[5] + B.PPG_TAB_T))
+    out["optical_board"] = (Part.makeCompound([in_pod(B.WING_POD, s) for s in ppg]), (0.10, 0.45, 0.25))
+    a = B.ACC_BOARD
+    acc = [in_pod(n, C.box(a[0], a[1], a[2], a[3], a[4], B.ACC_PARTS_TOP)) for n in B.ACC_PODS]
+    out["accelerometer_boards"] = (Part.makeCompound(acc), (0.10, 0.35, 0.55))
     out["webbing"] = (ribbon(b["web"]["main"], P.WEB_T / 2, -P.WEB_W / 2, P.WEB_W / 2), C_WEB)
     out["webbing_return"] = (ribbon(b["web"]["return"][1:], P.WEB_T / 2, -P.WEB_W / 2, P.WEB_W / 2), C_WEB)
     # fit plate on the distal end faces: bars from stud to hinge axis to stud, with a hole for each of the four studs
@@ -159,6 +179,7 @@ def check(size, parts, b, shell_items, wrist, loc, log):
                                                                       "spacer_battery", "_flex_root", "strap_pods", "fit_plate"]]
     pairs += [("webbing", "webbing_return")]
     pairs += [("fit_plate", c) for c in trays + lids + pins + sp + ["_flex_root", "_flex_under"]]
+    pairs += [(pb, c) for pb in ("optical_board", "accelerometer_boards") for c in ("strap_pods", "webbing", "webbing_return", "flex")]
     touching = {("_flex_root", "spacer_emg"), ("_flex_root", "emg_tray"), ("_flex_under", "backing"), ("_flex_root", "wrist")}
 
     def body(k):
@@ -180,6 +201,10 @@ def check(size, parts, b, shell_items, wrist, loc, log):
                  ("spacer_battery", "wrist"), ("spacer_centre_emg", "wrist"), ("spacer_centre_battery", "wrist"),
                  ("fit_plate", "spacer_centre_emg"), ("fit_plate", "spacer_centre_battery"), ("fit_plate", "_flex_under"), ("fit_plate", "webbing")):
         res["clearances_mm"][f"{a.strip('_')} to {c.strip('_')}"] = gap(body(a), body(c))
+    res["pod_boards"] = {"optical_board_to_pod_body_mm": gap(Bd["optical_board"], Bd["strap_pods"]),
+                         "optical_board_to_webbing_mm": gap(Bd["optical_board"], Bd["webbing"]),
+                         "accelerometer_boards_to_pod_bodies_mm": gap(Bd["accelerometer_boards"], Bd["strap_pods"]),
+                         "accelerometer_boards_to_webbing_mm": gap(Bd["accelerometer_boards"], Bd["webbing"])}
     log(f"    {size}: clearances done {time.time() - t0:.0f} s")
     # the four clip openings: a pin 2.2 mm across from below the skin line up to the board
     import shell_centre

@@ -239,6 +239,12 @@
     "fit_plate to flex_under": 0.91,
     "fit_plate to webbing": 7.47
    },
+   "pod_boards": {
+    "optical_board_to_pod_body_mm": 0.0,
+    "optical_board_to_webbing_mm": 1.67,
+    "accelerometer_boards_to_pod_bodies_mm": 0.1,
+    "accelerometer_boards_to_webbing_mm": 1.06
+   },
    "clip_openings": {
     "flex_under": {
      "overlap_mm3": 0.0,
@@ -372,6 +378,12 @@
     "fit_plate to flex_under": 0.9,
     "fit_plate to webbing": 7.47
    },
+   "pod_boards": {
+    "optical_board_to_pod_body_mm": 0.0,
+    "optical_board_to_webbing_mm": 1.61,
+    "accelerometer_boards_to_pod_bodies_mm": 0.1,
+    "accelerometer_boards_to_webbing_mm": 1.02
+   },
    "clip_openings": {
     "flex_under": {
      "overlap_mm3": 0.0,
@@ -500,6 +512,12 @@
     "fit_plate to spacer_centre_battery": 0.54,
     "fit_plate to flex_under": 0.92,
     "fit_plate to webbing": 7.47
+   },
+   "pod_boards": {
+    "optical_board_to_pod_body_mm": 0.0,
+    "optical_board_to_webbing_mm": 1.56,
+    "accelerometer_boards_to_pod_bodies_mm": 0.1,
+    "accelerometer_boards_to_webbing_mm": 1.12
    },
    "clip_openings": {
     "flex_under": {

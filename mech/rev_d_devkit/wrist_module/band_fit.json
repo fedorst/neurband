@@ -297,6 +297,63 @@
     ],
     "hinge_spacer_nearest_clip_hole_x_mm": 5.6
    },
+   "populated_pods": {
+    "optical_board_pod13": {
+     "board_mm": [
+      6.2,
+      6.4,
+      0.4
+     ],
+     "board_to_wing_walls_mm": [
+      0.1,
+      -0.05
+     ],
+     "board_top_to_lid_mm": 0.0,
+     "rigid_edge_y_mm": 17.4,
+     "tab_tip_y_mm": 17.5,
+     "module_to_pocket_each_side_mm": [
+      0.1,
+      -0.05
+     ],
+     "window_edge_to_pocket_edge_mm": {
+      "photodiode_d": 0.54,
+      "photodiode_proximal": 0.54,
+      "led_distal": 0.55
+     },
+     "led_window_to_flex_edge_mm": 2.4,
+     "led_window_to_webbing_with_side_play_mm": 1.9,
+     "tall_capacitors_to_floor_mm": [
+      0.2,
+      0.05
+     ],
+     "small_capacitors_to_floor_mm": [
+      0.27,
+      0.12
+     ],
+     "tall_capacitors_to_tab_channel_mm": -0.0,
+     "tab_on_its_floor_to_board_underside_mm": 0.05
+    },
+    "accelerometer_board_pods_11_and_15": {
+     "board_mm": [
+      7.0,
+      3.3,
+      0.8
+     ],
+     "parts_top_above_skin_mm": 1.75,
+     "to_sleeve_floor_mm": 1.45,
+     "roof_left_under_the_sleeve_mm": 1.05,
+     "board_edge_to_pad_rows_along_the_arm_mm": [
+      0.1,
+      0.1
+     ],
+     "board_end_to_pod_body_face_mm": {
+      "toward_j2": 0.3,
+      "away_from_j2": 0.0
+     },
+     "free_link_to_next_pod_mm": 2.2,
+     "free_link_if_the_body_gets_a_1_mm_wall_past_the_board_mm": 1.2
+    }
+   },
    "pod13_wing": {
     "wing_d_mm": [
      -4.2,
@@ -330,7 +387,7 @@
     },
     "floors_under_the_board_mm": [
      0.85,
-     0.65
+     0.55
     ],
     "pod14_body": {
      "near_edge_d_mm": 5.7,
@@ -867,6 +924,63 @@
     ],
     "hinge_spacer_nearest_clip_hole_x_mm": 5.6
    },
+   "populated_pods": {
+    "optical_board_pod13": {
+     "board_mm": [
+      6.2,
+      6.4,
+      0.4
+     ],
+     "board_to_wing_walls_mm": [
+      0.1,
+      -0.05
+     ],
+     "board_top_to_lid_mm": 0.0,
+     "rigid_edge_y_mm": 17.4,
+     "tab_tip_y_mm": 17.5,
+     "module_to_pocket_each_side_mm": [
+      0.1,
+      -0.05
+     ],
+     "window_edge_to_pocket_edge_mm": {
+      "photodiode_d": 0.54,
+      "photodiode_proximal": 0.54,
+      "led_distal": 0.55
+     },
+     "led_window_to_flex_edge_mm": 2.4,
+     "led_window_to_webbing_with_side_play_mm": 1.9,
+     "tall_capacitors_to_floor_mm": [
+      0.2,
+      0.05
+     ],
+     "small_capacitors_to_floor_mm": [
+      0.27,
+      0.12
+     ],
+     "tall_capacitors_to_tab_channel_mm": -0.0,
+     "tab_on_its_floor_to_board_underside_mm": 0.05
+    },
+    "accelerometer_board_pods_11_and_15": {
+     "board_mm": [
+      7.0,
+      3.3,
+      0.8
+     ],
+     "parts_top_above_skin_mm": 1.75,
+     "to_sleeve_floor_mm": 1.45,
+     "roof_left_under_the_sleeve_mm": 1.05,
+     "board_edge_to_pad_rows_along_the_arm_mm": [
+      0.1,
+      0.1
+     ],
+     "board_end_to_pod_body_face_mm": {
+      "toward_j2": 0.3,
+      "away_from_j2": 0.0
+     },
+     "free_link_to_next_pod_mm": 2.2,
+     "free_link_if_the_body_gets_a_1_mm_wall_past_the_board_mm": 1.2
+    }
+   },
    "pod13_wing": {
     "wing_d_mm": [
      -4.2,
@@ -900,7 +1014,7 @@
     },
     "floors_under_the_board_mm": [
      0.85,
-     0.65
+     0.55
     ],
     "pod14_body": {
      "near_edge_d_mm": 5.7,
@@ -1437,6 +1551,63 @@
     ],
     "hinge_spacer_nearest_clip_hole_x_mm": 5.6
    },
+   "populated_pods": {
+    "optical_board_pod13": {
+     "board_mm": [
+      6.2,
+      6.4,
+      0.4
+     ],
+     "board_to_wing_walls_mm": [
+      0.1,
+      -0.05
+     ],
+     "board_top_to_lid_mm": 0.0,
+     "rigid_edge_y_mm": 17.4,
+     "tab_tip_y_mm": 17.5,
+     "module_to_pocket_each_side_mm": [
+      0.1,
+      -0.05
+     ],
+     "window_edge_to_pocket_edge_mm": {
+      "photodiode_d": 0.54,
+      "photodiode_proximal": 0.54,
+      "led_distal": 0.55
+     },
+     "led_window_to_flex_edge_mm": 2.4,
+     "led_window_to_webbing_with_side_play_mm": 1.9,
+     "tall_capacitors_to_floor_mm": [
+      0.2,
+      0.05
+     ],
+     "small_capacitors_to_floor_mm": [
+      0.27,
+      0.12
+     ],
+     "tall_capacitors_to_tab_channel_mm": -0.0,
+     "tab_on_its_floor_to_board_underside_mm": 0.05
+    },
+    "accelerometer_board_pods_11_and_15": {
+     "board_mm": [
+      7.0,
+      3.3,
+      0.8
+     ],
+     "parts_top_above_skin_mm": 1.75,
+     "to_sleeve_floor_mm": 1.45,
+     "roof_left_under_the_sleeve_mm": 1.05,
+     "board_edge_to_pad_rows_along_the_arm_mm": [
+      0.1,
+      0.1
+     ],
+     "board_end_to_pod_body_face_mm": {
+      "toward_j2": 0.3,
+      "away_from_j2": 0.0
+     },
+     "free_link_to_next_pod_mm": 2.2,
+     "free_link_if_the_body_gets_a_1_mm_wall_past_the_board_mm": 1.2
+    }
+   },
    "pod13_wing": {
     "wing_d_mm": [
      -4.2,
@@ -1470,7 +1641,7 @@
     },
     "floors_under_the_board_mm": [
      0.85,
-     0.65
+     0.55
     ],
     "pod14_body": {
      "near_edge_d_mm": 5.7,

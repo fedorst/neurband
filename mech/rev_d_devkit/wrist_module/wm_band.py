@@ -64,9 +64,19 @@ WING_Y = (10.5, WING_TAB[4] + 1.0)                    # 1.0 mm wall past the tab
 WING_WALL_FROM_Y = 11.8        # the d+ wall starts here, 0.3 mm proximal of pod 14's body, and the channel is open sideways before it
 WING_H = 2.85                  # board top at z 1.85 plus a 1.0 mm lid
 WING_FLOOR = 0.85              # floor top under the board (the pod thread's stack)
-WING_FLOOR_LOW = (12.35, 0.65) # up to this Y the floor top is lower, under the two 10 uF capacitors
+WING_FLOOR_LOW = (12.35, 0.55) # up to this Y the floor top is lower, under the two 10 uF capacitors (0.70 mm at most)
 WING_LEDGE_Y = 17.1            # the board's proximal edge rests on a ledge from here
 WING_POCKET = (-2.35, 0.75, 12.35, 16.85)             # through-pocket for the module, 3.1 x 4.5 mm, flush with the skin face
+# The finished pod boards as drawn (boards/neurband_d_pod_ppg and boards/neurband_d_pod_acc), for the populated fit.
+PPG_BOARD_Z = (1.45, 1.85)                             # 6.2 x 6.4 x 0.4 mm, BOARD above gives d and Y
+PPG_MODULE = (-2.25, 0.65, 12.45, 16.75, 0.0, 1.45)   # MAXM86161 body 2.9 x 4.3 mm, face flush with the skin face
+PPG_WINDOWS = {"photodiode": (-1.815, 0.215, 14.57, 16.31), "led": (-1.805, 0.205, 12.90, 13.70)}
+PPG_CAPS = [(-2.1, 1.3, 11.3, 12.0, 0.70), (-2.9, -2.45, 13.1, 13.7, 0.33), (-2.9, -2.45, 15.1, 15.7, 0.33)]   # d0, d1, y0, y1, tallest
+PPG_TAB_T = 0.33                                       # tab at the lands: flex, stiffener and adhesive
+ACC_PODS = (11, 15)
+ACC_BOARD = (-3.5, 3.5, -11.15, -7.85, 0.25, 1.05)    # 7.0 x 3.3 x 0.8 mm on the land row in the lane at y = -9.5, on flex and solder
+ACC_PARTS_TOP = 1.75                                   # LIS2DW12 0.7 mm, 10 uF capacitor 0.70 mm at most
+ACC_CAVITY = (-3.6, 3.6, -11.25, -7.75, 2.15)         # cavity drawn in the representative pod body: d, Y and its roof
 SLEEVE = (3.2, 4.6)            # strap sleeve in a pod, as heights above the skin
 SLEEVE_HALF_Y = 10.5
 WEB_MID = (SLEEVE[0] + SLEEVE[1]) / 2
@@ -381,9 +391,32 @@ def band(size):
         body = [wrist.at(a, STANDOFF)[0], wrist.at(b, STANDOFF)[0], wrist.at(b, POD_H)[0], wrist.at(a, POD_H)[0]]
         sleeve = [wrist.at(a, SLEEVE[0])[0], wrist.at(b, SLEEVE[0])[0], wrist.at(b, SLEEVE[1])[0], wrist.at(a, SLEEVE[1])[0]]
         pods.append((i + 1, body, sleeve, POD_Y[0], POD_Y[1]))
+    out["pod_frames"] = {n: wrist.at(s_pod[n - 1]) for n in (WING_POD,) + ACC_PODS}
     out["pods"] = pods
     out["wing"] = wrist.at(s_pod[WING_POD - 1])               # centre on the skin, outward normal and tangent of pod 13
     pod14_edge = pitch + POD_D[0]
+    lane = (ROW_Y[0] + PAD_D / 2, ROW_Y[1] - PAD_D / 2)
+    rep["populated_pods"] = {
+        "optical_board_pod13": {
+            "board_mm": [6.2, round(BOARD[3] - BOARD[2], 2), 0.4], "board_to_wing_walls_mm": [WING_BOARD_PLAY, round(WING_BOARD_PLAY - TOL_PRINT, 2)],
+            "board_top_to_lid_mm": 0.0, "rigid_edge_y_mm": BOARD[3], "tab_tip_y_mm": TAB[2],
+            "module_to_pocket_each_side_mm": [round(PPG_MODULE[0] - WING_POCKET[0], 2), round(PPG_MODULE[0] - WING_POCKET[0] - TOL_PRINT, 2)],
+            "window_edge_to_pocket_edge_mm": {"photodiode_d": round(PPG_WINDOWS["photodiode"][0] - WING_POCKET[0], 2),
+                                              "photodiode_proximal": round(WING_POCKET[3] - PPG_WINDOWS["photodiode"][3], 2),
+                                              "led_distal": round(PPG_WINDOWS["led"][2] - WING_POCKET[2], 2)},
+            "led_window_to_flex_edge_mm": round(PPG_WINDOWS["led"][2] - FLEX_Y[1], 2),
+            "led_window_to_webbing_with_side_play_mm": round(PPG_WINDOWS["led"][2] - P.LUG_Y_SLOT, 2),
+            "tall_capacitors_to_floor_mm": [round(PPG_BOARD_Z[0] - PPG_CAPS[0][4] - WING_FLOOR_LOW[1], 2), round(PPG_BOARD_Z[0] - PPG_CAPS[0][4] - WING_FLOOR_LOW[1] - TOL_PRINT, 2)],
+            "small_capacitors_to_floor_mm": [round(PPG_BOARD_Z[0] - PPG_CAPS[1][4] - WING_FLOOR, 2), round(PPG_BOARD_Z[0] - PPG_CAPS[1][4] - WING_FLOOR - TOL_PRINT, 2)],
+            "tall_capacitors_to_tab_channel_mm": round(WING_TAB[0] - PPG_CAPS[0][1], 2),
+            "tab_on_its_floor_to_board_underside_mm": round(PPG_BOARD_Z[0] - WING_TAB[5] - PPG_TAB_T, 2)},
+        "accelerometer_board_pods_11_and_15": {
+            "board_mm": [7.0, 3.3, 0.8], "parts_top_above_skin_mm": ACC_PARTS_TOP,
+            "to_sleeve_floor_mm": round(SLEEVE[0] - ACC_PARTS_TOP, 2), "roof_left_under_the_sleeve_mm": round(SLEEVE[0] - ACC_CAVITY[4], 2),
+            "board_edge_to_pad_rows_along_the_arm_mm": [round(ACC_BOARD[2] - lane[0], 2), round(lane[1] - ACC_BOARD[3], 2)],
+            "board_end_to_pod_body_face_mm": {"toward_j2": round(ACC_BOARD[0] - POD_D[0], 2), "away_from_j2": round(POD_D[1] - ACC_BOARD[1], 2)},
+            "free_link_to_next_pod_mm": round(pitch - (POD_D[1] - POD_D[0]), 2),
+            "free_link_if_the_body_gets_a_1_mm_wall_past_the_board_mm": round(pitch - (ACC_BOARD[1] + 1.0 - POD_D[0]), 2)}}
     rep["pod13_wing"] = {
         "wing_d_mm": [round(WING_D[0], 2), round(WING_D[1], 2)], "wing_y_mm": [WING_Y[0], round(WING_Y[1], 2)], "wing_height_mm": WING_H,
         "tolerance_mm": WING_TOL,
