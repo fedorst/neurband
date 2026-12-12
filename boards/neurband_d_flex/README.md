@@ -41,9 +41,9 @@ The seated tip is 4.40 to 4.80 mm inside the outer face of the EMG shell's wall:
 - 16 pairs: channel n is J1 pins as in `docs/rev_d/devkit_interfaces.md` and goes to pod n. Pad 1 of each triplet is P (toward the hand), pad 2 is bias, pad 3 is N (toward the elbow).
 - Bias: J1 pin 20 to pad 2 of all 16 triplets.
 - Returns: AGND (pins 1, 10, 19, 29, 38, 39) and DGND (pins 40, 43, 54, 58) are separate nets on the flex and meet only on the side board.
-- Sensor lands, pad 1 toward the tail. SPI pods 10, 11, 12, 14, 15, 16: DGND, CS, SPI_SCK, SPI_MOSI, SPI_MISO, INT_POD, VDD_POD. Optical pod 13: DGND, INT_PPG, I2C_SCL, I2C_SDA, VDD_POD, VLED, DGND. The select lines are CS_PRESS1 (pod 10), CS_ACC1 (11), CS_PRESS2 (12), CS_PRESS3 (14), CS_ACC2 (15) and CS_PRESS4 (16).
+- Sensor lands, pad 1 toward the tail. SPI pods 10, 11, 12, 14, 15, 16: DGND, CS, SPI_SCK, SPI_MOSI, SPI_MISO, INT_POD, VDD_POD. Optical tab at pod 13, land 1 nearest the body: DGND, VLED, I2C_SDA, I2C_SCL, INT_PPG. VDD_POD does not go to pod 13. The select lines are CS_PRESS1 (pod 10), CS_ACC1 (11), CS_PRESS2 (12), CS_PRESS3 (14), CS_ACC2 (15) and CS_PRESS4 (16).
 
-ERC has 0 findings and the drawn netlist matches the expected one (50 nets, 155 pins).
+ERC has 0 findings and the drawn netlist matches the expected one (50 nets, 153 pins).
 
 ## Board
 
