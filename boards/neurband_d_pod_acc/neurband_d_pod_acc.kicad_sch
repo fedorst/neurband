@@ -2630,9 +2630,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "59a74943-2bd1-4727-aff5-1926695d8b26")
 		(property "Reference" "J1"
