@@ -278,10 +278,8 @@ def layout(size, pitch=None):
     return wrist, mod, out
 
 
-J2_DATUM_TO_WALL = 4.75     # tip of the flex tail, seated in J2, to the outer face of the EMG shell's wall. On the CAX
-                            # drawing the flex stop is 2.13 mm behind the lower housing front, and the actuator lip stands
-                            # 0.40 mm in front of that. The lip is at KiCad x = 63.7 and the wall face at x = 61.5. Read off
-                            # a drawing, good to about +/-0.1 mm (boards/neurband_d_flex TIP_INSET_FROM_J2).
+J2_DATUM_TO_WALL = 4.40     # nominal: tip of the flex tail, seated in J2, to the outer face of the EMG shell's wall
+J2_DEPTH_RANGE = (4.40, 4.80)   # the seated depth read off the CAX drawing lies in this range (the latest reading is 4.75)
 WALL_TO_POD1 = 22.5         # flex length from the wall face to pod 1's centre on every size that shares the flex. The
                             # shortest path is 21.95 mm (size L), and the rest is headroom for the seated depth.
 SHARED_TAIL_SIZES = ("M", "L", "XL")   # these sizes share one flex, so one length from the datum to pod 1
@@ -556,7 +554,9 @@ def figures(results):
     for size, (w_, m_, _) in results.items():
         roots[size] = root_path(w_, m_, m_["emg"]["s_wall"] + ROOT_INSET)[1]
     return {"flex_length_mm": round(x_end, 1), "flex_width_mm": 2 * FLEX_HALF_L,
-            "tip_to_wall_face_mm": J2_DATUM_TO_WALL, "wall_face_to_pod1_centre_mm": WALL_TO_POD1,
+            "tip_to_wall_face_mm": J2_DATUM_TO_WALL, "tip_to_wall_face_range_mm": list(J2_DEPTH_RANGE),
+            "wall_face_to_pod1_centre_mm": WALL_TO_POD1,
+            "path_headroom_at_deepest_seat_mm": {k: round(WALL_TO_POD1 - (J2_DEPTH_RANGE[1] - J2_DATUM_TO_WALL) - v, 2) for k, v in nat.items()},
             "shared_j2_to_pod1_centre_mm": tail, "shortest_wall_to_pod1_per_size_mm": {k: round(v, 2) for k, v in nat.items()},
             "path_headroom_per_size_mm": {k: round(WALL_TO_POD1 - v, 2) for k, v in nat.items()},
             "taper_start_station_mm": J2_DATUM_TO_WALL + TAPER_START_FROM_WALL, "full_width_from_station_mm": round(tail - TAPER_END_BEFORE_POD1, 2),
