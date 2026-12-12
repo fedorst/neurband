@@ -1,6 +1,6 @@
 # Rev D electrode flex (M, L and XL, 9.5 mm pitch)
 
-State on 12 Dec 2026: the schematic is complete and checked. The board has its outline, all 24 footprints placed and the 58 tail lines through the bend zone. The body of the flex is not routed yet. Nothing here is ready to order.
+State on 12 Dec 2026: the schematic is complete and checked. On the board all 16 electrode pairs, the bias line and the analog ground are routed and the keepouts are enforced by rule areas. The sensor bus, the pod supplies and the pod 13 tab are not routed, so 51 connections are open. Nothing here is ready to order.
 
 | File | What it is |
 |---|---|
@@ -44,33 +44,43 @@ The seated tip is 4.40 to 4.80 mm inside the outer face of the EMG shell's wall:
 
 ERC has 0 findings and the drawn netlist matches the expected one (50 nets, 155 pins).
 
-## Board so far
+## Board
 
-- The board has four copper layers, and its stackup is still KiCad's default at 0.4 mm, which has to be set to the fab's 0.20 mm build.
-- Outline: tail 18.6 mm wide to 9.40 mm from the tip, taper to the 30 mm body at 23.35 mm, body y from -19.5 to +10.5, proximal notch at y = +9.2 from 42.40 to 87.40 mm with 2.5 mm blends and R 1.0, end 4.5 mm past pod 16, which makes the flex 173.9 mm long.
-- Pads: rows at y = -14.5, -4.5 and +5.5, pitch 9.5 mm, pod 1 at 26.90 mm, pod 16 at 169.40 mm.
-- Tail: 58 lines run straight on B.Cu from the contacts to 19.0 mm from the tip, one copper layer through both bends, no vias.
-- Rules: 0.09 mm least track and gap (the fab lists 0.075 mm for 12 µm copper), 0.3 mm copper to edge, with two named exceptions on the tail that follow the connector drawing.
-- DRC: 0 rule violations, 0 parity findings, 105 connections not routed, 58 warnings for the tail lines that end at 19.0 mm.
+Connections not routed: 105 before the body routing, 51 after it. DRC shows 0 rule violations and 0 parity findings, plus 17 warnings for digital lines that end at pod 8 and two ground vias that wait for their lines.
 
-The notch margin is as follows. The proximal pad edge is at y = +8.75 and the cut at +9.2, so 0.45 mm nominal. With ± 0.05 mm on the outline and about ± 0.075 mm layer registration the worst case is 0.325 mm, above the fab's 0.3 mm copper-to-edge limit. With the standard ± 0.1 mm outline it is 0.275 mm, which is below it. The notch needs the ± 0.05 mm outline option too. No copper on any layer is allowed past y = +8.75 inside the notch.
+| Item | State |
+|---|---|
+| Outline | Tail 18.6 mm wide to 9.40 mm from the tip, taper to the 30 mm body at 23.35 mm, notch at y = +9.2 from 42.40 to 87.40 mm with 2.5 mm blends and R 1.0, 173.9 mm long |
+| Pads | Rows at y = -14.5, -4.5 and +5.5, pitch 9.5 mm, pod 1 at 26.90 mm, pod 16 at 169.40 mm |
+| Analog pairs | 32 of 32 lines routed. Each pair runs side by side on B.Cu. Pods 1 to 8 run between the bias and N rows, pods 9 to 16 behind the bias pads. Each line leaves the bottom of its bundle inside its own pod through one via and reaches its pad by a short F.Cu stub |
+| Bias | Routed on In2, with one via beside each of the 16 middle pads |
+| Analog ground | Routed. Pins 1, 19, 38 and 39 end at vias behind the bends. Pins 10 and 29 run inside the bundles as guard lines and end at vias in pods 5 and 13. All six join the In1 pour |
+| In1 pours | Analog ground under both analog bundles, digital ground under the digital lane, both filled |
+| Digital lines | 15 lines run on B.Cu between the P and bias rows from the tail to pod 8 and stop there. VLED, VDD_POD and two digital ground pins end at vias behind the bends |
 
-## Routing scheme for the body
+### Rules in the board
 
-The body routing is not drawn yet. Its scheme follows from where the pins are on the tail (digital at the distal end, channels 16 to 9 in the middle, channels 8 to 1 at the proximal end) and from keeping each pair together.
+- Vias are forbidden on all four layers from the tail tip to 20.5 mm (rule area). The case thread gives 19.25 mm for the end of the lower bend on XL, plus 0.40 mm for the deepest seat, 0.30 mm for print and peg tolerance and 0.50 mm for the length over which the flex relaxes. A via centred at 20.4 mm was flagged in a test and one at 21.0 mm was not. The earliest via in the layout is centred at 21.0 mm, so its land starts at 20.725 mm.
+- Vias are forbidden in the hinge links between pods 2 and 3 and between pods 7 and 8, and in the seven strap links from pod 9 to pod 16. Tracks cross them.
+- Copper is forbidden on every layer beyond y = +8.755 from 39.9 to 89.9 mm, which covers the notch flat and both blends. A test track there was flagged, and the In1 pour is cut back along it.
+- Least track and gap 0.09 mm, copper to edge 0.3 mm, with two named exceptions on the tail that follow the connector drawing.
 
-1. Root zone, 19.1 to 23.3 mm from the tip. All vias that change layer sit here, behind the bends and before pod 1.
-2. Lane between the P row and the bias row: the pairs of pods 9 to 16 on F.Cu.
-3. Lane between the bias row and the N row: the pairs of pods 1 to 8 on F.Cu as far as pod 8. From pod 10 on, this lane holds the sensor lands on B.Cu and the sensor bus on In2 under them. The lands are placed in the other lane today and move here.
-4. In1 is the analog ground layer, left out behind the P and N pads. It lies between every F.Cu pair and the sensor bus.
-5. One line of each pair has to cross its own bundle to reach its pad. For pods 1 to 8 the P line crosses on B.Cu between two pods, which is allowed under the module but not in the two hinge links. For pods 9 to 16 the P line crosses on B.Cu inside the pod and the N line crosses to its pad on F.Cu in the link, as one track along the bend axis with no via.
-6. The bias line runs on In2 behind the middle pads, with one via beside each pad.
-7. The sensor bus under the module runs in the distal margin on In2 and B.Cu and moves into its lane between pods 8 and 9.
+### What the editor could not do
+
+- Stackup. The board file still reads four 35 um copper layers and three 80 um dielectrics, 0.40 mm in total (GetBoardStackup). The creation call refused 0.2 mm with four layers, and this KiCad's IPC has GetBoardStackup but no command to set a stackup. The target is the fab's 0.20 mm four-layer build with 18 um copper.
+- Pour cutouts behind the P and N pads. A cross-layer rule (physical_clearance between those pads and zones) was accepted but the zone filler did not apply it, so the In1 pour is solid behind the pads today. The cutouts are prepared as one rule area with 32 octagons (pad plus 0.1 mm) in build/flex_d/ops_voids.json and still have to be applied.
+
+## Still to route
+
+1. Sensor bus. The four shared lines (SCK, MOSI, MISO, INT_POD) and VDD_POD need a tap at each of the six SPI pods. A tap is a through via, and each tapped net needs its own height in the 3.1 mm lane, 0.5 mm from the next. Six heights fill the lane, so the six select lines have to leave it. The order of the tail pins puts the select lines between the optical lines above and the shared lines below, which means they can leave only after the lines above them have changed layer. That takes staged layer changes under the module (allowed there), which are not drawn yet.
+2. Pod 13 tab. Agreed with the pod board and case threads and recorded in flex_d_params.PPG_TAB: 2.4 mm wide, on the proximal edge, five lands on B.Cu, one copper layer and no vias. The lane lands TB13 are replaced by it in the schematic and on the board.
+3. VLED and digital ground to the tab along the proximal edge from pod 9, crossing from the digital lane on F.Cu between pods 8 and 9 above the In1 shield.
 
 ## Open points
 
-- Route the body as above, then pours, then the full checks and the fab file.
-- The optical module is 1.4 mm tall and has to face the skin. It cannot look through the flex in a 3.5 mm lane that also carries the bus. Its seat is open, and so is the pressure sensor's until the seal is measured.
+- Finish the routing above, apply the pour cutouts, then run the full checks and write the fab file.
+- The pressure sensor boards keep the seven lane lands for now. Their seat stays open until the single-pod seal trial is measured.
+- Through vias will sit inside lands 4 and 5 and touch lands 3 and 6 of the SPI pods. Ask the fab whether it can plug them.
 - Hard gold on the 48 skin pads while the fab's listed flex finish is ENIG: selective finish and masking to be confirmed with the fab.
 - Finished thickness 0.20 ± 0.03 mm at the contacts: the fab lists the four-layer nominal and the tolerance, not this artwork.
 - The pin 1 ground line runs 0.25 mm from the tail edge, as the connector's 0.3 mm pitch dictates. The fab lists 0.3 mm copper to edge and 0.2 mm for contact pads.

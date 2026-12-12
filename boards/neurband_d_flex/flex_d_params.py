@@ -41,7 +41,17 @@ ROOT_D = TIP_INSET + WALL_TO_POD1          # tail tip to pod 1 centre
 POD1_D = ROOT_D
 TAPER_START = TIP_INSET + 5.0              # the tail keeps its 18.6 mm width to here (case station 8.5)
 BODY_START = POD1_D - 3.55                 # full 30 mm width from here (case station 21.95)
-NO_VIA = (TIP_INSET, TIP_INSET + 14.7)     # the two bends round the wall: no vias, no lands (case stations 3.5 to 18.2)
+# Bends round the wall. Case thread, band_fit.json, 12 Dec 2026: the lower bend ends at 19.08 (M), 19.15 (L)
+# and 19.25 mm (XL) nominally. Add 0.40 mm for the deepest seat, 0.30 mm for print and peg tolerance and
+# 0.50 mm for the length over which the flex relaxes onto the skin: bent flex can reach 20.45 mm.
+# No part of a via land may lie before NO_VIA_END. With a 0.55 mm land the earliest via centre is 20.775 mm,
+# and the layout uses 21.0 mm or more.
+NO_VIA_END = 20.5
+NO_VIA = (0.0, NO_VIA_END)                 # the whole tail and both bends: tracks only
+VIA_D, VIA_DRILL = 0.55, 0.30
+FIRST_VIA_D = 21.0                         # earliest via centre used, measured from the tail tip
+FAN_START = 13.0                           # the tail lines leave their 0.3 mm pitch here, between the two bends
+NOTCH_COPPER_Y = 8.75                      # no copper on any layer beyond this along the notch flat
 HINGE_LINKS = ((2, 3), (7, 8))             # links that flex at the module hinges: tracks only, no vias
 NOTCH = (15.5, 60.5, 2.5, 1.0)             # proximal notch: flat from pod 1 centre +15.5 to +60.5 at TRIM_Y, blend length outside, corner radius
 ROW_Y = {"P": -14.5, "B": -4.5, "N": 5.5}  # approved pad rows (4.5 mm toward the hand)
@@ -84,3 +94,13 @@ def tail_nets():
 
 
 SIDE_BOARD_NAME = {"AGND": "GND", "DGND": "GND", "VDD_POD": "VOUTLDO1", "VLED": "VOUTLDO2"}
+
+# Pod 13 optical tab, agreed with the pod board thread and the case thread on 12 Dec 2026
+# (boards/neurband_d_pod_ppg/fit_proposal.json rev 4). Not drawn on the board yet.
+# d is measured from pod 13's centre. The tab leaves the body at Y +10.5 on the side away from the tail.
+PPG_TAB = {
+    "d": (1.65, 4.05), "y_root": 10.5, "y_end": 17.25, "rise_y": (10.5, 13.4), "rise_radius": 2.0,
+    "land_d": 2.40, "land_size": (0.9, 0.5), "land_pitch": 0.8,
+    "lands": [("DGND", 13.70), ("VLED", 14.50), ("INT_PPG", 15.30), ("I2C_SCL", 16.10), ("I2C_SDA", 16.90)],
+    "copper": "B.Cu only, no vias", "stiffener": "0.1 mm polyimide under the lands, skin face",
+}
