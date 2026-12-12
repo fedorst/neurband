@@ -68,7 +68,7 @@ def check(shape, name, log):
     return shape
 
 
-def side_tray(sign, under, u_in1, u_out, w_lid_in, log, name):
+def side_tray(sign, under, u_in1, u_out, w_lid_in, log, name, with_lug=True):
     """Tray of a side shell in its own frame, with the hinge barrel, the cable hollow and the strap lug.
     sign is -1 for the EMG shell (it extends toward -X) and +1 for the battery shell. The hinge axis is the Y axis."""
     def m(pts):
@@ -88,7 +88,7 @@ def side_tray(sign, under, u_in1, u_out, w_lid_in, log, name):
     barrel = cyl_y(P.BARREL_R, -P.Y_BARREL, P.Y_BARREL)
     w_lug = under[-1][1]
     lug = box(sign * (u_out - 0.1), sign * (u_out + P.LUG_SLOT + P.LUG_BAR), -P.LUG_Y_OUT, P.LUG_Y_OUT, w_lug, w_lug + P.LUG_T)
-    body = fuse([outer, web, barrel, lug]).cut(cavity)
+    body = fuse([outer, web, barrel] + ([lug] if with_lug else [])).cut(cavity)
     # openings: the hollow in the barrel, the slot toward the centre shell, the slot into the tray, the pin bores, the strap opening
     y0, y1 = P.CABLE_YC - P.CHANNEL_HALF_W, P.CABLE_YC + P.CHANNEL_HALF_W
     a0, a1 = P.SLOT_ANGLES
@@ -97,8 +97,9 @@ def side_tray(sign, under, u_in1, u_out, w_lid_in, log, name):
     cuts = [cyl_y(P.BARREL_BORE_R, y0, y1),
             extrude_xz(m(wedge), y0, y1),
             box(0.0, sign * (P.U_IN0 + 0.1), y0, y1, -P.CHANNEL_HALF_H, P.CHANNEL_HALF_H),
-            cyl_y(P.PIN_BORE_D / 2, 10.0, P.Y_BARREL + 0.1), cyl_y(P.PIN_BORE_D / 2, -P.Y_BARREL - 0.1, -10.0),
-            box(sign * u_out, sign * (u_out + P.LUG_SLOT), -P.LUG_Y_SLOT, P.LUG_Y_SLOT, w_lug - 1, w_lug + P.LUG_T + 1)]
+            cyl_y(P.PIN_BORE_D / 2, 10.0, P.Y_BARREL + 0.1), cyl_y(P.PIN_BORE_D / 2, -P.Y_BARREL - 0.1, -10.0)]
+    if with_lug:
+        cuts.append(box(sign * u_out, sign * (u_out + P.LUG_SLOT), -P.LUG_Y_SLOT, P.LUG_Y_SLOT, w_lug - 1, w_lug + P.LUG_T + 1))
     for c in cuts:
         body = body.cut(c)
     return check(body.removeSplitter(), name, log)
@@ -117,3 +118,14 @@ def place_side(shape, sign, fold_deg):
     s.rotate(V(0, 0, 0), V(0, 1, 0), sign * fold_deg)
     s.translate(V(sign * P.X_HINGE, 0, P.Z_HINGE))
     return s
+
+
+def stud(x, z, y_face=-P.Y_HALF_OUT):
+    """Stud with a head on a distal end face, for the fit plate that locks the hinges."""
+    return fuse([cyl_y(P.STUD_D / 2, y_face - P.STUD_L, y_face + 0.1, x, z),
+                 cyl_y(P.STUD_HEAD_D / 2, y_face - P.STUD_L - P.STUD_HEAD_T, y_face - P.STUD_L, x, z)])
+
+
+def socket(x, y, z0, depth, d):
+    """Blind hole from below for a spacer's locating peg."""
+    return cyl_z(d / 2, z0 - 0.1, z0 + depth, x, y)

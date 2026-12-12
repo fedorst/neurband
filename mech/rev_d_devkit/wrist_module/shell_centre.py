@@ -2,7 +2,8 @@
 
 Tray, lid, button cap and light pipe around the centre board (boards/neurband_d_devkit). The tray
 carries the hollow half of both hinges: a socket for each side shell's barrel and two ears per side
-that hold the plastic pins. World frame: X across the wrist, +Y toward the elbow, Z up, the top of
+that hold the plastic pins. Each ear has a socket underneath for a hinge spacer's peg, and the distal
+end wall carries two studs for the fit plate that locks the hinges. World frame: X across the wrist, +Y toward the elbow, Z up, the top of
 the wrist at z = 0. Shared sizes are in wm_params.py.
 
 Run from the repo root:
@@ -15,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import wm_params as P
 import wm_cad as C
+import wm_band as B
 
 # ---------------- parameters (mm) ----------------
 BOARD_TOP = 1.16           # top of the board's solder mask above its underside in the exported STEP (1.2 mm stack)
@@ -54,6 +56,10 @@ def build(log):
             parts.append(C.box(s * (P.CB_HALF_W - POST + P.EDGE_GAP), s * (P.C_X_IN + 0.1),
                                sy * (P.Y_HALF_BOARD - POST + P.EDGE_GAP), sy * (yi + 0.1), 0.2, P.Z_BOARD))
     tray = C.fuse([outer.cut(cavity)] + parts[1:])
+    tray = C.fuse([tray] + [C.stud(sx * P.C_STUD[0], P.C_STUD[1]) for sx in (-1, 1)])   # studs for the fit plate that locks the hinges
+    for sx in (-1, 1):                                                         # sockets for the hinge spacers' pegs, in the ears
+        for sy in (-1, 1):
+            cuts.append(C.socket(sx * P.X_HINGE, sy * B.PEG_Y_CENTRE, P.Z_HINGE - P.BARREL_R, B.CENTRE_SOCKET_DEPTH, B.SOCKET_D))
     for c in cuts + [C.cyl_z(CLIP_HOLE_D / 2, -3.0, P.Z_BOARD, x, y) for x, y in CLIP_PADS]:
         tray = tray.cut(c)
     tray = C.check(tray.removeSplitter(), 'centre_tray', log)

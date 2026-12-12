@@ -2,7 +2,8 @@
 
 Tray and lid around the 80 mAh cell (DNK 251522). The tray carries the hinge barrel that turns in
 the centre shell's socket, the hollow through the barrel for the cell's three wires, a bay beside
-the cell where the wires run, and a strap lug at the outer end. The cell sits at the distal end of
+the cell where the wires run, and a strap lug at the outer end. The lug's cheeks hold two sockets
+for the wedge spacer's pegs, and the distal end face carries a stud for the fit plate that locks the hinges. The cell sits at the distal end of
 the tray, away from the radio module's antenna.
 Frame: the hinge axis is the Y axis, the shell extends toward +X when flat, Z points away from the
 skin, +Y is toward the elbow. assembly.py folds it about the Y axis. Shared sizes are in wm_params.py.
@@ -17,6 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import wm_params as P
 import wm_cad as C
+import wm_band as B
 
 # ---------------- parameters (mm) ----------------
 SIGN = 1                   # the battery shell hangs from the centre shell's +X side
@@ -30,7 +32,11 @@ def cell(log):
 
 
 def build(log):
-    tray = C.side_tray(SIGN, P.B_UNDER, P.B_U_IN1, P.B_U_OUT, P.B_W_LID_IN, log, 'battery_tray')
+    tray = C.side_tray(SIGN, P.B_UNDER, P.B_U_IN1, P.B_U_OUT, P.B_W_LID_IN, log, 'battery_tray_body')
+    tray = C.fuse([tray, C.stud(SIGN * P.B_STUD[0], P.B_STUD[1])])            # stud for the fit plate that locks the hinges
+    for sy in (-1, 1):                                                        # sockets for the wedge spacer's pegs, in the lug's cheeks
+        tray = tray.cut(C.socket(SIGN * B.B_PEG_U, sy * B.PEG_Y_SIDE, P.B_UNDER[-1][1], B.SOCKET_DEPTH, B.SOCKET_D))
+    tray = C.check(tray.removeSplitter(), 'battery_tray', log)
     lid = C.side_lid(SIGN, P.B_U_OUT, P.B_W_LID_IN, log, 'battery_lid')
     return [('battery_tray', tray, C.C_TRAY), ('battery_lid', lid, C.C_LID)]
 
