@@ -225,7 +225,7 @@
 				)
 			)
 		)
-		(path "/e54fb932-71fd-4e40-b774-2507151f2e69")
+		(path "/a80cc003-3f75-4b6d-be3b-4396e1427101")
 		(sheetname "/")
 		(sheetfile "neurband_d_flex.kicad_sch")
 		(units
@@ -375,7 +375,7 @@
 				)
 			)
 		)
-		(path "/b2e1d6ae-ab62-4f67-9996-d6a87bdb8ed2")
+		(path "/a0727860-d669-40a2-8902-7b3840dc2110")
 		(sheetname "/")
 		(sheetfile "neurband_d_flex.kicad_sch")
 		(units
@@ -485,7 +485,7 @@
 				)
 			)
 		)
-		(path "/7d49d35f-f1a7-4e33-92c8-6802cb1fd72d")
+		(path "/55a58728-fb79-414c-9d1b-627f67559ee4")
 		(sheetname "/")
 		(sheetfile "neurband_d_flex.kicad_sch")
 		(units
@@ -595,7 +595,7 @@
 				)
 			)
 		)
-		(path "/aba70e1a-09e6-4744-b9f4-0183126fc6cb")
+		(path "/c4254a33-ec4e-4f53-87b2-c559c769d868")
 		(sheetname "/")
 		(sheetfile "neurband_d_flex.kicad_sch")
 		(units
@@ -705,7 +705,7 @@
 				)
 			)
 		)
-		(path "/30dd426a-4a4a-4e12-8280-0b90f7d2b592")
+		(path "/b45e07be-dfc1-4944-bfac-f5f36e3c01a5")
 		(sheetname "/")
 		(sheetfile "neurband_d_flex.kicad_sch")
 		(units
@@ -815,7 +815,7 @@
 				)
 			)
 		)
-		(path "/5e11561e-6ffb-4a5d-8508-d29c98de9187")
+		(path "/0f2bdd95-0a60-403a-bf65-974b8fe40323")
 		(sheetname "/")
 		(sheetfile "neurband_d_flex.kicad_sch")
 		(units
@@ -925,7 +925,7 @@
 				)
 			)
 		)
-		(path "/6c139571-7a44-4efb-a2e3-c2dbcb25bfde")
+		(path "/ebb70e1d-930a-433d-971a-bd80e85c5fff")
 		(sheetname "/")
 		(sheetfile "neurband_d_flex.kicad_sch")
 		(units
@@ -1035,7 +1035,7 @@
 				)
 			)
 		)
-		(path "/3e37c258-5759-4b1a-92e7-1981dc072df6")
+		(path "/a708b692-01b0-43e5-a221-ac91af5d94fd")
 		(sheetname "/")
 		(sheetfile "neurband_d_flex.kicad_sch")
 		(units
@@ -1145,7 +1145,7 @@
 				)
 			)
 		)
-		(path "/127d4cae-7001-4ab2-b1fb-71b77f67c9dd")
+		(path "/16fb50b7-b398-4c8a-b682-3cf745c03272")
 		(sheetname "/")
 		(sheetfile "neurband_d_flex.kicad_sch")
 		(units
@@ -1255,7 +1255,7 @@
 				)
 			)
 		)
-		(path "/56910b1f-8d3a-4b4e-8b2f-1e0c605a12bd")
+		(path "/025e2cc8-b07c-454b-b378-398e0a7d7a16")
 		(sheetname "/")
 		(sheetfile "neurband_d_flex.kicad_sch")
 		(units
@@ -1365,7 +1365,7 @@
 				)
 			)
 		)
-		(path "/e89e509e-5747-40bc-b9ef-a0c1d9b9ae0c")
+		(path "/10874cd9-78ef-4edf-aa5e-f73a1597c4cd")
 		(sheetname "/")
 		(sheetfile "neurband_d_flex.kicad_sch")
 		(units
@@ -1475,7 +1475,7 @@
 				)
 			)
 		)
-		(path "/5b698061-c461-47d8-bb82-4a5788b08ff5")
+		(path "/f5fd39db-51d5-43db-a189-10d0f31c49d1")
 		(sheetname "/")
 		(sheetfile "neurband_d_flex.kicad_sch")
 		(units
@@ -1625,7 +1625,7 @@
 				)
 			)
 		)
-		(path "/bd497810-c355-4533-a6c8-22ceedbd9882")
+		(path "/0ac3a001-0ea8-4df2-854f-58e1a9602a75")
 		(sheetname "/")
 		(sheetfile "neurband_d_flex.kicad_sch")
 		(units
@@ -1735,7 +1735,7 @@
 				)
 			)
 		)
-		(path "/b3a0922c-545b-47ad-a80c-f47681da6b26")
+		(path "/55a2e464-61b4-4b9b-a3bc-33064727ab85")
 		(sheetname "/")
 		(sheetfile "neurband_d_flex.kicad_sch")
 		(units
@@ -1749,7 +1749,7 @@
 				)
 			)
 		)
-		(attr smd exclude_from_pos_files allow_soldermask_bridges)
+		(attr smd allow_soldermask_bridges)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
 			(pts
@@ -1768,6 +1768,8 @@
 			(size 0.7 0.3)
 			(layers "B.Cu")
 			(net "AGND")
+			(pinfunction "AGND_1")
+			(pintype "passive")
 			(uuid "0ebe74ae-8e67-4651-be93-6d1230826825")
 		)
 		(pad "2" smd rect
@@ -1775,6 +1777,8 @@
 			(size 1 0.3)
 			(layers "B.Cu")
 			(net "CH1_P")
+			(pinfunction "CH1_P_2")
+			(pintype "passive")
 			(uuid "fa5866ed-d10b-4729-8614-0207d45dfb8d")
 		)
 		(pad "3" smd rect
@@ -1782,6 +1786,8 @@
 			(size 0.7 0.3)
 			(layers "B.Cu")
 			(net "CH1_N")
+			(pinfunction "CH1_N_3")
+			(pintype "passive")
 			(uuid "d4cb3435-3810-41a7-b83d-4e6320f92892")
 		)
 		(pad "4" smd rect
@@ -1789,6 +1795,8 @@
 			(size 1 0.3)
 			(layers "B.Cu")
 			(net "CH2_P")
+			(pinfunction "CH2_P_4")
+			(pintype "passive")
 			(uuid "4bf15361-1db7-41cd-bd26-c377e1b2cd93")
 		)
 		(pad "5" smd rect
@@ -1796,6 +1804,8 @@
 			(size 0.7 0.3)
 			(layers "B.Cu")
 			(net "CH2_N")
+			(pinfunction "CH2_N_5")
+			(pintype "passive")
 			(uuid "82cca3ca-53bd-4b87-8167-061b29a9fc11")
 		)
 		(pad "6" smd rect
@@ -1803,6 +1813,8 @@
 			(size 1 0.3)
 			(layers "B.Cu")
 			(net "CH3_P")
+			(pinfunction "CH3_P_6")
+			(pintype "passive")
 			(uuid "26684f68-c795-4d20-a907-5a596af2a6fb")
 		)
 		(pad "7" smd rect
@@ -1810,6 +1822,8 @@
 			(size 0.7 0.3)
 			(layers "B.Cu")
 			(net "CH3_N")
+			(pinfunction "CH3_N_7")
+			(pintype "passive")
 			(uuid "bd68c2d5-bffc-4ed3-a709-1e7ef9888b62")
 		)
 		(pad "8" smd rect
@@ -1817,6 +1831,8 @@
 			(size 1 0.3)
 			(layers "B.Cu")
 			(net "CH4_P")
+			(pinfunction "CH4_P_8")
+			(pintype "passive")
 			(uuid "6d99f957-2483-49a8-8356-7be02751468b")
 		)
 		(pad "9" smd rect
@@ -1824,6 +1840,8 @@
 			(size 0.7 0.3)
 			(layers "B.Cu")
 			(net "CH4_N")
+			(pinfunction "CH4_N_9")
+			(pintype "passive")
 			(uuid "1d8ffe7c-9fa3-4bad-9ee5-6d357d2cce94")
 		)
 		(pad "10" smd rect
@@ -1831,6 +1849,8 @@
 			(size 1 0.3)
 			(layers "B.Cu")
 			(net "AGND")
+			(pinfunction "AGND_10")
+			(pintype "passive")
 			(uuid "c380e4e3-8183-452f-b12b-7d2564b4f892")
 		)
 		(pad "11" smd rect
@@ -1838,6 +1858,8 @@
 			(size 0.7 0.3)
 			(layers "B.Cu")
 			(net "CH5_P")
+			(pinfunction "CH5_P_11")
+			(pintype "passive")
 			(uuid "2d755e46-af6c-4223-b861-576703b49249")
 		)
 		(pad "12" smd rect
@@ -1845,6 +1867,8 @@
 			(size 1 0.3)
 			(layers "B.Cu")
 			(net "CH5_N")
+			(pinfunction "CH5_N_12")
+			(pintype "passive")
 			(uuid "0e4bf6d6-f9ff-4f41-999f-db4a4c9178d8")
 		)
 		(pad "13" smd rect
@@ -1852,6 +1876,8 @@
 			(size 0.7 0.3)
 			(layers "B.Cu")
 			(net "CH6_P")
+			(pinfunction "CH6_P_13")
+			(pintype "passive")
 			(uuid "4de19a09-cee3-4fb4-ba13-7942f6991f9d")
 		)
 		(pad "14" smd rect
@@ -1859,6 +1885,8 @@
 			(size 1 0.3)
 			(layers "B.Cu")
 			(net "CH6_N")
+			(pinfunction "CH6_N_14")
+			(pintype "passive")
 			(uuid "dad2fc1a-07a6-4e77-b9cc-5519a12b1a7b")
 		)
 		(pad "15" smd rect
@@ -1866,6 +1894,8 @@
 			(size 0.7 0.3)
 			(layers "B.Cu")
 			(net "CH7_P")
+			(pinfunction "CH7_P_15")
+			(pintype "passive")
 			(uuid "e7e68866-a4db-4835-ae71-73622ca9e024")
 		)
 		(pad "16" smd rect
@@ -1873,6 +1903,8 @@
 			(size 1 0.3)
 			(layers "B.Cu")
 			(net "CH7_N")
+			(pinfunction "CH7_N_16")
+			(pintype "passive")
 			(uuid "961270cf-1883-4346-9eeb-9a014be418a0")
 		)
 		(pad "17" smd rect
@@ -1880,6 +1912,8 @@
 			(size 0.7 0.3)
 			(layers "B.Cu")
 			(net "CH8_P")
+			(pinfunction "CH8_P_17")
+			(pintype "passive")
 			(uuid "b4394da2-65f3-4691-8b83-ddc7b38a9b56")
 		)
 		(pad "18" smd rect
@@ -1887,6 +1921,8 @@
 			(size 1 0.3)
 			(layers "B.Cu")
 			(net "CH8_N")
+			(pinfunction "CH8_N_18")
+			(pintype "passive")
 			(uuid "9ad895cf-e170-4a22-adb1-a24947a82380")
 		)
 		(pad "19" smd rect
@@ -1894,6 +1930,8 @@
 			(size 0.7 0.3)
 			(layers "B.Cu")
 			(net "AGND")
+			(pinfunction "AGND_19")
+			(pintype "passive")
 			(uuid "b6e2c62f-dc7e-4600-b9b7-7920e71a5bca")
 		)
 		(pad "20" smd rect
@@ -1901,6 +1939,8 @@
 			(size 1 0.3)
 			(layers "B.Cu")
 			(net "BIAS")
+			(pinfunction "BIAS_20")
+			(pintype "passive")
 			(uuid "cc3a0c3a-8eaa-4792-ab84-fcedc5984f37")
 		)
 		(pad "21" smd rect
@@ -1908,6 +1948,8 @@
 			(size 0.7 0.3)
 			(layers "B.Cu")
 			(net "CH9_P")
+			(pinfunction "CH9_P_21")
+			(pintype "passive")
 			(uuid "0dd105dd-1d59-4333-a312-21aeb9b7df39")
 		)
 		(pad "22" smd rect
@@ -1915,6 +1957,8 @@
 			(size 1 0.3)
 			(layers "B.Cu")
 			(net "CH9_N")
+			(pinfunction "CH9_N_22")
+			(pintype "passive")
 			(uuid "e5295a46-3eb5-4aa7-9f68-78a378d39674")
 		)
 		(pad "23" smd rect
@@ -1922,6 +1966,8 @@
 			(size 0.7 0.3)
 			(layers "B.Cu")
 			(net "CH10_P")
+			(pinfunction "CH10_P_23")
+			(pintype "passive")
 			(uuid "3e087c4c-afc9-4d80-b34e-cf20be9a8f2b")
 		)
 		(pad "24" smd rect
@@ -1929,6 +1975,8 @@
 			(size 1 0.3)
 			(layers "B.Cu")
 			(net "CH10_N")
+			(pinfunction "CH10_N_24")
+			(pintype "passive")
 			(uuid "c61e393d-8c8f-4e81-bf51-0b44e5ab7cd8")
 		)
 		(pad "25" smd rect
@@ -1936,6 +1984,8 @@
 			(size 0.7 0.3)
 			(layers "B.Cu")
 			(net "CH11_P")
+			(pinfunction "CH11_P_25")
+			(pintype "passive")
 			(uuid "41fa51ad-0849-45da-ae63-ffba0da2b4f8")
 		)
 		(pad "26" smd rect
@@ -1943,6 +1993,8 @@
 			(size 1 0.3)
 			(layers "B.Cu")
 			(net "CH11_N")
+			(pinfunction "CH11_N_26")
+			(pintype "passive")
 			(uuid "27b26691-4aeb-4911-bde8-7679024a4fea")
 		)
 		(pad "27" smd rect
@@ -1950,6 +2002,8 @@
 			(size 0.7 0.3)
 			(layers "B.Cu")
 			(net "CH12_P")
+			(pinfunction "CH12_P_27")
+			(pintype "passive")
 			(uuid "a5e6eba3-1d51-4f0b-a50c-d696d4427044")
 		)
 		(pad "28" smd rect
@@ -1957,6 +2011,8 @@
 			(size 1 0.3)
 			(layers "B.Cu")
 			(net "CH12_N")
+			(pinfunction "CH12_N_28")
+			(pintype "passive")
 			(uuid "82af787f-0915-46c5-8c7b-112bacf2ded9")
 		)
 		(pad "29" smd rect
@@ -1964,6 +2020,8 @@
 			(size 0.7 0.3)
 			(layers "B.Cu")
 			(net "AGND")
+			(pinfunction "AGND_29")
+			(pintype "passive")
 			(uuid "48fd7818-258e-4e7e-a053-aa2a6e207ed9")
 		)
 		(pad "30" smd rect
@@ -1971,6 +2029,8 @@
 			(size 1 0.3)
 			(layers "B.Cu")
 			(net "CH13_P")
+			(pinfunction "CH13_P_30")
+			(pintype "passive")
 			(uuid "55d13a88-4300-47e6-9c15-6b413e8aa7ee")
 		)
 		(pad "31" smd rect
@@ -1978,6 +2038,8 @@
 			(size 0.7 0.3)
 			(layers "B.Cu")
 			(net "CH13_N")
+			(pinfunction "CH13_N_31")
+			(pintype "passive")
 			(uuid "a631832e-8ec2-4fce-9db6-df1d6c47fba0")
 		)
 		(pad "32" smd rect
@@ -1985,6 +2047,8 @@
 			(size 1 0.3)
 			(layers "B.Cu")
 			(net "CH14_P")
+			(pinfunction "CH14_P_32")
+			(pintype "passive")
 			(uuid "130f5543-f947-4e92-a31a-72e3eec24e1d")
 		)
 		(pad "33" smd rect
@@ -1992,6 +2056,8 @@
 			(size 0.7 0.3)
 			(layers "B.Cu")
 			(net "CH14_N")
+			(pinfunction "CH14_N_33")
+			(pintype "passive")
 			(uuid "7de03301-4052-4703-8d06-7eeb7a905e24")
 		)
 		(pad "34" smd rect
@@ -1999,6 +2065,8 @@
 			(size 1 0.3)
 			(layers "B.Cu")
 			(net "CH15_P")
+			(pinfunction "CH15_P_34")
+			(pintype "passive")
 			(uuid "30df7a18-9ce6-4881-8534-d2b618ee8a20")
 		)
 		(pad "35" smd rect
@@ -2006,6 +2074,8 @@
 			(size 0.7 0.3)
 			(layers "B.Cu")
 			(net "CH15_N")
+			(pinfunction "CH15_N_35")
+			(pintype "passive")
 			(uuid "ac7ef2c0-99c2-4f96-9f9f-0c952292abda")
 		)
 		(pad "36" smd rect
@@ -2013,6 +2083,8 @@
 			(size 1 0.3)
 			(layers "B.Cu")
 			(net "CH16_P")
+			(pinfunction "CH16_P_36")
+			(pintype "passive")
 			(uuid "7bd459cc-9a88-469d-939f-d814ca1bd6ae")
 		)
 		(pad "37" smd rect
@@ -2020,6 +2092,8 @@
 			(size 0.7 0.3)
 			(layers "B.Cu")
 			(net "CH16_N")
+			(pinfunction "CH16_N_37")
+			(pintype "passive")
 			(uuid "b352c09c-d757-492a-becb-9457e4b2bf35")
 		)
 		(pad "38" smd rect
@@ -2027,6 +2101,8 @@
 			(size 1 0.3)
 			(layers "B.Cu")
 			(net "AGND")
+			(pinfunction "AGND_38")
+			(pintype "passive")
 			(uuid "621026f8-c747-499b-9c21-f548fc21d254")
 		)
 		(pad "39" smd rect
@@ -2034,6 +2110,8 @@
 			(size 0.7 0.3)
 			(layers "B.Cu")
 			(net "AGND")
+			(pinfunction "AGND_39")
+			(pintype "passive")
 			(uuid "d73edc7a-8de9-405a-8cd2-20410617637a")
 		)
 		(pad "40" smd rect
@@ -2041,6 +2119,8 @@
 			(size 1 0.3)
 			(layers "B.Cu")
 			(net "DGND")
+			(pinfunction "DGND_40")
+			(pintype "passive")
 			(uuid "d1efbfa2-19c6-44f3-ab16-04f3c01dd0b4")
 		)
 		(pad "41" smd rect
@@ -2048,6 +2128,8 @@
 			(size 0.7 0.3)
 			(layers "B.Cu")
 			(net "VDD_POD")
+			(pinfunction "VDD_POD_41")
+			(pintype "passive")
 			(uuid "23d23c9b-5bd8-4b2b-ba0e-846568de15ec")
 		)
 		(pad "42" smd rect
@@ -2055,6 +2137,8 @@
 			(size 1 0.3)
 			(layers "B.Cu")
 			(net "VLED")
+			(pinfunction "VLED_42")
+			(pintype "passive")
 			(uuid "12001442-2904-44cd-bc8f-262a6f9c8678")
 		)
 		(pad "43" smd rect
@@ -2062,6 +2146,8 @@
 			(size 0.7 0.3)
 			(layers "B.Cu")
 			(net "DGND")
+			(pinfunction "DGND_43")
+			(pintype "passive")
 			(uuid "8797a046-aec5-43bc-b5f1-10c3b8f3e764")
 		)
 		(pad "44" smd rect
@@ -2069,6 +2155,8 @@
 			(size 1 0.3)
 			(layers "B.Cu")
 			(net "SPI_SCK")
+			(pinfunction "SPI_SCK_44")
+			(pintype "passive")
 			(uuid "81f21900-a4b7-47e7-96b8-447122806d30")
 		)
 		(pad "45" smd rect
@@ -2076,6 +2164,8 @@
 			(size 0.7 0.3)
 			(layers "B.Cu")
 			(net "SPI_MOSI")
+			(pinfunction "SPI_MOSI_45")
+			(pintype "passive")
 			(uuid "8b0c77b8-1a65-406d-9a51-f758f970132d")
 		)
 		(pad "46" smd rect
@@ -2083,6 +2173,8 @@
 			(size 1 0.3)
 			(layers "B.Cu")
 			(net "SPI_MISO")
+			(pinfunction "SPI_MISO_46")
+			(pintype "passive")
 			(uuid "35a60f26-a79e-401f-a110-b9df21971027")
 		)
 		(pad "47" smd rect
@@ -2090,6 +2182,8 @@
 			(size 0.7 0.3)
 			(layers "B.Cu")
 			(net "CS_PRESS1")
+			(pinfunction "CS_PRESS1_47")
+			(pintype "passive")
 			(uuid "859e327a-6ff2-4876-85d3-38b4d04878e3")
 		)
 		(pad "48" smd rect
@@ -2097,6 +2191,8 @@
 			(size 1 0.3)
 			(layers "B.Cu")
 			(net "CS_PRESS2")
+			(pinfunction "CS_PRESS2_48")
+			(pintype "passive")
 			(uuid "10ac657e-f53a-43ab-bd78-10920e2eb902")
 		)
 		(pad "49" smd rect
@@ -2104,6 +2200,8 @@
 			(size 0.7 0.3)
 			(layers "B.Cu")
 			(net "CS_PRESS3")
+			(pinfunction "CS_PRESS3_49")
+			(pintype "passive")
 			(uuid "d38afaf1-9ba9-42b0-8eac-c8795b775d08")
 		)
 		(pad "50" smd rect
@@ -2111,6 +2209,8 @@
 			(size 1 0.3)
 			(layers "B.Cu")
 			(net "CS_PRESS4")
+			(pinfunction "CS_PRESS4_50")
+			(pintype "passive")
 			(uuid "6ac7f711-4150-43c6-bd4d-0aaed07c4a63")
 		)
 		(pad "51" smd rect
@@ -2118,6 +2218,8 @@
 			(size 0.7 0.3)
 			(layers "B.Cu")
 			(net "CS_ACC1")
+			(pinfunction "CS_ACC1_51")
+			(pintype "passive")
 			(uuid "e8cbcbb5-417f-4617-bde1-7355b65b9f44")
 		)
 		(pad "52" smd rect
@@ -2125,6 +2227,8 @@
 			(size 1 0.3)
 			(layers "B.Cu")
 			(net "CS_ACC2")
+			(pinfunction "CS_ACC2_52")
+			(pintype "passive")
 			(uuid "20b8bc82-e48b-4ba0-89db-cf36c62d6ef4")
 		)
 		(pad "53" smd rect
@@ -2132,6 +2236,8 @@
 			(size 0.7 0.3)
 			(layers "B.Cu")
 			(net "INT_POD")
+			(pinfunction "INT_POD_53")
+			(pintype "passive")
 			(uuid "67173de7-a1dd-4bb3-8020-3c960113304a")
 		)
 		(pad "54" smd rect
@@ -2139,6 +2245,8 @@
 			(size 1 0.3)
 			(layers "B.Cu")
 			(net "DGND")
+			(pinfunction "DGND_54")
+			(pintype "passive")
 			(uuid "466f7afa-482b-4e95-991d-cd45f6e3a4de")
 		)
 		(pad "55" smd rect
@@ -2146,6 +2254,8 @@
 			(size 0.7 0.3)
 			(layers "B.Cu")
 			(net "I2C_SDA")
+			(pinfunction "I2C_SDA_55")
+			(pintype "passive")
 			(uuid "3d0be5bd-98b5-4bcd-ac99-d89855f89d89")
 		)
 		(pad "56" smd rect
@@ -2153,6 +2263,8 @@
 			(size 1 0.3)
 			(layers "B.Cu")
 			(net "I2C_SCL")
+			(pinfunction "I2C_SCL_56")
+			(pintype "passive")
 			(uuid "c1afede5-4518-46db-8cc2-1f69f48c3ed2")
 		)
 		(pad "57" smd rect
@@ -2160,6 +2272,8 @@
 			(size 0.7 0.3)
 			(layers "B.Cu")
 			(net "INT_PPG")
+			(pinfunction "INT_PPG_57")
+			(pintype "passive")
 			(uuid "2ad68fc3-38d5-4ecf-bec4-a60fbc2dcac8")
 		)
 		(pad "58" smd rect
@@ -2167,6 +2281,8 @@
 			(size 1 0.3)
 			(layers "B.Cu")
 			(net "DGND")
+			(pinfunction "DGND_58")
+			(pintype "passive")
 			(uuid "014087b8-610e-4729-a740-44744d2b5023")
 		)
 		(pad "59" smd rect
@@ -2174,6 +2290,8 @@
 			(size 0.7 0.3)
 			(layers "B.Cu")
 			(net "unconnected-(J1-NC-Pad59)")
+			(pinfunction "NC_59")
+			(pintype "no_connect")
 			(uuid "c073f084-727e-4cf4-92ca-f036531f04a9")
 		)
 		(pad "60" smd rect
@@ -2181,6 +2299,8 @@
 			(size 1 0.3)
 			(layers "B.Cu")
 			(net "unconnected-(J1-NC-Pad60)")
+			(pinfunction "NC_60")
+			(pintype "no_connect")
 			(uuid "1b053290-d6ba-4263-9902-192ef6a1f668")
 		)
 		(pad "61" smd rect
@@ -2188,6 +2308,8 @@
 			(size 0.7 0.3)
 			(layers "B.Cu")
 			(net "unconnected-(J1-NC-Pad61)")
+			(pinfunction "NC_61")
+			(pintype "no_connect")
 			(uuid "4750840a-179e-4a12-9c50-9640ac06815c")
 		)
 		(embedded_fonts no)
@@ -2259,7 +2381,7 @@
 				)
 			)
 		)
-		(path "/bcc7aac7-647e-486d-85c6-99d46f562576")
+		(path "/087f60bb-aef0-4997-91e5-f1e26381056c")
 		(sheetname "/")
 		(sheetfile "neurband_d_flex.kicad_sch")
 		(units
@@ -2409,7 +2531,7 @@
 				)
 			)
 		)
-		(path "/88fb6d79-bb08-4f09-8bfb-e88b7cdcc193")
+		(path "/c280d56d-c7f6-469d-8ad9-a6b1431a9ee3")
 		(sheetname "/")
 		(sheetfile "neurband_d_flex.kicad_sch")
 		(units
@@ -2519,7 +2641,7 @@
 				)
 			)
 		)
-		(path "/74d5fb62-f6e5-4383-bd98-2aa8f1a9b3ed")
+		(path "/bd5ab799-74f4-49f3-acca-6f39f57021be")
 		(sheetname "/")
 		(sheetfile "neurband_d_flex.kicad_sch")
 		(units
@@ -2629,7 +2751,7 @@
 				)
 			)
 		)
-		(path "/1400f768-824b-4a45-8df4-68356ef2c881")
+		(path "/8c0aa2f8-fee0-48ae-a77b-5d0f9e5c899f")
 		(sheetname "/")
 		(sheetfile "neurband_d_flex.kicad_sch")
 		(units
@@ -2779,7 +2901,7 @@
 				)
 			)
 		)
-		(path "/e98b307e-c588-4120-9a54-02b27ae2ab4c")
+		(path "/19b61d68-dfdb-4abd-bded-e865ec7e8272")
 		(sheetname "/")
 		(sheetfile "neurband_d_flex.kicad_sch")
 		(units
@@ -2929,7 +3051,7 @@
 				)
 			)
 		)
-		(path "/a018ad8d-2648-415a-9680-a06b4b668d3e")
+		(path "/09b05795-3bb9-408f-8fb4-38e3a05c5c40")
 		(sheetname "/")
 		(sheetfile "neurband_d_flex.kicad_sch")
 		(units
@@ -3012,18 +3134,18 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "neurband_d_flex:SensorLand_1x07_P0.8"
+	(footprint "neurband_d_flex:SensorTab_PPG_1x05_P0.8"
 		(layer "F.Cu")
 		(uuid "e214e719-de38-47ae-9fd0-f4825d472855")
 		(transform
-			(translate 160.9 50.5)
-			(rotate 0)
+			(translate 160.1 50.5)
+			(rotate 90)
 			(scale 1 1)
 		)
-		(descr "Seven solder lands, 0.5 x 0.9 mm at 0.8 mm pitch, on the face away from the skin, for a pod sensor board.")
-		(tags "pod sensor land flex")
+		(descr "Five solder lands, 0.9 x 0.5 mm at 0.8 mm pitch along the arm, on the face away from the skin, on the pod 13 tab. One copper layer, no vias on the tab.")
+		(tags "optical tab land flex")
 		(property "Reference" "TB13"
-			(at -154.5 -18.45 0)
+			(at 2.2 0 90)
 			(layer "F.Fab")
 			(uuid "bbab0a44-59f8-46c8-a620-1fea70f3774e")
 			(effects
@@ -3034,7 +3156,7 @@
 			)
 		)
 		(property "Value" "Pod 13: MAXM86161 board"
-			(at -154.5 -15.25 0)
+			(at -2.2 0 90)
 			(layer "F.Fab")
 			(uuid "a599832f-608d-48b8-9f2a-211e5dca637a")
 			(effects
@@ -3045,7 +3167,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -154.5 -16.85 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b9f9cb37-86a5-4910-aba7-8462409869a4")
@@ -3055,8 +3177,8 @@
 				)
 			)
 		)
-		(property "Description" "Solder lands for the optical pod board (MAXM86161, I2C)."
-			(at -154.5 -16.85 0)
+		(property "Description" "Five solder lands on the pod 13 tab for the optical board (MAXM86161, I2C)."
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "1b7b2ed1-3748-4335-ab61-aab36a16a0a4")
@@ -3067,11 +3189,11 @@
 			)
 		)
 		(property "MPN" "none (flex artwork)"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "9f0831e6-ab8e-4df7-8446-ad3056578153")
+			(uuid "f3e7669d-79c5-4c1e-a8ec-49b0d26b71d2")
 			(effects
 				(font
 					(size 1 1)
@@ -3079,20 +3201,20 @@
 				)
 			)
 		)
-		(path "/59fbc394-85fd-4c0d-8129-85f75e9acee1")
+		(path "/b19815b7-47c9-4bf2-8471-67dc576772a0")
 		(sheetname "/")
 		(sheetfile "neurband_d_flex.kicad_sch")
 		(units
 			(unit
 				(name "A")
-				(pins "2" "3" "4" "5" "6" "1" "7")
+				(pins "3" "4" "5" "2" "1")
 			)
 		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(pad "1" smd rect
-			(at -2.4 0)
-			(size 0.5 0.9)
+			(at 0 -1.6 90)
+			(size 0.9 0.5)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "DGND")
 			(pinfunction "DGND_1")
@@ -3101,64 +3223,44 @@
 			(uuid "fa1f1e1f-f679-41fd-970c-4c752ae3b3fb")
 		)
 		(pad "2" smd rect
-			(at -1.6 0)
-			(size 0.5 0.9)
+			(at 0 -0.8 90)
+			(size 0.9 0.5)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "INT_PPG")
-			(pinfunction "INT_PPG_2")
+			(net "VLED")
+			(pinfunction "VLED_2")
 			(pintype "passive")
 			(solder_mask_margin 0.03)
 			(uuid "07f8efcd-988b-483b-968a-2fc76aa092ab")
 		)
 		(pad "3" smd rect
-			(at -0.8 0)
-			(size 0.5 0.9)
+			(at 0 0 90)
+			(size 0.9 0.5)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "I2C_SCL")
-			(pinfunction "I2C_SCL_3")
+			(net "I2C_SDA")
+			(pinfunction "I2C_SDA_3")
 			(pintype "passive")
 			(solder_mask_margin 0.03)
 			(uuid "8e20af4b-9596-42ae-880b-e05b9e59f3d6")
 		)
 		(pad "4" smd rect
-			(at 0 0)
-			(size 0.5 0.9)
+			(at 0 0.8 90)
+			(size 0.9 0.5)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "I2C_SDA")
-			(pinfunction "I2C_SDA_4")
+			(net "I2C_SCL")
+			(pinfunction "I2C_SCL_4")
 			(pintype "passive")
 			(solder_mask_margin 0.03)
 			(uuid "e3c89d39-f282-4e5a-9881-d00f031ab6ce")
 		)
 		(pad "5" smd rect
-			(at 0.8 0)
-			(size 0.5 0.9)
+			(at 0 1.6 90)
+			(size 0.9 0.5)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "VDD_POD")
-			(pinfunction "VDD_POD_5")
+			(net "INT_PPG")
+			(pinfunction "INT_PPG_5")
 			(pintype "passive")
 			(solder_mask_margin 0.03)
 			(uuid "27ced443-6c39-4f09-855b-51efcec2b744")
-		)
-		(pad "6" smd rect
-			(at 1.6 0)
-			(size 0.5 0.9)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "VLED")
-			(pinfunction "VLED_6")
-			(pintype "passive")
-			(solder_mask_margin 0.03)
-			(uuid "ce84579f-898c-49f8-af8f-43ef3fdc6172")
-		)
-		(pad "7" smd rect
-			(at 2.4 0)
-			(size 0.5 0.9)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "DGND")
-			(pinfunction "DGND_7")
-			(pintype "passive")
-			(solder_mask_margin 0.03)
-			(uuid "d2d9cd8f-4108-4de3-9ecf-de819c3590c6")
 		)
 		(embedded_fonts no)
 	)
@@ -3229,7 +3331,7 @@
 				)
 			)
 		)
-		(path "/bf9c04c8-4f22-47e2-81b3-fdd64754507a")
+		(path "/7e9d2946-cd7b-4552-b8b4-e7996a7fef0d")
 		(sheetname "/")
 		(sheetfile "neurband_d_flex.kicad_sch")
 		(units
@@ -3339,7 +3441,7 @@
 				)
 			)
 		)
-		(path "/f7a6e453-76a0-4712-a32d-61480a464e3f")
+		(path "/d4c0886a-224b-4a4e-bfc0-3bf9e7246c87")
 		(sheetname "/")
 		(sheetfile "neurband_d_flex.kicad_sch")
 		(units
@@ -3449,7 +3551,7 @@
 				)
 			)
 		)
-		(path "/64a17914-5ca1-4f68-b639-36c593c7bd2a")
+		(path "/449d9f40-9f08-4722-b2f0-5ef9e885a8ab")
 		(sheetname "/")
 		(sheetfile "neurband_d_flex.kicad_sch")
 		(units
@@ -6537,7 +6639,7 @@
 		(layer "In1.Cu")
 		(uuid "6fbc6ae7-a6cf-40c6-bc23-099ed59dfae9")
 		(name "DGND under the digital lane")
-		(hatch edge 0)
+		(hatch edge 0.1)
 		(priority 1)
 		(connect_pads yes
 			(clearance 0.12)
@@ -6696,7 +6798,7 @@
 		(layer "In1.Cu")
 		(uuid "ebd7cae9-1fe3-4339-9a18-603528d05d05")
 		(name "AGND shield under the analog bundles")
-		(hatch edge 0)
+		(hatch edge 0.1)
 		(priority 1)
 		(connect_pads yes
 			(clearance 0.12)
