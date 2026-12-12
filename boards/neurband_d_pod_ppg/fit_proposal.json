@@ -1,5 +1,5 @@
 {
- "status": "rev 5 for pod 13: flex land order 1 DGND, 2 VLED, 3 I2C_SDA, 4 I2C_SCL, 5 INT_PPG; tab d +1.65 to +4.10, ends at Y 17.50; board ends at Y 17.40 for the 0.2 mm copper-to-edge rule",
+ "status": "final for pod 13 (13 Dec 2026): flex land order 1 DGND, 2 VLED, 3 I2C_SDA, 4 I2C_SCL, 5 INT_PPG; tab d +1.65 to +4.10, ends at Y 17.50; board ends at Y 17.40 (case confirmed)",
  "frame": "module coordinates of flex_d_params.py: d along the strip from the J2 tail tip, here relative to pod 13 centre (d = 0); Y along the arm, positive toward the elbow; z from the skin (0) outward. KiCad view of this board is from the skin, x = d, y = Y, the same as the flex's KiCad view, so pads match by translation only.",
  "sources": {
   "outline": "docs/datasheets/maxm86161_outline_21-100309.pdf (ADI 21-100309 rev B)",
@@ -140,12 +140,14 @@
   "vled_loop_resistance_ohm": "1.45 with 12 um copper (VLED 0.91, ground 0.44 + 0.09 tail + 0.01 pour), about 0.97 with 18 um, as routed by the flex thread"
  },
  "not_needed_at_pod_13": "VDD_POD: LDO_EN is tied to VLED on the board (ADI datasheet p.7: LDO_EN to GND_DIG -0.3 to +6.0 V)",
- "case_agreed": {
-  "wing": "d -4.1 to +4.1, Y +10.5 to +18.0 (needs +18.25 for this revision), z 0 to 2.85, 1.0 mm walls, 1.0 mm lid over board top at z 1.85",
-  "pocket": "d -2.35 to +0.75, Y 12.35 to 16.85, module face flush with skin face",
-  "floor": "z 0.85 under the whole board outline",
-  "tab_channel": "d +1.55 to +3.15, Y 10.5 to the end of the rise, open from skin face to z 1.45"
- },
- "board_bottom_parts": "10 uF VLED and 1 uF VLDO between module and tab (d +0.85 to +1.45); 1 uF VREF in the far strip d -3.1 to -2.35",
- "sealing": "black silicone round the module in the pocket; tab lands sealed by the floor under the flat tab plus a bead of silicone or underfill along the tab edges at the board; the rise region (Y 10.5 to 13.4) closed with silicone at the skin face"
+ "board_bottom_parts": "C1 and C2 (10 uF 0402, up to 0.70 mm tall) at d -2.1 to +1.3, Y 11.3 to 12.0; C3 and C4 (1 uF 0201, up to 0.33 mm) in the far strip d -2.9 to -2.45 at Y 13.4 and 15.4; no parts over the tab",
+ "sealing": "black silicone round the module in the pocket; tab lands sealed by the floor under the flat tab plus a bead of silicone or underfill along the tab edges at the board; the rise region (Y 10.5 to 13.4) closed with silicone at the skin face",
+ "case_model": {
+  "wing": "d -4.1 to +5.15, Y +10.5 to +18.5, z 0 to 2.85, lid 1.0 mm over the board top at z 1.85",
+  "board_space": "d -3.1 to +3.1, Y 11.0 to 17.40",
+  "pocket": "d -2.35 to +0.75, Y 12.35 to 16.85, through, module face flush",
+  "tab_channel": "d +1.55 to +4.15 to Y 17.50, open to the skin up to Y 13.4, floor at z 1.07 after that",
+  "floor": "z 0.85 under the board outside the openings; requested z 0.65 or lower under d -3.1 to +1.45, Y 11.0 to 12.35 for the two 10 uF capacitors (0.50 +/- 0.20 mm tall)",
+  "source": "mech/rev_d_devkit/wrist_module/wrist_module_assembly.step (case thread t1796835111-223)"
+ }
 }

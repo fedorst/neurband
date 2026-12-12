@@ -1,0 +1,8 @@
+# expected netlist, pod optical board
+VLED: J1.2 U1.5 U1.3 C1.1 C2.1
+DGND: J1.1 U1.9 U1.10 U1.11 C1.2 C2.2 C3.2 C4.2
+INT_PPG: J1.5 U1.14
+I2C_SCL: J1.4 U1.2
+I2C_SDA: J1.3 U1.1
+VLDO: U1.4 C3.1
+VREF: U1.12 C4.1

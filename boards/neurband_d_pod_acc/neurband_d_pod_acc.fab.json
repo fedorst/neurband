@@ -15,5 +15,5 @@
     "min_drill_mm": 0.2
   },
   "order": false,
-  "note": "Not to be ordered yet. The board is below the fab's smallest assembled size (10 x 10 mm), so it needs a panel before assembly. ENIG keeps the 0.5 mm-pitch LGA and the land row flat. The KiCad stackup table still shows two layers and has to be set to the fab's 0.8 mm four-layer stackup in Board Setup."
+  "note": "Not to be ordered yet. The LIS2DW12 and the 0201 parts need the fab's standard assembly, which takes boards from 70 x 70 mm with rails and fiducials, so the board needs a panel before assembly. ENIG keeps the 0.5 mm-pitch LGA and the land row flat. The KiCad stackup table still shows two layers and has to be set to the fab's 0.8 mm four-layer stackup in Board Setup."
 }

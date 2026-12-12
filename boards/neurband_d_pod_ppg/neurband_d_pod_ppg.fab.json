@@ -15,5 +15,5 @@
     "min_drill_mm": 0.2
   },
   "order": false,
-  "note": "Not to be ordered yet. The pod seat is agreed with the case and flex threads (fit_proposal.json) but not yet built or checked in 3D with the real module. The board is below the fab's smallest assembled size and 0.4 mm is below the 0.8 mm its economic assembly accepts, so it needs a panel and the fab's confirmation for assembly at 0.4 mm. Black mask cuts stray light round the module. The MAXM86161 has 1 unit in the fab's stock."
+  "note": "Not to be ordered yet. The pod seat is agreed with the case and flex threads (fit_proposal.json) but not yet built or checked in 3D with the real module. The module and the 0201 parts need the fab's standard assembly, which takes boards from 70 x 70 mm with rails and fiducials, so the board needs a panel, and the fab has to confirm assembly at 0.4 mm. Black mask cuts stray light round the module. The MAXM86161 has 1 unit in the fab's stock."
 }

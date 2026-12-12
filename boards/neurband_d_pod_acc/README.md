@@ -10,7 +10,7 @@ This board carries one LIS2DW12 accelerometer for pods 11 and 15 of the rev D el
 | `plan.json`, `expect.net` | The schematic plan and the expected netlist that `kicad_edit plan_apply` draws from |
 | `gen_pod_acc_lib.py`, `pod_lib.py` | Generators for the project library (LIS2DW12 symbol, land symbol, land footprint) |
 | `layout_ops.py`, `outline_ops.py` | The placement, hand routing and outline as `kicad_edit` operations |
-| `check_mirror.py` | Checks that every pad of both pod boards meets the flex land with the same net |
+| `check_mirror.py` | Checks that every pad of both pod boards meets its flex land with the same net, against the footprints and the routed flex board |
 | `neurband_d_pod_acc.fab.json` | Fabrication options and measured features, marked `"order": false` |
 
 ## Board
@@ -55,9 +55,11 @@ tail (J2) <- x ->                         tail (J2) <- x ->
          elbow (+Y) is down                         elbow (+Y) is up
 ```
 
-`python3 boards/neurband_d_pod_acc/check_mirror.py` prints each pad, its board position, its flex position and the land and net it meets. The run on 13 December 2026 printed `ok` for all seven pads.
+`python3 boards/neurband_d_pod_acc/check_mirror.py` prints each pad, its board position, its flex position and the land and net it meets. It also reads the routed flex board and checks the nets of lands TB11 and TB15. The run on 13 December 2026 printed `ok` for all seven pads and for both land rows.
 
 ## Circuit
+
+The ST data sheet cited here is DS11811 Rev 9 (September 2024). It is kept locally and not tracked in git, because the repo ignores PDFs.
 
 The LIS2DW12 runs from VDD_POD, which is 1.9 V nominal and at most 1.995 V. Its supply range is 1.62 V to 3.6 V (DS11811 page 1). VDD and VDD_IO are tied together. C1 (100 nF) and C3 (10 uF) sit at VDD, as in DS11811 Figure 6 on page 19. C3 is ceramic where ST shows aluminium.
 
@@ -71,7 +73,7 @@ DS11811 Table 9 on page 12 limits every control input (CS, SCL/SPC, SDA/SDI/SDO 
 
 - The chip selects fall with the rail, because the centre-board decoder U8 and the select pull-ups run from VDD_POD (docs/rev_d/devkit_interfaces.md, section on U8).
 - Firmware drives SPI_SCK and SPI_MOSI low, or sets those pins to inputs with no pull-up, before it switches VDD_POD off. It keeps them that way until VDD_POD is on again.
-- SPI_MISO is an output of the sensor and needs no rule.
+- SPI_MISO is the sensor's SDO/SA0 pin, which Table 9 also lists. The MCU keeps no pull-up on SPI_MISO while VDD_POD is off.
 
 ## Parts
 
@@ -97,7 +99,7 @@ The 100 nF capacitor and the resistor are 0201 because 0402 parts do not fit bes
 ## Open points
 
 1. The KiCad stackup table still lists two copper layers. The layer count is four, but this KiCad build has no command to rewrite the stackup over its interface. Set the fab's 0.8 mm four-layer stackup in Board Setup before export.
-2. The board is smaller than the 10 x 10 mm the fab assembles, so it needs a panel (KiKit) before ordering.
+2. The LIS2DW12 and the 0201 parts need the fab's standard assembly, which takes boards from 70 x 70 mm with rails and fiducials. The board needs a panel (KiKit) before ordering.
 3. The flex has through vias inside lands 3 (SPI_SCK) and 4 (SPI_MOSI), as the flex thread routed them. Solder will flow into them. The flex thread is asking the fab whether it can plug them. Until then, plan for extra paste or hand soldering at those two lands.
 4. Each `plan_apply` redraws the schematic and resets J1's "exclude from BOM" and "exclude from position files" flags. After a redraw, set them again with `kicad_edit` (`{"set": ["J1"], "raw": {"attributes": {...}}}`) and re-import with fresh footprints, because new symbol IDs make `import_netlist` add duplicate footprints.
 5. Nothing checks the assembled pod in 3D yet: board, flex, solder and pod cover together.

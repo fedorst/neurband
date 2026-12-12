@@ -70,5 +70,32 @@ for land in fit["tab"]["lands"]:
     ok &= good
     print(f"  pad {n} {ppg.get(n):8s} at d {d:+.2f}, Y {Y:.2f}; land {n} {land['net']:8s} at d {land['d']:+.2f}, "
           f"Y {land['Y']:.2f} {'ok' if good else 'MISMATCH'}")
+
+# the routed flex board itself: land nets at pods 11 and 15, and the pod 13 tab land positions
+flex_pcb = (ROOT / "boards/neurband_d_flex/neurband_d_flex.kicad_pcb").read_text()
+
+
+def flex_footprint(match):
+    i = flex_pcb.find(match)
+    start = i if match.startswith("(footprint") else flex_pcb.rfind("(footprint ", 0, i)
+    return flex_pcb[start:flex_pcb.find("\n\t(footprint ", i + 1)]
+
+
+for ref, cs in (("TB11", "CS_ACC1"), ("TB15", "CS_ACC2")):
+    blk = flex_footprint(f'(property "Reference" "{ref}"')
+    got = {int(n): net for n, net in re.findall(r'\(pad "(\d+)".*?\(net (?:\d+ )?"([^"]*)"\)', blk, re.S)}
+    exp = dict(enumerate(["DGND", cs, "SPI_SCK", "SPI_MOSI", "SPI_MISO", "INT_POD", "VDD_POD"], 1))
+    good = got == exp
+    ok &= good
+    print(f"Flex {ref} land nets {[got.get(n) for n in range(1, 8)]} {'ok' if good else 'MISMATCH'}")
+blk = flex_footprint('(footprint "neurband_d_flex:SensorTab_PPG_1x05_P0.8"')
+tx, ty = map(float, re.search(r'\(translate ([-\d.]+) ([-\d.]+)\)', blk).groups())
+for n, x, y, net in re.findall(r'\(pad "(\d+)" smd \w+.*?\(at ([-\d.]+) ([-\d.]+).*?\(net (?:\d+ )?"([^"]*)"\)', blk, re.S):
+    d = round(tx + float(x) - P.X0 - P.pod_d(13), 3)
+    Y = round(ty + float(y) - P.Y0, 3)
+    land = fit["tab"]["lands"][int(n) - 1]
+    good = abs(d - land["d"]) < 1e-6 and abs(Y - land["Y"]) < 1e-6 and net == land["net"] == ppg.get(int(n))
+    ok &= good
+    print(f"Flex pod 13 tab land {n} {net:8s} at d {d:+.2f}, Y {Y:.2f} against board pad {n} {'ok' if good else 'MISMATCH'}")
 print("ALL OK" if ok else "MISMATCH FOUND")
 sys.exit(0 if ok else 1)

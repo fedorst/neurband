@@ -21,7 +21,7 @@ The lane between the pad rows is 3.5 mm wide and carries the bus, so the module 
 
 | Item | Position |
 |---|---|
-| Wing on pod 13's body (case) | d -4.1 to +5.15, Y +10.5 to +18.25, 2.85 mm tall, outside the 20 mm webbing |
+| Wing on pod 13's body (case) | d -4.1 to +5.15, Y +10.5 to +18.5, 2.85 mm tall, outside the 20 mm webbing |
 | Board | d -3.1 to +3.1, Y 11.0 to 17.40, z 1.45 to 1.85 (0.4 mm thick) |
 | Module | Centre d -0.80, Y +14.60, long side along Y, face at the skin (z 0 to -0.10) |
 | Photodiode window on the module face | 2.03 x 1.74 mm, centred at d -0.80, Y 15.44 |
@@ -30,11 +30,11 @@ The lane between the pad rows is 3.5 mm wide and carries the bus, so the module 
 | Flex tab | d +1.65 to +4.10 from Y +10.5 to +17.50, five lands on its outer face at d +2.40 |
 | Tab rise | S-bend at radius 2.0 mm from the skin plane to z 1.07, between Y 10.5 and 13.4, one copper layer, no vias |
 | Tab under the lands | 0.33 mm thick (0.20 flex, 0.10 polyimide stiffener, about 0.03 adhesive), provisional |
-| Wing floor | z 0.85 under the board outside the openings, z 1.07 under the flat tab from Y 13.4 |
+| Wing floor | z 0.85 under the board outside the openings, z 1.07 under the flat tab from Y 13.4, and z 0.65 or lower requested under d -3.1 to +1.45, Y 11.0 to 12.35 |
 
 The window positions come from ADI package outline 21-100309 rev B. The drawing does not name the two windows. This README calls the small one the LED window because the LED driver pins 6 to 8 are at that end of the package. Both windows lie inside the pocket with at least 0.5 mm to spare.
 
-The board ends at Y 17.40 so that the copper of tab pad 5 stays 0.2 mm from the edge. The case thread had the board space ending at Y 17.25 and was asked on 13 December 2026 to move it.
+The board ends at Y 17.40 so that the copper of tab pad 5 stays 0.2 mm from the edge. The case thread confirmed that board space on 13 December 2026, and its fitted assembly is `mech/rev_d_devkit/wrist_module/wrist_module_assembly.step`.
 
 ## Pin mapping
 
@@ -48,18 +48,18 @@ The board is drawn seen from the skin: its F side carries the module, the capaci
 | 4 | I2C_SCL | 16.10 | Module pin 2 (SCL) |
 | 5 | INT_PPG | 16.90 | Module pin 14 (INTB) |
 
-The flex thread chose the order of lands 3 to 5 so that its single-layer tab needs no crossing. `check_mirror.py` compares every pad's position and net with `fit_proposal.json` and prints `ok` for all five. The routed flex board, read on 13 December 2026, has footprint `neurband_d_flex:SensorTab_PPG_1x05_P0.8` with the five lands at d +2.40, Y 13.70 to 16.90 with the same nets.
+The flex thread chose the order of lands 3 to 5 so that its single-layer tab needs no crossing. `check_mirror.py` compares every pad's position and net with `fit_proposal.json` and with the routed flex board's footprint `neurband_d_flex:SensorTab_PPG_1x05_P0.8`. On 13 December 2026 it printed `ok` for all five pads: the lands sit at d +2.40, Y 13.70 to 16.90 with the same nets.
 
 ## Circuit
 
 - The MAXM86161 has no 1.8 V supply pin. It runs from VLED (3.0 V to 5.5 V, datasheet page 7) and makes its own 1.8 V with an internal regulator. VDD_POD is not used on this board.
 - LDO_EN is tied to VLED. Its absolute maximum is 6.0 V (page 7), and it reads high from 1.1 V (page 10). The module therefore starts whenever VLED is on.
 - C3 (1 uF) decouples VLDO and C4 (1 uF) decouples VREF, each to ground, as the pin table on page 14 and the layout notes on page 30 ask.
-- C1 and C2 are two 10 uF, 10 V X5R capacitors at VLED. The pin table asks for 10 uF. Two parts are used because a 0402 X5R part keeps only part of its capacitance at 5 V. About 8 uF remaining at 5 V is an estimate, to be read from the maker's DC-bias curve. Their 0.5 mm nominal thickness fits the 0.6 mm between the board and the wing floor.
+- C1 and C2 are two 10 uF, 10 V X5R capacitors at VLED. The pin table asks for 10 uF. Two parts are used because a 0402 X5R part keeps only part of its capacitance at 5 V. About 8 uF remaining at 5 V is an estimate, to be read from the maker's DC-bias curve. Samsung gives their height as 0.50 +/- 0.20 mm, so they hang down to z 0.75 at most. They sit at d -2.1 to +1.3, Y 11.3 to 12.0, 0.25 mm clear of the tab channel where the tab is still rising, and the case thread was asked for a floor at z 0.65 or lower under them.
 - INTB is an open-drain output (pin table page 14, VOL_OD on page 10). Its pull-up and the I2C pull-ups are on the centre board.
 - SDA, SCL and INTB are rated to 6.0 V with respect to ground whatever VLED is (page 7). The board therefore does not load the PMIC's I2C bus while VLED is off.
 - Pins 6 to 8 are LED driver nodes. They are soldered to isolated pads and connect to nothing (page 14). GPIO (pin 13) is not used.
-- The MAXM86161 footprint follows ADI land pattern 90-100106 rev A: 0.66 x 0.40 mm pads, rows 1.90 mm apart, 0.60 mm pitch. The devkit library's `Devkit:LGA-14_L3.0-W2.5-P0.50-BR` is a 3.0 x 2.5 mm LGA at 0.5 mm pitch with pads on four sides, so it does not fit this module. Both ADI drawings are in `docs/datasheets/`.
+- The MAXM86161 footprint follows ADI land pattern 90-100106 rev A: 0.66 x 0.40 mm pads, rows 1.90 mm apart, 0.60 mm pitch. The devkit library's `Devkit:LGA-14_L3.0-W2.5-P0.50-BR` is a 3.0 x 2.5 mm LGA at 0.5 mm pitch with pads on four sides, so it does not fit this module. Both ADI drawings are saved in `docs/datasheets/` (`maxm86161_outline_21-100309.pdf`, `maxm86161_land_90-100106.pdf`), kept locally and not tracked in git, because the repo ignores PDFs.
 
 ## Board
 
@@ -69,17 +69,17 @@ The board is 6.2 x 6.4 mm, 0.4 mm thick, with two copper layers. F.Cu (skin side
 
 The flex thread computed the VLED loop from the routed tracks on 13 December 2026. With 12 um copper it is about 1.45 ohm (0.91 ohm VLED, 0.44 ohm ground, 0.09 ohm in the tail, 0.01 ohm in the pour). With 18 um copper it is about 0.97 ohm. These are estimates until the fab states its copper and the flex is measured.
 
-The module needs at least 3.0 V at its VLED pin. VLED is VSYS through load switch LSOUT2, so the worst voltage at the module during an LED pulse is:
+The module needs at least 3.0 V at its VLED pin. VLED is VSYS through load switch LSOUT2, the centre board, the joint cable to the side board, the side board and J2. The worst voltage at the module during an LED pulse is therefore:
 
-V_module = V_SYS measured - measurement error - I_pulse x (R_switch + R_loop)
+V_module = V_SYS measured - measurement error - I_pulse x (R_path + R_loop)
 
-Here I_pulse is the LED range in use plus a few mA for the module itself, R_loop is the 1.45 ohm above, and R_switch is the load switch resistance from the PMIC data sheet. The supply specification allows VSYS down to 3.0 V, and at that floor even the 31 mA default range has no guaranteed margin.
+Here I_pulse is the LED range in use plus a few mA for the module itself. R_loop is the 1.45 ohm of the flex above. R_path is everything before J2: the load switch resistance from the PMIC data sheet, the centre and side board tracks, the joint cable and the connector contacts, in both the supply and the ground return. The supply specification allows VSYS down to 3.0 V, and at that floor even the 31 mA default range has no guaranteed margin.
 
 Firmware should apply three thresholds, each including a margin of about 0.1 V for rail and measurement tolerance:
 
-1. Turn optical sampling off, or mark its data invalid, when the measured VSYS under load is below T_off = 3.0 V + measurement error + 0.035 A x (R_switch + R_loop) + margin. With R_switch = 0, 1 % measurement error and 1.45 ohm, T_off is about 3.18 V.
+1. Turn optical sampling off, or mark its data invalid, when the measured VSYS under load is below T_off = 3.0 V + measurement error + 0.035 A x (R_path + R_loop) + margin. With R_path = 0, 1 % measurement error and 1.45 ohm, T_off is about 3.18 V.
 2. Use only the 31 mA range between T_off and T_124.
-3. Allow the 124 mA range only above T_124 = 3.0 V + measurement error + 0.13 A x (R_switch + R_loop) + margin. With the same assumptions T_124 is about 3.32 V.
+3. Allow the 124 mA range only above T_124 = 3.0 V + measurement error + 0.13 A x (R_path + R_loop) + margin. With the same assumptions T_124 is about 3.32 V.
 
 These figures come from the routed estimate. Physical validation has to measure VLED at the module pin during a pulse, with C1 and C2 fitted, at VSYS between 3.0 V and 3.4 V. The thresholds are then set from that measurement.
 
@@ -105,9 +105,9 @@ The 10 V capacitor is an extended part because the basic 10 uF 0402 is rated 6.3
 ## Open points
 
 1. The fab's stock has 1 MAXM86161EFD+T. A build needs another source or parts supplied to the fab.
-2. The fab's economic assembly takes boards from 0.8 mm. A 0.4 mm board needs the fab to confirm standard assembly, or a 0.6 mm board, which puts the board top at z 2.05. The board is also smaller than the 10 x 10 mm the fab assembles, so it needs a panel.
+2. The MAXM86161 and the 0201 parts need the fab's standard assembly, which takes boards from 70 x 70 mm with rails and fiducials, so the board needs a panel. The fab also has to confirm assembly on a 0.4 mm board. The fallback is 0.6 mm, which puts the board top at z 2.05.
 3. The seat exists only as a candidate in the case model (`mech/rev_d_devkit/wrist_module/band_cad.py`, parameters `WING_*`). The pod design still has to take the wing, the pocket with 0.3 mm corner radii, the tab channel, the 0.8 mm floor strip between pocket and channel, and the sealing.
-4. The case thread has not yet confirmed the board end at Y 17.40.
+4. The case thread has not yet answered the request for a floor at z 0.65 or lower under the two 10 uF capacitors.
 5. The flex's tab thickness (0.33 mm) and its copper (12 or 18 um) wait for the fab.
 6. The module has no 3D model in the project, so the 3D render shows its pads only.
 7. Crosstalk and contact through the open pocket with silicone round the module need a bench test. No cover glass is planned.

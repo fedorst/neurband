@@ -34,8 +34,8 @@ outline = [item("segment", start=pt(100, 100), end=pt(106.2, 100)), item("segmen
 place = [
     {"move": ["U1"], "to": [X(-0.80), Yk(14.60)], "rot": 180},
     {"move": ["J1"], "to": [X(2.40), Yk(15.30)], "rot": 0},
-    {"move": ["C1"], "to": [102.1, 100.65], "rot": 180},
-    {"move": ["C2"], "to": [104.0, 100.65], "rot": 180},
+    {"move": ["C1"], "to": [101.75, 100.65], "rot": 0},
+    {"move": ["C2"], "to": [103.6, 100.65], "rot": 180},
     {"move": ["C3"], "to": [100.42, 102.4], "rot": 90},
     {"move": ["C4"], "to": [100.42, 104.4], "rot": 270},
 ]
@@ -62,9 +62,9 @@ EDGE_T = 103.58          # right edge of the tab-side module pads
 EDGE_F = 101.02          # left edge of the far-side module pads
 
 V = {"SDA_A": (103.95, 105.5), "SDA_B": (104.55, 104.3), "EN": (104.0, 104.2), "LDO": (103.95, 103.6),
-     "VL": (104.6, 102.3), "C3": (100.42, 103.3), "GND1": (100.95, 100.6), "GND2": (105.5, 101.75),
-     "GND3": (100.42, 105.4)}
-NET = {"SDA_A": "I2C_SDA", "SDA_B": "I2C_SDA", "EN": "VLED", "LDO": "/VLDO", "VL": "VLED", "C3": "/VLDO",
+     "VL": (104.6, 102.3), "C3": (100.47, 103.3), "C1": (100.75, 101.35), "GND1": (102.68, 101.25),
+     "GND2": (105.5, 101.75), "GND3": (100.47, 105.4)}
+NET = {"SDA_A": "I2C_SDA", "SDA_B": "I2C_SDA", "EN": "VLED", "LDO": "/VLDO", "VL": "VLED", "C3": "/VLDO", "C1": "VLED",
        "GND1": "DGND", "GND2": "DGND", "GND3": "DGND"}
 for k, p in V.items():
     via(NET[k], p)
@@ -79,23 +79,25 @@ trk("I2C_SCL", [PIN[2], (104.85, 104.8), (105.1, 105.05), LAND[4]])
 trk("INT_PPG", [PIN[14], (FAR_X, 106.05), (105.1, 106.05), LAND[5]])
 # VLED: pin 5 to land 2, down the strip to C2 and C1
 trk("VLED", [PIN[5], (104.6, 103.0), (105.05, 103.45), LAND[2]], w=0.2)
-trk("VLED", [(104.6, 103.0), V["VL"], (104.6, 100.65), (104.48, 100.65)], w=0.2)
-trk("VLED", [(104.6, 101.2), (102.58, 101.2), (102.58, 100.65)], w=0.2)
+trk("VLED", [(104.6, 103.0), V["VL"], (104.6, 100.9), (104.35, 100.65), (104.08, 100.65)], w=0.2)   # C2
+trk("VLED", [V["VL"], (104.15, 101.75), (101.15, 101.75), V["C1"]], "B.Cu", 0.15)                       # C1 through B.Cu
+trk("VLED", [V["C1"], (101.27, 100.83), (101.27, 100.65)], w=0.15)
 # LDO_EN to VLED through B.Cu
 trk("VLED", [PIN[3], V["EN"]])
 trk("VLED", [V["EN"], (104.35, 103.85), (104.35, 102.55), V["VL"]], "B.Cu")
 # VLDO: pin 4 -> via -> B.Cu under the module -> via -> C3
 trk("/VLDO", [PIN[4], V["LDO"]])
-trk("/VLDO", [V["LDO"], V["C3"]], "B.Cu", 0.15)
-trk("/VLDO", [V["C3"], (100.42, 102.72)])
+trk("/VLDO", [V["LDO"], (100.42, 103.3), V["C3"]], "B.Cu", 0.15)
+trk("/VLDO", [V["C3"], (100.42, 103.3), (100.42, 102.72)])
 # VREF: pin 12 -> C4
 trk("/VREF", [PIN[12], (100.42, 104.08)])
 # ground on F.Cu: far-side pins 9-11 joined, C3 and C4 ground pads, land 1
 trk("DGND", [PIN[9], PIN[10], PIN[11]], w=0.15)
 trk("DGND", [(100.42, 102.08), (EDGE_F, 102.4)], w=0.15)
-trk("DGND", [(100.42, 104.72), V["GND3"]], w=0.15)
+trk("DGND", [(100.42, 104.72), (100.42, 105.4), V["GND3"]], w=0.15)
 trk("DGND", [LAND[1], V["GND2"]], w=0.15)
-trk("DGND", [(101.62, 100.65), V["GND1"]], w=0.15)
+trk("DGND", [(102.23, 100.65), (103.12, 100.65)], w=0.15)   # C1 and C2 ground pads
+trk("DGND", [(102.68, 100.65), V["GND1"]], w=0.15)
 
 
 def zone(layer, name):
