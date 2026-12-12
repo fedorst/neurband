@@ -14,3 +14,8 @@
 	(condition "A.Type == 'Pad' && A.memberOfFootprint('E*') && A.Pad_Number != '2' && B.Type == 'Zone'")
 	(constraint physical_clearance (min 0.1mm))
 )
+
+(rule "Optical tab lands to the tab's cut edge (0.27 mm at the end corner, lands fixed by the pod board)"
+	(condition "A.memberOfFootprint('TB13')")
+	(constraint edge_clearance (min 0.25mm))
+)
