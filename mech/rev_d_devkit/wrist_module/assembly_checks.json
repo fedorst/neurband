@@ -4,7 +4,9 @@
   "emg": 56.3,
   "battery": 55.2
  },
- "intersections_mm3": {},
+ "intersections_mm3": {
+  "emg_tray in emg_lid": 0.64
+ },
  "clearances_mm": {
   "centre_board to centre_tray": 0.0,
   "centre_board to centre_lid": 0.34,
@@ -29,7 +31,7 @@
   "emg_board to flat_cable": 0.0,
   "cell to cell_wires": 0.15
  },
- "largest_intersection_mm3": 0.0,
+ "largest_intersection_mm3": 0.64,
  "named_clearances_mm": {
   "U1_radio_module": {
    "centre_tray": 0.3,
@@ -105,11 +107,11 @@
   "device_cuts_into_wrist_mm3": 0.0
  },
  "size_mm": {
-  "across_wrist": 77.8,
-  "along_arm": 34.3,
+  "across_wrist": 82.0,
+  "along_arm": 36.1,
   "highest_point_above_wrist_top": 6.55,
-  "lowest_point_below_wrist_top": 24.5,
-  "across_when_laid_flat": 101.8
+  "lowest_point_below_wrist_top": 25.6,
+  "across_when_laid_flat": 105.0
  },
  "antenna_end_to_metal_mm": {
   "cell": 17.6,
@@ -202,6 +204,146 @@
    "cell_wire_3_gap_mm": 0.1,
    "cell": 0.0,
    "cell_gap_mm": 0.0
+  }
+ },
+ "band": {
+  "M": {
+   "overlaps_mm3": {
+    "backing in spacer_battery": 0.314,
+    "backing in spacer_centre_emg": 0.932,
+    "backing in spacer_centre_battery": 1.465,
+    "webbing in strap_pods": 1.392
+   },
+   "contacts_mm3": {
+    "flex_root in emg_tray": 0.0008,
+    "flex_root in spacer_emg": 0.0361,
+    "flex_root in wrist": 0.0004,
+    "flex_under in backing": 0.016
+   },
+   "clearances_mm": {
+    "flex_root to emg_tray": 0.0,
+    "flex_root to emg_lid": 0.9,
+    "webbing to emg_tray": 0.2,
+    "webbing to battery_tray": 0.2,
+    "webbing to flex_root": 2.16,
+    "webbing to spacer_emg": 2.45,
+    "webbing to spacer_battery": 0.27,
+    "webbing_return to webbing": 0.59,
+    "webbing_return to emg_tray": 13.82,
+    "strap_pods to emg_tray": 13.78,
+    "strap_pods to battery_tray": 3.88,
+    "strap_pods to spacer_battery": 1.97,
+    "spacer_centre_emg to emg_tray": 0.04,
+    "spacer_centre_battery to battery_tray": 0.04,
+    "spacer_centre_emg to spacer_emg": 9.19,
+    "spacer_centre_battery to spacer_battery": 9.29,
+    "spacer_emg to wrist": 0.2,
+    "spacer_battery to wrist": 0.5,
+    "spacer_centre_emg to wrist": 0.5,
+    "spacer_centre_battery to wrist": 0.5,
+    "fit_plate to spacer_centre_emg": 0.07,
+    "fit_plate to spacer_centre_battery": 0.01,
+    "fit_plate to flex_under": 0.62,
+    "fit_plate to webbing": 7.47
+   },
+   "clip_openings": {
+    "flex_under": {
+     "overlap_mm3": 0.0,
+     "clearance_mm": 2.0
+    },
+    "backing": {
+     "overlap_mm3": 0.0,
+     "clearance_mm": 2.3
+    },
+    "spacer_centre_emg": {
+     "overlap_mm3": 0.0,
+     "clearance_mm": 2.89
+    },
+    "spacer_centre_battery": {
+     "overlap_mm3": 0.0,
+     "clearance_mm": 21.12
+    },
+    "fit_plate": {
+     "overlap_mm3": 0.0,
+     "clearance_mm": 28.37
+    }
+   },
+   "antenna_end_mm": {
+    "nearest_pad": 3.22,
+    "flex_film": 3.01,
+    "webbing": 32.94,
+    "fit_plate": 26.52
+   },
+   "hinge_sweep_with_spacers": {
+    "emg": {
+     "free_from_deg": 0.0,
+     "free_to_deg": 57.19,
+     "free_at_worn_fold": true,
+     "free_at_most_closed_held_fold": true,
+     "free_folds_deg": [
+      0.0,
+      5.0,
+      10.0,
+      15.0,
+      20.0,
+      25.0,
+      30.0,
+      35.0,
+      40.0,
+      45.0,
+      50.0,
+      55.0,
+      56.3,
+      57.19
+     ]
+    },
+    "battery": {
+     "free_from_deg": 0.0,
+     "free_to_deg": 56.12,
+     "free_at_worn_fold": true,
+     "free_at_most_closed_held_fold": true,
+     "free_folds_deg": [
+      0.0,
+      5.0,
+      10.0,
+      15.0,
+      20.0,
+      25.0,
+      30.0,
+      35.0,
+      40.0,
+      45.0,
+      50.0,
+      55.0,
+      55.2,
+      56.12
+     ]
+    }
+   },
+   "most_closed_held_fold": {
+    "emg": {
+     "fold_deg": 57.19,
+     "tray_to_skin_mm": 0.63,
+     "wedge_spacer_to_skin_mm": 0.0,
+     "backing_left_under_tray_mm": 0.38,
+     "backing_left_under_wedge_spacer_mm": -0.25,
+     "hinge_spacer_to_side_shell_mm": 0.04,
+     "hinge_spacer_to_wedge_spacer_mm": 9.14
+    },
+    "battery": {
+     "fold_deg": 56.12,
+     "tray_to_skin_mm": 0.58,
+     "wedge_spacer_to_skin_mm": 0.12,
+     "backing_left_under_tray_mm": 0.33,
+     "backing_left_under_wedge_spacer_mm": -0.13,
+     "hinge_spacer_to_side_shell_mm": 0.04,
+     "hinge_spacer_to_wedge_spacer_mm": 9.24
+    }
+   },
+   "contents_overlaps_mm3": {
+    "emg_board in _flex_root": 10.974
+   },
+   "flex_root_to_emg_board_parts_mm": 0.0
   }
  }
 }
