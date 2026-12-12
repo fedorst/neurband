@@ -177,7 +177,7 @@
 				)
 			)
 			(pin power_in line
-				(at -2.54 15.24 270)
+				(at 5.08 15.24 270)
 				(length 2.54)
 				(name "VDD"
 					(effects
@@ -195,7 +195,7 @@
 				)
 			)
 			(pin power_in line
-				(at 2.54 15.24 270)
+				(at 10.16 15.24 270)
 				(length 2.54)
 				(name "VDD_IO"
 					(effects
@@ -445,7 +445,7 @@
 				)
 			)
 			(pin passive line
-				(at 0.0 15.24 270)
+				(at 5.08 15.24 270)
 				(length 2.54)
 				(name "VDD_POD"
 					(effects
@@ -463,7 +463,7 @@
 				)
 			)
 			(pin passive line
-				(at 0.0 -15.24 90)
+				(at 5.08 -15.24 90)
 				(length 2.54)
 				(name "DGND"
 					(effects
