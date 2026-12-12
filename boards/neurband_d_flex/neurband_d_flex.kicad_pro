@@ -619,7 +619,7 @@
     "classes": [
       {
         "bus_width": 12,
-        "clearance": 0.2,
+        "clearance": 0.1,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
@@ -628,11 +628,11 @@
         "microvia_drill": 0.1,
         "name": "Default",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": -1,
+        "priority": 0,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.2,
+        "track_width": 0.1,
         "tuning_profile": "",
-        "via_diameter": 0.6,
+        "via_diameter": 0.55,
         "via_drill": 0.3,
         "wire_width": 6
       },
@@ -684,6 +684,17 @@
         "priority": 0,
         "schematic_color": "rgb(192, 57, 43)",
         "tuning_profile": ""
+      },
+      {
+        "clearance": 0.1,
+        "name": "Power",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.3,
+        "tuning_profile": "",
+        "via_diameter": 0.55,
+        "via_drill": 0.3
       }
     ],
     "meta": {
@@ -701,10 +712,6 @@
       {
         "netclass": "Bias",
         "pattern": "*BIAS"
-      },
-      {
-        "netclass": "Analog ground",
-        "pattern": "AGND"
       },
       {
         "netclass": "Pod SPI",
@@ -727,16 +734,20 @@
         "pattern": "*INT_PPG"
       },
       {
-        "netclass": "Pod supplies",
-        "pattern": "VDD_POD"
-      },
-      {
-        "netclass": "Pod supplies",
+        "netclass": "Power",
         "pattern": "VLED"
       },
       {
-        "netclass": "Digital ground",
+        "netclass": "Power",
+        "pattern": "VDD_POD"
+      },
+      {
+        "netclass": "Power",
         "pattern": "DGND"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "AGND"
       }
     ]
   },

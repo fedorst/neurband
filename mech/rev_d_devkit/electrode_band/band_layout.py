@@ -52,6 +52,12 @@ FLEX_PITCH = {"S": 8.2, "M": 9.5, "L": 9.5, "XL": 9.5}   # pod pitch of the flex
 ROOT_BEND_R = P.FLEX_BEND_R # both bends of the flex round the EMG shell's outer wall
 TAIL_W = 18.6               # flex width at J2: 61 x 0.3 + 0.3 mm (connector drawing)
 TAIL_T = 0.20               # flex thickness J2 accepts, +/- 0.03
+TAPER_START = 8.5           # station where the 18.6 mm tail starts to widen: 0.5 mm below the lug on its way down
+TAPER_END_BEFORE_POD1 = 3.55    # the flex is 30 mm wide from this far before pod 1's centre (0.3 mm before the pad edge)
+NOTCH_Y = 9.2               # proximal edge of the flex under the centre shell
+NOTCH_D = (15.5, 60.5)      # flat part of that notch, measured from pod 1's centre
+NOTCH_BLEND = 2.5           # length of the blend outside each end of the flat part
+NOTCH_R = 1.0               # radius of both corners of a blend
 
 # sensor boards: pod numbers and the height each needs between the skin and whatever is above it
 SENSORS = {"acc": (11, 15), "press": (10, 12, 14, 16), "ppg": (13,)}
@@ -272,42 +278,106 @@ def layout(size, pitch=None):
     return wrist, mod, out
 
 
-def root_path(wrist, mod, s_first):
-    """Centre line of the flex from J2 out through the wall slot, over the bend former, down through the
-    lug's flex opening, round the nose of the spacer and along the skin to arc position s_first.
-    The flex lies on the skin, so its centre line is FLEX_MID outside it."""
+J2_DATUM_TO_WALL = 3.5      # flex tip (the J2 datum of this model) to the outer face of the EMG shell's wall
+SHARED_TAIL_SIZES = ("M", "L", "XL")   # these sizes share one flex, so one length from the datum to pod 1
+_TAIL = {}
+
+
+def neutral_length(wrist, sa, sb, ds=0.05):
+    """Length of the flex's neutral line (FLEX_MID outside the skin) between two arc positions."""
+    n = max(1, int(abs(sb - sa) / ds))
+    pts = [wrist.at(sa + (sb - sa) * k / n, FLEX_MID)[0] for k in range(n + 1)]
+    return sum(math.hypot(q[0] - p[0], q[1] - p[1]) for p, q in zip(pts, pts[1:]))
+
+
+def root_geometry(wrist, mod, slide=0.0):
+    """The flex from the J2 datum to the skin, in the EMG shell's frame.
+
+    It leaves the wall slot along +u, turns over the bend former (centre c1), runs straight, turns
+    round the nose of the wedge spacer (centre c2) and meets the skin. c2 is FLEX_MID + radius from
+    the skin. With slide = 0 it is straight below the wall face; a positive slide moves it outward
+    along the skin, which lengthens the path. Both bends have the same radius and the same sense."""
     e = mod["emg"]
     r, f, u0 = ROOT_BEND_R, e["fold"], e["u_out"]
-    w_slot = P.E_W_FLEX_EXIT
-    skin = [p for p in wrist.pts[::6] if p[0] < 0]
-    # centre of the lower bend: straight below the wall (u = u0), r + FLEX_MID from the skin
-    hi = 0.0
-    while G.gap(P.side_to_world(-1, f, u0, hi - 0.25), skin) >= r + FLEX_MID:   # walk down until the next step is too close
-        hi -= 0.25
-    lo = hi - 0.25
-    for _ in range(40):
+    c1 = (u0, P.E_W_FLEX_EXIT - r)
+    lo, hi = e["s_wall"] - 12.0, e["s_wall"] + 4.0          # arc position of c2 with u = u0
+    for _ in range(50):
         mid = (lo + hi) / 2
-        lo, hi = (mid, hi) if G.gap(P.side_to_world(-1, f, u0, mid), skin) < r + FLEX_MID else (lo, mid)
-    w_c = (lo + hi) / 2
-    c = P.side_to_world(-1, f, u0, w_c)
-    s_low = wrist.s_of(c)                                  # where the flex meets the skin
-    foot = wrist.at(s_low, FLEX_MID)[0]
-    fu, fw = to_side(-1, f, *foot)
-    a_end = math.degrees(math.atan2(fw - w_c, fu - u0))    # direction from the bend centre to the skin, shell frame
-    turn = -a_end                                          # the bend starts pointing along +u (0 degrees) and turns down
-    uw = [(u0 - 3.5, w_slot), (u0, w_slot)]
-    uw += [(u0 + r * math.sin(math.radians(d)), w_slot - r + r * math.cos(math.radians(d))) for d in range(0, 91, 5)]
-    n = max(2, int(turn / 5))
-    uw += [(u0 + r * math.cos(math.radians(turn * k / n)), w_c - r * math.sin(math.radians(turn * k / n))) for k in range(n + 1)]
-    pts = [P.side_to_world(-1, f, u, w) for u, w in uw]
-    n = max(2, int(abs(s_first - s_low) / 0.5))
-    pts += [wrist.at(s_low + (s_first - s_low) * k / n, FLEX_MID)[0] for k in range(1, n + 1)]
-    drop = (w_slot - r) - w_c                              # straight run down between the two bends
-    length = 3.5 + math.pi / 2 * r + drop + math.radians(turn) * r + abs(s_first - s_low)
-    return pts, {"straight_run_down_the_wall_mm": round(drop, 2), "j2_to_pod1_centre_mm": round(length, 1),
-                 "reach_beyond_wall_mm": r, "lug_opening_mm": P.E_LUG_FLEX, "lower_bend_turn_deg": round(turn, 1),
-                 "lower_bend_centre_w_mm": round(w_c, 2), "flex_meets_skin_at_s_mm": round(s_low, 2),
-                 "wall_slot_to_skin_contact_mm": round(math.pi / 2 * r + drop + math.radians(turn) * r, 2)}
+        lo, hi = (mid, hi) if to_side(-1, f, *wrist.at(mid, FLEX_MID + r)[0])[0] > u0 else (lo, mid)
+    s_c = (lo + hi) / 2 - slide
+    c2 = to_side(-1, f, *wrist.at(s_c, FLEX_MID + r)[0])
+    a, b = to_side(-1, f, *wrist.at(s_c, FLEX_MID)[0]), to_side(-1, f, *wrist.at(s_c + 0.2, FLEX_MID)[0])
+    h_skin = math.atan2(b[1] - a[1], b[0] - a[0])            # heading of the flex once it lies on the skin
+    span = math.hypot(c2[0] - c1[0], c2[1] - c1[1])
+    h_run = math.atan2(c2[1] - c1[1], c2[0] - c1[0])         # heading of the straight run
+    turn1 = (0.0 - h_run) % (2 * math.pi)                    # both bends turn clockwise in (u, w)
+    turn2 = (h_run - h_skin) % (2 * math.pi)
+
+    def arc(c, h0, turn, rad, n=24):
+        return [(c[0] - rad * math.sin(h0 - turn * k / n), c[1] + rad * math.cos(h0 - turn * k / n)) for k in range(n + 1)]
+    uw = [(u0 - J2_DATUM_TO_WALL, P.E_W_FLEX_EXIT)] + arc(c1, 0.0, turn1, r) + arc(c2, h_run, turn2, r)
+    st_wall = J2_DATUM_TO_WALL
+    st_run0 = st_wall + r * turn1
+    st_run1 = st_run0 + span
+    st_contact = st_run1 + r * turn2
+    return {"uw": uw, "c1": c1, "c2": c2, "h_run": h_run, "h_skin": h_skin, "turn1": turn1, "turn2": turn2, "span": span,
+            "s_contact": s_c, "arc": arc, "fold": f,
+            "stations": {"wall_face": st_wall, "upper_bend_end": st_run0, "lower_bend_start": st_run1, "skin_contact": st_contact}}
+
+
+def pod1_station(wrist, mod, slide=0.0):
+    """Station of pod 1's centre on the flex's neutral line, integrated from the J2 datum."""
+    g = root_geometry(wrist, mod, slide)
+    s1 = mod["emg"]["s_wall"] + ROOT_INSET
+    return g["stations"]["skin_contact"] + neutral_length(wrist, g["s_contact"], s1), g
+
+
+def shared_tail():
+    """One datum-to-pod-1 length for the sizes that share a flex: the longest of their shortest paths."""
+    if "len" not in _TAIL:
+        nat = {}
+        for size in SHARED_TAIL_SIZES:
+            w, m, _ = layout(size)
+            nat[size] = pod1_station(w, m)[0]
+        _TAIL["natural"] = nat
+        _TAIL["len"] = math.ceil(max(nat.values()) * 10) / 10
+    return _TAIL["len"], _TAIL["natural"]
+
+
+def root(wrist, mod):
+    """The root of the flex on one size: geometry, stations and the slide of the spacer's nose that makes
+    the datum-to-pod-1 length equal to the shared tail length (sizes outside SHARED_TAIL_SIZES keep slide 0)."""
+    target, slide = None, 0.0
+    if wrist.size in SHARED_TAIL_SIZES:
+        target, _ = shared_tail()
+        lo, hi = 0.0, 6.0
+        for _ in range(40):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if pod1_station(wrist, mod, mid)[0] < target else (lo, mid)
+        slide = (lo + hi) / 2
+    st1, g = pod1_station(wrist, mod, slide)
+    nat = pod1_station(wrist, mod, 0.0)[0]
+    g["slide"], g["pod1_station"], g["natural_pod1_station"], g["target"] = slide, st1, nat, target
+    return g
+
+
+def root_path(wrist, mod, s_first):
+    """Centre line of the flex in world coordinates from the J2 datum to arc position s_first, and its figures."""
+    g = root(wrist, mod)
+    pts = [P.side_to_world(-1, g["fold"], u, w) for u, w in g["uw"]]
+    n = max(2, int(abs(s_first - g["s_contact"]) / 0.5))
+    pts += [wrist.at(g["s_contact"] + (s_first - g["s_contact"]) * k / n, FLEX_MID)[0] for k in range(1, n + 1)]
+    st = g["stations"]
+    return pts, {"j2_datum": "flex tip, %.1f mm inside the outer face of the EMG shell's wall" % J2_DATUM_TO_WALL,
+                 "j2_to_pod1_centre_mm": round(g["pod1_station"], 2),
+                 "shortest_j2_to_pod1_centre_mm": round(g["natural_pod1_station"], 2),
+                 "nose_slide_mm": round(g["slide"], 2),
+                 "stations_mm": {k: round(v, 2) for k, v in st.items()},
+                 "straight_run_between_bends_mm": round(g["span"], 2),
+                 "upper_bend_turn_deg": round(math.degrees(g["turn1"]), 1),
+                 "lower_bend_turn_deg": round(math.degrees(g["turn2"]), 1),
+                 "bend_radius_mm": ROOT_BEND_R, "flex_meets_skin_at_s_mm": round(signed(g["s_contact"], wrist.C), 2),
+                 "lug_opening_mm": P.E_LUG_FLEX}
 
 
 def row_checks():
@@ -436,10 +506,13 @@ def figures(results):
     L_root = root["j2_to_pod1_centre_mm"]
     fig, ax = plt.subplots(figsize=(13.0, 4.6), dpi=150)
     x_end = L_root + (N_PODS - 1) * pitch + POD_W / 2 + 1.0
-    x_neck = 3.5 + root["wall_slot_to_skin_contact_mm"]
+    x_neck = TAPER_START
     yc = ROW_SHIFT_Y
-    outline = [(0, -TAIL_W / 2), (x_neck, -TAIL_W / 2), (x_neck + 2.0, yc - FLEX_HALF_L), (x_end, yc - FLEX_HALF_L),
-               (x_end, yc + FLEX_HALF_L), (x_neck + 2.0, yc + FLEX_HALF_L), (x_neck, TAIL_W / 2), (0, TAIL_W / 2)]
+    x_full = L_root - TAPER_END_BEFORE_POD1
+    outline = [(0, -TAIL_W / 2), (x_neck, -TAIL_W / 2), (x_full, yc - FLEX_HALF_L), (x_end, yc - FLEX_HALF_L),
+               (x_end, yc + FLEX_HALF_L), (L_root + NOTCH_D[1] + NOTCH_BLEND, yc + FLEX_HALF_L), (L_root + NOTCH_D[1], NOTCH_Y),
+               (L_root + NOTCH_D[0], NOTCH_Y), (L_root + NOTCH_D[0] - NOTCH_BLEND, yc + FLEX_HALF_L),
+               (x_full, yc + FLEX_HALF_L), (x_neck, TAIL_W / 2), (0, TAIL_W / 2)]
     ax.add_patch(Polygon(outline, closed=True, fc="#f0c58f", ec=FLEX, lw=1.2))
     ax.add_patch(Polygon([(0, -TAIL_W / 2), (3.5, -TAIL_W / 2), (3.5, TAIL_W / 2), (0, TAIL_W / 2)], closed=True, fc="#d9d2c0", ec="none"))
     ax.text(1.75, TAIL_W / 2 + 1.2, "61 contacts\nfor J2, on\nthis face", fontsize=7, ha="center", va="bottom", color=INK)
@@ -473,7 +546,15 @@ def figures(results):
                  f"Coloured squares mark the flex tabs for the sensor boards.", fontsize=9, color=INK)
     fig.savefig(os.path.join(out_dir, "flex_unrolled.png"), bbox_inches="tight", facecolor="white")
     plt.close(fig)
-    return {"flex_length_mm": round(x_end, 1), "flex_width_mm": 2 * FLEX_HALF_L, "root": root}
+    tail, nat = shared_tail()
+    roots = {}
+    for size, (w_, m_, _) in results.items():
+        roots[size] = root_path(w_, m_, m_["emg"]["s_wall"] + ROOT_INSET)[1]
+    return {"flex_length_mm": round(x_end, 1), "flex_width_mm": 2 * FLEX_HALF_L,
+            "shared_j2_to_pod1_centre_mm": tail, "shortest_path_per_size_mm": {k: round(v, 2) for k, v in nat.items()},
+            "taper_start_station_mm": TAPER_START, "full_width_from_station_mm": round(tail - TAPER_END_BEFORE_POD1, 2),
+            "notch": {"edge_y_mm": NOTCH_Y, "flat_from_pod1_centre_mm": list(NOTCH_D), "blend_mm": NOTCH_BLEND, "corner_radius_mm": NOTCH_R},
+            "root": roots}
 
 
 # ---------------- tables ----------------
