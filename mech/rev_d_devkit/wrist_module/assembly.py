@@ -2,7 +2,7 @@
 
 Places the three shells, both boards, the cell, the flat cable, the cell's wires, the hinge pins and
 the electrode band (spacers, flex with pads, backing, strap pods, webbing, fit plate) on the M wrist section, runs the fit checks and writes one STEP. The side shells are folded to the
-angles wm_params.shell_fold() gives for the wrist size.
+angles wm_params.shell_fold() gives for the wrist size. The STEP files are written before the checks run.
 World frame: X across the wrist (+X is the battery side), +Y toward the elbow, Z up, wrist top at z = 0.
 
 The board STEPs come from kicad-cli pcb export step, run on copies of the board files:
@@ -195,6 +195,62 @@ try:
                 "cell_wires": Part.makeCompound([items[f"cell_wire_{i}"][0] for i in (1, 2, 3)])}
     shells = {k: v[0] for k, v in items.items() if k not in contents and not k.startswith("cell_wire")}
 
+    # the electrode band on the drawn size is built here, so that the milestone STEP below does not wait for the checks
+    band_parts, band_drawn = band_cad.build(WRIST, local_shells(log), log)
+
+    # ---------------- document, FCStd and STEP ----------------
+    doc = FreeCAD.newDocument('wrist_module_assembly')
+    objs = []
+
+    def add(name, shape, colour):
+        o = doc.addObject('Part::Feature', name)
+        o.Shape = shape
+        objs.append((o, colour))
+
+    add('wrist_' + WRIST, wrist, C_SKIN)
+    for name, (sh, col) in items.items():
+        add(name, sh, col)
+    for name, sh in centre_px + emg_px:
+        add(name, sh, C_MODULE if name.startswith('U1') else C_PROXY)
+    for name, (sh, col) in band_parts.items():
+        if not name.startswith("_"):
+            add(name, sh, col)
+    doc.recompute()
+    step = os.path.join(HERE, 'wrist_module_assembly.step')
+    if C.U.GUI:
+        import ImportGui
+        for o, col in objs:
+            o.ViewObject.ShapeColor = col
+        FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Mod/Import").SetInt("ImportMode", 0)
+        emg_pl = FreeCAD.Placement(V(-P.X_HINGE, 0, P.Z_HINGE), FreeCAD.Rotation(V(0, 1, 0), -fe)).multiply(
+            FreeCAD.Placement(V(-(EMG_HINGE_EDGE_X + P.E_U_BOARD0), KICAD_Y0, P.E_W_BOARD), FreeCAD.Rotation()))
+        for fname, pl in (('neurband_d_devkit.board.step', FreeCAD.Placement(V(-KICAD_X0, KICAD_Y0, P.Z_BOARD), FreeCAD.Rotation())),
+                          ('neurband_d_afe.board.step', emg_pl)):
+            before = set(o.Name for o in doc.Objects)
+            ImportGui.insert(os.path.join(HERE, fname), doc.Name)
+            doc.recompute()
+            new = [o for o in doc.Objects if o.Name not in before]
+            roots = [o for o in new if not any(p.Name not in before for p in o.InList)]
+            log(f"  {fname}: {len(new)} objects, {len(roots)} placed")
+            for o in roots:
+                o.Placement = pl.multiply(o.Placement)
+                objs.append((o, None))
+        doc.recompute()
+        doc.saveAs(os.path.join(HERE, 'wrist_module_assembly.FCStd'))
+        ImportGui.export([o for o, _ in objs], step)
+        # the same assembly with the three lids left off, to show what sits inside
+        ImportGui.export([o for o, _ in objs if not o.Name.endswith('_lid')], os.path.join(HERE, 'wrist_module_open.step'))
+        # the module and band without the wrist, seen from the skin side
+        ImportGui.export([o for o, _ in objs if not o.Name.startswith('wrist_')], os.path.join(HERE, 'wrist_module_band.step'))
+    else:
+        import Import
+        add('centre_board', centre_to_world(centre_step), (0.05, 0.42, 0.16))
+        add('emg_board', C.place_side(emg_to_side(emg_step), -1, fe), (0.05, 0.42, 0.16))
+        doc.recompute()
+        doc.saveAs(os.path.join(HERE, 'wrist_module_assembly.FCStd'))
+        Import.export([o for o, _ in objs], step)
+    log('saved wrist_module_assembly.FCStd and wrist_module_assembly.step before the checks')
+
     checks = {"wrist": WRIST, "fold_deg": {"emg": fe, "battery": fb}, "intersections_mm3": {}, "clearances_mm": {}}
     # 1. nothing inside a shell cuts into it
     worst = 0.0
@@ -283,17 +339,15 @@ try:
         checks["contents_at_other_folds_mm3"][size] = row
     # 6. the electrode band: spacers, flex, pads, backing, strap pods, webbing and fit plate on sizes M, L and XL
     checks["band"] = {}
-    band_parts = {}
     for size in os.environ.get("WM_BAND_SIZES", ",".join(band_cad.B.SIZES)).split(","):
         a, b = folds[size]
-        parts, bd = band_cad.build(size, local_shells(log), log)
+        parts, bd = (band_parts, band_drawn) if size == WRIST else band_cad.build(size, local_shells(log), log)
         assert abs(bd["fold"]["emg"] - a) < 1e-6 and abs(bd["fold"]["battery"] - b) < 1e-6
         sh_items = items if size == WRIST else build(log, a, b)
         sh_only = {k: v for k, v in sh_items.items() if k.endswith("_tray") or k.endswith("_lid") or k.startswith("hinge_pin")}
         w_solid = wrist if size == WRIST else wrist_solid(size)
         checks["band"][size] = band_cad.check(size, parts, bd, sh_only, w_solid, local_shells(log), log)
         if size == WRIST:
-            band_parts = parts
             extra = {}
             for cn in ("flat_cable", "cell", "cell_wires", "centre_board", "emg_board"):
                 for bn in ("spacer_emg", "spacer_battery", "spacer_centre_emg", "spacer_centre_battery", "fit_plate"):
@@ -309,58 +363,6 @@ try:
     json.dump(checks, open(os.path.join(HERE, 'assembly_checks.json'), 'w'), indent=1)
     log(json.dumps(checks, indent=1))
 
-    # ---------------- document, FCStd and STEP ----------------
-    doc = FreeCAD.newDocument('wrist_module_assembly')
-    objs = []
-
-    def add(name, shape, colour):
-        o = doc.addObject('Part::Feature', name)
-        o.Shape = shape
-        objs.append((o, colour))
-
-    add('wrist_' + WRIST, wrist, C_SKIN)
-    for name, (sh, col) in items.items():
-        add(name, sh, col)
-    for name, sh in centre_px + emg_px:
-        add(name, sh, C_MODULE if name.startswith('U1') else C_PROXY)
-    for name, (sh, col) in band_parts.items():
-        if not name.startswith("_"):
-            add(name, sh, col)
-    doc.recompute()
-    step = os.path.join(HERE, 'wrist_module_assembly.step')
-    if C.U.GUI:
-        import ImportGui
-        for o, col in objs:
-            o.ViewObject.ShapeColor = col
-        FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Mod/Import").SetInt("ImportMode", 0)
-        emg_pl = FreeCAD.Placement(V(-P.X_HINGE, 0, P.Z_HINGE), FreeCAD.Rotation(V(0, 1, 0), -fe)).multiply(
-            FreeCAD.Placement(V(-(EMG_HINGE_EDGE_X + P.E_U_BOARD0), KICAD_Y0, P.E_W_BOARD), FreeCAD.Rotation()))
-        for fname, pl in (('neurband_d_devkit.board.step', FreeCAD.Placement(V(-KICAD_X0, KICAD_Y0, P.Z_BOARD), FreeCAD.Rotation())),
-                          ('neurband_d_afe.board.step', emg_pl)):
-            before = set(o.Name for o in doc.Objects)
-            ImportGui.insert(os.path.join(HERE, fname), doc.Name)
-            doc.recompute()
-            new = [o for o in doc.Objects if o.Name not in before]
-            roots = [o for o in new if not any(p.Name not in before for p in o.InList)]
-            log(f"  {fname}: {len(new)} objects, {len(roots)} placed")
-            for o in roots:
-                o.Placement = pl.multiply(o.Placement)
-                objs.append((o, None))
-        doc.recompute()
-        doc.saveAs(os.path.join(HERE, 'wrist_module_assembly.FCStd'))
-        ImportGui.export([o for o, _ in objs], step)
-        # the same assembly with the three lids left off, to show what sits inside
-        ImportGui.export([o for o, _ in objs if not o.Name.endswith('_lid')], os.path.join(HERE, 'wrist_module_open.step'))
-        # the module and band without the wrist, seen from the skin side
-        ImportGui.export([o for o, _ in objs if not o.Name.startswith('wrist_')], os.path.join(HERE, 'wrist_module_band.step'))
-    else:
-        import Import
-        add('centre_board', centre_to_world(centre_step), (0.05, 0.42, 0.16))
-        add('emg_board', C.place_side(emg_to_side(emg_step), -1, fe), (0.05, 0.42, 0.16))
-        doc.recompute()
-        doc.saveAs(os.path.join(HERE, 'wrist_module_assembly.FCStd'))
-        Import.export([o for o, _ in objs], step)
-    log('saved wrist_module_assembly.FCStd and wrist_module_assembly.step')
     log('done')
 except Exception as e:
     import traceback
