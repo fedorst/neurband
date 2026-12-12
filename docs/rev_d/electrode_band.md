@@ -29,12 +29,16 @@ Arc position is measured along the skin from the top of the wrist, positive towa
 
 | Size | Wrist | Pitch | Under the EMG shell | Under the hinges and the centre shell | Under the battery shell | On the strap | Skin left clear at the closure |
 |---|---|---|---|---|---|---|---|
-| S | 142 mm | 8.2 mm | pods 1, 2 | pods 3 to 8 | pods 9, 10 | pods 11 to 16 | 8.7 mm |
-| M | 162 mm | 9.5 mm | pods 1, 2 | pods 3 to 7 | pods 8, 9 | pods 10 to 16 | 8.8 mm |
-| L | 176 mm | 9.5 mm | pods 1, 2 | pods 3 to 7 | pods 8, 9 | pods 10 to 16 | 22.8 mm |
-| XL | 191 mm | 9.5 mm | pods 1, 2 | pods 3 to 7 | pods 8, 9 | pods 10 to 16 | 38.1 mm |
+| S | 142 mm | 8.2 mm | pods 1, 2 | pods 3 to 8 | pods 9, 10 | pods 11 to 16 | 8.4 mm |
+| M | 162 mm | 9.5 mm | pods 1, 2 | pods 3 to 7 | pods 8, 9 | pods 10 to 16 | 8.4 mm |
+| L | 176 mm | 9.5 mm | pods 1, 2 | pods 3 to 7 | pods 8, 9 | pods 10 to 16 | 22.3 mm |
+| XL | 191 mm | 9.5 mm | pods 1, 2 | pods 3 to 7 | pods 8, 9 | pods 10 to 16 | 37.8 mm |
 
 On every size one pod falls under or beside each hinge barrel. A pad stays clear of a hinge only if its centre is outside a zone about 12 mm wide, which is an estimate from the room figures. The pitch is 9.5 mm, so no placement avoids both hinges.
+
+### Hinges on the first devkit
+
+Both joints lock at the fitted angles for M, L or XL before the pad regions are bonded. The wearer opens the strap to put the band on. The 3.0 mm spans between pods 2–3 and 7–8 would have to bridge 8.2 and 9.3 mm respectively on a flattened M module. Even at the worn angle the reported pad-edge chord is 3.01 mm. The design still needs a measured bond-edge allowance and a check of tension and minimum bend radius over the play in the locks.
 
 ### How the pads reach the skin
 
@@ -54,9 +58,9 @@ A sprung carrier was considered and left out. It needs moving parts in 1 to 3 mm
 
 ### Changes to the shells
 
-1. On every shell, retain at least 1.0 mm of wall measured normal to the surface. A 0.25 mm cut into the existing 1.05 mm floor would leave only 0.80 mm even on a flat. Use a shallower seat where the wall allows it, or put the seat in the spacer.
+1. On every shell, retain at least 1.0 mm of wall measured normal to the surface. A 0.25 mm cut into the existing 1.05 mm floor would leave only 0.80 mm even on a flat. Keep the floors intact and form the 0.25 mm seat with lips on the printed spacers. Where the backing bonds directly to the shell, a 0.05 mm bond line leaves 0.50 mm of compressed backing at the tightest point.
 2. Provide fixing points for the centre hinge spacers and the side wedge spacers. Keep the 20 mm strap and lug openings on the module centreline; each strap sleeve is 4.5 mm proximal of the pad centre.
-3. The flex comes down through the opening of the EMG shell's strap lug, as the enlarged figure shows. The strap then needs a second opening further out. The first 8.3 mm lug with two openings leaves 6.9 mm of clear skin at the M closure against the 8.0 mm design minimum. Its 13.0 mm straight pod-body-to-bar clearance measures a different distance. The closure entries in the concept tables above and below use the original 4.5 mm lug pending the revised fit check.
+3. The flex comes down through the opening of the EMG shell's strap lug, as the enlarged figure shows. The strap then needs a second opening further out. The first 8.3 mm lug with two openings leaves 6.9 mm of clear skin at the M closure against the 8.0 mm design minimum. Its 13.0 mm straight pod-body-to-bar clearance measures a different distance. The revised 7.7 mm lug raises the strap bar by 2.85 mm. Its nominal M closure is 8.35 mm and its straight pod-body-to-bar clearance is 15.9 mm. The tables use the raised lug. Closure tolerance and the 3D strap sweep remain to be checked.
 4. The four clip holes in the centre shell's floor stay open. The shifted pad rows clear them by 2.45 mm.
 
 ![The flex at the EMG shell's outer wall](../../mech/rev_d_devkit/electrode_band/renders/band_root_M.png)
@@ -65,17 +69,17 @@ A sprung carrier was considered and left out. It needs moving parts in 1 to 3 mm
 
 The pad rows in the earlier concept sit at 10 mm proximal, 0 and 10 mm distal of the band's centre line. With the band centred on the module, the proximal pads under the centre shell reach 13.25 mm from the centre line. The antenna area of the centre board starts at 9.35 mm, and the clip holes are at 12.3 mm. Gold pads and flex copper 2 mm under the antenna would reduce radio range, and pads over the clip holes would block the charge clip.
 
-Shifting all three rows 4.5 mm toward the hand puts the proximal pad edge at 8.75 mm, which is 0.6 mm outside the antenna area. The distal pad edge then reaches 0.6 mm beyond the shell's distal end, and the flex 2.35 mm beyond it. The proximal edge of the 30 mm flex is then at 10.5 mm. That is 1.15 mm inside the antenna area and 0.7 mm from the clip holes. The flex carries no copper past the pad edge there, and the proximal flex edge is to be cut back to y = +9.2 mm across the centre shell, leaving 0.45 mm to the pad copper before tolerances. The mechanical seat may extend to +9.4 mm where wall thickness permits. The hinge transitions and their flat-pattern positions are pending the integrated fit check.
+Shifting all three rows 4.5 mm toward the hand puts the proximal pad edge at 8.75 mm, which is 0.6 mm outside the antenna area. The distal pad edge then reaches 0.6 mm beyond the shell's distal end, and the flex 2.35 mm beyond it. The proximal edge of the 30 mm flex is then at 10.5 mm. That is 1.15 mm inside the antenna area and 0.7 mm from the clip holes. The flex carries no copper past the pad edge there, and the proximal flex edge is to be cut back to y = +9.2 mm across the centre shell, leaving 0.45 mm to the pad copper before tolerances. Measured along the flat flex from the centre of pod 1, the constant-width cutback runs from +15.5 to +60.5 mm. A 2.5 mm blend lies outside each end, with 1.0 mm corner radii.
 
 ## 2. Sizes
 
-The largest pitch that still leaves 8 mm of skin for the closure is 8.25 mm on size S, 9.55 mm on M, 10.49 mm on L and 11.5 mm on XL.
+The fit model calculates the largest pitch that still leaves 8 mm for the closure on each size. The pitch comparison below uses the raised strap bar.
 
 | Flex pitch | Size S | Size M | Size L | Size XL |
 |---|---|---|---|---|
-| 8.2 mm | 8.7 mm clear | 28.3 mm clear | 42.3 mm clear | 57.6 mm clear |
-| 9.5 mm | does not close | 8.8 mm clear | 22.8 mm clear | 38.1 mm clear |
-| 10.4 mm | does not close | does not close | 9.3 mm clear | 24.6 mm clear |
+| 8.2 mm | 8.4 mm clear | 27.9 mm clear | 41.8 mm clear | 57.3 mm clear |
+| 9.5 mm | does not close | 8.4 mm clear | 22.3 mm clear | 37.8 mm clear |
+| 10.4 mm | does not close | does not close | 8.8 mm clear | 24.3 mm clear |
 
 The module covers nearly the same stretch of skin on every size (78.0 mm on S, 79.9 mm on M, 81.0 mm on L and 82.3 mm on XL), so one flex seats under the shells in the same way on each size. Only the uncovered stretch at the closure grows. Rev C works the same way, with one flex for 145 to 180 mm wrists and a gap of 17 to 52 mm.
 
@@ -93,7 +97,7 @@ Unrolled, the flex is one strip. The figure shows it from outside the band, so t
 
 ### Path from J2 to the skin
 
-J2 sits on top of the EMG side board at its outer edge, and its contacts touch the lower face of the flex (the connector drawing calls this "contacts type: lower"). The flex leaves through the slot in the outer wall, bends down with a 2.0 mm radius, runs 6.1 mm down past the wall and the wedge spacer on size M, and bends back under the shell with a second 2.0 mm radius. From J2 to the centre of pod 1 it is 23.9 mm. After the two bends the face with the pads looks at the skin, and the J2 contacts are on the opposite face.
+J2 sits on top of the EMG side board at its outer edge, and its contacts touch the lower face of the flex (the connector drawing calls this "contacts type: lower"). The flex leaves through the slot in the outer wall, bends down with a 2.0 mm radius, runs 6.1 mm down past the wall and the wedge spacer on size M, and bends back under the shell with a second 2.0 mm radius. The J2-to-pod-1 drawing dimension is pending reconciliation of the M layout export (24.2 mm) and the mechanical path estimate (24.75 mm). The lower bend turns about 128–134 degrees across M/L/XL. Each size’s wedge must accommodate one common manufactured tail and taper. After the two bends the face with the pads looks at the skin, and the J2 contacts are on the opposite face.
 
 The brief asked for a path round the wrist in both directions from J2. A two-way chain needs a branch at the outer wall, exactly where the tail comes down and where a pod would sit. Unrolled, the outward branch folds back over the tail, so it would have to split into two 5 mm rails that pass either side of the tail. The one-way chain avoids the branch and puts the closure beside the EMG shell's lug. Its cost is wire length. On the 9.5 mm flex on size M, pod 16 is 147 mm from the outer wall along the skin, and the farthest pod of a two-way chain centred on the top of the wrist is 112 mm from it. With the 20 mm from J2 down to the skin, the longest pair is about 166 mm one way and about 132 mm two ways.
 
