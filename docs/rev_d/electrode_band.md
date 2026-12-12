@@ -18,7 +18,7 @@ The numbers come from [band_layout.py](../../mech/rev_d_devkit/electrode_band/ba
 2. Under the module the shells carry the pads. Where the room is 1.3 mm or less, the flex is glued to the shell's underside with a foam dot behind each pad. Where the room is larger, a soft printed spacer fills it. Each pod on the strap has its own printed body, as in rev C.
 3. The chain runs one way round the wrist. Pod 1 is under the EMG shell beside J2, and pod 16 is the free end beside the EMG shell's strap lug. The flex is then one straight strip with no branches. At a 9.5 mm pitch it is 171 mm long and 30 mm wide.
 4. One flex with a 9.5 mm pitch fits sizes M, L and XL. Size S needs its own flex with an 8.2 mm pitch, and that one is at the limit of what the flex can bend.
-5. No arrangement keeps the sensor pods named in the original J2 pin table (2, 7, 11, 14, 1, 16 and 9). The proposal moves all seven sensors to pods 10 to 16. Those are on the strap on sizes M, L and XL. On size S pod 10 sits under the battery shell's outer wall, where the room is 3.8 mm and its pressure board needs 2.4 mm. The boards do not change, because the nets are named by sensor and the pod numbers appear only in the documentation.
+5. No arrangement keeps the sensor pods named in the original J2 pin table (2, 7, 11, 14, 1, 16 and 9). The proposal moves all seven sensors to pods 10 to 16. Those are on the strap on sizes M, L and XL. On size S pod 10 sits under the battery shell's outer wall, where the room is 3.8 mm and its pressure board needs 2.8 mm. The boards do not change, because the nets are named by sensor and the pod numbers appear only in the documentation.
 6. The proximal pad row under the centre shell lies under the radio module's antenna area and over the four holes for the charge clip. The proposal shifts the three pad rows 4.5 mm toward the hand to clear both.
 
 ![Size M cross-section](../../mech/rev_d_devkit/electrode_band/renders/band_xsec_M.png)
@@ -112,7 +112,7 @@ The fab asks for a bend radius of at least 10 times the thickness on a flex with
 | Copper | 12, 18 or 35 µm | 12 µm |
 | Track and gap with 12 µm copper | 0.075 mm (3 mil) | 0.10 mm, as on the rev C flex |
 | Vias | 0.3 mm hole in a 0.55 mm pad at the base price | the same, only under pods and under the shells |
-| Finish | gold over nickel (ENIG), 1 or 2 microinches | 2 microinches, as rev C |
+| Finish | Standard flex finish listed as ENIG | Hard gold on the skin electrodes per the Rev D requirement. Confirm selective finish and masking with the fab. |
 | Outline tolerance | ±0.1 mm, or ±0.05 mm on request | ±0.05 mm at the tail |
 
 Four layers are proposed because 16 channel pairs, the bias line and 15 digital and supply lines have to pass the pods near J2. Between the pad rows there are two lanes 3.5 mm wide, and each holds 17 tracks on one layer. The proposed use of the layers, from the skin outward, is pads and EMG pairs, a ground layer, the sensor bus and the supplies, and a second ground layer. The ground layer between them shields the microvolt EMG wires from the bus clock. Ground copper is left out behind the P and N pads, as on the rev C flex.
@@ -183,14 +183,14 @@ All three are inside their ranges at 1.995 V. The absolute maximum ratings of th
 
 One strap of 20 mm woven elastic, as in rev C. It is fixed to the battery shell's lug, passes through a sleeve in each strap pod, goes through the EMG shell's lug and folds back onto itself with hook-and-loop tape. The pods slide on the strap, and the flex links set their spacing. Opening the fold lets the band open fully, so it does not have to stretch over the hand. The closure sits on the ulnar side of the wrist, where the earlier band concept already put its gap.
 
+## Decisions for the first flex
+
+On 12 December the M/L/XL design was approved with 9.5 mm pitch, a one-way strip from J2, the sensor map in section 4, and all three pad rows shifted 4.5 mm toward the hand. Compare EMG noise at pods 1 and 16 on the first prototype. Size S needs a separate bend trial.
+
 ## Open decisions
 
 | Decision | Options | Recommendation |
 |---|---|---|
-| Chain direction | One way from the EMG shell, or both ways from J2 with a branch | One way. The flex is a plain strip and the closure falls at the EMG lug. Check the 166 mm wire length on the first flex by measuring noise on pod 16 against pod 1. |
-| Sensor pods | Keep pods 2, 7, 11, 14, 1, 16 and 9, or move the sensors to pods 10 to 16 | Move them. The old map cannot be built under this module. Pods 15 and 16 are settled. The other proposed moves still need a decision before updating the remaining interface-table entries and the pressure trial in the field guide. |
-| Pad row position | Centred on the module, or shifted 4.5 mm toward the hand | Shift. It clears the antenna area and the clip holes. The alternative is to move the clip pads on the centre board and accept copper under the antenna. |
-| Flex sizes | One flex at 9.5 mm, or more | Build the 9.5 mm flex first for wrists from 160 to 191 mm. Decide on the S flex after a bend test of a 1.2 mm link. |
 | Layers | 2 or 4 | 4 layers at 0.2 mm, if the fab confirms the thickness at the J2 contacts. |
 | Spacers | Printed per size, or one set | Print per size. They are small, and segment_geom.py can also shape them from one person's wrist measurements. |
 | Sensor attachment | Boards on flex tabs, or sensors assembled on the flex | Boards on tabs for the devkit. |
