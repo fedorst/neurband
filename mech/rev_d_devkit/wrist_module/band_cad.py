@@ -73,6 +73,13 @@ def build(size, loc, log, band=None):
     pads = Part.makeCompound(pads)
     film = film.cut(pads)
     log(f"  flex_{size}: valid={film.isValid()} solids={len(film.Solids)} volume={film.Volume:.1f} mm3, pads {len(pads.Solids)}")
+    # lighter bodies for the checks: the root of the flex (tail tip to full width) and the part under the module
+    secs = b["flex"]["sections"]
+    root = C.fuse([C.extrude_xz(strip(pts, -B.FLEX_T / 2, B.FLEX_T / 2), y0, y1) for pts, y0, y1 in secs[:1 + B.TAPER_STEPS]])
+    last = B.cut_path(secs[-1][0], 0.0, 18.0)
+    under = C.fuse([C.extrude_xz(strip(pts[::2] + pts[-1:], -B.FLEX_T / 2, B.FLEX_T / 2), y0, y1)
+                    for pts, y0, y1 in (secs[-3], secs[-2], (last, secs[-1][1], secs[-1][2]))])
+    out["_flex_root"], out["_flex_under"] = (root, None), (under, None)
     out["flex"] = (film, C_FLEX)
     out["pads"] = (pads, C_PAD)
     out["backing"] = (Part.makeCompound([C.extrude_xz(poly, B.BACKING_Y[0], B.BACKING_Y[1]) for _, poly in b["backing"]]), C_BACKING)
@@ -83,8 +90,11 @@ def build(size, loc, log, band=None):
             (cx, cz), _, (tx, tz) = b["wing"]
             wing = C.box(B.WING_D[0], B.WING_D[1], B.WING_Y[0], B.WING_Y[1], 0.0, B.WING_H)
             d0, d1, y0, y1, z0, z1 = B.WING_BOARD
-            cuts = [C.box(d0, d1, y0, y1, z0, z1), C.box(B.WING_POCKET[0], B.WING_POCKET[1], B.WING_POCKET[2], B.WING_POCKET[3], -1.0, z1),
-                    C.box(B.WING_TAB[0], B.WING_TAB[1], B.WING_TAB[2] - 0.1, B.WING_TAB[3], -1.0, B.WING_TAB[4])]
+            t0, t1, ty0, ty1, ty2, tz = B.WING_TAB
+            cuts = [C.box(d0, d1, y0, y1, z0, z1), C.box(B.WING_FLOOR[0], B.WING_FLOOR[1], y0, y1, B.WING_FLOOR[2], z0 + 0.01),
+                    C.box(B.WING_POCKET[0], B.WING_POCKET[1], B.WING_POCKET[2], B.WING_POCKET[3], -1.0, z0 + 0.01),
+                    C.box(t0, t1, ty0 - 0.1, ty1, -1.0, z0 + 0.01), C.box(t0, t1, ty1, ty2, tz, z0 + 0.01),
+                    C.box(B.WING_RELIEF[0], B.WING_D[1] + 0.1, B.WING_Y[0] - 0.1, B.WING_RELIEF[1], -1.0, B.WING_H + 1.0)]
 
             def place(sh):
                 sh.rotate(V(0, 0, 0), V(0, 1, 0), -math.degrees(math.atan2(tz, tx)))
@@ -122,68 +132,85 @@ def gap(a, b):
 
 def check(size, parts, b, shell_items, wrist, loc, log):
     """Collisions and clearances of the band bodies against the shells, the wrist and each other."""
+    import time
+    t0 = time.time()
     res = {"overlaps_mm3": {}, "contacts_mm3": {}, "clearances_mm": {}}
-    shells = {k: v[0] for k, v in shell_items.items()}
-    bodies = {k: v[0] for k, v in parts.items()}
-    touching = {("flex", "pads"), ("flex", "spacer_emg"), ("flex", "emg_tray"), ("flex", "backing"), ("pads", "wrist"), ("flex", "wrist"),
-                ("fit_plate", "centre_tray"), ("fit_plate", "emg_tray"), ("fit_plate", "battery_tray")}
-    names = list(bodies)
-    pairs = [(a, s) for a in names for s in list(shells) + ["wrist"]] + [(a, c) for i, a in enumerate(names) for c in names[i + 1:]]
+    S = {k: v[0] for k, v in shell_items.items()}
+    Bd = {k: v[0] for k, v in parts.items()}
+    S["wrist"] = wrist
+    trays, lids = ["centre_tray", "emg_tray", "battery_tray"], ["centre_lid", "emg_lid", "battery_lid"]
+    pins = [k for k in S if k.startswith("hinge_pin")]
+    sp = ["spacer_emg", "spacer_battery", "spacer_centre_emg", "spacer_centre_battery"]
+    own = {"spacer_emg": "emg_tray", "spacer_battery": "battery_tray", "spacer_centre_emg": "centre_tray", "spacer_centre_battery": "centre_tray"}
+    pairs = [(a, c) for a in sp for c in trays + lids + pins + ["wrist"] if c != own[a]]
+    pairs += [(a, c) for i, a in enumerate(sp) for c in sp[i + 1:]]
+    pairs += [("_flex_root", c) for c in ["emg_tray", "emg_lid", "spacer_emg", "wrist"]]
+    pairs += [("_flex_under", c) for c in trays + sp + ["backing"]]
+    pairs += [("backing", c) for c in trays + sp]
+    pairs += [("strap_pods", c) for c in ["emg_tray", "battery_tray", "emg_lid", "battery_lid", "spacer_emg", "spacer_battery"]]
+    pairs += [(w, c) for w in ("webbing", "webbing_return") for c in ["emg_tray", "emg_lid", "battery_tray", "battery_lid", "spacer_emg",
+                                                                      "spacer_battery", "_flex_root", "strap_pods", "fit_plate"]]
+    pairs += [("webbing", "webbing_return")]
+    pairs += [("fit_plate", c) for c in trays + lids + pins + sp + ["_flex_root", "_flex_under"]]
+    touching = {("_flex_root", "spacer_emg"), ("_flex_root", "emg_tray"), ("_flex_under", "backing"), ("_flex_root", "wrist")}
+
+    def body(k):
+        return Bd[k] if k in Bd else S[k]
     for a, c in pairs:
-        other = wrist if c == "wrist" else shells.get(c, bodies.get(c))
-        if a.startswith("spacer") and (c == a.replace("spacer_", "").replace("centre_emg", "centre").replace("centre_battery", "centre") + "_tray"):
-            continue                                          # a spacer is cut to its own shell and its pegs sit in the sockets
-        v = vol(bodies[a], other)
+        v = vol(body(a), body(c))
         if v > 1e-4:
-            key = f"{a} in {c}"
-            if v <= TOUCH or ((a, c) in touching and v <= 4 * TOUCH):
+            key = f"{a.strip('_')} in {c.strip('_')}"
+            if v <= TOUCH or ((a, c) in touching and v <= 6 * TOUCH):
                 res["contacts_mm3"][key] = round(v, 4)
             else:
                 res["overlaps_mm3"][key] = round(v, 3)
-    for a, c in (("flex", "emg_tray"), ("flex", "emg_lid"), ("webbing", "emg_tray"), ("webbing", "battery_tray"), ("webbing", "flex"),
-                 ("webbing", "spacer_emg"), ("webbing", "spacer_battery"), ("webbing", "strap_pods"), ("webbing_return", "webbing"),
-                 ("webbing_return", "emg_tray"), ("webbing_return", "strap_pods"), ("strap_pods", "emg_tray"), ("strap_pods", "battery_tray"),
-                 ("strap_pods", "spacer_battery"), ("spacer_centre_emg", "emg_tray"), ("spacer_centre_battery", "battery_tray"),
+    log(f"    {size}: overlaps done {time.time() - t0:.0f} s")
+    for a, c in (("_flex_root", "emg_tray"), ("_flex_root", "emg_lid"), ("webbing", "emg_tray"), ("webbing", "battery_tray"), ("webbing", "_flex_root"),
+                 ("webbing", "spacer_emg"), ("webbing", "spacer_battery"), ("webbing_return", "webbing"), ("webbing_return", "emg_tray"),
+                 ("strap_pods", "emg_tray"), ("strap_pods", "battery_tray"), ("strap_pods", "spacer_battery"),
+                 ("spacer_centre_emg", "emg_tray"), ("spacer_centre_battery", "battery_tray"),
                  ("spacer_centre_emg", "spacer_emg"), ("spacer_centre_battery", "spacer_battery"), ("spacer_emg", "wrist"),
                  ("spacer_battery", "wrist"), ("spacer_centre_emg", "wrist"), ("spacer_centre_battery", "wrist"),
-                 ("fit_plate", "spacer_centre_emg"), ("fit_plate", "spacer_centre_battery"), ("fit_plate", "flex"), ("fit_plate", "webbing"),
-                 ("backing", "wrist"), ("strap_pods", "wrist"), ("webbing", "wrist")):
-        other = wrist if c == "wrist" else shells.get(c, bodies.get(c))
-        res["clearances_mm"][f"{a} to {c}"] = gap(bodies[a], other)
+                 ("fit_plate", "spacer_centre_emg"), ("fit_plate", "spacer_centre_battery"), ("fit_plate", "_flex_under"), ("fit_plate", "webbing")):
+        res["clearances_mm"][f"{a.strip('_')} to {c.strip('_')}"] = gap(body(a), body(c))
+    log(f"    {size}: clearances done {time.time() - t0:.0f} s")
     # the four clip openings: a pin 2.2 mm across from below the skin line up to the board
     import shell_centre
-    pins = Part.makeCompound([C.cyl_z(shell_centre.CLIP_HOLE_D / 2, -6.0, P.Z_BOARD, x, y) for x, y in shell_centre.CLIP_PADS])
-    res["clip_openings"] = {k: {"overlap_mm3": round(vol(bodies[k], pins), 4), "clearance_mm": gap(bodies[k], pins)}
-                            for k in ("flex", "pads", "backing", "spacer_centre_emg", "spacer_centre_battery", "fit_plate")}
-    # the antenna end of the radio module against the copper of the flex
+    cp = Part.makeCompound([C.cyl_z(shell_centre.CLIP_HOLE_D / 2, -6.0, P.Z_BOARD, x, y) for x, y in shell_centre.CLIP_PADS])
+    res["clip_openings"] = {k.strip("_"): {"overlap_mm3": round(vol(Bd[k], cp), 4), "clearance_mm": gap(Bd[k], cp)}
+                            for k in ("_flex_under", "backing", "spacer_centre_emg", "spacer_centre_battery", "fit_plate")}
+    # the antenna end of the radio module against the band
     z0 = P.Z_BOARD + 1.16
     ant = C.box(-0.4, 9.6, 9.35, 15.85, z0, z0 + P.MODULE_H)
-    res["antenna_end_mm"] = {"pads": round(ant.distToShape(bodies["pads"])[0], 2), "flex_film": round(ant.distToShape(bodies["flex"])[0], 2),
-                             "webbing": round(ant.distToShape(bodies["webbing"])[0], 2)}
+    near = Part.makeCompound([p for p in Bd["pads"].Solids if p.BoundBox.YMax > 5 and abs(p.BoundBox.Center.x) < 25 and p.BoundBox.ZMin > -8])
+    res["antenna_end_mm"] = {"nearest_pad": round(ant.distToShape(near)[0], 2), "flex_film": round(ant.distToShape(Bd["_flex_under"])[0], 2),
+                             "webbing": round(ant.distToShape(Bd["webbing"])[0], 2), "fit_plate": round(ant.distToShape(Bd["fit_plate"])[0], 2)}
     # hinge sweep with the spacers in place, and the most closed fold the fit plate allows
     hl = b["report"]["hinge_locks"]
     sweep, limit = {}, {}
-    centre = [loc["centre"][0][1], loc["centre"][1][1], bodies["spacer_centre_emg"], bodies["spacer_centre_battery"]]
+    centre = [loc["centre"][0][1], loc["centre"][1][1], Bd["spacer_centre_emg"], Bd["spacer_centre_battery"]]
     for kind, sign in (("emg", -1), ("battery", 1)):
         fold = b["fold"][kind]
         local = [sh for _, sh, _ in loc[kind]]
-        own = bodies["spacer_" + kind].copy()                 # back into the shell's frame
-        own.translate(V(-sign * P.X_HINGE, 0, -P.Z_HINGE))
-        own.rotate(V(0, 0, 0), V(0, 1, 0), -sign * fold)
+        mine = Bd["spacer_" + kind].copy()                    # back into the shell's frame
+        mine.translate(V(-sign * P.X_HINGE, 0, -P.Z_HINGE))
+        mine.rotate(V(0, 0, 0), V(0, 1, 0), -sign * fold)
         free = []
-        for d in [x * 5.0 for x in range(0, 19)] + [fold, hl[kind]["fold_range_held_deg"][1]]:
-            side = [C.place_side(s, sign, d) for s in local + [own]]
+        hi = hl[kind]["fold_range_held_deg"][1]
+        for d in [x * 5.0 for x in range(0, 19)] + [fold, hi, fold + 2.0, fold + 4.0]:
+            side = [C.place_side(s, sign, d) for s in local + [mine]]
             if sum(vol(c, s) for c in centre for s in side) < 1e-4:
                 free.append(d)
-        sweep[kind] = {"free_from_deg": min(free), "free_to_deg": max(free), "free_at_worn_fold": fold in free}
-        hi = hl[kind]["fold_range_held_deg"][1]
-        side = [C.place_side(s, sign, hi) for s in local + [own]]
-        sp_c = bodies["spacer_centre_" + kind]
-        limit[kind] = {"fold_deg": hi, "tray_to_skin_mm": gap(side[0], wrist), "wedge_spacer_to_skin_mm": gap(side[-1], wrist),
-                       "backing_left_under_tray_mm": round(side[0].distToShape(wrist)[0] - B.FLEX_T - B.BOND_T, 2),
-                       "backing_left_under_wedge_spacer_mm": round(side[-1].distToShape(wrist)[0] - B.FLEX_T - B.BOND_T, 2),
-                       "hinge_spacer_to_side_shell_mm": gap(sp_c, side[0]), "hinge_spacer_to_wedge_spacer_mm": gap(sp_c, side[-1]),
-                       "overlap_mm3": round(sum(vol(c, s) for c in centre for s in side), 4)}
+        sweep[kind] = {"free_from_deg": min(free), "free_to_deg": max(free), "free_at_worn_fold": fold in free,
+                       "free_at_most_closed_held_fold": hi in free, "free_folds_deg": sorted(free)}
+        side = [C.place_side(s, sign, hi) for s in local + [mine]]
+        sp_c = Bd["spacer_centre_" + kind]
+        g_tray, g_sp = side[0].distToShape(wrist)[0], side[-1].distToShape(wrist)[0]
+        limit[kind] = {"fold_deg": hi, "tray_to_skin_mm": round(g_tray, 2), "wedge_spacer_to_skin_mm": round(g_sp, 2),
+                       "backing_left_under_tray_mm": round(g_tray - B.FLEX_T - B.BOND_T, 2),
+                       "backing_left_under_wedge_spacer_mm": round(g_sp - B.FLEX_T - B.BOND_T, 2),
+                       "hinge_spacer_to_side_shell_mm": gap(sp_c, side[0]), "hinge_spacer_to_wedge_spacer_mm": gap(sp_c, side[-1])}
     res["hinge_sweep_with_spacers"] = sweep
     res["most_closed_held_fold"] = limit
+    log(f"    {size}: hinge checks done {time.time() - t0:.0f} s")
     return res

@@ -284,7 +284,7 @@ try:
     # 6. the electrode band: spacers, flex, pads, backing, strap pods, webbing and fit plate on sizes M, L and XL
     checks["band"] = {}
     band_parts = {}
-    for size in band_cad.B.SIZES:
+    for size in os.environ.get("WM_BAND_SIZES", ",".join(band_cad.B.SIZES)).split(","):
         a, b = folds[size]
         parts, bd = band_cad.build(size, local_shells(log), log)
         assert abs(bd["fold"]["emg"] - a) < 1e-6 and abs(bd["fold"]["battery"] - b) < 1e-6
@@ -296,12 +296,12 @@ try:
             band_parts = parts
             extra = {}
             for cn in ("flat_cable", "cell", "cell_wires", "centre_board", "emg_board"):
-                for bn in ("flex", "spacer_emg", "spacer_battery", "spacer_centre_emg", "spacer_centre_battery", "fit_plate"):
+                for bn in ("_flex_root", "spacer_emg", "spacer_battery", "spacer_centre_emg", "spacer_centre_battery", "fit_plate"):
                     v = band_cad.vol(contents[cn], parts[bn][0])
                     if v > 1e-4:
                         extra[f"{cn} in {bn}"] = round(v, 4)
             checks["band"][size]["contents_overlaps_mm3"] = extra
-            checks["band"][size]["flex_to_emg_board_parts_mm"] = band_cad.gap(parts["flex"][0], contents["emg_board"])
+            checks["band"][size]["flex_root_to_emg_board_parts_mm"] = band_cad.gap(parts["_flex_root"][0], contents["emg_board"])
         log(f"band {size}: " + json.dumps(checks["band"][size]))
     json.dump(checks, open(os.path.join(HERE, 'assembly_checks.json'), 'w'), indent=1)
     log(json.dumps(checks, indent=1))
@@ -321,7 +321,8 @@ try:
     for name, sh in centre_px + emg_px:
         add(name, sh, C_MODULE if name.startswith('U1') else C_PROXY)
     for name, (sh, col) in band_parts.items():
-        add(name, sh, col)
+        if not name.startswith("_"):
+            add(name, sh, col)
     doc.recompute()
     step = os.path.join(HERE, 'wrist_module_assembly.step')
     if C.U.GUI:

@@ -45,17 +45,21 @@ BACKING_Y = (ROW_Y[0] - PAD_D / 2 - 0.15, ROW_Y[2] + PAD_D / 2 + 0.15)   # -17.9
 BOND_RELIEF = 1.0              # beside a hinge the flex is left unbonded to the backing over this much of the pad region
 POD_W = BL.POD_W               # 7.0
 POD_H = BL.POD_H               # 4.9
+POD_D = (-3.8, 3.5)            # strap pod body round the wrist: 0.3 mm wider toward J2, to cover the P track at -3.6
 POD_Y = (-18.5, 11.5)          # strap pod body: the pad rows plus the strap sleeve, which sits 4.5 mm proximal
-# Candidate, agreed with the pod sensor board thread (boards/neurband_d_pod_ppg/fit_proposal.json, rev 2): the optical board
+# Candidate, agreed with the pod sensor board thread (boards/neurband_d_pod_ppg/fit_proposal.json, rev 4): the optical board
 # sits in a wing on the proximal side of pod 13, beyond the flex edge (y = +10.5) and the webbing (y = +10).
 # d runs round the wrist from pod 13's centre, toward pod 14; z is the height above the skin.
 WING_POD = 13
-WING_D = (-4.1, 4.1)           # 6.2 mm board plus 1.0 mm walls
+WING_D = (-4.1, 5.15)          # 6.2 mm board, the 2.4 mm flex tab on the d+ side, and 1.0 mm walls
+WING_RELIEF = (4.65, 11.6)     # the d+ wall is 0.5 mm up to this Y, where pod 14's body lies beside it
 WING_Y = (10.5, 18.25)         # board at y 11.0 to 17.25, 1.0 mm wall at the proximal end
 WING_H = 2.85                  # board top at z 1.85 plus a 1.0 mm lid
-WING_BOARD = (-3.1, 3.1, 11.0, 17.25, 0.85, 1.85)      # d0, d1, y0, y1, z0, z1: board, and capacitors down to z 0.9
+WING_BOARD = (-3.1, 3.1, 11.0, 17.25, 1.45, 1.85)     # d0, d1, y0, y1, z0, z1 of the board
+WING_FLOOR = (-3.1, 1.55, 0.85)                       # under the board from d0 to d1 the floor's top is at this z (capacitors)
 WING_POCKET = (-2.35, 0.75, 12.35, 16.85)             # through-pocket for the module, 3.1 x 4.5 mm, flush with the skin face
-WING_TAB = (1.55, 3.15, 10.5, 13.4, 1.45)             # channel where the flex tab rises to the board: d0, d1, y0, y1, top z
+WING_TAB = (1.55, 4.15, 10.5, 13.4, 17.25, 1.07)      # tab channel d0, d1; open to the skin from y0 to y1 (the rise);
+                                                      # from y1 to y2 a floor carries the tab, with its top at the last z
 SLEEVE = (3.2, 4.6)            # strap sleeve in a pod, as heights above the skin
 SLEEVE_HALF_Y = 10.5
 WEB_MID = (SLEEVE[0] + SLEEVE[1]) / 2
@@ -361,7 +365,7 @@ def band(size):
     # ---- strap pods 10 to 16 and the webbing
     pods = []
     for i in range(9, BL.N_PODS):
-        a, b = s_pod[i] - POD_W / 2, s_pod[i] + POD_W / 2
+        a, b = s_pod[i] + POD_D[0], s_pod[i] + POD_D[1]
         body = [wrist.at(a, STANDOFF)[0], wrist.at(b, STANDOFF)[0], wrist.at(b, POD_H)[0], wrist.at(a, POD_H)[0]]
         sleeve = [wrist.at(a, SLEEVE[0])[0], wrist.at(b, SLEEVE[0])[0], wrist.at(b, SLEEVE[1])[0], wrist.at(a, SLEEVE[1])[0]]
         pods.append((i + 1, body, sleeve, POD_Y[0], POD_Y[1]))
@@ -373,7 +377,7 @@ def band(size):
     bat = [(ub - gw, wb - 5.0), (ub - gw, wb + P.LUG_T + gw), (P.B_U_OUT + Lb + gw, wb + P.LUG_T + gw), (P.B_U_OUT + Lb + gw, wb - 1.0)]
     main = [P.side_to_world(1, fb, u, w) for u, w in bat]
     for i in range(9, BL.N_PODS):
-        main += [wrist.at(s_pod[i] - POD_W / 2, WEB_MID)[0], wrist.at(s_pod[i] + POD_W / 2, WEB_MID)[0]]
+        main += [wrist.at(s_pod[i] + POD_D[0], WEB_MID)[0], wrist.at(s_pod[i] + POD_D[1], WEB_MID)[0]]
     ue = P.E_U_OUT + P.lug_length("emg")
     u_open = ue - P.E_LUG_BAR - gw
     lug = [(u_open, P.E_LUG_W_BAR - 1.5), (u_open, P.E_W_TOP + gw), (ue + gw, P.E_W_TOP + gw), (ue + gw, P.E_LUG_W_BAR - 1.0)]
