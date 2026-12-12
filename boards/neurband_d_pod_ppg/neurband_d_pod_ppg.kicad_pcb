@@ -1773,6 +1773,14 @@
 		(uuid "41d8eabd-0e6d-43cb-b082-f66489b40675")
 	)
 	(via
+		(at 103.22 100.45)
+		(size 0.45)
+		(drill 0.2)
+		(layers "F.Cu" "B.Cu")
+		(net "DGND")
+		(uuid "6221dcd7-80c6-4ad8-8569-af06e6189ff3")
+	)
+	(via
 		(at 100.95 100.6)
 		(size 0.45)
 		(drill 0.2)
