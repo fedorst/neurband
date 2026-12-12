@@ -1,0 +1,332 @@
+{
+ "paper": "A4",
+ "title": "Rev D pod optical board (MAXM86161)",
+ "rev": "A",
+ "company": "neurband",
+ "comments": [
+  "Pod 13. Module and tab pads on the skin side; mates the five-land flex tab (fit_proposal.json rev 5)."
+ ],
+ "blocks": [
+  {
+   "title": "Flex tab pads (skin side)",
+   "color": "grey",
+   "parts": [
+    {
+     "ref": "J1",
+     "lib": "neurband_d_pod_ppg:PodTab_PPG",
+     "value": "PodTab_PPG",
+     "at": [
+      0,
+      0
+     ],
+     "fp": "neurband_d_pod_ppg:PodTab_1x05_P0.8_Front",
+     "mpn": "none (bare PCB pads)"
+    }
+   ],
+   "wires": [],
+   "power": [
+    {
+     "pin": "J1.2",
+     "net": "VLED",
+     "stub": 3
+    },
+    {
+     "pin": "J1.1",
+     "net": "DGND",
+     "stub": 3
+    }
+   ],
+   "labels": [
+    {
+     "pin": "J1.3",
+     "net": "I2C_SDA"
+    },
+    {
+     "pin": "J1.4",
+     "net": "I2C_SCL"
+    },
+    {
+     "pin": "J1.5",
+     "net": "INT_PPG"
+    }
+   ],
+   "nc": [],
+   "flags": []
+  },
+  {
+   "title": "Optical module",
+   "color": "green",
+   "parts": [
+    {
+     "ref": "U1",
+     "lib": "neurband_d_pod_ppg:MAXM86161",
+     "value": "MAXM86161EFD+T",
+     "at": [
+      0,
+      0
+     ],
+     "fp": "neurband_d_pod_ppg:Maxim_OLGA-14_2.9x4.3mm_P0.6mm",
+     "mpn": "MAXM86161EFD+T",
+     "fields": {
+      "Manufacturer": "Analog Devices",
+      "LCSC": "C3178309"
+     }
+    },
+    {
+     "ref": "C1",
+     "at": [
+      -32,
+      -18
+     ],
+     "lib": "Device:C_Small",
+     "value": "10uF",
+     "fp": "Capacitor_SMD:C_0402_1005Metric",
+     "mpn": "CL05A106MP5NUNC",
+     "fields": {
+      "Manufacturer": "Samsung Electro-Mechanics",
+      "LCSC": "C315248"
+     }
+    },
+    {
+     "ref": "C2",
+     "at": [
+      -24,
+      -18
+     ],
+     "lib": "Device:C_Small",
+     "value": "10uF",
+     "fp": "Capacitor_SMD:C_0402_1005Metric",
+     "mpn": "CL05A106MP5NUNC",
+     "fields": {
+      "Manufacturer": "Samsung Electro-Mechanics",
+      "LCSC": "C315248"
+     }
+    },
+    {
+     "ref": "C3",
+     "at": [
+      36,
+      -20
+     ],
+     "lib": "Device:C_Small",
+     "value": "1uF",
+     "fp": "Capacitor_SMD:C_0201_0603Metric",
+     "mpn": "GRM033R60J105MEA2D",
+     "fields": {
+      "Manufacturer": "Murata Electronics",
+      "LCSC": "C76930"
+     }
+    },
+    {
+     "ref": "C4",
+     "at": [
+      26,
+      -18
+     ],
+     "lib": "Device:C_Small",
+     "value": "1uF",
+     "fp": "Capacitor_SMD:C_0201_0603Metric",
+     "mpn": "GRM033R60J105MEA2D",
+     "fields": {
+      "Manufacturer": "Murata Electronics",
+      "LCSC": "C76930"
+     }
+    }
+   ],
+   "wires": [
+    [
+     "C1.1",
+     "C2.1"
+    ],
+    [
+     "C2.1",
+     [
+      4,
+      -20
+     ],
+     "U1.5"
+    ],
+    [
+     "U1.3",
+     [
+      0,
+      -20
+     ]
+    ],
+    [
+     "C1.2",
+     "C2.2"
+    ],
+    [
+     "U1.4",
+     [
+      8,
+      -22
+     ],
+     "C3.1"
+    ],
+    [
+     "U1.12",
+     [
+      12,
+      -20
+     ],
+     "C4.1"
+    ],
+    [
+     "U1.9",
+     [
+      -4,
+      14
+     ],
+     [
+      0,
+      14
+     ]
+    ],
+    [
+     "U1.10",
+     [
+      0,
+      14
+     ]
+    ],
+    [
+     [
+      0,
+      14
+     ],
+     [
+      4,
+      14
+     ],
+     "U1.11"
+    ],
+    [
+     [
+      4,
+      14
+     ],
+     [
+      10,
+      14
+     ]
+    ]
+   ],
+   "power": [
+    {
+     "at": [
+      -28,
+      -20
+     ],
+     "net": "VLED"
+    },
+    {
+     "pin": "C1.2",
+     "net": "DGND"
+    },
+    {
+     "pin": "C3.2",
+     "net": "DGND"
+    },
+    {
+     "pin": "C4.2",
+     "net": "DGND"
+    },
+    {
+     "at": [
+      0,
+      14
+     ],
+     "net": "DGND"
+    }
+   ],
+   "labels": [
+    {
+     "pin": "U1.1",
+     "net": "I2C_SDA"
+    },
+    {
+     "pin": "U1.2",
+     "net": "I2C_SCL"
+    },
+    {
+     "pin": "U1.14",
+     "net": "INT_PPG"
+    },
+    {
+     "at": [
+      30,
+      -22
+     ],
+     "net": "VLDO",
+     "dir": "top",
+     "stub": 0
+    },
+    {
+     "at": [
+      20,
+      -20
+     ],
+     "net": "VREF",
+     "dir": "bottom",
+     "stub": 0
+    }
+   ],
+   "nc": [
+    "U1.13"
+   ],
+   "flags": [
+    [
+     -16,
+     -20
+    ],
+    [
+     10,
+     14
+    ]
+   ]
+  }
+ ],
+ "netclasses": [
+  {
+   "name": "LED supply",
+   "color": "red",
+   "nets": [
+    "VLED"
+   ]
+  },
+  {
+   "name": "Module references",
+   "color": "orange",
+   "nets": [
+    "VLDO",
+    "VREF"
+   ]
+  },
+  {
+   "name": "I2C",
+   "color": "purple",
+   "nets": [
+    "I2C_*"
+   ]
+  },
+  {
+   "name": "Interrupt",
+   "color": "teal",
+   "nets": [
+    "INT_PPG"
+   ]
+  }
+ ],
+ "notes": [
+  "1. The module runs from VLED (3.0 V to 5.5 V) and makes its own 1.8 V (datasheet p.1, pin table p.14).",
+  "2. LDO_EN is tied to VLED. It is rated to 6.0 V (Absolute Maximum Ratings, p.7) and reads high from 1.1 V.",
+  "3. C1 and C2 give 2 x 10 uF at VLED, 10 V parts so that about 8 uF remains at 5 V (pin table asks 10 uF).",
+  "4. C3 decouples VLDO and C4 decouples VREF, 1 uF each to ground (pin table p.14, layout notes p.30).",
+  "5. INTB is open drain (pin table p.14, VOL_OD p.10). Its pull-up and the I2C pull-ups sit on the centre board.",
+  "6. SDA, SCL and INTB tolerate 6.0 V with VLED off, so the board does not load the bus when unpowered (p.7).",
+  "7. Pins 6 to 8 are LED driver nodes. They are soldered to isolated pads and connect to nothing (p.14).",
+  "8. GPIO (pin 13) is unused. PGND, GND_DIG and GND_ANA join one ground (layout notes p.30)."
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "status": "rev 5 for pod 13: flex land order 1 DGND, 2 VLED, 3 I2C_SDA, 4 I2C_SCL, 5 INT_PPG; tab d +1.65 to +4.10, ends at Y 17.50; board ends at Y 17.40 for the 0.2 mm copper-to-edge rule",
+ "frame": "module coordinates of flex_d_params.py: d along the strip from the J2 tail tip, here relative to pod 13 centre (d = 0); Y along the arm, positive toward the elbow; z from the skin (0) outward. KiCad view of this board is from the skin, x = d, y = Y, the same as the flex's KiCad view, so pads match by translation only.",
+ "sources": {
+  "outline": "docs/datasheets/maxm86161_outline_21-100309.pdf (ADI 21-100309 rev B)",
+  "land_pattern": "docs/datasheets/maxm86161_land_90-100106.pdf (ADI 90-100106 rev A)"
+ },
+ "board": {
+  "d": [
+   -3.1,
+   3.1
+  ],
+  "Y": [
+   11.0,
+   17.4
+  ],
+  "thickness": 0.4,
+  "bottom_z": 1.45,
+  "top_z": 1.85,
+  "parts_side": "skin side only (KiCad F); top bare"
+ },
+ "module": {
+  "part": "MAXM86161EFD+T",
+  "body": [
+   2.9,
+   4.3,
+   1.4
+  ],
+  "height_range": [
+   1.3,
+   1.5
+  ],
+  "centre": [
+   -0.8,
+   14.6
+  ],
+  "long_axis": "Y",
+  "rotation_note": "package top view turned 180 deg in the skin view: pin 1 at d +0.15, Y +16.40; pins 1-7 at d +0.15 from Y 16.40 down to 12.80; pins 8-14 at d -1.75 from Y 12.80 up to 16.40",
+  "face_z": [
+   -0.1,
+   0.0
+  ]
+ },
+ "optical_windows_on_module_face": {
+  "photodiode": {
+   "centre": [
+    -0.8,
+    15.44
+   ],
+   "size_d_Y": [
+    2.03,
+    1.74
+   ],
+   "d": [
+    -1.815,
+    0.215
+   ],
+   "Y": [
+    14.57,
+    16.31
+   ],
+   "note": "larger window, pin 1 and 14 end"
+  },
+  "led": {
+   "centre": [
+    -0.8,
+    13.3
+   ],
+   "size_d_Y": [
+    2.01,
+    0.8
+   ],
+   "d": [
+    -1.805,
+    0.205
+   ],
+   "Y": [
+    12.9,
+    13.7
+   ],
+   "note": "smaller window, pin 7 and 8 end; LED role inferred from LED driver pins 6 to 8 at this end, the drawing does not name the windows"
+  }
+ },
+ "pod_face_opening": {
+  "recommended": "rectangular through-pocket 3.1 (d) x 4.5 (Y), corner r 0.3, centred at d -0.80, Y 14.60 (d -2.35 to +0.75, Y 12.35 to 16.85); module face flush to 0.10 proud of the pod skin face; no cover; gap sealed with black silicone",
+  "alternative": "5.0 round window centred at d -0.80, Y 14.60 with rim wall at most 0.3 thick; clears both optical windows by about 0.5 mm radially but leaves an air gap the thickness of the rim"
+ },
+ "tab": {
+  "leaves_flex_at_Y": 10.5,
+  "d": [
+   1.65,
+   4.1
+  ],
+  "rise": "S-bend r 2.0, Y 10.5 to 13.4, five lines on flex F.Cu only, no vias or lands",
+  "lands_face": "flex outer face (B.Cu), facing the board's skin-side pads",
+  "lands": [
+   {
+    "n": 1,
+    "net": "DGND",
+    "d": 2.4,
+    "Y": 13.7
+   },
+   {
+    "n": 2,
+    "net": "VLED",
+    "d": 2.4,
+    "Y": 14.5
+   },
+   {
+    "n": 3,
+    "net": "I2C_SDA",
+    "d": 2.4,
+    "Y": 15.3
+   },
+   {
+    "n": 4,
+    "net": "I2C_SCL",
+    "d": 2.4,
+    "Y": 16.1
+   },
+   {
+    "n": 5,
+    "net": "INT_PPG",
+    "d": 2.4,
+    "Y": 16.9
+   }
+  ],
+  "land_size_d_Y": [
+   0.9,
+   0.5
+  ],
+  "pitch": 0.8,
+  "stiffener": "polyimide 0.1 under the land area on the skin face, included in the 0.2 tab thickness budget to be confirmed by flex",
+  "vias": "none: all five lines on the flex outer face (B.Cu), one copper layer over the whole tab",
+  "thickness_at_lands": "0.33 +/- 0.05 (0.20 flex + 0.10 polyimide stiffener + 0.03 adhesive), provisional",
+  "tab_skin_face_z_at_lands": 1.07,
+  "channel_needed": "d +1.55 to +4.15 (case uses up to +4.15); open to the skin face only over the rise (Y 10.5 to 13.4); from Y 13.4 to 17.50 a floor at z 1.07 carries the flat tab",
+  "ends_at_Y": 17.5,
+  "resistance_as_routed": "12 um copper: VLED J2 to land 2 1.17 ohm, ground 0.44 ohm plus about 0.1 ohm in the tail; 18 um: 0.78 and 0.30 ohm; SDA, SCL, INT_PPG 2.5 ohm each",
+  "vled_loop_resistance_ohm": "1.45 with 12 um copper (VLED 0.91, ground 0.44 + 0.09 tail + 0.01 pour), about 0.97 with 18 um, as routed by the flex thread"
+ },
+ "not_needed_at_pod_13": "VDD_POD: LDO_EN is tied to VLED on the board (ADI datasheet p.7: LDO_EN to GND_DIG -0.3 to +6.0 V)",
+ "case_agreed": {
+  "wing": "d -4.1 to +4.1, Y +10.5 to +18.0 (needs +18.25 for this revision), z 0 to 2.85, 1.0 mm walls, 1.0 mm lid over board top at z 1.85",
+  "pocket": "d -2.35 to +0.75, Y 12.35 to 16.85, module face flush with skin face",
+  "floor": "z 0.85 under the whole board outline",
+  "tab_channel": "d +1.55 to +3.15, Y 10.5 to the end of the rise, open from skin face to z 1.45"
+ },
+ "board_bottom_parts": "10 uF VLED and 1 uF VLDO between module and tab (d +0.85 to +1.45); 1 uF VREF in the far strip d -3.1 to -2.35",
+ "sealing": "black silicone round the module in the pocket; tab lands sealed by the floor under the flat tab plus a bead of silicone or underfill along the tab edges at the board; the rise region (Y 10.5 to 13.4) closed with silicone at the skin face"
+}

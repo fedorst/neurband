@@ -1,0 +1,363 @@
+{
+ "paper": "A4",
+ "title": "Rev D pod accelerometer board (LIS2DW12)",
+ "rev": "A",
+ "company": "neurband",
+ "comments": [
+  "Pods 11 and 15. Soldered face down on the flex land row SensorLand_1x07_P0.8."
+ ],
+ "blocks": [
+  {
+   "title": "Flex land row (board underside)",
+   "color": "grey",
+   "parts": [
+    {
+     "ref": "J1",
+     "lib": "neurband_d_pod_acc:PodLand_SPI",
+     "value": "PodLand_SPI",
+     "at": [
+      0,
+      0
+     ],
+     "fp": "neurband_d_pod_acc:PodLand_1x07_P0.8_Bottom",
+     "mpn": "none (bare PCB pads)"
+    }
+   ],
+   "wires": [],
+   "power": [
+    {
+     "pin": "J1.7",
+     "net": "VDD_POD"
+    },
+    {
+     "pin": "J1.1",
+     "net": "DGND"
+    }
+   ],
+   "labels": [
+    {
+     "pin": "J1.2",
+     "net": "CS"
+    },
+    {
+     "pin": "J1.3",
+     "net": "SPI_SCK"
+    },
+    {
+     "pin": "J1.4",
+     "net": "SPI_MOSI"
+    },
+    {
+     "pin": "J1.5",
+     "net": "SPI_MISO"
+    },
+    {
+     "pin": "J1.6",
+     "net": "INT_POD"
+    }
+   ],
+   "nc": [],
+   "flags": []
+  },
+  {
+   "title": "Accelerometer",
+   "color": "blue",
+   "parts": [
+    {
+     "ref": "U1",
+     "lib": "neurband_d_pod_acc:LIS2DW12",
+     "value": "LIS2DW12TR",
+     "at": [
+      0,
+      0
+     ],
+     "fp": "Package_LGA:LGA-12_2x2mm_P0.5mm",
+     "mpn": "LIS2DW12TR",
+     "fields": {
+      "Manufacturer": "STMicroelectronics",
+      "LCSC": "C189624"
+     }
+    },
+    {
+     "ref": "C1",
+     "lib": "Device:C_Small",
+     "value": "100nF",
+     "at": [
+      18,
+      -14
+     ],
+     "fp": "Capacitor_SMD:C_0201_0603Metric",
+     "mpn": "GRM033R61A104KE15D",
+     "fields": {
+      "Manufacturer": "Murata Electronics",
+      "LCSC": "C76934"
+     }
+    },
+    {
+     "ref": "C3",
+     "lib": "Device:C_Small",
+     "value": "10uF",
+     "at": [
+      26,
+      -14
+     ],
+     "fp": "Capacitor_SMD:C_0402_1005Metric",
+     "mpn": "CL05A106MQ5NUNC",
+     "fields": {
+      "Manufacturer": "Samsung Electro-Mechanics",
+      "LCSC": "C15525"
+     }
+    }
+   ],
+   "wires": [
+    [
+     "U1.9",
+     [
+      4,
+      -16
+     ],
+     [
+      8,
+      -16
+     ]
+    ],
+    [
+     "U1.10",
+     [
+      8,
+      -16
+     ]
+    ],
+    [
+     [
+      8,
+      -16
+     ],
+     "C1.1"
+    ],
+    [
+     "U1.8",
+     [
+      0,
+      14
+     ]
+    ],
+    [
+     [
+      0,
+      14
+     ],
+     [
+      4,
+      14
+     ],
+     "U1.7"
+    ],
+    [
+     [
+      -4,
+      14
+     ],
+     [
+      -24,
+      14
+     ]
+    ],
+    [
+     "U1.6",
+     [
+      -4,
+      14
+     ]
+    ],
+    [
+     [
+      -4,
+      14
+     ],
+     [
+      0,
+      14
+     ]
+    ],
+    [
+     "C1.1",
+     "C3.1"
+    ],
+    [
+     "C1.2",
+     "C3.2"
+    ]
+   ],
+   "power": [
+    {
+     "at": [
+      4,
+      -16
+     ],
+     "net": "VDD_POD"
+    },
+    {
+     "pin": "C1.2",
+     "net": "DGND"
+    },
+    {
+     "at": [
+      0,
+      14
+     ],
+     "net": "DGND"
+    }
+   ],
+   "labels": [
+    {
+     "pin": "U1.2",
+     "net": "CS"
+    },
+    {
+     "pin": "U1.1",
+     "net": "SPI_SCK"
+    },
+    {
+     "pin": "U1.4",
+     "net": "SPI_MOSI"
+    },
+    {
+     "pin": "U1.3",
+     "net": "SPI_MISO"
+    },
+    {
+     "pin": "U1.12",
+     "net": "ACC_INT1"
+    }
+   ],
+   "nc": [
+    "U1.11"
+   ],
+   "flags": [
+    [
+     12,
+     -16
+    ],
+    [
+     -24,
+     14
+    ]
+   ]
+  },
+  {
+   "title": "Interrupt isolation",
+   "color": "orange",
+   "parts": [
+    {
+     "ref": "Q1",
+     "lib": "Transistor_FET:Q_NMOS_GSD",
+     "value": "PMZB290UNE2",
+     "at": [
+      0,
+      0
+     ],
+     "fp": "Package_TO_SOT_SMD:SOT-883",
+     "mpn": "PMZB290UNE2YL",
+     "fields": {
+      "Manufacturer": "Nexperia",
+      "LCSC": "C547294"
+     }
+    },
+    {
+     "ref": "R1",
+     "lib": "Device:R_Small_US",
+     "value": "100k",
+     "at": [
+      -8,
+      4
+     ],
+     "fp": "Resistor_SMD:R_0201_0603Metric",
+     "mpn": "RC0201FR-07100KL",
+     "fields": {
+      "Manufacturer": "YAGEO",
+      "LCSC": "C106224"
+     },
+     "text": "left"
+    }
+   ],
+   "wires": [
+    [
+     [
+      -14,
+      0
+     ],
+     "Q1.1"
+    ],
+    [
+     "R1.1",
+     [
+      -8,
+      0
+     ]
+    ]
+   ],
+   "power": [
+    {
+     "pin": "R1.2",
+     "net": "DGND"
+    },
+    {
+     "pin": "Q1.2",
+     "net": "DGND"
+    }
+   ],
+   "labels": [
+    {
+     "at": [
+      -14,
+      0
+     ],
+     "net": "ACC_INT1",
+     "dir": "left"
+    },
+    {
+     "pin": "Q1.3",
+     "net": "INT_POD"
+    }
+   ],
+   "nc": [],
+   "flags": []
+  }
+ ],
+ "netclasses": [
+  {
+   "name": "Pod rail",
+   "color": "red",
+   "nets": [
+    "VDD_POD"
+   ]
+  },
+  {
+   "name": "SPI",
+   "color": "blue",
+   "nets": [
+    "CS",
+    "SPI_*"
+   ]
+  },
+  {
+   "name": "Interrupt",
+   "color": "orange",
+   "nets": [
+    "INT_POD",
+    "ACC_INT1"
+   ]
+  }
+ ],
+ "notes": [
+  "1. The board is soldered face down on the flex land row of pods 11 and 15. Pad n of J1 meets flex land n.",
+  "2. VDD_POD is 1.9 V nominal and at most 1.995 V. The LIS2DW12 runs from 1.62 V to 3.6 V.",
+  "3. After reset INT1 is a push-pull output held low (DS11811 Table 12), so Q1 is off and INT_POD is free.",
+  "4. Firmware keeps INT1 push-pull and active high (CTRL3 PP_OD = 0, H_LACTIVE = 0).",
+  "5. R1 holds Q1 off while VDD_POD is off and INT1 floats.",
+  "6. Control inputs must stay within -0.3 V and VDD_IO + 0.3 V (DS11811 Table 9, p.12).",
+  "7. Firmware drives SPI_SCK and SPI_MOSI low before VDD_POD goes off and until it is on again.",
+  "8. C1 (100 nF) and C3 (10 uF) sit at VDD (pin 9) with VDD_IO tied to it, as in DS11811 Fig. 6. C3 is ceramic."
+ ]
+}

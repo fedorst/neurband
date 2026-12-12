@@ -1,0 +1,19 @@
+{
+  "kind": "pcb",
+  "name": "Rev D pod optical board (MAXM86161), pod 13",
+  "source": "neurband_d_pod_ppg.kicad_pcb",
+  "qty": 5,
+  "options": {
+    "layers": 2,
+    "thickness_mm": 0.4,
+    "color": "black",
+    "finish": "enig"
+  },
+  "features": {
+    "width_mm": 6.2,
+    "height_mm": 6.4,
+    "min_drill_mm": 0.2
+  },
+  "order": false,
+  "note": "Not to be ordered yet. The pod seat is agreed with the case and flex threads (fit_proposal.json) but not yet built or checked in 3D with the real module. The board is below the fab's smallest assembled size and 0.4 mm is below the 0.8 mm its economic assembly accepts, so it needs a panel and the fab's confirmation for assembly at 0.4 mm. Black mask cuts stray light round the module. The MAXM86161 has 1 unit in the fab's stock."
+}
