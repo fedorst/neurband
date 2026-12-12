@@ -1,0 +1,20 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "77cb3345-433b-4e4b-9f4b-b938d4c20d69")
+	(paper "A4")
+	(title_block
+		(title "Rev D pod accelerometer board (LIS2DW12)")
+		(rev "A")
+		(company "Neurband")
+		(comment 1 "Pods 11 and 15. Soldered face down on the flex land row SensorLand_1x07_P0.8.")
+	)
+	(lib_symbols)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

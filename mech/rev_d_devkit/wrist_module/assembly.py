@@ -1,7 +1,7 @@
 """assembly.py - rev D devkit wrist module on the M wrist (concept fit model, not a final case).
 
-Places the three shells, both boards, the cell, the flat cable, the cell's wires and the hinge pins
-on the M wrist section, runs the fit checks and writes one STEP. The side shells are folded to the
+Places the three shells, both boards, the cell, the flat cable, the cell's wires, the hinge pins and
+the electrode band (spacers, flex with pads, backing, strap pods, webbing, fit plate) on the M wrist section, runs the fit checks and writes one STEP. The side shells are folded to the
 angles wm_params.shell_fold() gives for the wrist size.
 World frame: X across the wrist (+X is the battery side), +Y toward the elbow, Z up, wrist top at z = 0.
 
@@ -12,6 +12,7 @@ Bodies that the export leaves out, because their footprints have no 3D model, ar
 Run from the repo root:
   flatpak run --env=QT_QPA_PLATFORM=offscreen --filesystem=$PWD org.freecad.FreeCAD mech/rev_d_devkit/wrist_module/assembly.py
 Writes wrist_module_assembly.FCStd, wrist_module_assembly.step, wrist_module_open.step (lids left off),
+wrist_module_band.step (no wrist), the band checks for sizes M, L and XL,
 assembly_checks.json and logs/assembly.log.
 """
 import json
@@ -28,6 +29,7 @@ import wm_cad as C
 import shell_centre
 import shell_emg
 import shell_battery
+import band_cad
 
 V = FreeCAD.Vector
 G = P.G
@@ -279,6 +281,28 @@ try:
             row[cn] = round(sum(common_volume(it[cn][0], it[k][0]) for k in sh), 4)
             row[cn + "_gap_mm"] = round(min(it[cn][0].distToShape(it[k][0])[0] for k in sh if "tray" in k), 2)
         checks["contents_at_other_folds_mm3"][size] = row
+    # 6. the electrode band: spacers, flex, pads, backing, strap pods, webbing and fit plate on sizes M, L and XL
+    checks["band"] = {}
+    band_parts = {}
+    for size in band_cad.B.SIZES:
+        a, b = folds[size]
+        parts, bd = band_cad.build(size, local_shells(log), log)
+        assert abs(bd["fold"]["emg"] - a) < 1e-6 and abs(bd["fold"]["battery"] - b) < 1e-6
+        sh_items = items if size == WRIST else build(log, a, b)
+        sh_only = {k: v for k, v in sh_items.items() if k.endswith("_tray") or k.endswith("_lid") or k.startswith("hinge_pin")}
+        w_solid = wrist if size == WRIST else wrist_solid(size)
+        checks["band"][size] = band_cad.check(size, parts, bd, sh_only, w_solid, local_shells(log), log)
+        if size == WRIST:
+            band_parts = parts
+            extra = {}
+            for cn in ("flat_cable", "cell", "cell_wires", "centre_board", "emg_board"):
+                for bn in ("flex", "spacer_emg", "spacer_battery", "spacer_centre_emg", "spacer_centre_battery", "fit_plate"):
+                    v = band_cad.vol(contents[cn], parts[bn][0])
+                    if v > 1e-4:
+                        extra[f"{cn} in {bn}"] = round(v, 4)
+            checks["band"][size]["contents_overlaps_mm3"] = extra
+            checks["band"][size]["flex_to_emg_board_parts_mm"] = band_cad.gap(parts["flex"][0], contents["emg_board"])
+        log(f"band {size}: " + json.dumps(checks["band"][size]))
     json.dump(checks, open(os.path.join(HERE, 'assembly_checks.json'), 'w'), indent=1)
     log(json.dumps(checks, indent=1))
 
@@ -296,6 +320,8 @@ try:
         add(name, sh, col)
     for name, sh in centre_px + emg_px:
         add(name, sh, C_MODULE if name.startswith('U1') else C_PROXY)
+    for name, (sh, col) in band_parts.items():
+        add(name, sh, col)
     doc.recompute()
     step = os.path.join(HERE, 'wrist_module_assembly.step')
     if C.U.GUI:
@@ -321,6 +347,8 @@ try:
         ImportGui.export([o for o, _ in objs], step)
         # the same assembly with the three lids left off, to show what sits inside
         ImportGui.export([o for o, _ in objs if not o.Name.endswith('_lid')], os.path.join(HERE, 'wrist_module_open.step'))
+        # the module and band without the wrist, seen from the skin side
+        ImportGui.export([o for o, _ in objs if not o.Name.startswith('wrist_')], os.path.join(HERE, 'wrist_module_band.step'))
     else:
         import Import
         add('centre_board', centre_to_world(centre_step), (0.05, 0.42, 0.16))

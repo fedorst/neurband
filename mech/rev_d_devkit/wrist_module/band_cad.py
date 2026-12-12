@@ -1,0 +1,180 @@
+"""band_cad.py - 3D bodies of the electrode band on the wrist module, for one wrist size (used by assembly.py).
+
+Extrudes the cross-sections of wm_band.py: the four printed spacers, the flex as one strip from the
+tail tip in J2 to pod 16 with its gold pads on the skin face, the compliant backing behind each
+pad-bearing region under the module, the strap pods 10 to 16, the 20 mm webbing with its returned
+end, and the fit plate that locks both hinges. These are representative bodies for fit checks.
+World frame: X across the wrist, +Y toward the elbow, Z up, the top of the wrist at z = 0.
+"""
+import math
+import os
+import sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import FreeCAD
+import Part
+import wm_params as P
+import wm_cad as C
+import wm_band as B
+import spacers
+
+V = FreeCAD.Vector
+C_FLEX = (0.85, 0.45, 0.10)
+C_PAD = (0.85, 0.68, 0.22)
+C_BACKING = (0.35, 0.35, 0.40)
+C_POD = (0.20, 0.20, 0.22)
+C_WEB = (0.12, 0.13, 0.17)
+C_PLATE = (0.80, 0.25, 0.20)
+TOUCH = 0.05                # mm3: bodies drawn in contact can overlap by this much through their facets
+
+
+def strip(pts, lo, hi):
+    """Outline of a strip along a polyline, from lo to hi to the left of the direction of travel."""
+    left, right = [], []
+    for i, (x, z) in enumerate(pts):
+        (xa, za), (xb, zb) = pts[max(i - 1, 0)], pts[min(i + 1, len(pts) - 1)]
+        n = math.hypot(xb - xa, zb - za) or 1e-9
+        nx, nz = -(zb - za) / n, (xb - xa) / n
+        left.append((x + nx * hi, z + nz * hi))
+        right.append((x + nx * lo, z + nz * lo))
+    return right + left[::-1]
+
+
+def ribbon(pts, half_t, y0, y1):
+    """A band of constant thickness along a polyline with sharp corners: one slab per segment and a round joint."""
+    parts = []
+    for a, b in zip(pts, pts[1:]):
+        n = math.dist(a, b)
+        if n < 1e-6:
+            continue
+        nx, nz = -(b[1] - a[1]) / n * half_t, (b[0] - a[0]) / n * half_t
+        parts.append(C.extrude_xz([(a[0] + nx, a[1] + nz), (b[0] + nx, b[1] + nz), (b[0] - nx, b[1] - nz), (a[0] - nx, a[1] - nz)], y0, y1))
+    parts += [C.cyl_y(half_t, y0, y1, p[0], p[1]) for p in pts[1:-1]]
+    return C.fuse(parts)
+
+
+def build(size, loc, log, band=None):
+    """Bodies of the band on one size: name -> (shape in world, colour). loc holds the shells in their own frames."""
+    b = band or B.band(size)
+    fe, fb = b["fold"]["emg"], b["fold"]["battery"]
+    shells = {"centre": loc["centre"][0][1], "emg": loc["emg"][0][1], "battery": loc["battery"][0][1]}
+    out = {}
+    for name, owner, sh, col in spacers.build(size, shells, log, band=b):
+        key = name.rsplit("_", 1)[0]
+        out[key] = (C.place_side(sh, -1, fe) if owner == "emg" else C.place_side(sh, 1, fb) if owner == "battery" else sh, col)
+    # the flex: every section is a 0.2 mm strip on the same centre line, with its own width
+    film = C.fuse([C.extrude_xz(strip(pts, -B.FLEX_T / 2, B.FLEX_T / 2), y0, y1) for pts, y0, y1 in b["flex"]["sections"] if len(pts) > 1])
+    pads = []
+    for n, seg, c, nn in b["pads"]:
+        for yr in B.ROW_Y:
+            slab = C.extrude_xz(seg, yr - B.PAD_D / 2 - 0.2, yr + B.PAD_D / 2 + 0.2)
+            disc = Part.makeCylinder(B.PAD_D / 2, 2.0, V(c[0] - nn[0], yr, c[1] - nn[1]), V(nn[0], 0, nn[1]))
+            pads.append(slab.common(disc))
+    pads = Part.makeCompound(pads)
+    film = film.cut(pads)
+    log(f"  flex_{size}: valid={film.isValid()} solids={len(film.Solids)} volume={film.Volume:.1f} mm3, pads {len(pads.Solids)}")
+    out["flex"] = (film, C_FLEX)
+    out["pads"] = (pads, C_PAD)
+    out["backing"] = (Part.makeCompound([C.extrude_xz(poly, B.BACKING_Y[0], B.BACKING_Y[1]) for _, poly in b["backing"]]), C_BACKING)
+    pods = []
+    for n, body, sleeve, y0, y1 in b["pods"]:
+        pod = C.extrude_xz(body, y0, y1).cut(C.extrude_xz(sleeve, -B.SLEEVE_HALF_Y, B.SLEEVE_HALF_Y))
+        if n == B.WING_POD:                                   # candidate window for the optical module, clear of flex and webbing
+            (x0, z0), (x1, z1) = body[0], body[1]
+            cx, cz = (x0 + x1) / 2, (z0 + z1) / 2
+            nx, nz = (body[3][0] - x0), (body[3][1] - z0)
+            k = math.hypot(nx, nz)
+            pod = pod.cut(Part.makeCylinder(B.WING_WINDOW[1] / 2, 1.2, V(cx - nx / k * 0.2, B.WING_WINDOW[0], cz - nz / k * 0.2), V(nx / k, 0, nz / k)))
+        pods.append(pod)
+    out["strap_pods"] = (Part.makeCompound(pods), C_POD)
+    out["webbing"] = (ribbon(b["web"]["main"], P.WEB_T / 2, -P.WEB_W / 2, P.WEB_W / 2), C_WEB)
+    out["webbing_return"] = (ribbon(b["web"]["return"][1:], P.WEB_T / 2, -P.WEB_W / 2, P.WEB_W / 2), C_WEB)
+    # fit plate on the distal end faces: bars from stud to hinge axis to stud, with a hole for each of the four studs
+    se, sb = P.side_to_world(-1, fe, *P.E_STUD), P.side_to_world(1, fb, *P.B_STUD)
+    path = [se, (-P.X_HINGE, P.Z_HINGE), (-P.C_STUD[0], P.C_STUD[1]), (P.C_STUD[0], P.C_STUD[1]), (P.X_HINGE, P.Z_HINGE), sb]
+    y1 = -P.Y_HALF_OUT - 0.02
+    plate = ribbon(path, P.LINK_W / 2, y1 - P.LINK_T, y1)
+    plate = C.fuse([plate, C.cyl_y(P.LINK_W / 2, y1 - P.LINK_T, y1, *path[0]), C.cyl_y(P.LINK_W / 2, y1 - P.LINK_T, y1, *path[-1])])
+    for p in (path[0], path[2], path[3], path[5]):
+        plate = plate.cut(C.cyl_y(P.LINK_HOLE_D / 2, y1 - P.LINK_T - 1, y1 + 1, *p))
+    out["fit_plate"] = (C.check(plate.removeSplitter(), f"fit_plate_{size}", log), C_PLATE)
+    return out, b
+
+
+def vol(a, b):
+    if not a.BoundBox.intersect(b.BoundBox):
+        return 0.0
+    return a.common(b).Volume
+
+
+def gap(a, b):
+    return round(a.distToShape(b)[0], 2)
+
+
+def check(size, parts, b, shell_items, wrist, loc, log):
+    """Collisions and clearances of the band bodies against the shells, the wrist and each other."""
+    res = {"overlaps_mm3": {}, "contacts_mm3": {}, "clearances_mm": {}}
+    shells = {k: v[0] for k, v in shell_items.items()}
+    bodies = {k: v[0] for k, v in parts.items()}
+    touching = {("flex", "pads"), ("flex", "spacer_emg"), ("flex", "emg_tray"), ("flex", "backing"), ("pads", "wrist"), ("flex", "wrist"),
+                ("fit_plate", "centre_tray"), ("fit_plate", "emg_tray"), ("fit_plate", "battery_tray")}
+    names = list(bodies)
+    pairs = [(a, s) for a in names for s in list(shells) + ["wrist"]] + [(a, c) for i, a in enumerate(names) for c in names[i + 1:]]
+    for a, c in pairs:
+        other = wrist if c == "wrist" else shells.get(c, bodies.get(c))
+        if a.startswith("spacer") and (c == a.replace("spacer_", "").replace("centre_emg", "centre").replace("centre_battery", "centre") + "_tray"):
+            continue                                          # a spacer is cut to its own shell and its pegs sit in the sockets
+        v = vol(bodies[a], other)
+        if v > 1e-4:
+            key = f"{a} in {c}"
+            if v <= TOUCH or ((a, c) in touching and v <= 4 * TOUCH):
+                res["contacts_mm3"][key] = round(v, 4)
+            else:
+                res["overlaps_mm3"][key] = round(v, 3)
+    for a, c in (("flex", "emg_tray"), ("flex", "emg_lid"), ("webbing", "emg_tray"), ("webbing", "battery_tray"), ("webbing", "flex"),
+                 ("webbing", "spacer_emg"), ("webbing", "spacer_battery"), ("webbing", "strap_pods"), ("webbing_return", "webbing"),
+                 ("webbing_return", "emg_tray"), ("webbing_return", "strap_pods"), ("strap_pods", "emg_tray"), ("strap_pods", "battery_tray"),
+                 ("strap_pods", "spacer_battery"), ("spacer_centre_emg", "emg_tray"), ("spacer_centre_battery", "battery_tray"),
+                 ("spacer_centre_emg", "spacer_emg"), ("spacer_centre_battery", "spacer_battery"), ("spacer_emg", "wrist"),
+                 ("spacer_battery", "wrist"), ("spacer_centre_emg", "wrist"), ("spacer_centre_battery", "wrist"),
+                 ("fit_plate", "spacer_centre_emg"), ("fit_plate", "spacer_centre_battery"), ("fit_plate", "flex"), ("fit_plate", "webbing"),
+                 ("backing", "wrist"), ("strap_pods", "wrist"), ("webbing", "wrist")):
+        other = wrist if c == "wrist" else shells.get(c, bodies.get(c))
+        res["clearances_mm"][f"{a} to {c}"] = gap(bodies[a], other)
+    # the four clip openings: a pin 2.2 mm across from below the skin line up to the board
+    import shell_centre
+    pins = Part.makeCompound([C.cyl_z(shell_centre.CLIP_HOLE_D / 2, -6.0, P.Z_BOARD, x, y) for x, y in shell_centre.CLIP_PADS])
+    res["clip_openings"] = {k: {"overlap_mm3": round(vol(bodies[k], pins), 4), "clearance_mm": gap(bodies[k], pins)}
+                            for k in ("flex", "pads", "backing", "spacer_centre_emg", "spacer_centre_battery", "fit_plate")}
+    # the antenna end of the radio module against the copper of the flex
+    z0 = P.Z_BOARD + 1.16
+    ant = C.box(-0.4, 9.6, 9.35, 15.85, z0, z0 + P.MODULE_H)
+    res["antenna_end_mm"] = {"pads": round(ant.distToShape(bodies["pads"])[0], 2), "flex_film": round(ant.distToShape(bodies["flex"])[0], 2),
+                             "webbing": round(ant.distToShape(bodies["webbing"])[0], 2)}
+    # hinge sweep with the spacers in place, and the most closed fold the fit plate allows
+    hl = b["report"]["hinge_locks"]
+    sweep, limit = {}, {}
+    centre = [loc["centre"][0][1], loc["centre"][1][1], bodies["spacer_centre_emg"], bodies["spacer_centre_battery"]]
+    for kind, sign in (("emg", -1), ("battery", 1)):
+        fold = b["fold"][kind]
+        local = [sh for _, sh, _ in loc[kind]]
+        own = bodies["spacer_" + kind].copy()                 # back into the shell's frame
+        own.translate(V(-sign * P.X_HINGE, 0, -P.Z_HINGE))
+        own.rotate(V(0, 0, 0), V(0, 1, 0), -sign * fold)
+        free = []
+        for d in [x * 5.0 for x in range(0, 19)] + [fold, hl[kind]["fold_range_held_deg"][1]]:
+            side = [C.place_side(s, sign, d) for s in local + [own]]
+            if sum(vol(c, s) for c in centre for s in side) < 1e-4:
+                free.append(d)
+        sweep[kind] = {"free_from_deg": min(free), "free_to_deg": max(free), "free_at_worn_fold": fold in free}
+        hi = hl[kind]["fold_range_held_deg"][1]
+        side = [C.place_side(s, sign, hi) for s in local + [own]]
+        sp_c = bodies["spacer_centre_" + kind]
+        limit[kind] = {"fold_deg": hi, "tray_to_skin_mm": gap(side[0], wrist), "wedge_spacer_to_skin_mm": gap(side[-1], wrist),
+                       "backing_left_under_tray_mm": round(side[0].distToShape(wrist)[0] - B.FLEX_T - B.BOND_T, 2),
+                       "backing_left_under_wedge_spacer_mm": round(side[-1].distToShape(wrist)[0] - B.FLEX_T - B.BOND_T, 2),
+                       "hinge_spacer_to_side_shell_mm": gap(sp_c, side[0]), "hinge_spacer_to_wedge_spacer_mm": gap(sp_c, side[-1]),
+                       "overlap_mm3": round(sum(vol(c, s) for c in centre for s in side), 4)}
+    res["hinge_sweep_with_spacers"] = sweep
+    res["most_closed_held_fold"] = limit
+    return res
