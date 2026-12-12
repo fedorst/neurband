@@ -140,7 +140,7 @@
 		(tags "pod sensor board flex land")
 		(property "Reference" "J1"
 			(at -100.675 -102.325 0)
-			(layer "B.Fab")
+			(layer "F.Fab")
 			(uuid "6774b16d-008a-4c66-9d5c-117e717e6593")
 			(effects
 				(font
@@ -151,7 +151,7 @@
 		)
 		(property "Value" "PodLand_SPI"
 			(at -100.675 -99.725 0)
-			(layer "B.Fab")
+			(layer "F.Fab")
 			(uuid "c251c8c7-52cb-4306-a109-7a5b1a881b68")
 			(effects
 				(font
@@ -187,7 +187,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "a46654b3-218b-48dd-af51-cd76c1c498bd")
+			(uuid "400c4eab-7aad-491f-b1b4-b385e5ee5271")
 			(effects
 				(font
 					(size 1 1)
@@ -204,7 +204,7 @@
 				(pins "7" "1" "2" "3" "4" "5" "6")
 			)
 		)
-		(attr smd exclude_from_bom)
+		(attr smd exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.8 -0.6)
