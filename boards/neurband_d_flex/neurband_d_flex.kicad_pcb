@@ -162,14 +162,14 @@
 		(layer "F.Cu")
 		(uuid "0d109ffb-793f-46e5-81b5-842a14f6cc00")
 		(transform
-			(translate 179.4 50.5)
+			(translate 178.5 50.5)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Seven solder lands, 0.5 x 0.9 mm at 0.8 mm pitch, on the face away from the skin, for a pod sensor board.")
 		(tags "pod sensor land flex")
 		(property "Reference" "TB15"
-			(at -173 -14.65 0)
+			(at -172.1 -14.65 0)
 			(layer "F.Fab")
 			(uuid "18b26438-3b09-4b96-92e2-baefe5a54b2c")
 			(effects
@@ -180,7 +180,7 @@
 			)
 		)
 		(property "Value" "Pod 15: LIS2DW12 board"
-			(at -173 -11.45 0)
+			(at -172.1 -11.45 0)
 			(layer "F.Fab")
 			(uuid "2e883130-a907-4aad-afeb-eaabedfe3a2a")
 			(effects
@@ -191,7 +191,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -173 -13.05 0)
+			(at -172.1 -13.05 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d9f453d5-a694-4d54-bf3a-6550653d8049")
@@ -202,7 +202,7 @@
 			)
 		)
 		(property "Description" "Solder lands for a pod sensor board on the SPI pod bus (BMP581 or LIS2DW12)."
-			(at -173 -13.05 0)
+			(at -172.1 -13.05 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d683954b-af20-4cc6-b823-5121e44cdd15")
@@ -217,7 +217,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "ce81910d-f6e6-4a29-9f08-d2675f04f9a3")
+			(uuid "7bdd28a1-83f8-4443-86c7-a3e3b3ea58f4")
 			(effects
 				(font
 					(size 1 1)
@@ -312,14 +312,14 @@
 		(layer "F.Cu")
 		(uuid "2233c972-01d9-4e14-b306-c0e4ac0c5e46")
 		(transform
-			(translate 141.4 55.5)
+			(translate 140.5 55.5)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Skin electrode triplet: P, bias and N pads, 6.5 mm, 10 mm apart along the arm. Hard gold. The coverlay opening is 6.3 mm, so the film holds each pad edge.")
 		(tags "electrode EMG pad hard gold")
 		(property "Reference" "E11"
-			(at -63.15 -56.45 0)
+			(at -62.25 -56.45 0)
 			(layer "F.Fab")
 			(uuid "c4e06030-02af-4350-a7f7-70063ceef4bf")
 			(effects
@@ -330,7 +330,7 @@
 			)
 		)
 		(property "Value" "Pod 11"
-			(at -63.15 -28.05 0)
+			(at -62.25 -28.05 0)
 			(layer "F.Fab")
 			(uuid "17360e7f-a386-475a-8a43-431528fc66e5")
 			(effects
@@ -341,7 +341,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -63.15 -42.25 0)
+			(at -62.25 -42.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "266b45e3-7eea-4967-85ec-16d9212875d3")
@@ -352,7 +352,7 @@
 			)
 		)
 		(property "Description" "One pod's three skin pads: P, bias and N."
-			(at -63.15 -42.25 0)
+			(at -62.25 -42.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "304e6206-850a-4e72-bc94-50734aeafe95")
@@ -367,7 +367,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "b011317c-a663-4dec-aa57-9d94ced6d63f")
+			(uuid "bb3c9e2b-c2cb-4a0a-9908-2debf075fbb3")
 			(effects
 				(font
 					(size 1 1)
@@ -422,14 +422,14 @@
 		(layer "F.Cu")
 		(uuid "36b1555f-7a5e-44b3-8fe7-630243e0bc39")
 		(transform
-			(translate 188.9 55.5)
+			(translate 188 55.5)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Skin electrode triplet: P, bias and N pads, 6.5 mm, 10 mm apart along the arm. Hard gold. The coverlay opening is 6.3 mm, so the film holds each pad edge.")
 		(tags "electrode EMG pad hard gold")
 		(property "Reference" "E16"
-			(at -73.15 -56.45 0)
+			(at -72.25 -56.45 0)
 			(layer "F.Fab")
 			(uuid "384c8c97-ab8d-4c26-a61a-39af503a416a")
 			(effects
@@ -440,7 +440,7 @@
 			)
 		)
 		(property "Value" "Pod 16"
-			(at -73.15 -28.05 0)
+			(at -72.25 -28.05 0)
 			(layer "F.Fab")
 			(uuid "19eda93a-fd52-4b56-846c-44b9e3d71ea9")
 			(effects
@@ -451,7 +451,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -73.15 -42.25 0)
+			(at -72.25 -42.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "392cb231-e59a-444e-a6cd-5514b43c39fd")
@@ -462,7 +462,7 @@
 			)
 		)
 		(property "Description" "One pod's three skin pads: P, bias and N."
-			(at -73.15 -42.25 0)
+			(at -72.25 -42.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "50001bce-d557-4c95-a733-848a86a969da")
@@ -477,7 +477,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "215d66a5-43e8-42d1-bf6d-7d0d78210feb")
+			(uuid "7dd3a373-b021-496b-a3da-7f0af5238272")
 			(effects
 				(font
 					(size 1 1)
@@ -532,14 +532,14 @@
 		(layer "F.Cu")
 		(uuid "3f7ece4b-e4ef-47dc-bef4-c5fe8a2a6cb5")
 		(transform
-			(translate 93.9 55.5)
+			(translate 93 55.5)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Skin electrode triplet: P, bias and N pads, 6.5 mm, 10 mm apart along the arm. Hard gold. The coverlay opening is 6.3 mm, so the film holds each pad edge.")
 		(tags "electrode EMG pad hard gold")
 		(property "Reference" "E6"
-			(at -53.15 -56.45 0)
+			(at -52.25 -56.45 0)
 			(layer "F.Fab")
 			(uuid "08f6c712-d045-4422-9739-bfa7af7b7c0f")
 			(effects
@@ -550,7 +550,7 @@
 			)
 		)
 		(property "Value" "Pod 6"
-			(at -53.15 -28.05 0)
+			(at -52.25 -28.05 0)
 			(layer "F.Fab")
 			(uuid "06e3a76e-a41f-42f0-a351-94613e4127b2")
 			(effects
@@ -561,7 +561,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -53.15 -42.25 0)
+			(at -52.25 -42.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "f8b1772c-1aaa-4bc4-a9c6-1ea93d68395a")
@@ -572,7 +572,7 @@
 			)
 		)
 		(property "Description" "One pod's three skin pads: P, bias and N."
-			(at -53.15 -42.25 0)
+			(at -52.25 -42.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "07569337-710a-4a57-8c14-1fe99674ed26")
@@ -587,7 +587,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "02e757ff-6b9c-48f9-9ff2-b6ce68575707")
+			(uuid "1f1977d8-5054-4361-8c00-04eedcdc5ee2")
 			(effects
 				(font
 					(size 1 1)
@@ -642,14 +642,14 @@
 		(layer "F.Cu")
 		(uuid "4fb04a9a-a788-43eb-83c8-79e8effe6f2c")
 		(transform
-			(translate 179.4 55.5)
+			(translate 178.5 55.5)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Skin electrode triplet: P, bias and N pads, 6.5 mm, 10 mm apart along the arm. Hard gold. The coverlay opening is 6.3 mm, so the film holds each pad edge.")
 		(tags "electrode EMG pad hard gold")
 		(property "Reference" "E15"
-			(at -71.15 -56.45 0)
+			(at -70.25 -56.45 0)
 			(layer "F.Fab")
 			(uuid "3a9a70c8-cf69-4767-842a-7baacf0bb20a")
 			(effects
@@ -660,7 +660,7 @@
 			)
 		)
 		(property "Value" "Pod 15"
-			(at -71.15 -28.05 0)
+			(at -70.25 -28.05 0)
 			(layer "F.Fab")
 			(uuid "6f6d86a5-1b3a-4321-adb5-9b10547ce7e5")
 			(effects
@@ -671,7 +671,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -71.15 -42.25 0)
+			(at -70.25 -42.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "4a30aa8a-8d5d-4b75-b110-9d8e139532e8")
@@ -682,7 +682,7 @@
 			)
 		)
 		(property "Description" "One pod's three skin pads: P, bias and N."
-			(at -71.15 -42.25 0)
+			(at -70.25 -42.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "c8d6d60f-c82e-471d-8413-fabe33032927")
@@ -697,7 +697,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "9f9123aa-35c9-4739-8429-7d3ffcd45127")
+			(uuid "1eb53c66-bc1e-4ac4-bb44-816b7f80fb31")
 			(effects
 				(font
 					(size 1 1)
@@ -752,14 +752,14 @@
 		(layer "F.Cu")
 		(uuid "5209a0a4-e038-4774-9b89-2681777c12d4")
 		(transform
-			(translate 46.4 55.5)
+			(translate 45.5 55.5)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Skin electrode triplet: P, bias and N pads, 6.5 mm, 10 mm apart along the arm. Hard gold. The coverlay opening is 6.3 mm, so the film holds each pad edge.")
 		(tags "electrode EMG pad hard gold")
 		(property "Reference" "E1"
-			(at -43.15 -56.45 0)
+			(at -42.25 -56.45 0)
 			(layer "F.Fab")
 			(uuid "400821f6-5400-4a78-8279-4bdc4412785c")
 			(effects
@@ -770,7 +770,7 @@
 			)
 		)
 		(property "Value" "Pod 1"
-			(at -43.15 -28.05 0)
+			(at -42.25 -28.05 0)
 			(layer "F.Fab")
 			(uuid "0ea4a4f6-711e-49e4-a3a6-b1dad56608e1")
 			(effects
@@ -781,7 +781,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -43.15 -42.25 0)
+			(at -42.25 -42.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "988d7942-cfe3-4d28-98f7-aac79b66db55")
@@ -792,7 +792,7 @@
 			)
 		)
 		(property "Description" "One pod's three skin pads: P, bias and N."
-			(at -43.15 -42.25 0)
+			(at -42.25 -42.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "73618f57-c122-4fc0-b372-b6d1b9771ee6")
@@ -807,7 +807,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "d02b7e80-fc49-40e1-b9ee-f43ba94d36ae")
+			(uuid "bac2655a-57fc-4de8-b67b-3190163dfafe")
 			(effects
 				(font
 					(size 1 1)
@@ -862,14 +862,14 @@
 		(layer "F.Cu")
 		(uuid "54542620-5762-47db-8cae-250366cd6bdc")
 		(transform
-			(translate 65.4 55.5)
+			(translate 64.5 55.5)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Skin electrode triplet: P, bias and N pads, 6.5 mm, 10 mm apart along the arm. Hard gold. The coverlay opening is 6.3 mm, so the film holds each pad edge.")
 		(tags "electrode EMG pad hard gold")
 		(property "Reference" "E3"
-			(at -47.15 -56.45 0)
+			(at -46.25 -56.45 0)
 			(layer "F.Fab")
 			(uuid "700c9d80-ba1a-4dd8-aa91-50bd71251042")
 			(effects
@@ -880,7 +880,7 @@
 			)
 		)
 		(property "Value" "Pod 3"
-			(at -47.15 -28.05 0)
+			(at -46.25 -28.05 0)
 			(layer "F.Fab")
 			(uuid "e60ce9d5-7a8d-4383-8b46-79e25bbfd952")
 			(effects
@@ -891,7 +891,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -47.15 -42.25 0)
+			(at -46.25 -42.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "93115513-c3ec-4160-81f2-8d41c7c050a9")
@@ -902,7 +902,7 @@
 			)
 		)
 		(property "Description" "One pod's three skin pads: P, bias and N."
-			(at -47.15 -42.25 0)
+			(at -46.25 -42.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d16f1eb9-9e0a-4ecf-98cd-6f656f90a634")
@@ -917,7 +917,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "7811c247-48fa-4fe3-a131-b712e542ddb1")
+			(uuid "95d94785-c230-438c-acbf-31a1b9ead092")
 			(effects
 				(font
 					(size 1 1)
@@ -972,14 +972,14 @@
 		(layer "F.Cu")
 		(uuid "61884148-99af-4e7f-bde9-0b4097abb6ce")
 		(transform
-			(translate 122.4 55.5)
+			(translate 121.5 55.5)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Skin electrode triplet: P, bias and N pads, 6.5 mm, 10 mm apart along the arm. Hard gold. The coverlay opening is 6.3 mm, so the film holds each pad edge.")
 		(tags "electrode EMG pad hard gold")
 		(property "Reference" "E9"
-			(at -59.15 -56.45 0)
+			(at -58.25 -56.45 0)
 			(layer "F.Fab")
 			(uuid "0e160500-088c-444b-bd38-4cd5f9930c2c")
 			(effects
@@ -990,7 +990,7 @@
 			)
 		)
 		(property "Value" "Pod 9"
-			(at -59.15 -28.05 0)
+			(at -58.25 -28.05 0)
 			(layer "F.Fab")
 			(uuid "f22cd59c-a328-4ccd-aad7-e18a0af981ab")
 			(effects
@@ -1001,7 +1001,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -59.15 -42.25 0)
+			(at -58.25 -42.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "41f8af5a-2d7e-461e-a8a8-8cb309af3614")
@@ -1012,7 +1012,7 @@
 			)
 		)
 		(property "Description" "One pod's three skin pads: P, bias and N."
-			(at -59.15 -42.25 0)
+			(at -58.25 -42.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "04282d73-7e6d-4b43-b876-83a7769f3c11")
@@ -1027,7 +1027,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "b390133d-77d5-423d-ab4d-13dd819ea02f")
+			(uuid "46f45a1a-fe0d-4415-843e-e29fe212b69f")
 			(effects
 				(font
 					(size 1 1)
@@ -1082,14 +1082,14 @@
 		(layer "F.Cu")
 		(uuid "6310e6d6-74e0-4cfa-b359-33d5bd96d37b")
 		(transform
-			(translate 150.9 55.5)
+			(translate 150 55.5)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Skin electrode triplet: P, bias and N pads, 6.5 mm, 10 mm apart along the arm. Hard gold. The coverlay opening is 6.3 mm, so the film holds each pad edge.")
 		(tags "electrode EMG pad hard gold")
 		(property "Reference" "E12"
-			(at -65.15 -56.45 0)
+			(at -64.25 -56.45 0)
 			(layer "F.Fab")
 			(uuid "262e0352-59d8-4854-ba5d-a8ffbdc2a1f2")
 			(effects
@@ -1100,7 +1100,7 @@
 			)
 		)
 		(property "Value" "Pod 12"
-			(at -65.15 -28.05 0)
+			(at -64.25 -28.05 0)
 			(layer "F.Fab")
 			(uuid "49164f30-1f9f-4990-af57-1c8da6ec2932")
 			(effects
@@ -1111,7 +1111,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -65.15 -42.25 0)
+			(at -64.25 -42.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d0f7f632-0f98-4a63-b2c7-2bc313ac4161")
@@ -1122,7 +1122,7 @@
 			)
 		)
 		(property "Description" "One pod's three skin pads: P, bias and N."
-			(at -65.15 -42.25 0)
+			(at -64.25 -42.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "957320a1-18de-4800-9cd8-0d973619f97d")
@@ -1137,7 +1137,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "55ab6683-39e7-48ce-9f8d-6d23812c20cc")
+			(uuid "ae4b3afe-d33d-44c0-aa66-e4b77b9f084b")
 			(effects
 				(font
 					(size 1 1)
@@ -1192,14 +1192,14 @@
 		(layer "F.Cu")
 		(uuid "7176a861-989e-4dca-9564-6729af4a8323")
 		(transform
-			(translate 74.9 55.5)
+			(translate 74 55.5)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Skin electrode triplet: P, bias and N pads, 6.5 mm, 10 mm apart along the arm. Hard gold. The coverlay opening is 6.3 mm, so the film holds each pad edge.")
 		(tags "electrode EMG pad hard gold")
 		(property "Reference" "E4"
-			(at -49.15 -56.45 0)
+			(at -48.25 -56.45 0)
 			(layer "F.Fab")
 			(uuid "6c8dfdf6-7fdd-4799-bb82-fcb30185dcd4")
 			(effects
@@ -1210,7 +1210,7 @@
 			)
 		)
 		(property "Value" "Pod 4"
-			(at -49.15 -28.05 0)
+			(at -48.25 -28.05 0)
 			(layer "F.Fab")
 			(uuid "4d3e0846-1677-4374-aa4a-ad9b7323d54e")
 			(effects
@@ -1221,7 +1221,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -49.15 -42.25 0)
+			(at -48.25 -42.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "f7296ff9-6b9c-4374-82d9-bd1a390c6c0d")
@@ -1232,7 +1232,7 @@
 			)
 		)
 		(property "Description" "One pod's three skin pads: P, bias and N."
-			(at -49.15 -42.25 0)
+			(at -48.25 -42.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "1a21178f-7fa7-47d5-8f07-8e458ae2ce5c")
@@ -1247,7 +1247,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "ca60c474-fb3e-414a-909a-b828d2f2946f")
+			(uuid "4c04fd96-a58b-4f82-b358-daadbf348435")
 			(effects
 				(font
 					(size 1 1)
@@ -1302,14 +1302,14 @@
 		(layer "F.Cu")
 		(uuid "781cef80-7dd1-4fcc-bb53-80d5d973da18")
 		(transform
-			(translate 84.4 55.5)
+			(translate 83.5 55.5)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Skin electrode triplet: P, bias and N pads, 6.5 mm, 10 mm apart along the arm. Hard gold. The coverlay opening is 6.3 mm, so the film holds each pad edge.")
 		(tags "electrode EMG pad hard gold")
 		(property "Reference" "E5"
-			(at -51.15 -56.45 0)
+			(at -50.25 -56.45 0)
 			(layer "F.Fab")
 			(uuid "9f63abab-5cb2-453c-a0cd-0c5a9b96bf83")
 			(effects
@@ -1320,7 +1320,7 @@
 			)
 		)
 		(property "Value" "Pod 5"
-			(at -51.15 -28.05 0)
+			(at -50.25 -28.05 0)
 			(layer "F.Fab")
 			(uuid "c154df73-9ba0-4590-a682-100d4b8f327a")
 			(effects
@@ -1331,7 +1331,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -51.15 -42.25 0)
+			(at -50.25 -42.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "fe28ee6e-77fe-485d-8661-42bb7d2533a8")
@@ -1342,7 +1342,7 @@
 			)
 		)
 		(property "Description" "One pod's three skin pads: P, bias and N."
-			(at -51.15 -42.25 0)
+			(at -50.25 -42.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "2235d9b2-3b2e-4eb8-a24a-295f99854f6c")
@@ -1357,7 +1357,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "380d2f97-b08b-405d-a42c-c69c2d0ca53a")
+			(uuid "dd554681-9cf8-47e9-a2fa-87dc311a30fc")
 			(effects
 				(font
 					(size 1 1)
@@ -1412,14 +1412,14 @@
 		(layer "F.Cu")
 		(uuid "79b5c1fc-2fc8-43b5-80d3-63d132891c0a")
 		(transform
-			(translate 131.9 50.5)
+			(translate 131 50.5)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Seven solder lands, 0.5 x 0.9 mm at 0.8 mm pitch, on the face away from the skin, for a pod sensor board.")
 		(tags "pod sensor land flex")
 		(property "Reference" "TB10"
-			(at -125.5 -24.15 0)
+			(at -124.6 -24.15 0)
 			(layer "F.Fab")
 			(uuid "bd134b55-4586-423b-977e-eb8de9ead329")
 			(effects
@@ -1430,7 +1430,7 @@
 			)
 		)
 		(property "Value" "Pod 10: BMP581 board"
-			(at -125.5 -20.95 0)
+			(at -124.6 -20.95 0)
 			(layer "F.Fab")
 			(uuid "c67ed89b-8fd1-4273-8530-ae5a9d07c7b6")
 			(effects
@@ -1441,7 +1441,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -125.5 -22.55 0)
+			(at -124.6 -22.55 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "c682aefd-820d-4aab-ae70-3a4f874d6620")
@@ -1452,7 +1452,7 @@
 			)
 		)
 		(property "Description" "Solder lands for a pod sensor board on the SPI pod bus (BMP581 or LIS2DW12)."
-			(at -125.5 -22.55 0)
+			(at -124.6 -22.55 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "447cdf82-5484-414a-b49a-5429014c1371")
@@ -1467,7 +1467,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "1532efc0-2b34-400f-84a0-857c0f23ee1a")
+			(uuid "eede576d-dc52-41ce-8189-f86fe5de9979")
 			(effects
 				(font
 					(size 1 1)
@@ -1562,14 +1562,14 @@
 		(layer "F.Cu")
 		(uuid "7f503abb-f9ce-4869-ba99-64eca3566115")
 		(transform
-			(translate 160.4 55.5)
+			(translate 159.5 55.5)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Skin electrode triplet: P, bias and N pads, 6.5 mm, 10 mm apart along the arm. Hard gold. The coverlay opening is 6.3 mm, so the film holds each pad edge.")
 		(tags "electrode EMG pad hard gold")
 		(property "Reference" "E13"
-			(at -67.15 -56.45 0)
+			(at -66.25 -56.45 0)
 			(layer "F.Fab")
 			(uuid "ed31cdf9-6ac8-46ed-94e4-742507daa9d7")
 			(effects
@@ -1580,7 +1580,7 @@
 			)
 		)
 		(property "Value" "Pod 13"
-			(at -67.15 -28.05 0)
+			(at -66.25 -28.05 0)
 			(layer "F.Fab")
 			(uuid "05e099ed-1320-49fb-9bb1-d989d5d379fb")
 			(effects
@@ -1591,7 +1591,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -67.15 -42.25 0)
+			(at -66.25 -42.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "2decf272-9a12-4306-bfd8-3ab1f1e7022c")
@@ -1602,7 +1602,7 @@
 			)
 		)
 		(property "Description" "One pod's three skin pads: P, bias and N."
-			(at -67.15 -42.25 0)
+			(at -66.25 -42.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "0ce1111c-20ef-4e0a-99e0-57d4134eebf1")
@@ -1617,7 +1617,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "cca746e4-981e-4309-bccf-4cfd3474a4ce")
+			(uuid "7f5fd500-6867-406e-815a-bd5a5e4ce53b")
 			(effects
 				(font
 					(size 1 1)
@@ -2318,14 +2318,14 @@
 		(layer "F.Cu")
 		(uuid "993ca5e2-2720-4037-844f-232b46a88a54")
 		(transform
-			(translate 169.9 50.5)
+			(translate 169 50.5)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Seven solder lands, 0.5 x 0.9 mm at 0.8 mm pitch, on the face away from the skin, for a pod sensor board.")
 		(tags "pod sensor land flex")
 		(property "Reference" "TB14"
-			(at -163.5 -16.55 0)
+			(at -162.6 -16.55 0)
 			(layer "F.Fab")
 			(uuid "0c6d513f-8c34-41b7-b60a-30b3695a94fe")
 			(effects
@@ -2336,7 +2336,7 @@
 			)
 		)
 		(property "Value" "Pod 14: BMP581 board"
-			(at -163.5 -13.35 0)
+			(at -162.6 -13.35 0)
 			(layer "F.Fab")
 			(uuid "0a378860-861b-48fa-856e-22c068ce5890")
 			(effects
@@ -2347,7 +2347,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -163.5 -14.95 0)
+			(at -162.6 -14.95 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "a5e112d5-4681-4cd3-a7bb-e670663b6e62")
@@ -2358,7 +2358,7 @@
 			)
 		)
 		(property "Description" "Solder lands for a pod sensor board on the SPI pod bus (BMP581 or LIS2DW12)."
-			(at -163.5 -14.95 0)
+			(at -162.6 -14.95 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "c7fd15ba-e50e-427d-9230-5ae0fde7ceab")
@@ -2373,7 +2373,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "e8151201-29bd-4336-a7b4-1aa14b06200c")
+			(uuid "c5661496-0b33-4afd-817f-6a7af64a2b95")
 			(effects
 				(font
 					(size 1 1)
@@ -2468,14 +2468,14 @@
 		(layer "F.Cu")
 		(uuid "a4212247-29a0-402f-8cd5-50c5a173dd7c")
 		(transform
-			(translate 112.9 55.5)
+			(translate 112 55.5)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Skin electrode triplet: P, bias and N pads, 6.5 mm, 10 mm apart along the arm. Hard gold. The coverlay opening is 6.3 mm, so the film holds each pad edge.")
 		(tags "electrode EMG pad hard gold")
 		(property "Reference" "E8"
-			(at -57.15 -56.45 0)
+			(at -56.25 -56.45 0)
 			(layer "F.Fab")
 			(uuid "bf7fcff5-235d-44ab-9c5c-8c73127bf444")
 			(effects
@@ -2486,7 +2486,7 @@
 			)
 		)
 		(property "Value" "Pod 8"
-			(at -57.15 -28.05 0)
+			(at -56.25 -28.05 0)
 			(layer "F.Fab")
 			(uuid "4e425c17-cc46-4be5-b8a5-dc326d8572b4")
 			(effects
@@ -2497,7 +2497,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -57.15 -42.25 0)
+			(at -56.25 -42.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "103a3af5-adec-4fa6-85ee-da3d650ecd0c")
@@ -2508,7 +2508,7 @@
 			)
 		)
 		(property "Description" "One pod's three skin pads: P, bias and N."
-			(at -57.15 -42.25 0)
+			(at -56.25 -42.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "90069fae-72c9-491d-858c-45e3235579c6")
@@ -2523,7 +2523,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "e0ecfdd6-2334-404d-a26d-fa4206dba3ca")
+			(uuid "d6958eba-76cd-4109-9780-a3c4b0e0eb4f")
 			(effects
 				(font
 					(size 1 1)
@@ -2578,14 +2578,14 @@
 		(layer "F.Cu")
 		(uuid "a53c6b4c-7558-44f3-abd0-f629c7d69333")
 		(transform
-			(translate 55.9 55.5)
+			(translate 55 55.5)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Skin electrode triplet: P, bias and N pads, 6.5 mm, 10 mm apart along the arm. Hard gold. The coverlay opening is 6.3 mm, so the film holds each pad edge.")
 		(tags "electrode EMG pad hard gold")
 		(property "Reference" "E2"
-			(at -45.15 -56.45 0)
+			(at -44.25 -56.45 0)
 			(layer "F.Fab")
 			(uuid "c1f33cc3-c26a-4846-8b0d-33edea5a224c")
 			(effects
@@ -2596,7 +2596,7 @@
 			)
 		)
 		(property "Value" "Pod 2"
-			(at -45.15 -28.05 0)
+			(at -44.25 -28.05 0)
 			(layer "F.Fab")
 			(uuid "9101d402-f023-4894-8960-7818ba7f35ee")
 			(effects
@@ -2607,7 +2607,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -45.15 -42.25 0)
+			(at -44.25 -42.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "f04b7449-072b-4b12-a45e-7a9936858eab")
@@ -2618,7 +2618,7 @@
 			)
 		)
 		(property "Description" "One pod's three skin pads: P, bias and N."
-			(at -45.15 -42.25 0)
+			(at -44.25 -42.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "3802f40c-e1be-492d-9739-0df172d91028")
@@ -2633,7 +2633,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "b10b911b-ce6b-4cc8-9311-9ff9e11bdaf6")
+			(uuid "8ceda266-57f0-4322-bda2-c9ae3fac0b18")
 			(effects
 				(font
 					(size 1 1)
@@ -2688,14 +2688,14 @@
 		(layer "F.Cu")
 		(uuid "a58c7520-6418-41ee-94ac-becf651a444c")
 		(transform
-			(translate 150.9 50.5)
+			(translate 150 50.5)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Seven solder lands, 0.5 x 0.9 mm at 0.8 mm pitch, on the face away from the skin, for a pod sensor board.")
 		(tags "pod sensor land flex")
 		(property "Reference" "TB12"
-			(at -144.5 -20.35 0)
+			(at -143.6 -20.35 0)
 			(layer "F.Fab")
 			(uuid "3ee57bf3-b934-46af-bb95-097195a9fdb5")
 			(effects
@@ -2706,7 +2706,7 @@
 			)
 		)
 		(property "Value" "Pod 12: BMP581 board"
-			(at -144.5 -17.15 0)
+			(at -143.6 -17.15 0)
 			(layer "F.Fab")
 			(uuid "6209a9ee-bac7-46db-8f40-511c7ed09004")
 			(effects
@@ -2717,7 +2717,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -144.5 -18.75 0)
+			(at -143.6 -18.75 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "3215a6f1-b0d9-4b2c-92a0-e3e90f362595")
@@ -2728,7 +2728,7 @@
 			)
 		)
 		(property "Description" "Solder lands for a pod sensor board on the SPI pod bus (BMP581 or LIS2DW12)."
-			(at -144.5 -18.75 0)
+			(at -143.6 -18.75 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "40922889-6054-4704-9f2b-a66c8e846693")
@@ -2743,7 +2743,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "dac02f2c-15e4-4f71-9554-9d9b3d6a3268")
+			(uuid "9b74bcd3-f879-475b-866c-71c4f16f3fec")
 			(effects
 				(font
 					(size 1 1)
@@ -2838,14 +2838,14 @@
 		(layer "F.Cu")
 		(uuid "a739be2e-17a3-461c-8401-e3db3a4e92b8")
 		(transform
-			(translate 141.4 50.5)
+			(translate 140.5 50.5)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Seven solder lands, 0.5 x 0.9 mm at 0.8 mm pitch, on the face away from the skin, for a pod sensor board.")
 		(tags "pod sensor land flex")
 		(property "Reference" "TB11"
-			(at -135 -22.25 0)
+			(at -134.1 -22.25 0)
 			(layer "F.Fab")
 			(uuid "1e4d8817-3f8c-4dca-9514-f96282a6ffdd")
 			(effects
@@ -2856,7 +2856,7 @@
 			)
 		)
 		(property "Value" "Pod 11: LIS2DW12 board"
-			(at -135 -19.05 0)
+			(at -134.1 -19.05 0)
 			(layer "F.Fab")
 			(uuid "e05567ad-7746-4b46-89f4-1c795cb52f85")
 			(effects
@@ -2867,7 +2867,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -135 -20.65 0)
+			(at -134.1 -20.65 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "357cd0d5-88d2-4fb5-9907-49b3af595371")
@@ -2878,7 +2878,7 @@
 			)
 		)
 		(property "Description" "Solder lands for a pod sensor board on the SPI pod bus (BMP581 or LIS2DW12)."
-			(at -135 -20.65 0)
+			(at -134.1 -20.65 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "ee3feb81-36ae-49b1-a2ad-e2de4b8f086f")
@@ -2893,7 +2893,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "ff5a69a4-c27c-4787-b3ec-2d404b61cdb9")
+			(uuid "257483ad-d9c2-40c3-8742-aea0c45b25ad")
 			(effects
 				(font
 					(size 1 1)
@@ -2988,14 +2988,14 @@
 		(layer "F.Cu")
 		(uuid "bd25c1a7-e170-4491-a487-88e5b6a12d6c")
 		(transform
-			(translate 188.9 50.5)
+			(translate 188 50.5)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Seven solder lands, 0.5 x 0.9 mm at 0.8 mm pitch, on the face away from the skin, for a pod sensor board.")
 		(tags "pod sensor land flex")
 		(property "Reference" "TB16"
-			(at -182.5 -12.75 0)
+			(at -181.6 -12.75 0)
 			(layer "F.Fab")
 			(uuid "aa05c6f0-b7aa-4e5f-9832-fce867992bb0")
 			(effects
@@ -3006,7 +3006,7 @@
 			)
 		)
 		(property "Value" "Pod 16: BMP581 board"
-			(at -182.5 -9.55 0)
+			(at -181.6 -9.55 0)
 			(layer "F.Fab")
 			(uuid "186eb70d-ed4c-4e3a-926a-62ea45fa0325")
 			(effects
@@ -3017,7 +3017,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -182.5 -11.15 0)
+			(at -181.6 -11.15 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "62884ffc-4d32-46e7-ba92-05861767ca3f")
@@ -3028,7 +3028,7 @@
 			)
 		)
 		(property "Description" "Solder lands for a pod sensor board on the SPI pod bus (BMP581 or LIS2DW12)."
-			(at -182.5 -11.15 0)
+			(at -181.6 -11.15 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b69ad7e4-3a73-47dc-bd12-6adb0a3f597b")
@@ -3043,7 +3043,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "10628282-951e-4a75-ac2a-b9b4a2c88001")
+			(uuid "c90bd92b-feab-4988-aebe-71d3b437d5ba")
 			(effects
 				(font
 					(size 1 1)
@@ -3138,14 +3138,14 @@
 		(layer "F.Cu")
 		(uuid "e214e719-de38-47ae-9fd0-f4825d472855")
 		(transform
-			(translate 160.4 50.5)
+			(translate 159.5 50.5)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Seven solder lands, 0.5 x 0.9 mm at 0.8 mm pitch, on the face away from the skin, for a pod sensor board.")
 		(tags "pod sensor land flex")
 		(property "Reference" "TB13"
-			(at -154 -18.45 0)
+			(at -153.1 -18.45 0)
 			(layer "F.Fab")
 			(uuid "bbab0a44-59f8-46c8-a620-1fea70f3774e")
 			(effects
@@ -3156,7 +3156,7 @@
 			)
 		)
 		(property "Value" "Pod 13: MAXM86161 board"
-			(at -154 -15.25 0)
+			(at -153.1 -15.25 0)
 			(layer "F.Fab")
 			(uuid "a599832f-608d-48b8-9f2a-211e5dca637a")
 			(effects
@@ -3167,7 +3167,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -154 -16.85 0)
+			(at -153.1 -16.85 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b9f9cb37-86a5-4910-aba7-8462409869a4")
@@ -3178,7 +3178,7 @@
 			)
 		)
 		(property "Description" "Solder lands for the optical pod board (MAXM86161, I2C)."
-			(at -154 -16.85 0)
+			(at -153.1 -16.85 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "1b7b2ed1-3748-4335-ab61-aab36a16a0a4")
@@ -3193,7 +3193,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "e34b7827-ce46-4e51-aba2-6bbf693d43ed")
+			(uuid "5c18ca3a-e6f6-4d7c-8689-8161877cdcd9")
 			(effects
 				(font
 					(size 1 1)
@@ -3288,14 +3288,14 @@
 		(layer "F.Cu")
 		(uuid "e505c381-de22-4136-83a2-1a2dde387a32")
 		(transform
-			(translate 131.9 55.5)
+			(translate 131 55.5)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Skin electrode triplet: P, bias and N pads, 6.5 mm, 10 mm apart along the arm. Hard gold. The coverlay opening is 6.3 mm, so the film holds each pad edge.")
 		(tags "electrode EMG pad hard gold")
 		(property "Reference" "E10"
-			(at -61.15 -56.45 0)
+			(at -60.25 -56.45 0)
 			(layer "F.Fab")
 			(uuid "ffcafeb8-33e9-4e1e-a5cb-2cfaed52a4e1")
 			(effects
@@ -3306,7 +3306,7 @@
 			)
 		)
 		(property "Value" "Pod 10"
-			(at -61.15 -28.05 0)
+			(at -60.25 -28.05 0)
 			(layer "F.Fab")
 			(uuid "713ea1d8-c7e0-4ea1-8a6f-0227c47526b0")
 			(effects
@@ -3317,7 +3317,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -61.15 -42.25 0)
+			(at -60.25 -42.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "916e2791-fa80-4755-a0e3-e3e119d39660")
@@ -3328,7 +3328,7 @@
 			)
 		)
 		(property "Description" "One pod's three skin pads: P, bias and N."
-			(at -61.15 -42.25 0)
+			(at -60.25 -42.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "c8e7dc13-697e-4265-9f88-80e4cd000355")
@@ -3343,7 +3343,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "17786215-5b5e-4046-922d-c100251dbd79")
+			(uuid "7f514840-dba2-4adc-bea6-e722f565c670")
 			(effects
 				(font
 					(size 1 1)
@@ -3398,14 +3398,14 @@
 		(layer "F.Cu")
 		(uuid "eb0d2774-beaa-4430-90bc-547362dd4123")
 		(transform
-			(translate 169.9 55.5)
+			(translate 169 55.5)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Skin electrode triplet: P, bias and N pads, 6.5 mm, 10 mm apart along the arm. Hard gold. The coverlay opening is 6.3 mm, so the film holds each pad edge.")
 		(tags "electrode EMG pad hard gold")
 		(property "Reference" "E14"
-			(at -69.15 -56.45 0)
+			(at -68.25 -56.45 0)
 			(layer "F.Fab")
 			(uuid "b93f981d-8d54-43ed-b4c0-d5ceef273ff9")
 			(effects
@@ -3416,7 +3416,7 @@
 			)
 		)
 		(property "Value" "Pod 14"
-			(at -69.15 -28.05 0)
+			(at -68.25 -28.05 0)
 			(layer "F.Fab")
 			(uuid "aa041e54-c61b-4da7-84a9-17248f2bfe7b")
 			(effects
@@ -3427,7 +3427,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -69.15 -42.25 0)
+			(at -68.25 -42.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "1b985b14-4640-4904-9448-72847466f633")
@@ -3438,7 +3438,7 @@
 			)
 		)
 		(property "Description" "One pod's three skin pads: P, bias and N."
-			(at -69.15 -42.25 0)
+			(at -68.25 -42.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "7bec32e4-0693-404a-9c04-873bdc1faa9b")
@@ -3453,7 +3453,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "4daac70f-fee3-40a6-8e6a-f7dfbfbbf19e")
+			(uuid "c4b4107f-ff09-4415-94b6-95065f995d5a")
 			(effects
 				(font
 					(size 1 1)
@@ -3508,14 +3508,14 @@
 		(layer "F.Cu")
 		(uuid "fa4b9475-8ab7-483f-9a30-78bf6daad51c")
 		(transform
-			(translate 103.4 55.5)
+			(translate 102.5 55.5)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Skin electrode triplet: P, bias and N pads, 6.5 mm, 10 mm apart along the arm. Hard gold. The coverlay opening is 6.3 mm, so the film holds each pad edge.")
 		(tags "electrode EMG pad hard gold")
 		(property "Reference" "E7"
-			(at -55.15 -56.45 0)
+			(at -54.25 -56.45 0)
 			(layer "F.Fab")
 			(uuid "f870f7e1-e02c-4712-b7a3-77ced5389d5f")
 			(effects
@@ -3526,7 +3526,7 @@
 			)
 		)
 		(property "Value" "Pod 7"
-			(at -55.15 -28.05 0)
+			(at -54.25 -28.05 0)
 			(layer "F.Fab")
 			(uuid "9906ec31-dcbd-4f19-84f3-877fa8bbed51")
 			(effects
@@ -3537,7 +3537,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -55.15 -42.25 0)
+			(at -54.25 -42.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "182c5814-8f7f-4293-964a-6ec3deae8466")
@@ -3548,7 +3548,7 @@
 			)
 		)
 		(property "Description" "One pod's three skin pads: P, bias and N."
-			(at -55.15 -42.25 0)
+			(at -54.25 -42.25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "f409ade5-8dad-4a98-93d1-ca1088d083a6")
@@ -3563,7 +3563,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "5aa8c08f-352d-4808-80ea-461541e3b06c")
+			(uuid "b309e7ed-bacd-4f93-9bf3-f105a3acfee4")
 			(effects
 				(font
 					(size 1 1)
@@ -3616,14 +3616,14 @@
 	)
 	(gr_poly
 		(pts
-			(xy 20.2 69.3) (xy 29.333 69.3) (xy 29.466 69.306) (xy 42.806 70.496) (xy 42.894 70.5) (xy 59.156 70.5)
-			(xy 59.393 70.471) (xy 59.617 70.387) (xy 61.63 69.34) (xy 61.909 69.236) (xy 62.204 69.2) (xy 106.596 69.2)
-			(xy 106.891 69.236) (xy 107.17 69.34) (xy 109.183 70.387) (xy 109.407 70.471) (xy 109.644 70.5) (xy 192.4 70.5)
-			(xy 192.595 70.481) (xy 192.783 70.424) (xy 192.956 70.332) (xy 193.107 70.207) (xy 193.232 70.056)
-			(xy 193.324 69.883) (xy 193.381 69.695) (xy 193.4 69.5) (xy 193.4 41.5) (xy 193.381 41.305) (xy 193.324 41.117)
-			(xy 193.232 40.944) (xy 193.107 40.793) (xy 192.956 40.668) (xy 192.783 40.576) (xy 192.595 40.519)
-			(xy 192.4 40.5) (xy 43.186 40.5) (xy 42.972 40.523) (xy 42.767 40.592) (xy 42.582 40.703) (xy 29.711 50.464)
-			(xy 29.48 50.603) (xy 29.277 50.671) (xy 29.01 50.7) (xy 20.2 50.7) (xy 20.148 50.707) (xy 20.1 50.727)
+			(xy 20.2 69.3) (xy 28.433 69.3) (xy 28.566 69.306) (xy 41.906 70.496) (xy 41.994 70.5) (xy 58.256 70.5)
+			(xy 58.493 70.471) (xy 58.717 70.387) (xy 60.73 69.34) (xy 61.009 69.236) (xy 61.304 69.2) (xy 105.696 69.2)
+			(xy 105.991 69.236) (xy 106.27 69.34) (xy 108.283 70.387) (xy 108.507 70.471) (xy 108.744 70.5) (xy 191.5 70.5)
+			(xy 191.695 70.481) (xy 191.883 70.424) (xy 192.056 70.332) (xy 192.207 70.207) (xy 192.332 70.056)
+			(xy 192.424 69.883) (xy 192.481 69.695) (xy 192.5 69.5) (xy 192.5 41.5) (xy 192.481 41.305) (xy 192.424 41.117)
+			(xy 192.332 40.944) (xy 192.207 40.793) (xy 192.056 40.668) (xy 191.883 40.576) (xy 191.695 40.519)
+			(xy 191.5 40.5) (xy 42.286 40.5) (xy 42.072 40.523) (xy 41.867 40.592) (xy 41.682 40.703) (xy 28.811 50.464)
+			(xy 28.58 50.603) (xy 28.377 50.671) (xy 28.11 50.7) (xy 20.2 50.7) (xy 20.148 50.707) (xy 20.1 50.727)
 			(xy 20.059 50.759) (xy 20.027 50.8) (xy 20.007 50.848) (xy 20 50.9) (xy 20 69.1) (xy 20.007 69.152)
 			(xy 20.027 69.2) (xy 20.059 69.241) (xy 20.1 69.273) (xy 20.148 69.293)
 		)
@@ -3633,7 +3633,7 @@
 		)
 		(fill no)
 		(layer "Edge.Cuts")
-		(uuid "bea707ac-e3d6-4909-9e2f-a3a8f08e5942")
+		(uuid "d596445c-6281-452e-bac7-343899660cd6")
 	)
 	(embedded_fonts no)
 )
