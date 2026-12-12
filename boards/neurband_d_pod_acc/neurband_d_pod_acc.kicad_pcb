@@ -130,14 +130,14 @@
 		(layer "F.Cu")
 		(uuid "185b9d4a-e056-4f98-ab08-2ede05eb1e9f")
 		(transform
-			(translate 104.4 100.8)
+			(translate 104.6 100.75)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "SOT-883, https://assets.nexperia.com/documents/outline-drawing/SOT883.pdf")
 		(tags "SOT-883")
 		(property "Reference" "Q1"
-			(at -98.21 -95.995 0)
+			(at -98.41 -95.945 0)
 			(layer "F.SilkS")
 			(uuid "7fb0d9db-2b15-49aa-8610-f7a8bdf51d5c")
 			(effects
@@ -148,7 +148,7 @@
 			)
 		)
 		(property "Value" "PMZB290UNE2"
-			(at -98.21 -92.185 0)
+			(at -98.41 -92.135 0)
 			(layer "F.Fab")
 			(uuid "bcf2c00d-be3a-4d3a-bd89-6abc1a1e051b")
 			(effects
@@ -159,7 +159,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -98.21 -94.09 0)
+			(at -98.41 -94.04 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -172,7 +172,7 @@
 			)
 		)
 		(property "Description" "N-MOSFET transistor, gate/source/drain"
-			(at -98.21 -94.09 0)
+			(at -98.41 -94.04 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -189,7 +189,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "12d3dcf6-1fb0-4ad9-b78d-40ee1706f5c0")
+			(uuid "95756687-192a-4971-a742-37866ab3c930")
 			(effects
 				(font
 					(size 1 1)
@@ -202,7 +202,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "7c33eb31-a87e-4ef4-a8ac-d514aae56b97")
+			(uuid "3371596d-be62-4dcb-9aa5-93e9dd6dda8f")
 			(effects
 				(font
 					(size 1 1)
@@ -215,7 +215,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "a6b4ab9f-38c2-4fae-ae55-89144a45629b")
+			(uuid "10a3bb18-c520-4a49-8009-55a03f4c17a1")
 			(effects
 				(font
 					(size 1 1)
@@ -666,7 +666,7 @@
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "43376069-f009-434c-9caa-8f1221ce517a")
+			(uuid "4971cd59-e4a9-40b9-86fd-7e354ba96efa")
 			(effects
 				(font
 					(size 1 1)
@@ -679,7 +679,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "21945ced-e77c-4a2d-bdd1-d1eae4b59323")
+			(uuid "6fdefed9-a98e-4b11-969d-15d498bee69d")
 			(effects
 				(font
 					(size 1 1)
@@ -692,7 +692,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "404a029f-75c7-40b1-9ea3-b8496268486e")
+			(uuid "35ab0e4c-e428-4478-80c6-694347edcc55")
 			(effects
 				(font
 					(size 1 1)
@@ -705,7 +705,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "47b57e90-cffd-4c57-9299-54b97b4c9d83")
+			(uuid "437413de-cf4a-4d20-87d3-77b6cad1667d")
 			(effects
 				(font
 					(size 1 1)
@@ -813,14 +813,14 @@
 		(layer "F.Cu")
 		(uuid "6df51f9e-a7fd-44cf-ba1f-194d9266cef7")
 		(transform
-			(translate 104.3 101.75)
+			(translate 104.45 101.65)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "Resistor SMD 0201 (0603 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: https://www.vishay.com/docs/20052/crcw0201e3.pdf)")
 		(tags "resistor")
 		(property "Reference" "R1"
-			(at -103.575 -96.675 0)
+			(at -103.725 -96.575 0)
 			(layer "F.SilkS")
 			(uuid "eaca6367-d00a-43a5-8a6a-0bbaa5742ddd")
 			(effects
@@ -831,7 +831,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at -103.575 -94.575 0)
+			(at -103.725 -94.475 0)
 			(layer "F.Fab")
 			(uuid "74f78d1a-16b6-4a27-a8b9-616cab0d9077")
 			(effects
@@ -842,7 +842,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -103.575 -95.625 0)
+			(at -103.725 -95.525 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "7e21cc1f-7358-4425-95c4-b3e1f76574f6")
@@ -853,7 +853,7 @@
 			)
 		)
 		(property "Description" "Resistor, small US symbol"
-			(at -103.575 -95.625 0)
+			(at -103.725 -95.525 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "dc245a3d-33ea-415d-b7ef-715293099015")
@@ -867,7 +867,7 @@
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "feb89a75-c7ee-4312-91c5-93f9bd47e034")
+			(uuid "e68e80aa-9128-4aca-bd93-22b72ecb91a4")
 			(effects
 				(font
 					(size 1 1)
@@ -880,7 +880,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "19299705-23de-41f6-94c8-638572c22da9")
+			(uuid "df2f5c42-805b-466c-83ef-350b051ab4c0")
 			(effects
 				(font
 					(size 1 1)
@@ -893,7 +893,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "5ac90ebe-5818-48f4-9998-dd204b97609c")
+			(uuid "df78c8ae-1cbf-4a77-8742-4e075f3aa6b1")
 			(effects
 				(font
 					(size 1 1)
@@ -906,7 +906,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "264db2dd-0457-4453-9ca6-f1f55a128705")
+			(uuid "3ee5d8eb-55e4-4936-b185-7be5472971ad")
 			(effects
 				(font
 					(size 1 1)
@@ -1008,14 +1008,14 @@
 		(layer "F.Cu")
 		(uuid "7771fead-b630-431d-a884-0d455d839c41")
 		(transform
-			(translate 103.3 100.45)
-			(rotate 0)
+			(translate 103.45 102.45)
+			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "Capacitor SMD 0201 (0603 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: https://www.vishay.com/docs/20052/crcw0201e3.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C2"
-			(at -102.575 -97.125 0)
+			(at 99.125 -102.725 90)
 			(layer "F.SilkS")
 			(uuid "16a9dd2e-c612-40a4-a81d-708b1b43c589")
 			(effects
@@ -1026,7 +1026,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at -102.575 -95.025 0)
+			(at 97.025 -102.725 90)
 			(layer "F.Fab")
 			(uuid "19325c69-5f91-4a60-a07b-9a9e1dc55144")
 			(effects
@@ -1037,7 +1037,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -102.575 -96.075 0)
+			(at 98.075 -102.725 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "bfd00ccd-1f12-471d-b7ad-49bf986f5c3e")
@@ -1048,7 +1048,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
-			(at -102.575 -96.075 0)
+			(at 98.075 -102.725 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b46ff47b-af68-404d-93c5-b444e0cf8d06")
@@ -1059,10 +1059,10 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "0ce30712-76c3-4487-a613-f43b5e86db78")
+			(uuid "907357ba-a394-45ab-b46b-10898aba32c3")
 			(effects
 				(font
 					(size 1 1)
@@ -1071,11 +1071,11 @@
 			)
 		)
 		(property "LCSC" "C76934"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "7d8a30c3-a7f7-4278-869b-53db14b15230")
+			(uuid "346b9e7c-13a0-449b-89d5-14a9d62bfd76")
 			(effects
 				(font
 					(size 1 1)
@@ -1084,11 +1084,11 @@
 			)
 		)
 		(property "MPN" "GRM033R61A104KE15D"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "47f750f6-4e33-4b03-aeb2-16dab02c53e9")
+			(uuid "011395c5-f555-472e-9a54-7d4b032f90fd")
 			(effects
 				(font
 					(size 1 1)
@@ -1097,11 +1097,11 @@
 			)
 		)
 		(property "Manufacturer" "Murata Electronics"
-			(at 0 0 0)
+			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "cb959b2c-654d-43f9-aeb3-0e2b89a38227")
+			(uuid "e207ee36-a61b-46c3-b39d-51e780e12342")
 			(effects
 				(font
 					(size 1 1)
@@ -1144,7 +1144,7 @@
 			(uuid "974080f6-9710-4fc0-a9af-6e11a8798736")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 -0.68 0)
+			(at 0 -0.68 90)
 			(layer "F.Fab")
 			(uuid "437d4575-0df4-480e-9a8e-39aa3c7d9458")
 			(effects
@@ -1155,21 +1155,21 @@
 			)
 		)
 		(pad "" smd roundrect
-			(at -0.345 0)
+			(at -0.345 0 90)
 			(size 0.318 0.36)
 			(layers "F.Paste")
 			(roundrect_rratio 0.25)
 			(uuid "7c377888-3b57-4f38-90c8-b41059b592b9")
 		)
 		(pad "" smd roundrect
-			(at 0.345 0)
+			(at 0.345 0 90)
 			(size 0.318 0.36)
 			(layers "F.Paste")
 			(roundrect_rratio 0.25)
 			(uuid "8526973f-b508-472d-bd35-82634b61195a")
 		)
 		(pad "1" smd roundrect
-			(at -0.32 0)
+			(at -0.32 0 90)
 			(size 0.46 0.4)
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.25)
@@ -1178,7 +1178,7 @@
 			(uuid "482f7d86-6f5e-42e8-be7b-85ddb272a75c")
 		)
 		(pad "2" smd roundrect
-			(at 0.32 0)
+			(at 0.32 0 90)
 			(size 0.46 0.4)
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.25)
@@ -1262,7 +1262,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "438c9a54-c5b2-4718-ac2e-3d0e910522df")
+			(uuid "a6e86854-2e6a-4a94-85c9-84d6adf3b1c8")
 			(effects
 				(font
 					(size 1 1)
@@ -1275,7 +1275,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "899092fb-ed1f-4753-9fd2-2173527a7cb8")
+			(uuid "c681da18-9060-4bcc-8017-3f9315ee5047")
 			(effects
 				(font
 					(size 1 1)
@@ -1288,7 +1288,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "3a49e354-c0db-4ac1-bc8a-3c5081da0044")
+			(uuid "3ec8f538-2071-44f0-b372-163467f8e93d")
 			(effects
 				(font
 					(size 1 1)
@@ -1665,14 +1665,14 @@
 		(layer "F.Cu")
 		(uuid "f03f811e-ece6-4d05-a855-66a1e95fd348")
 		(transform
-			(translate 103.3 101.25)
-			(rotate 90)
+			(translate 103.45 101.05)
+			(rotate -90)
 			(scale 1 1)
 		)
 		(descr "Capacitor SMD 0201 (0603 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: https://www.vishay.com/docs/20052/crcw0201e3.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C1"
-			(at 99.675 -102.575 90)
+			(at -99.475 102.725 270)
 			(layer "F.SilkS")
 			(uuid "bd34c837-a819-4318-9138-f4e1a170e9ff")
 			(effects
@@ -1683,7 +1683,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 97.575 -102.575 90)
+			(at -97.375 102.725 270)
 			(layer "F.Fab")
 			(uuid "77f09549-1579-46a3-ab14-5df200df6f37")
 			(effects
@@ -1694,7 +1694,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 98.625 -102.575 90)
+			(at -98.425 102.725 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d798932c-a38f-4c28-affc-523b7f4122e8")
@@ -1705,7 +1705,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
-			(at 98.625 -102.575 90)
+			(at -98.425 102.725 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "7cc2c907-d485-40bf-b671-acef5271df57")
@@ -1716,10 +1716,10 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "df669f88-5675-4cb0-919d-9661fa8efa8a")
+			(uuid "bfee1624-9405-4c20-aa50-9fc0f87eb7b3")
 			(effects
 				(font
 					(size 1 1)
@@ -1728,11 +1728,11 @@
 			)
 		)
 		(property "LCSC" "C76934"
-			(at 0 0 90)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "822b30ec-5703-4da4-8b55-c3af2fd40f85")
+			(uuid "8428770b-ef04-46ee-9e74-7898c1ef0da3")
 			(effects
 				(font
 					(size 1 1)
@@ -1741,11 +1741,11 @@
 			)
 		)
 		(property "MPN" "GRM033R61A104KE15D"
-			(at 0 0 90)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "ff095dce-b7d9-4a4b-8a1e-8562b4cb2597")
+			(uuid "afdc3430-7834-4411-9ced-7d12a356bc59")
 			(effects
 				(font
 					(size 1 1)
@@ -1754,11 +1754,11 @@
 			)
 		)
 		(property "Manufacturer" "Murata Electronics"
-			(at 0 0 90)
+			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "49a2df04-9b30-4282-a1af-589247987550")
+			(uuid "20cd2ad5-af4e-4968-b759-bc046f1cfa60")
 			(effects
 				(font
 					(size 1 1)
@@ -1801,7 +1801,7 @@
 			(uuid "aaadec03-0bf5-4a06-91b9-f7b42d01ef42")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 -0.68 90)
+			(at 0 -0.68 270)
 			(layer "F.Fab")
 			(uuid "cec8f92b-6214-4ad8-9c62-0fadb1c63db3")
 			(effects
@@ -1812,21 +1812,21 @@
 			)
 		)
 		(pad "" smd roundrect
-			(at -0.345 0 90)
+			(at -0.345 0 270)
 			(size 0.318 0.36)
 			(layers "F.Paste")
 			(roundrect_rratio 0.25)
 			(uuid "aba21306-7831-4fee-913f-b07d21c6eeb5")
 		)
 		(pad "" smd roundrect
-			(at 0.345 0 90)
+			(at 0.345 0 270)
 			(size 0.318 0.36)
 			(layers "F.Paste")
 			(roundrect_rratio 0.25)
 			(uuid "6df0d710-1848-4157-bef6-bdeb60a1ec5f")
 		)
 		(pad "1" smd roundrect
-			(at -0.32 0 90)
+			(at -0.32 0 270)
 			(size 0.46 0.4)
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.25)
@@ -1835,7 +1835,7 @@
 			(uuid "a66d1d04-cb61-4a78-b5fe-b17017ab511c")
 		)
 		(pad "2" smd roundrect
-			(at 0.32 0 90)
+			(at 0.32 0 270)
 			(size 0.46 0.4)
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.25)
