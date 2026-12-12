@@ -60,7 +60,7 @@ A sprung carrier was considered and left out. It needs moving parts in 1 to 3 mm
 
 1. On every shell, retain at least 1.0 mm of wall measured normal to the surface. A 0.25 mm cut into the existing 1.05 mm floor would leave only 0.80 mm even on a flat. Keep the floors intact and form the 0.25 mm seat with lips on the printed spacers. Where the backing bonds directly to the shell, a 0.05 mm bond line leaves 0.50 mm of compressed backing at the tightest point.
 2. Provide fixing points for the centre hinge spacers and the side wedge spacers. Keep the 20 mm strap and lug openings on the module centreline; each strap sleeve is 4.5 mm proximal of the pad centre.
-3. The flex comes down through the opening of the EMG shell's strap lug, as the enlarged figure shows. The strap then needs a second opening further out. The first 8.3 mm lug with two openings leaves 6.9 mm of clear skin at the M closure against the 8.0 mm design minimum. Its 13.0 mm straight pod-body-to-bar clearance measures a different distance. The revised 7.7 mm lug raises the strap bar by 2.85 mm. Its nominal M closure is 8.35 mm and its straight pod-body-to-bar clearance is 15.9 mm. The tables use the raised lug. Closure tolerance and the 3D strap sweep remain to be checked.
+3. The flex comes down through the opening of the EMG shell's strap lug, as the enlarged figure shows. The strap then needs a second opening further out. The first 8.3 mm lug with two openings leaves 6.9 mm of clear skin at the M closure against the 8.0 mm design minimum. Its 13.0 mm straight pod-body-to-bar clearance measures a different distance. The revised 7.7 mm lug raises the strap bar by 2.85 mm. Its nominal M closure is 8.35 mm and its straight pod-body-to-bar clearance is 15.9 mm. The tables use the raised lug. On M the first tolerance estimate gives 7.95 mm using skin-arc pitch and 8.48 mm when the neutral-line pitch correction is included. Check the actual pod 16 and bar positions in the assembled tolerance cases before counting that correction.
 4. The four clip holes in the centre shell's floor stay open. The shifted pad rows clear them by 2.45 mm.
 
 ![The flex at the EMG shell's outer wall](../../mech/rev_d_devkit/electrode_band/renders/band_root_M.png)
@@ -70,6 +70,8 @@ A sprung carrier was considered and left out. It needs moving parts in 1 to 3 mm
 The pad rows in the earlier concept sit at 10 mm proximal, 0 and 10 mm distal of the band's centre line. With the band centred on the module, the proximal pads under the centre shell reach 13.25 mm from the centre line. The antenna area of the centre board starts at 9.35 mm, and the clip holes are at 12.3 mm. Gold pads and flex copper 2 mm under the antenna would reduce radio range, and pads over the clip holes would block the charge clip.
 
 Shifting all three rows 4.5 mm toward the hand puts the proximal pad edge at 8.75 mm, which is 0.6 mm outside the antenna area. The distal pad edge then reaches 0.6 mm beyond the shell's distal end, and the flex 2.35 mm beyond it. The proximal edge of the 30 mm flex is then at 10.5 mm. That is 1.15 mm inside the antenna area and 0.7 mm from the clip holes. The flex carries no copper past the pad edge there, and the proximal flex edge is to be cut back to y = +9.2 mm across the centre shell, leaving 0.45 mm to the pad copper before tolerances. Measured along the flat flex from the centre of pod 1, the constant-width cutback runs from +15.5 to +60.5 mm. A 2.5 mm blend lies outside each end, with 1.0 mm corner radii.
+
+Copper on every layer, including filled zones, must end at or distal of y = +8.75 mm along the flat of the notch. Check the rounded transitions against the antenna and clip clearances as well.
 
 ## 2. Sizes
 
@@ -114,6 +116,8 @@ The brief asked for a path round the wrist in both directions from J2. A two-way
 ### Bend radii
 
 The fab asks for a bend radius of at least 10 times the thickness on a flex with more than one copper layer, which is 2.0 mm for a 0.2 mm flex. The two bends at the outer wall are drawn at 2.0 mm and are made once, at assembly. The tightest link between strap pods bends at 4.2 mm on size M, 4.6 mm on L, 4.8 mm on XL and 2.16 mm on S. Under the shells the flex follows the skin, where the radius is 12 mm or more.
+
+Across M/L/XL, the latest nominal end of the lower bend is at station 19.25 mm on XL. The case allowance adds 0.40 mm for seating, 0.30 mm for the printed nose and peg, and 0.50 mm for the transition onto the skin. Put the nearest copper edge of each via land at station 20.50 mm or beyond. A 0.55 mm round land therefore needs a centre at or beyond 20.775 mm.
 
 ### Layers and thickness
 
@@ -172,6 +176,8 @@ Pod 15 carries the second accelerometer and pod 16 carries the fourth pressure s
 Radial means the thumb side of the wrist and ulnar the little-finger side. Those sides assume the EMG shell is worn on the ulnar side, as in the earlier band concept.
 
 ### Boards and attachment
+
+For pod 13 the case model proposes a proximal wing from y = +10.5 to +17.5 mm, with a 5 mm optical window and a tab from the proximal flex edge. Confirm the LED and detector apertures, tab orientation, and webbing clearance together in the assembled pod.
 
 Each sensor sits on a small rigid board, about 6 × 8 mm and 0.8 mm thick, inside the pod body between two pad rows. The flex has a tab at that place: a tongue about 3 mm wide and 5 mm long, cut free on three sides, with solder pads at its end. The board is soldered to the tab. The tab can rise about 1 mm from the flex, which the optical module needs because it is taller than the pad stack. A board can be replaced or left off without touching the flex, which suits a devkit that tests which sensors to keep.
 
