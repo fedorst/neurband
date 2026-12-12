@@ -278,10 +278,12 @@ def layout(size, pitch=None):
     return wrist, mod, out
 
 
-J2_DATUM_TO_WALL = 4.4      # tip of the flex tail, seated in J2, to the outer face of the EMG shell's wall. The CAX drawing
-                            # puts the flex stop 2.13 mm behind the housing front, which is at KiCad x = 63.7; the wall face
-                            # is at x = 61.5. Read off a drawing, so it is good to about +/-0.4 mm (boards/neurband_d_flex TIP_INSET).
-WALL_TO_POD1 = 22.0         # flex length from the wall face to pod 1's centre on every size that shares the flex
+J2_DATUM_TO_WALL = 4.75     # tip of the flex tail, seated in J2, to the outer face of the EMG shell's wall. On the CAX
+                            # drawing the flex stop is 2.13 mm behind the lower housing front, and the actuator lip stands
+                            # 0.40 mm in front of that. The lip is at KiCad x = 63.7 and the wall face at x = 61.5. Read off
+                            # a drawing, good to about +/-0.1 mm (boards/neurband_d_flex TIP_INSET_FROM_J2).
+WALL_TO_POD1 = 22.5         # flex length from the wall face to pod 1's centre on every size that shares the flex. The
+                            # shortest path is 21.95 mm (size L), and the rest is headroom for the seated depth.
 SHARED_TAIL_SIZES = ("M", "L", "XL")   # these sizes share one flex, so one length from the datum to pod 1
 _TAIL = {}
 
