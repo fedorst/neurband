@@ -66,6 +66,17 @@ def sensor_land():
     KicadFileHandler(fp).writeFile(str(LIB / "SensorLand_1x07_P0.8.kicad_mod"))
 
 
+def ppg_tab():
+    """Five lands on B.Cu for the optical board, on the pod 13 tab. Origin: land 3. Land 1 is nearest the body (-y)."""
+    T = P.PPG_TAB
+    fp = base("SensorTab_PPG_1x05_P0.8", "Five solder lands, 0.9 x 0.5 mm at 0.8 mm pitch along the arm, on the face away "
+              "from the skin, on the pod 13 tab. One copper layer, no vias on the tab.", "optical tab land flex", (2.2, 0), (-2.2, 0))
+    for n in range(1, 6):
+        fp.append(Pad(number=n, type=Pad.TYPE_SMT, shape=Pad.SHAPE_RECT, at=[0, (n - 3) * T["land_pitch"]],
+                      size=list(T["land_size"]), layers=["B.Cu", "B.Mask", "B.Paste"], solder_mask_margin=0.03))
+    KicadFileHandler(fp).writeFile(str(LIB / "SensorTab_PPG_1x05_P0.8.kicad_mod"))
+
+
 # ---------------- symbols ----------------
 def q(s):
     return '"' + str(s).replace('"', "'") + '"'
@@ -119,7 +130,7 @@ def symbols():
     nets = P.tail_nets()
     tail_pins = [(n, nets[n] or "NC", "passive" if nets[n] else "no_connect") for n in range(1, P.N_PINS + 1)]
     spi = [(i + 1, name or "CS", "passive") for i, name in enumerate(P.TAB_SPI)]
-    ppg = [(i + 1, name, "passive") for i, name in enumerate(P.TAB_PPG)]
+    ppg = [(i + 1, name, "passive") for i, name in enumerate(P.TAB_PPG5)]
     body = "".join([
         symbol("FlexTail_J2_61", "J", *split(tail_pins), "neurband_d_flex:FlexTail_CAX_AFE03_61",
                "Flex tail that mates with J2 (CAX-AFE03-61XMB-1.0H) on the EMG side board. Pin names follow the J2 pin list.",
@@ -128,13 +139,13 @@ def symbols():
                "neurband_d_flex:Electrode_Triplet_D6.5_P10", "One pod's three skin pads: P, bias and N.", width=10.16),
         symbol("SensorLand_SPI", "TB", *split(spi), "neurband_d_flex:SensorLand_1x07_P0.8",
                "Solder lands for a pod sensor board on the SPI pod bus (BMP581 or LIS2DW12).", width=22.86, right_pitch=8),
-        symbol("SensorLand_PPG", "TB", *split(ppg), "neurband_d_flex:SensorLand_1x07_P0.8",
-               "Solder lands for the optical pod board (MAXM86161, I2C).", width=22.86, right_pitch=8),
+        symbol("SensorTab_PPG", "TB", *split(ppg), "neurband_d_flex:SensorTab_PPG_1x05_P0.8",
+               "Five solder lands on the pod 13 tab for the optical board (MAXM86161, I2C).", width=22.86, right_pitch=8),
     ])
     text = ('(kicad_symbol_lib\n\t(version 20251024)\n\t(generator "gen_flex_d_lib")\n\t(generator_version "1.0")\n' + body + ')\n')
     (HERE / "neurband_d_flex.kicad_sym").write_text(text)
 
 
 if __name__ == "__main__":
-    tail(); triplet(); sensor_land(); symbols()
+    tail(); triplet(); sensor_land(); ppg_tab(); symbols()
     print("wrote", sorted(p.name for p in LIB.iterdir()), "and neurband_d_flex.kicad_sym")

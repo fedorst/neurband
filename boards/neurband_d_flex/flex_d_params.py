@@ -99,8 +99,14 @@ SIDE_BOARD_NAME = {"AGND": "GND", "DGND": "GND", "VDD_POD": "VOUTLDO1", "VLED": 
 # (boards/neurband_d_pod_ppg/fit_proposal.json rev 4). Not drawn on the board yet.
 # d is measured from pod 13's centre. The tab leaves the body at Y +10.5 on the side away from the tail.
 PPG_TAB = {
-    "d": (1.65, 4.05), "y_root": 10.5, "y_end": 17.25, "rise_y": (10.5, 13.4), "rise_radius": 2.0,
+    "d": (1.65, 4.10), "y_root": 10.5, "y_end": 17.50, "rise_y": (10.5, 13.4), "rise_radius": 2.0,
     "land_d": 2.40, "land_size": (0.9, 0.5), "land_pitch": 0.8,
     "lands": [("DGND", 13.70), ("VLED", 14.50), ("INT_PPG", 15.30), ("I2C_SCL", 16.10), ("I2C_SDA", 16.90)],
     "copper": "B.Cu only, no vias", "stiffener": "0.1 mm polyimide under the lands, skin face",
 }
+
+# Land order on the tab, land 1 nearest the body. Lands 3 to 5 are swapped against the first proposal
+# (the pod board thread left their order free): the routing reaches them in this order with no crossing.
+TAB_PPG5 = ["DGND", "VLED", "I2C_SDA", "I2C_SCL", "INT_PPG"]
+PPG_TAB["lands"] = [("DGND", 13.70), ("VLED", 14.50), ("I2C_SDA", 15.30), ("I2C_SCL", 16.10), ("INT_PPG", 16.90)]
+COPPER_UM = 12                             # the fab's 0.20 mm four-layer build is consistent with 12 um copper only

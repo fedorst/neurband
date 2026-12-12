@@ -142,7 +142,8 @@ n0, n1, blend, _ = P.NOTCH
 areas.append(zone("No copper: notch flat beyond the pad edge (antenna and clip clearance)",
                   X0 + P.POD1_D + n0 - blend, Y0 + P.NOTCH_COPPER_Y + 0.005, X0 + P.POD1_D + n1 + blend, 71.5, vias=True, copper=True))
 json.dump([{"add": areas}], open(OUT / "ops_areas.json", "w"), separators=(",", ":"))
-for k, v in ops.items():
+if __name__ == "__main__":
+  for k, v in ops.items():
     json.dump([{"add": v}], open(OUT / f"ops_{k}.json", "w"), separators=(",", ":"))
     print(k, len(v), "items,", len(json.dumps(v, separators=(",", ":"))), "chars")
 print("areas", len(areas), len(json.dumps(areas, separators=(",", ":"))))

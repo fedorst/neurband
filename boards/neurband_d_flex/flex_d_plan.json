@@ -702,7 +702,7 @@
    "flags": []
   },
   {
-   "title": "POD SENSOR LANDS (pods 10 to 16)",
+   "title": "POD SENSOR LANDS (pods 10 to 16) AND OPTICAL TAB",
    "color": "purple",
    "parts": [
     {
@@ -740,13 +740,13 @@
     },
     {
      "ref": "TB13",
-     "lib": "neurband_d_flex:SensorLand_PPG",
+     "lib": "neurband_d_flex:SensorTab_PPG",
      "value": "Pod 13: MAXM86161 board",
      "at": [
       138,
       0
      ],
-     "fp": "neurband_d_flex:SensorLand_1x07_P0.8",
+     "fp": "neurband_d_flex:SensorTab_PPG_1x05_P0.8",
      "mpn": "none (flex artwork)"
     },
     {
@@ -828,20 +828,8 @@
      "drop": 2
     },
     {
-     "pin": "TB13.5",
-     "net": "VDD_POD",
-     "stub": 3,
-     "drop": 2
-    },
-    {
-     "pin": "TB13.6",
+     "pin": "TB13.2",
      "net": "VLED",
-     "stub": 3,
-     "drop": 2
-    },
-    {
-     "pin": "TB13.7",
-     "net": "DGND",
      "stub": 3,
      "drop": 2
     },
@@ -944,16 +932,16 @@
      "net": "INT_POD"
     },
     {
-     "pin": "TB13.2",
-     "net": "INT_PPG"
-    },
-    {
      "pin": "TB13.3",
-     "net": "I2C_SCL"
+     "net": "I2C_SDA"
     },
     {
      "pin": "TB13.4",
-     "net": "I2C_SDA"
+     "net": "I2C_SCL"
+    },
+    {
+     "pin": "TB13.5",
+     "net": "INT_PPG"
     },
     {
      "pin": "TB14.2",
@@ -1081,7 +1069,7 @@
   "3. AGND (pins 1, 10, 19, 29, 38, 39) and DGND (40, 43, 54, 58) are not joined on the flex. They meet on the side board.",
   "4. Channel n goes to pod n. P is the pad toward the hand, N the pad toward the elbow, BIAS the middle pad.",
   "5. Pins 59, 60 and 61 are not connected.",
-  "6. Sensor lands, pad 1 toward the tail. SPI: DGND, CS, SCK, MOSI, MISO, INT_POD, VDD_POD. Optical: DGND, INT_PPG, SCL, SDA, VDD_POD, VLED, DGND.",
+  "6. SPI sensor lands, pad 1 toward the tail: DGND, CS, SCK, MOSI, MISO, INT_POD, VDD_POD. Optical tab at pod 13, land 1 nearest the body: DGND, VLED, SDA, SCL, INT_PPG.",
   "7. Skin pads are hard gold. Finished thickness at the tail contacts is 0.20 +/- 0.03 mm, to be confirmed by the fab."
  ]
 }

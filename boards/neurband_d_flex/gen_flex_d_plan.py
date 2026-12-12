@@ -61,9 +61,10 @@ def block_sensors():
         kind, cs = P.SENSOR[pod]
         col, row = k % 4, k // 4
         ref = f"TB{pod}"
-        names = [n or cs for n in P.TAB_SPI] if kind == "SPI" else list(P.TAB_PPG)
-        parts.append({"ref": ref, "lib": f"neurband_d_flex:SensorLand_{kind}", "value": f"Pod {pod}: {P.SENSOR_PART[pod]} board",
-                      "at": [col * 46, row * 30], "fp": "neurband_d_flex:SensorLand_1x07_P0.8", "mpn": "none (flex artwork)"})
+        names = [n or cs for n in P.TAB_SPI] if kind == "SPI" else list(P.TAB_PPG5)
+        lib, fp = (("SensorLand_SPI", "SensorLand_1x07_P0.8") if kind == "SPI" else ("SensorTab_PPG", "SensorTab_PPG_1x05_P0.8"))
+        parts.append({"ref": ref, "lib": f"neurband_d_flex:{lib}", "value": f"Pod {pod}: {P.SENSOR_PART[pod]} board",
+                      "at": [col * 46, row * 30], "fp": f"neurband_d_flex:{fp}", "mpn": "none (flex artwork)"})
         for i, net in enumerate(names):
             pin = f"{ref}.{i + 1}"
             use(net, pin)
@@ -71,7 +72,7 @@ def block_sensors():
                 power.append({"pin": pin, "net": net, "stub": 3, "drop": 2})
             else:
                 labels.append({"pin": pin, "net": net})
-    return {"title": "POD SENSOR LANDS (pods 10 to 16)", "color": "purple", "parts": parts, "wires": [],
+    return {"title": "POD SENSOR LANDS (pods 10 to 16) AND OPTICAL TAB", "color": "purple", "parts": parts, "wires": [],
             "power": power, "labels": labels, "nc": [], "flags": []}
 
 
@@ -93,7 +94,7 @@ plan = {
               "3. AGND (pins 1, 10, 19, 29, 38, 39) and DGND (40, 43, 54, 58) are not joined on the flex. They meet on the side board.",
               "4. Channel n goes to pod n. P is the pad toward the hand, N the pad toward the elbow, BIAS the middle pad.",
               "5. Pins 59, 60 and 61 are not connected.",
-              "6. Sensor lands, pad 1 toward the tail. SPI: DGND, CS, SCK, MOSI, MISO, INT_POD, VDD_POD. Optical: DGND, INT_PPG, SCL, SDA, VDD_POD, VLED, DGND.",
+              "6. SPI sensor lands, pad 1 toward the tail: DGND, CS, SCK, MOSI, MISO, INT_POD, VDD_POD. Optical tab at pod 13, land 1 nearest the body: DGND, VLED, SDA, SCL, INT_PPG.",
               "7. Skin pads are hard gold. Finished thickness at the tail contacts is 0.20 +/- 0.03 mm, to be confirmed by the fab."],
 }
 (HERE / "flex_d_plan.json").write_text(json.dumps(plan, indent=1))
