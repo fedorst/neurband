@@ -47,18 +47,18 @@ POD_W = BL.POD_W               # 7.0
 POD_H = BL.POD_H               # 4.9
 POD_D = (-3.8, 3.5)            # strap pod body round the wrist: 0.3 mm wider toward J2, to cover the P track at -3.6
 POD_Y = (-18.5, 11.5)          # strap pod body: the pad rows plus the strap sleeve, which sits 4.5 mm proximal
-# Candidate, agreed with the pod sensor board thread (boards/neurband_d_pod_ppg/fit_proposal.json, rev 4): the optical board
+# Candidate, agreed with the pod sensor board thread (boards/neurband_d_pod_ppg/fit_proposal.json as updated on 13 Dec): the optical board
 # sits in a wing on the proximal side of pod 13, beyond the flex edge (y = +10.5) and the webbing (y = +10).
 # d runs round the wrist from pod 13's centre, toward pod 14; z is the height above the skin.
 WING_POD = 13
 WING_D = (-4.1, 5.15)          # 6.2 mm board, the 2.4 mm flex tab on the d+ side, and 1.0 mm walls
 WING_RELIEF = (4.65, 11.6)     # the d+ wall is 0.5 mm up to this Y, where pod 14's body lies beside it
-WING_Y = (10.5, 18.25)         # board at y 11.0 to 17.25, 1.0 mm wall at the proximal end
+WING_Y = (10.5, 18.5)          # board at y 11.0 to 17.40, tab to 17.50, 1.0 mm wall at the proximal end
 WING_H = 2.85                  # board top at z 1.85 plus a 1.0 mm lid
-WING_BOARD = (-3.1, 3.1, 11.0, 17.25, 1.45, 1.85)     # d0, d1, y0, y1, z0, z1 of the board
+WING_BOARD = (-3.1, 3.1, 11.0, 17.40, 1.45, 1.85)     # d0, d1, y0, y1, z0, z1 of the board
 WING_FLOOR = (-3.1, 1.55, 0.85)                       # under the board from d0 to d1 the floor's top is at this z (capacitors)
 WING_POCKET = (-2.35, 0.75, 12.35, 16.85)             # through-pocket for the module, 3.1 x 4.5 mm, flush with the skin face
-WING_TAB = (1.55, 4.15, 10.5, 13.4, 17.25, 1.07)      # tab channel d0, d1; open to the skin from y0 to y1 (the rise);
+WING_TAB = (1.55, 4.15, 10.5, 13.4, 17.50, 1.07)      # tab channel d0, d1; open to the skin from y0 to y1 (the rise);
                                                       # from y1 to y2 a floor carries the tab, with its top at the last z
 SLEEVE = (3.2, 4.6)            # strap sleeve in a pod, as heights above the skin
 SLEEVE_HALF_Y = 10.5
@@ -69,12 +69,13 @@ SEAT_Y = (FLEX_Y[0] - 0.1, FLEX_Y[1] + 0.1)
 CENTRE_SPACER_Y = (FLEX_Y[0] - 0.1 - LIP_W, BL.NOTCH_Y + 0.1 + LIP_W)
 CENTRE_SEAT_Y = (FLEX_Y[0] - 0.1, BL.NOTCH_Y + 0.1)
 ARM_Y1 = 16.6                  # the hinge spacers' arm to the proximal ear
-ARM_HALF_X = 1.5
+ARM_HALF_X = 1.8
 PEG_D, PEG_L = 1.0, 1.3
 SOCKET_D, SOCKET_DEPTH = 1.1, 1.5
 CENTRE_SOCKET_DEPTH = 1.15     # leaves 1.05 mm under the pin bore
 PEG_Y_SIDE = 12.6              # in the lug cheeks
 PEG_Y_CENTRE = 15.6            # in the centre shell's ears
+PEG_X_CENTRE = P.X_HINGE - 1.1 # inboard of the hinge axis: on size M the side tray's corner swings under the axis itself
 E_PEG_U = P.E_U_OUT + 1.2
 B_PEG_U = P.B_U_OUT + 1.25
 EAR_U = (P.B_U_OUT - 0.6, P.B_U_OUT + 2.0)   # the battery spacer's two ears under the lug cheeks

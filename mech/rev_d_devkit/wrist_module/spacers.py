@@ -61,7 +61,7 @@ def build(size, shells, log, band=None):
                 body = body.cut(C.place_side(tray, sgn, b["fold"][kind] + more))
         body = max(body.Solids, key=lambda x: x.Volume)
         z_ear = P.Z_HINGE - P.BARREL_R
-        pegs = [C.cyl_z(B.PEG_D / 2, z_ear - 0.8, z_ear + B.PEG_L - 0.3, sgn * P.X_HINGE, sy * B.PEG_Y_CENTRE) for sy in (-1, 1)]
+        pegs = [C.cyl_z(B.PEG_D / 2, z_ear - 0.8, z_ear + B.PEG_L - 0.3, sgn * B.PEG_X_CENTRE, sy * B.PEG_Y_CENTRE) for sy in (-1, 1)]
         out.append((f"spacer_{name}_{size}", "centre", C.check(C.fuse([body] + pegs), f"spacer_{name}_{size}", log), C_SPACER))
     return out
 

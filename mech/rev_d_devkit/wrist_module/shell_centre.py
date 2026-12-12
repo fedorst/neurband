@@ -59,7 +59,7 @@ def build(log):
     tray = C.fuse([tray] + [C.stud(sx * P.C_STUD[0], P.C_STUD[1]) for sx in (-1, 1)])   # studs for the fit plate that locks the hinges
     for sx in (-1, 1):                                                         # sockets for the hinge spacers' pegs, in the ears
         for sy in (-1, 1):
-            cuts.append(C.socket(sx * P.X_HINGE, sy * B.PEG_Y_CENTRE, P.Z_HINGE - P.BARREL_R, B.CENTRE_SOCKET_DEPTH, B.SOCKET_D))
+            cuts.append(C.socket(sx * B.PEG_X_CENTRE, sy * B.PEG_Y_CENTRE, P.Z_HINGE - P.BARREL_R, B.CENTRE_SOCKET_DEPTH, B.SOCKET_D))
     for c in cuts + [C.cyl_z(CLIP_HOLE_D / 2, -3.0, P.Z_BOARD, x, y) for x, y in CLIP_PADS]:
         tray = tray.cut(c)
     tray = C.check(tray.removeSplitter(), 'centre_tray', log)
