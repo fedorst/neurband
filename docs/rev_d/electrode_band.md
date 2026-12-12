@@ -16,7 +16,7 @@ The numbers come from [band_layout.py](../../mech/rev_d_devkit/electrode_band/ba
 
 1. The module covers 78 to 82 mm of skin on every wrist size, measured between the outer walls of the two side shells. Pods 1 to 9 lie under it on every size, and on size S pod 10 does too. The other six or seven sit on the strap. A pod counts as under the module when any part of its pads is under a shell.
 2. Under the module the shells carry the pads. Where the room is 1.3 mm or less, the flex is glued to the shell's underside with a foam dot behind each pad. Where the room is larger, a soft printed spacer fills it. Each pod on the strap has its own printed body, as in rev C.
-3. The chain runs one way round the wrist. Pod 1 is under the EMG shell beside J2, and pod 16 is the free end beside the EMG shell's strap lug. The flex is then one straight strip with no branches. At a 9.5 mm pitch it is 171 mm long and 30 mm wide.
+3. The chain runs one way round the wrist. Pod 1 is under the EMG shell beside J2, and pod 16 is the free end beside the EMG shell's strap lug. The flex is then one straight strip with no branches. At a 9.5 mm pitch it is 172.5 mm long and 30 mm wide.
 4. One flex with a 9.5 mm pitch fits sizes M, L and XL. Size S needs its own flex with an 8.2 mm pitch, and that one is at the limit of what the flex can bend.
 5. No arrangement keeps the sensor pods named in the original J2 pin table (2, 7, 11, 14, 1, 16 and 9). The proposal moves all seven sensors to pods 10 to 16. Those are on the strap on sizes M, L and XL. On size S pod 10 sits under the battery shell's outer wall, where the room is 3.8 mm and its pressure board needs 2.4 mm when the shell serves as its cover (2.8 mm with a separate cover). The boards do not change, because the nets are named by sensor and the pod numbers appear only in the documentation.
 6. The proximal pad row under the centre shell lies under the radio module's antenna area and over the four holes for the charge clip. The proposal shifts the three pad rows 4.5 mm toward the hand to clear both.
@@ -93,11 +93,21 @@ Size S needs the 8.2 mm flex. Between two 7.0 mm pods it leaves a flat link of o
 
 ### Outline
 
-Unrolled, the flex is one strip. The figure shows it from outside the band, so the pads are on the far face and the J2 contacts on the near face. It starts with a tail 18.6 mm wide that goes into J2, widens to 30 mm after the bends at the outer wall, and runs straight for 16 pods. The 9.5 mm flex is 171 mm long and the 8.2 mm flex is about 151 mm. The fab's largest flex is 234 × 490 mm.
+Unrolled, the flex is one strip. The figure shows it from outside the band, so the pads are on the far face and the J2 contacts on the near face. It starts with a tail 18.6 mm wide that goes into J2, widens to 30 mm through the straight descent and lower bend, and runs straight for 16 pods. The 9.5 mm flex is 172.5 mm long and the 8.2 mm flex is about 151 mm. The fab's largest flex is 234 × 490 mm.
 
 ### Path from J2 to the skin
 
-J2 sits on top of the EMG side board at its outer edge, and its contacts touch the lower face of the flex (the connector drawing calls this "contacts type: lower"). The flex leaves through the slot in the outer wall, bends down with a 2.0 mm radius, runs 6.1 mm down past the wall and the wedge spacer on size M, and bends back under the shell with a second 2.0 mm radius. The J2-to-pod-1 drawing dimension is pending reconciliation of the M layout export (24.2 mm) and the mechanical path estimate (24.75 mm). The lower bend turns about 128–134 degrees across M/L/XL. Each size’s wedge must accommodate one common manufactured tail and taper. After the two bends the face with the pads looks at the skin, and the J2 contacts are on the opposite face.
+Station 0 is the physical tip inserted into J2. The connector mouth faces the EMG shell wall. J2 contacts the lower face of the tail; the skin electrodes are on the opposite face. The model measures along the centre of the flex thickness. Size-specific spacer noses give the same drawn length for M, L and XL. Both bends have 2.0 mm centreline radius, and the lower bend turns 131–135 degrees.
+
+| Feature | Nominal station from the tail tip |
+|---|---:|
+| Start widening from 18.6 mm | 8.50 mm |
+| Reach the full 30 mm width | 21.95 mm |
+| Pod 1 centre | 25.50 mm |
+| Constant-width portion of the proximal notch | 41.00–86.00 mm |
+| Pod 16 centre | 168.00 mm |
+
+These stations assume the seated tip is 3.50 mm inside the shell’s outer wall. The connector drawing specifies a 3.5 mm minimum flat end zone. Installed seating depth is a separate dimension. KiCad places J2 at x = 65.60 mm; the shell wall maps to x = 61.50 mm and the projecting latch edge to x = 63.70 mm. Scaling section A–A suggests roughly 4.8 mm from wall to the rear of the contact cavity; this estimate lacks a seating tolerance. At the assumed 3.50 mm, the shortest L path is 25.45 mm, leaving 0.05 mm against the drawn tail. Resolve the seated position before releasing the tip-based stations. The notch stays +15.5 to +60.5 mm from pod 1. [Connector drawing](https://datasheet.lcsc.com/datasheet/pdf/21315e208d3a783ab3f29e766cf5faa3.pdf)
 
 The brief asked for a path round the wrist in both directions from J2. A two-way chain needs a branch at the outer wall, exactly where the tail comes down and where a pod would sit. Unrolled, the outward branch folds back over the tail, so it would have to split into two 5 mm rails that pass either side of the tail. The one-way chain avoids the branch and puts the closure beside the EMG shell's lug. Its cost is wire length. On the 9.5 mm flex on size M, pod 16 is 147 mm from the outer wall along the skin, and the farthest pod of a two-way chain centred on the top of the wrist is 112 mm from it. With the 20 mm from J2 down to the skin, the longest pair is about 166 mm one way and about 132 mm two ways.
 
