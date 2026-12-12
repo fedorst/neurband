@@ -2825,9 +2825,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "c40d550a-353d-47ea-b34a-412993bdf46a")
 		(property "Reference" "J1"
