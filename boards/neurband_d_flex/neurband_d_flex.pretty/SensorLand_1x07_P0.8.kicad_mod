@@ -24,7 +24,7 @@
 			)
 		)
 	)
-	(attr smd exclude_from_pos_files exclude_from_bom)
+	(attr smd exclude_from_pos_files)
 	(duplicate_pad_numbers_are_jumpers no)
 	(pad "1" smd rect
 		(at -2.4 0)

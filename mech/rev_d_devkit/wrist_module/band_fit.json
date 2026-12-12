@@ -23,7 +23,8 @@
    "flex_placing": 0.3,
    "print": 0.15,
    "copper_to_edge": 0.3,
-   "link": 0.2
+   "fit_plate_stud_position": 0.15,
+   "lock_bias_deg": 0.5
   }
  },
  "sizes": {
@@ -309,13 +310,13 @@
    "hinge_locks": {
     "emg": {
      "worn_fold_deg": 56.3,
-     "link_made_for_fold_deg": 57.3,
-     "link_hole_spacing_mm": 20.21,
-     "hole_spacing_change_per_deg_mm": 0.054,
-     "link_play_deg": 3.71,
+     "plate_made_for_fold_deg": 56.8,
+     "side_stud_radius_mm": 22.0,
+     "stud_position_tolerance_mm": 0.15,
+     "plate_play_deg": 0.39,
      "fold_range_held_deg": [
-      53.59,
-      61.01
+      56.41,
+      57.19
      ],
      "free_neutral_length_between_bond_edges_mm": 5.026,
      "unbonded_relief_each_side_mm": 1.0,
@@ -323,27 +324,27 @@
      "slack_at_worn_fold_mm": 0.014,
      "flex_goes_taut_at_fold_deg": 56.14,
      "opening_allowed_past_worn_fold_deg": 0.16,
-     "slack_at_most_open_held_fold_mm": -0.239,
-     "slack_at_most_closed_held_fold_mm": 0.447,
+     "slack_at_most_open_held_fold_mm": 0.024,
+     "slack_at_most_closed_held_fold_mm": 0.096,
      "bow_at_most_closed_held_fold_mm": {
-      "height": 0.89,
-      "radius": 3.4,
+      "height": 0.42,
+      "radius": 7.4,
       "room_above_flex_mm": 1.78
      },
      "closing_allowed_before_2_mm_radius_deg": 13.6,
      "shell_to_skin_at_worn_fold_mm": 0.76,
-     "shell_to_skin_at_most_closed_held_fold_mm": 0.01,
+     "shell_to_skin_at_most_closed_held_fold_mm": 0.63,
      "laid_flat_chord_mm": 9.97
     },
     "battery": {
      "worn_fold_deg": 55.2,
-     "link_made_for_fold_deg": 56.2,
-     "link_hole_spacing_mm": 20.07,
-     "hole_spacing_change_per_deg_mm": 0.056,
-     "link_play_deg": 3.55,
+     "plate_made_for_fold_deg": 55.7,
+     "side_stud_radius_mm": 20.5,
+     "stud_position_tolerance_mm": 0.15,
+     "plate_play_deg": 0.42,
      "fold_range_held_deg": [
-      52.65,
-      59.75
+      55.28,
+      56.12
      ],
      "free_neutral_length_between_bond_edges_mm": 5.03,
      "unbonded_relief_each_side_mm": 1.0,
@@ -351,16 +352,16 @@
      "slack_at_worn_fold_mm": 0.018,
      "flex_goes_taut_at_fold_deg": 54.96,
      "opening_allowed_past_worn_fold_deg": 0.24,
-     "slack_at_most_open_held_fold_mm": -0.192,
-     "slack_at_most_closed_held_fold_mm": 0.353,
+     "slack_at_most_open_held_fold_mm": 0.025,
+     "slack_at_most_closed_held_fold_mm": 0.091,
      "bow_at_most_closed_held_fold_mm": {
-      "height": 0.8,
-      "radius": 3.8,
+      "height": 0.41,
+      "radius": 7.6,
       "room_above_flex_mm": 0.98
      },
      "closing_allowed_before_2_mm_radius_deg": 30.1,
      "shell_to_skin_at_worn_fold_mm": 0.76,
-     "shell_to_skin_at_most_closed_held_fold_mm": 0.0,
+     "shell_to_skin_at_most_closed_held_fold_mm": 0.58,
      "laid_flat_chord_mm": 10.72
     }
    },
@@ -371,8 +372,8 @@
     "with_straight_8.3_mm_lug_mm": 6.9,
     "pod16_body_to_strap_bar_mm": 15.9,
     "changes_mm": {
-     "emg_hinge_at_most_open_held_fold": 0.72,
-     "emg_hinge_at_most_closed_held_fold": -1.16,
+     "emg_hinge_at_most_open_held_fold": 0.0,
+     "emg_hinge_at_most_closed_held_fold": -0.19,
      "pad_pitch_9.5_on_the_neutral_line": 0.53,
      "tail_seated_at_deepest": 0.4,
      "lug_print_tolerance": [
@@ -385,9 +386,9 @@
      ],
      "wrist_1_mm_smaller_than_nominal": -1.0
     },
-    "worst_case_without_systematic_gain_mm": 6.98,
-    "worst_case_with_neutral_line_gain_mm": 7.51,
-    "wrist_circumference_that_just_closes_mm": 162.5
+    "worst_case_without_systematic_gain_mm": 7.95,
+    "worst_case_with_neutral_line_gain_mm": 8.48,
+    "wrist_circumference_that_just_closes_mm": 161.5
    },
    "spacers": {
     "emg": {
@@ -718,13 +719,13 @@
    "hinge_locks": {
     "emg": {
      "worn_fold_deg": 49.2,
-     "link_made_for_fold_deg": 50.2,
-     "link_hole_spacing_mm": 20.56,
-     "hole_spacing_change_per_deg_mm": 0.043,
-     "link_play_deg": 4.64,
+     "plate_made_for_fold_deg": 49.7,
+     "side_stud_radius_mm": 22.0,
+     "stud_position_tolerance_mm": 0.15,
+     "plate_play_deg": 0.39,
      "fold_range_held_deg": [
-      45.56,
-      54.84
+      49.31,
+      50.09
      ],
      "free_neutral_length_between_bond_edges_mm": 5.022,
      "unbonded_relief_each_side_mm": 1.0,
@@ -732,27 +733,27 @@
      "slack_at_worn_fold_mm": 0.01,
      "flex_goes_taut_at_fold_deg": 49.08,
      "opening_allowed_past_worn_fold_deg": 0.12,
-     "slack_at_most_open_held_fold_mm": -0.302,
-     "slack_at_most_closed_held_fold_mm": 0.486,
+     "slack_at_most_open_held_fold_mm": 0.019,
+     "slack_at_most_closed_held_fold_mm": 0.086,
      "bow_at_most_closed_held_fold_mm": {
-      "height": 0.92,
-      "radius": 3.2,
+      "height": 0.4,
+      "radius": 7.8,
       "room_above_flex_mm": 1.67
      },
      "closing_allowed_before_2_mm_radius_deg": 14.8,
      "shell_to_skin_at_worn_fold_mm": 0.76,
-     "shell_to_skin_at_most_closed_held_fold_mm": 0.01,
+     "shell_to_skin_at_most_closed_held_fold_mm": 0.63,
      "laid_flat_chord_mm": 9.04
     },
     "battery": {
      "worn_fold_deg": 48.5,
-     "link_made_for_fold_deg": 49.5,
-     "link_hole_spacing_mm": 20.42,
-     "hole_spacing_change_per_deg_mm": 0.046,
-     "link_play_deg": 4.32,
+     "plate_made_for_fold_deg": 49.0,
+     "side_stud_radius_mm": 20.5,
+     "stud_position_tolerance_mm": 0.15,
+     "plate_play_deg": 0.42,
      "fold_range_held_deg": [
-      45.18,
-      53.82
+      48.58,
+      49.42
      ],
      "free_neutral_length_between_bond_edges_mm": 5.024,
      "unbonded_relief_each_side_mm": 1.0,
@@ -760,16 +761,16 @@
      "slack_at_worn_fold_mm": 0.012,
      "flex_goes_taut_at_fold_deg": 48.34,
      "opening_allowed_past_worn_fold_deg": 0.16,
-     "slack_at_most_open_held_fold_mm": -0.256,
-     "slack_at_most_closed_held_fold_mm": 0.404,
+     "slack_at_most_open_held_fold_mm": 0.019,
+     "slack_at_most_closed_held_fold_mm": 0.084,
      "bow_at_most_closed_held_fold_mm": {
-      "height": 0.85,
-      "radius": 3.6,
+      "height": 0.39,
+      "radius": 7.9,
       "room_above_flex_mm": 1.11
      },
      "closing_allowed_before_2_mm_radius_deg": 30.1,
      "shell_to_skin_at_worn_fold_mm": 0.75,
-     "shell_to_skin_at_most_closed_held_fold_mm": 0.01,
+     "shell_to_skin_at_most_closed_held_fold_mm": 0.57,
      "laid_flat_chord_mm": 9.48
     }
    },
@@ -780,8 +781,8 @@
     "with_straight_8.3_mm_lug_mm": 20.5,
     "pod16_body_to_strap_bar_mm": 30.1,
     "changes_mm": {
-     "emg_hinge_at_most_open_held_fold": 1.33,
-     "emg_hinge_at_most_closed_held_fold": -1.68,
+     "emg_hinge_at_most_open_held_fold": 0.0,
+     "emg_hinge_at_most_closed_held_fold": -0.25,
      "pad_pitch_9.5_on_the_neutral_line": 0.48,
      "tail_seated_at_deepest": 0.4,
      "lug_print_tolerance": [
@@ -794,9 +795,9 @@
      ],
      "wrist_1_mm_smaller_than_nominal": -1.0
     },
-    "worst_case_without_systematic_gain_mm": 20.38,
-    "worst_case_with_neutral_line_gain_mm": 20.86,
-    "wrist_circumference_that_just_closes_mm": 163.1
+    "worst_case_without_systematic_gain_mm": 21.81,
+    "worst_case_with_neutral_line_gain_mm": 22.29,
+    "wrist_circumference_that_just_closes_mm": 161.7
    },
    "spacers": {
     "emg": {
@@ -1127,13 +1128,13 @@
    "hinge_locks": {
     "emg": {
      "worn_fold_deg": 42.9,
-     "link_made_for_fold_deg": 43.9,
-     "link_hole_spacing_mm": 20.8,
-     "hole_spacing_change_per_deg_mm": 0.033,
-     "link_play_deg": 6.0,
+     "plate_made_for_fold_deg": 43.4,
+     "side_stud_radius_mm": 22.0,
+     "stud_position_tolerance_mm": 0.15,
+     "plate_play_deg": 0.39,
      "fold_range_held_deg": [
-      37.9,
-      49.9
+      43.01,
+      43.79
      ],
      "free_neutral_length_between_bond_edges_mm": 5.019,
      "unbonded_relief_each_side_mm": 1.0,
@@ -1141,27 +1142,27 @@
      "slack_at_worn_fold_mm": 0.007,
      "flex_goes_taut_at_fold_deg": 42.8,
      "opening_allowed_past_worn_fold_deg": 0.1,
-     "slack_at_most_open_held_fold_mm": -0.386,
-     "slack_at_most_closed_held_fold_mm": 0.54,
+     "slack_at_most_open_held_fold_mm": 0.016,
+     "slack_at_most_closed_held_fold_mm": 0.077,
      "bow_at_most_closed_held_fold_mm": {
-      "height": 0.97,
-      "radius": 3.1,
+      "height": 0.38,
+      "radius": 8.3,
       "room_above_flex_mm": 1.43
      },
      "closing_allowed_before_2_mm_radius_deg": 16.7,
      "shell_to_skin_at_worn_fold_mm": 0.75,
-     "shell_to_skin_at_most_closed_held_fold_mm": 0.02,
+     "shell_to_skin_at_most_closed_held_fold_mm": 0.62,
      "laid_flat_chord_mm": 8.34
     },
     "battery": {
      "worn_fold_deg": 42.3,
-     "link_made_for_fold_deg": 43.3,
-     "link_hole_spacing_mm": 20.68,
-     "hole_spacing_change_per_deg_mm": 0.037,
-     "link_play_deg": 5.44,
+     "plate_made_for_fold_deg": 42.8,
+     "side_stud_radius_mm": 20.5,
+     "stud_position_tolerance_mm": 0.15,
+     "plate_play_deg": 0.42,
      "fold_range_held_deg": [
-      37.86,
-      48.74
+      42.38,
+      43.22
      ],
      "free_neutral_length_between_bond_edges_mm": 5.019,
      "unbonded_relief_each_side_mm": 1.0,
@@ -1169,16 +1170,16 @@
      "slack_at_worn_fold_mm": 0.008,
      "flex_goes_taut_at_fold_deg": 42.19,
      "opening_allowed_past_worn_fold_deg": 0.11,
-     "slack_at_most_open_held_fold_mm": -0.337,
-     "slack_at_most_closed_held_fold_mm": 0.479,
+     "slack_at_most_open_held_fold_mm": 0.014,
+     "slack_at_most_closed_held_fold_mm": 0.078,
      "bow_at_most_closed_held_fold_mm": {
-      "height": 0.92,
-      "radius": 3.3,
+      "height": 0.38,
+      "radius": 8.2,
       "room_above_flex_mm": 1.28
      },
      "closing_allowed_before_2_mm_radius_deg": 18.6,
      "shell_to_skin_at_worn_fold_mm": 0.77,
-     "shell_to_skin_at_most_closed_held_fold_mm": 0.01,
+     "shell_to_skin_at_most_closed_held_fold_mm": 0.59,
      "laid_flat_chord_mm": 8.43
     }
    },
@@ -1189,8 +1190,8 @@
     "with_straight_8.3_mm_lug_mm": 36.0,
     "pod16_body_to_strap_bar_mm": 43.5,
     "changes_mm": {
-     "emg_hinge_at_most_open_held_fold": 1.45,
-     "emg_hinge_at_most_closed_held_fold": -2.21,
+     "emg_hinge_at_most_open_held_fold": -0.05,
+     "emg_hinge_at_most_closed_held_fold": -0.26,
      "pad_pitch_9.5_on_the_neutral_line": 0.44,
      "tail_seated_at_deepest": 0.4,
      "lug_print_tolerance": [
@@ -1203,9 +1204,9 @@
      ],
      "wrist_1_mm_smaller_than_nominal": -1.0
     },
-    "worst_case_without_systematic_gain_mm": 35.4,
-    "worst_case_with_neutral_line_gain_mm": 35.84,
-    "wrist_circumference_that_just_closes_mm": 163.1
+    "worst_case_without_systematic_gain_mm": 37.35,
+    "worst_case_with_neutral_line_gain_mm": 37.79,
+    "wrist_circumference_that_just_closes_mm": 161.2
    },
    "spacers": {
     "emg": {
