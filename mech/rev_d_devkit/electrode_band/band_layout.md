@@ -22,8 +22,8 @@ The module covers the skin from -39.9 to 38.1 mm (78.0 mm). 10 pods are under it
 | 12 | 54.6 | free band | open | pod on the strap |  | BMP581 pressure sensor | 2.8 (fits) |
 | 13 | 62.8 | free band | open | pod on the strap |  | MAXM86161 optical module | 3.35 (fits) |
 | 14 | 71.0 | free band | open | pod on the strap |  | BMP581 pressure sensor | 2.8 (fits) |
-| 15 | -62.8 | free band | open | pod on the strap |  | BMP581 pressure sensor | 2.8 (fits) |
-| 16 | -54.6 | free band | open | pod on the strap |  | LIS2DW12 accelerometer | 2.25 (fits) |
+| 15 | -62.8 | free band | open | pod on the strap |  | LIS2DW12 accelerometer | 2.25 (fits) |
+| 16 | -54.6 | free band | open | pod on the strap |  | BMP581 pressure sensor | 2.8 (fits) |
 
 ## Size M: wrist 162 mm, pod pitch 9.5 mm
 
@@ -45,8 +45,8 @@ The module covers the skin from -40.9 to 39.0 mm (79.9 mm). 9 pods are under it 
 | 12 | 67.8 | free band | open | pod on the strap |  | BMP581 pressure sensor | 2.8 (fits) |
 | 13 | 77.3 | free band | open | pod on the strap |  | MAXM86161 optical module | 3.35 (fits) |
 | 14 | -75.1 | free band | open | pod on the strap |  | BMP581 pressure sensor | 2.8 (fits) |
-| 15 | -65.6 | free band | open | pod on the strap |  | BMP581 pressure sensor | 2.8 (fits) |
-| 16 | -56.1 | free band | open | pod on the strap |  | LIS2DW12 accelerometer | 2.25 (fits) |
+| 15 | -65.6 | free band | open | pod on the strap |  | LIS2DW12 accelerometer | 2.25 (fits) |
+| 16 | -56.1 | free band | open | pod on the strap |  | BMP581 pressure sensor | 2.8 (fits) |
 
 ## Size L: wrist 176 mm, pod pitch 9.5 mm
 
@@ -68,8 +68,8 @@ The module covers the skin from -41.3 to 39.7 mm (81.0 mm). 9 pods are under it 
 | 12 | 67.5 | free band | open | pod on the strap |  | BMP581 pressure sensor | 2.8 (fits) |
 | 13 | 77.0 | free band | open | pod on the strap |  | MAXM86161 optical module | 3.35 (fits) |
 | 14 | 86.5 | free band | open | pod on the strap |  | BMP581 pressure sensor | 2.8 (fits) |
-| 15 | -80.0 | free band | open | pod on the strap |  | BMP581 pressure sensor | 2.8 (fits) |
-| 16 | -70.5 | free band | open | pod on the strap |  | LIS2DW12 accelerometer | 2.25 (fits) |
+| 15 | -80.0 | free band | open | pod on the strap |  | LIS2DW12 accelerometer | 2.25 (fits) |
+| 16 | -70.5 | free band | open | pod on the strap |  | BMP581 pressure sensor | 2.8 (fits) |
 
 ## Size XL: wrist 191 mm, pod pitch 9.5 mm
 
@@ -91,8 +91,8 @@ The module covers the skin from -41.9 to 40.4 mm (82.3 mm). 9 pods are under it 
 | 12 | 66.8 | free band | open | pod on the strap |  | BMP581 pressure sensor | 2.8 (fits) |
 | 13 | 76.3 | free band | open | pod on the strap |  | MAXM86161 optical module | 3.35 (fits) |
 | 14 | 85.8 | free band | open | pod on the strap |  | BMP581 pressure sensor | 2.8 (fits) |
-| 15 | 95.3 | free band | open | pod on the strap |  | BMP581 pressure sensor | 2.8 (fits) |
-| 16 | -86.1 | free band | open | pod on the strap |  | LIS2DW12 accelerometer | 2.25 (fits) |
+| 15 | 95.3 | free band | open | pod on the strap |  | LIS2DW12 accelerometer | 2.25 (fits) |
+| 16 | -86.1 | free band | open | pod on the strap |  | BMP581 pressure sensor | 2.8 (fits) |
 
 ## Which wrist a flex pitch fits
 

@@ -14,13 +14,13 @@
   "sensor_pods": {
    "acc": [
     11,
-    16
+    15
    ],
    "press": [
     10,
     12,
     14,
-    15
+    16
    ],
    "ppg": [
     13
@@ -345,27 +345,27 @@
     {
      "pod": 15,
      "s_mm": -62.8,
-     "sensor": "press",
+     "sensor": "acc",
      "x_mm": -8.2,
      "z_mm": -35.2,
      "zone": "free band",
      "room_mm": 4.9,
      "carrier": "pod on the strap",
      "spacer_mm": null,
-     "sensor_needs_mm": 2.8,
+     "sensor_needs_mm": 2.25,
      "sensor_fits": true
     },
     {
      "pod": 16,
      "s_mm": -54.6,
-     "sensor": "acc",
+     "sensor": "press",
      "x_mm": -16.1,
      "z_mm": -33.1,
      "zone": "free band",
      "room_mm": 4.9,
      "carrier": "pod on the strap",
      "spacer_mm": null,
-     "sensor_needs_mm": 2.25,
+     "sensor_needs_mm": 2.8,
      "sensor_fits": true
     }
    ],
@@ -629,27 +629,27 @@
     {
      "pod": 15,
      "s_mm": -65.6,
-     "sensor": "press",
+     "sensor": "acc",
      "x_mm": -15.2,
      "z_mm": -38.9,
      "zone": "free band",
      "room_mm": 4.9,
      "carrier": "pod on the strap",
      "spacer_mm": null,
-     "sensor_needs_mm": 2.8,
+     "sensor_needs_mm": 2.25,
      "sensor_fits": true
     },
     {
      "pod": 16,
      "s_mm": -56.1,
-     "sensor": "acc",
+     "sensor": "press",
      "x_mm": -23.5,
      "z_mm": -34.5,
      "zone": "free band",
      "room_mm": 4.9,
      "carrier": "pod on the strap",
      "spacer_mm": null,
-     "sensor_needs_mm": 2.25,
+     "sensor_needs_mm": 2.8,
      "sensor_fits": true
     }
    ],
@@ -910,27 +910,27 @@
     {
      "pod": 15,
      "s_mm": -80.0,
-     "sensor": "press",
+     "sensor": "acc",
      "x_mm": -8.0,
      "z_mm": -43.9,
      "zone": "free band",
      "room_mm": 4.9,
      "carrier": "pod on the strap",
      "spacer_mm": null,
-     "sensor_needs_mm": 2.8,
+     "sensor_needs_mm": 2.25,
      "sensor_fits": true
     },
     {
      "pod": 16,
      "s_mm": -70.5,
-     "sensor": "acc",
+     "sensor": "press",
      "x_mm": -17.3,
      "z_mm": -42.0,
      "zone": "free band",
      "room_mm": 4.9,
      "carrier": "pod on the strap",
      "spacer_mm": null,
-     "sensor_needs_mm": 2.25,
+     "sensor_needs_mm": 2.8,
      "sensor_fits": true
     }
    ],
@@ -1188,27 +1188,27 @@
     {
      "pod": 15,
      "s_mm": 95.3,
-     "sensor": "press",
+     "sensor": "acc",
      "x_mm": 0.1,
      "z_mm": -47.9,
      "zone": "free band",
      "room_mm": 4.9,
      "carrier": "pod on the strap",
      "spacer_mm": null,
-     "sensor_needs_mm": 2.8,
+     "sensor_needs_mm": 2.25,
      "sensor_fits": true
     },
     {
      "pod": 16,
      "s_mm": -86.1,
-     "sensor": "acc",
+     "sensor": "press",
      "x_mm": -9.3,
      "z_mm": -47.6,
      "zone": "free band",
      "room_mm": 4.9,
      "carrier": "pod on the strap",
      "spacer_mm": null,
-     "sensor_needs_mm": 2.25,
+     "sensor_needs_mm": 2.8,
      "sensor_fits": true
     }
    ],

@@ -9,6 +9,8 @@ Reference designators did not change in the split, and no designator appears on 
 
 ## 1. Electrode connector J2: what crosses from the electrode flex to the side board
 
+The agreed band assignments put CS_ACC2 in pod 15 and CS_PRESS4 in pod 16. The other proposed placements are listed in the [electrode band concept](electrode_band.md#which-pod-carries-which-sensor).
+
 J2 sits on the EMG side board, along the arm at the board's outer edge (the edge away from the hinge). The electrode flex plugs into it through one 61-contact connector with 0.3 mm pitch,
 19.90 ± 0.10 mm wide (CAX-AFE03-61XMB-1.0H in the fab's stock, 1.0 mm tall). Each pin is one wire.
 The order keeps the 32 EMG lines in one block, with ground lines between groups of channels, and
@@ -67,9 +69,9 @@ other to reduce differential pickup. The odd and even solder tails alternate bet
 | 47 | CS_PRESS1 | select line for the BMP581 pressure sensor in pod 2 |
 | 48 | CS_PRESS2 | select line for the BMP581 pressure sensor in pod 7 |
 | 49 | CS_PRESS3 | select line for the BMP581 pressure sensor in pod 11 |
-| 50 | CS_PRESS4 | select line for the BMP581 pressure sensor in pod 14 |
+| 50 | CS_PRESS4 | select line for the BMP581 pressure sensor in pod 16 |
 | 51 | CS_ACC1 | select line for the LIS2DW12 accelerometer in pod 1 |
-| 52 | CS_ACC2 | select line for the LIS2DW12 accelerometer in pod 16 |
+| 52 | CS_ACC2 | select line for the LIS2DW12 accelerometer in pod 15 |
 | 53 | INT_POD | shared active-low interrupt, with each daughterboard releasing the line at reset |
 | 54 | DGND | digital ground |
 | 55 | I2C_SDA | data line to the optical module (MAXM86161, I2C only) |
@@ -104,9 +106,9 @@ Both connectors sit on the underside of their boards, at the hinge edges, and fa
 | 7 | 26 | I2C_SDA | data line to the optical module |
 | 8 | 25 | GND | ground between the pod sensor bus and the optical module lines |
 | 9 | 24 | INT_POD | shared pod interrupt |
-| 10 | 23 | CS_ACC2 | select line for the LIS2DW12 in pod 16 |
+| 10 | 23 | CS_ACC2 | select line for the LIS2DW12 in pod 15 |
 | 11 | 22 | CS_ACC1 | select line for the LIS2DW12 in pod 1 |
-| 12 | 21 | CS_PRESS4 | select line for the BMP581 in pod 14 |
+| 12 | 21 | CS_PRESS4 | select line for the BMP581 in pod 16 |
 | 13 | 20 | CS_PRESS3 | select line for the BMP581 in pod 11 |
 | 14 | 19 | CS_PRESS2 | select line for the BMP581 in pod 7 |
 | 15 | 18 | CS_PRESS1 | select line for the BMP581 in pod 2 |

@@ -52,7 +52,7 @@ TAIL_W = 18.6               # flex width at J2: 61 x 0.3 + 0.3 mm (connector dra
 TAIL_T = 0.20               # flex thickness J2 accepts, +/- 0.03
 
 # sensor boards: pod numbers and the height each needs between the skin and whatever is above it
-SENSORS = {"acc": (11, 16), "press": (10, 12, 14, 15), "ppg": (13,)}   # pods 10 to 16 are on the strap on every size
+SENSORS = {"acc": (11, 15), "press": (10, 12, 14, 16), "ppg": (13,)}
 BOARD_T = 0.8               # sensor board thickness (the thinnest the fab assembles at its base price)
 COVER = 0.4                 # pod body or spacer above the tallest part
 STACK = {                   # (what, mm) from the skin outward

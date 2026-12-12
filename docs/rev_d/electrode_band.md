@@ -18,7 +18,7 @@ The numbers come from [band_layout.py](../../mech/rev_d_devkit/electrode_band/ba
 2. Under the module the shells carry the pads. Where the room is 1.3 mm or less, the flex is glued to the shell's underside with a foam dot behind each pad. Where the room is larger, a soft printed spacer fills it. Each pod on the strap has its own printed body, as in rev C.
 3. The chain runs one way round the wrist. Pod 1 is under the EMG shell beside J2, and pod 16 is the free end beside the EMG shell's strap lug. The flex is then one straight strip with no branches. At a 9.5 mm pitch it is 171 mm long and 30 mm wide.
 4. One flex with a 9.5 mm pitch fits sizes M, L and XL. Size S needs its own flex with an 8.2 mm pitch, and that one is at the limit of what the flex can bend.
-5. No arrangement keeps the sensor pods named in the J2 pin table (2, 7, 11, 14, 1, 16 and 9). The proposal moves all seven sensors to pods 10 to 16. Those are on the strap on sizes M, L and XL. On size S pod 10 sits under the battery shell's outer wall, where the room is 3.8 mm and its pressure board needs 2.4 mm. The boards do not change, because the nets are named by sensor and the pod numbers appear only in the documentation.
+5. No arrangement keeps the sensor pods named in the original J2 pin table (2, 7, 11, 14, 1, 16 and 9). The proposal moves all seven sensors to pods 10 to 16. Those are on the strap on sizes M, L and XL. On size S pod 10 sits under the battery shell's outer wall, where the room is 3.8 mm and its pressure board needs 2.4 mm. The boards do not change, because the nets are named by sensor and the pod numbers appear only in the documentation.
 6. The proximal pad row under the centre shell lies under the radio module's antenna area and over the four holes for the charge clip. The proposal shifts the three pad rows 4.5 mm toward the hand to clear both.
 
 ![Size M cross-section](../../mech/rev_d_devkit/electrode_band/renders/band_xsec_M.png)
@@ -141,17 +141,19 @@ J2 accepts a flex 0.20 ± 0.03 mm thick and 18.6 ± 0.05 mm wide, with contacts 
 
 ### Which pod carries which sensor
 
-Nine or ten pods in a row are under the module, and the pin table's sensor pods (1, 2, 7, 9, 11, 14, 16) are never more than four apart. Some of them therefore always fall under a shell where the room is about 1 mm, and the lowest sensor stack needs 2.25 mm. The proposal uses the pods that are on the strap on all four sizes.
+Nine or ten pods in a row are under the module, and the original pin table's sensor pods (1, 2, 7, 9, 11, 14, 16) are never more than four apart. Some of them therefore always fall under a shell where the room is about 1 mm, and the lowest sensor stack needs 2.25 mm. The proposal uses pods 10 to 16. Pod 10 sits under the battery shell’s outer wall on size S.
 
-| Net on J2 | Sensor | Pod in the pin table today | Proposed pod | Where that is on size M |
+| Net on J2 | Sensor | Pod before the band concept | Pod in the band concept | Where that is on size M |
 |---|---|---|---|---|
 | CS_PRESS1 | BMP581 | 2 | 10 | radial side, below the battery shell |
 | CS_PRESS2 | BMP581 | 7 | 12 | palm side, toward the thumb |
 | CS_PRESS3 | BMP581 | 11 | 14 | palm side, toward the little finger |
-| CS_PRESS4 | BMP581 | 14 | 15 | palm side, ulnar edge |
+| CS_PRESS4 | BMP581 | 14 | 16 | ulnar side, at the free end |
 | CS_ACC1 | LIS2DW12 | 1 | 11 | radial side |
-| CS_ACC2 | LIS2DW12 | 16 | 16 | ulnar side, at the free end |
+| CS_ACC2 | LIS2DW12 | 16 | 15 | palm side, ulnar edge |
 | I2C and INT_PPG | MAXM86161 | 9 | 13 | middle of the palm side |
+
+Pod 15 carries the second accelerometer and pod 16 carries the fourth pressure sensor, as agreed on 12 December. This spaces the four pressure sensors two pod pitches apart, 19 mm on M/L/XL and 16.4 mm on S.
 
 Radial means the thumb side of the wrist and ulnar the little-finger side. Those sides assume the EMG shell is worn on the ulnar side, as in the earlier band concept.
 
@@ -186,7 +188,7 @@ One strap of 20 mm woven elastic, as in rev C. It is fixed to the battery shell'
 | Decision | Options | Recommendation |
 |---|---|---|
 | Chain direction | One way from the EMG shell, or both ways from J2 with a branch | One way. The flex is a plain strip and the closure falls at the EMG lug. Check the 166 mm wire length on the first flex by measuring noise on pod 16 against pod 1. |
-| Sensor pods | Keep pods 2, 7, 11, 14, 1, 16 and 9, or move the sensors to pods 10 to 16 | Move them. The old map cannot be built under this module. The pod numbers then change in the J2 and J3 tables of devkit_interfaces.md and in the pressure trial section of field-guide.html, which names pod 2. |
+| Sensor pods | Keep pods 2, 7, 11, 14, 1, 16 and 9, or move the sensors to pods 10 to 16 | Move them. The old map cannot be built under this module. Pods 15 and 16 are settled. The other proposed moves still need a decision before updating the remaining interface-table entries and the pressure trial in the field guide. |
 | Pad row position | Centred on the module, or shifted 4.5 mm toward the hand | Shift. It clears the antenna area and the clip holes. The alternative is to move the clip pads on the centre board and accept copper under the antenna. |
 | Flex sizes | One flex at 9.5 mm, or more | Build the 9.5 mm flex first for wrists from 160 to 191 mm. Decide on the S flex after a bend test of a 1.2 mm link. |
 | Layers | 2 or 4 | 4 layers at 0.2 mm, if the fab confirms the thickness at the J2 contacts. |
