@@ -3588,7 +3588,7 @@
 	(segment
 		(start 20.95 57)
 		(end 39 57)
-		(width 0.2)
+		(width 0.1)
 		(layer "B.Cu")
 		(net "VDD_POD")
 		(uuid "ee2b9a2e-62e2-4f75-9b3a-a04160c3bfc2")
