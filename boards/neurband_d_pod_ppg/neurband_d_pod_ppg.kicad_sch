@@ -1,0 +1,19 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "a60a6a91-990c-4eba-81c2-06d61fed1e8a")
+	(paper "A4")
+	(title_block
+		(title "Rev D pod optical board (MAXM86161)")
+		(rev "A")
+		(company "neurband")
+	)
+	(lib_symbols)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "neurband_d_pod_ppg")(type "KiCad")(uri "${KIPRJMOD}/neurband_d_pod_ppg.pretty")(options "")(descr "Pod optical board footprints"))
+)
