@@ -1,0 +1,1087 @@
+{
+ "paper": "A2",
+ "title": "Neurband rev D electrode flex",
+ "rev": "A",
+ "company": "neurband",
+ "comments": [
+  "16 electrode triplets, 7 pod sensor lands and the 61-contact tail for J2 on the EMG side board",
+  "Passive flex: every net is a wire from the tail to a pad. No parts are placed on it."
+ ],
+ "blocks": [
+  {
+   "title": "J2 MATING TAIL (61 contacts, 0.30 mm)",
+   "color": "blue",
+   "parts": [
+    {
+     "ref": "J1",
+     "lib": "neurband_d_flex:FlexTail_J2_61",
+     "value": "Tail for CAX-AFE03-61XMB-1.0H",
+     "at": [
+      0,
+      0
+     ],
+     "fp": "neurband_d_flex:FlexTail_CAX_AFE03_61",
+     "mpn": "none (flex artwork)"
+    }
+   ],
+   "wires": [],
+   "power": [
+    {
+     "pin": "J1.41",
+     "net": "VDD_POD",
+     "stub": 14,
+     "drop": 2
+    },
+    {
+     "pin": "J1.42",
+     "net": "VLED",
+     "stub": 14,
+     "drop": 2
+    },
+    {
+     "pin": "J1.1",
+     "net": "AGND",
+     "stub": 14,
+     "drop": 2
+    },
+    {
+     "pin": "J1.10",
+     "net": "AGND",
+     "stub": 3,
+     "drop": 2
+    },
+    {
+     "pin": "J1.19",
+     "net": "AGND",
+     "stub": 3,
+     "drop": 2
+    },
+    {
+     "pin": "J1.29",
+     "net": "AGND",
+     "stub": 3,
+     "drop": 2
+    },
+    {
+     "pin": "J1.38",
+     "net": "AGND",
+     "stub": 3,
+     "drop": 2
+    },
+    {
+     "pin": "J1.39",
+     "net": "AGND",
+     "stub": 3,
+     "drop": 2
+    },
+    {
+     "pin": "J1.40",
+     "net": "DGND",
+     "stub": 14,
+     "drop": 2
+    },
+    {
+     "pin": "J1.43",
+     "net": "DGND",
+     "stub": 3,
+     "drop": 2
+    },
+    {
+     "pin": "J1.54",
+     "net": "DGND",
+     "stub": 3,
+     "drop": 2
+    },
+    {
+     "pin": "J1.58",
+     "net": "DGND",
+     "stub": 3,
+     "drop": 2
+    }
+   ],
+   "labels": [
+    {
+     "pin": "J1.2",
+     "net": "CH1_P"
+    },
+    {
+     "pin": "J1.3",
+     "net": "CH1_N"
+    },
+    {
+     "pin": "J1.4",
+     "net": "CH2_P"
+    },
+    {
+     "pin": "J1.5",
+     "net": "CH2_N"
+    },
+    {
+     "pin": "J1.6",
+     "net": "CH3_P"
+    },
+    {
+     "pin": "J1.7",
+     "net": "CH3_N"
+    },
+    {
+     "pin": "J1.8",
+     "net": "CH4_P"
+    },
+    {
+     "pin": "J1.9",
+     "net": "CH4_N"
+    },
+    {
+     "pin": "J1.11",
+     "net": "CH5_P"
+    },
+    {
+     "pin": "J1.12",
+     "net": "CH5_N"
+    },
+    {
+     "pin": "J1.13",
+     "net": "CH6_P"
+    },
+    {
+     "pin": "J1.14",
+     "net": "CH6_N"
+    },
+    {
+     "pin": "J1.15",
+     "net": "CH7_P"
+    },
+    {
+     "pin": "J1.16",
+     "net": "CH7_N"
+    },
+    {
+     "pin": "J1.17",
+     "net": "CH8_P"
+    },
+    {
+     "pin": "J1.18",
+     "net": "CH8_N"
+    },
+    {
+     "pin": "J1.20",
+     "net": "BIAS"
+    },
+    {
+     "pin": "J1.21",
+     "net": "CH9_P"
+    },
+    {
+     "pin": "J1.22",
+     "net": "CH9_N"
+    },
+    {
+     "pin": "J1.23",
+     "net": "CH10_P"
+    },
+    {
+     "pin": "J1.24",
+     "net": "CH10_N"
+    },
+    {
+     "pin": "J1.25",
+     "net": "CH11_P"
+    },
+    {
+     "pin": "J1.26",
+     "net": "CH11_N"
+    },
+    {
+     "pin": "J1.27",
+     "net": "CH12_P"
+    },
+    {
+     "pin": "J1.28",
+     "net": "CH12_N"
+    },
+    {
+     "pin": "J1.30",
+     "net": "CH13_P"
+    },
+    {
+     "pin": "J1.31",
+     "net": "CH13_N"
+    },
+    {
+     "pin": "J1.32",
+     "net": "CH14_P"
+    },
+    {
+     "pin": "J1.33",
+     "net": "CH14_N"
+    },
+    {
+     "pin": "J1.34",
+     "net": "CH15_P"
+    },
+    {
+     "pin": "J1.35",
+     "net": "CH15_N"
+    },
+    {
+     "pin": "J1.36",
+     "net": "CH16_P"
+    },
+    {
+     "pin": "J1.37",
+     "net": "CH16_N"
+    },
+    {
+     "pin": "J1.44",
+     "net": "SPI_SCK"
+    },
+    {
+     "pin": "J1.45",
+     "net": "SPI_MOSI"
+    },
+    {
+     "pin": "J1.46",
+     "net": "SPI_MISO"
+    },
+    {
+     "pin": "J1.47",
+     "net": "CS_PRESS1"
+    },
+    {
+     "pin": "J1.48",
+     "net": "CS_PRESS2"
+    },
+    {
+     "pin": "J1.49",
+     "net": "CS_PRESS3"
+    },
+    {
+     "pin": "J1.50",
+     "net": "CS_PRESS4"
+    },
+    {
+     "pin": "J1.51",
+     "net": "CS_ACC1"
+    },
+    {
+     "pin": "J1.52",
+     "net": "CS_ACC2"
+    },
+    {
+     "pin": "J1.53",
+     "net": "INT_POD"
+    },
+    {
+     "pin": "J1.55",
+     "net": "I2C_SDA"
+    },
+    {
+     "pin": "J1.56",
+     "net": "I2C_SCL"
+    },
+    {
+     "pin": "J1.57",
+     "net": "INT_PPG"
+    }
+   ],
+   "nc": [
+    "J1.59",
+    "J1.60",
+    "J1.61"
+   ],
+   "flags": [
+    [
+     18,
+     -48
+    ],
+    [
+     18,
+     -40
+    ],
+    [
+     23,
+     -32
+    ],
+    [
+     23,
+     16
+    ]
+   ]
+  },
+  {
+   "title": "ELECTRODES, PODS 1 TO 8 (under the module)",
+   "color": "green",
+   "parts": [
+    {
+     "ref": "E1",
+     "lib": "neurband_d_flex:Electrode_Triplet",
+     "value": "Pod 1",
+     "at": [
+      0,
+      0
+     ],
+     "fp": "neurband_d_flex:Electrode_Triplet_D6.5_P10",
+     "mpn": "none (flex artwork)"
+    },
+    {
+     "ref": "E2",
+     "lib": "neurband_d_flex:Electrode_Triplet",
+     "value": "Pod 2",
+     "at": [
+      28,
+      0
+     ],
+     "fp": "neurband_d_flex:Electrode_Triplet_D6.5_P10",
+     "mpn": "none (flex artwork)"
+    },
+    {
+     "ref": "E3",
+     "lib": "neurband_d_flex:Electrode_Triplet",
+     "value": "Pod 3",
+     "at": [
+      56,
+      0
+     ],
+     "fp": "neurband_d_flex:Electrode_Triplet_D6.5_P10",
+     "mpn": "none (flex artwork)"
+    },
+    {
+     "ref": "E4",
+     "lib": "neurband_d_flex:Electrode_Triplet",
+     "value": "Pod 4",
+     "at": [
+      84,
+      0
+     ],
+     "fp": "neurband_d_flex:Electrode_Triplet_D6.5_P10",
+     "mpn": "none (flex artwork)"
+    },
+    {
+     "ref": "E5",
+     "lib": "neurband_d_flex:Electrode_Triplet",
+     "value": "Pod 5",
+     "at": [
+      0,
+      14
+     ],
+     "fp": "neurband_d_flex:Electrode_Triplet_D6.5_P10",
+     "mpn": "none (flex artwork)"
+    },
+    {
+     "ref": "E6",
+     "lib": "neurband_d_flex:Electrode_Triplet",
+     "value": "Pod 6",
+     "at": [
+      28,
+      14
+     ],
+     "fp": "neurband_d_flex:Electrode_Triplet_D6.5_P10",
+     "mpn": "none (flex artwork)"
+    },
+    {
+     "ref": "E7",
+     "lib": "neurband_d_flex:Electrode_Triplet",
+     "value": "Pod 7",
+     "at": [
+      56,
+      14
+     ],
+     "fp": "neurband_d_flex:Electrode_Triplet_D6.5_P10",
+     "mpn": "none (flex artwork)"
+    },
+    {
+     "ref": "E8",
+     "lib": "neurband_d_flex:Electrode_Triplet",
+     "value": "Pod 8",
+     "at": [
+      84,
+      14
+     ],
+     "fp": "neurband_d_flex:Electrode_Triplet_D6.5_P10",
+     "mpn": "none (flex artwork)"
+    }
+   ],
+   "wires": [],
+   "power": [],
+   "labels": [
+    {
+     "pin": "E1.1",
+     "net": "CH1_P"
+    },
+    {
+     "pin": "E1.2",
+     "net": "BIAS"
+    },
+    {
+     "pin": "E1.3",
+     "net": "CH1_N"
+    },
+    {
+     "pin": "E2.1",
+     "net": "CH2_P"
+    },
+    {
+     "pin": "E2.2",
+     "net": "BIAS"
+    },
+    {
+     "pin": "E2.3",
+     "net": "CH2_N"
+    },
+    {
+     "pin": "E3.1",
+     "net": "CH3_P"
+    },
+    {
+     "pin": "E3.2",
+     "net": "BIAS"
+    },
+    {
+     "pin": "E3.3",
+     "net": "CH3_N"
+    },
+    {
+     "pin": "E4.1",
+     "net": "CH4_P"
+    },
+    {
+     "pin": "E4.2",
+     "net": "BIAS"
+    },
+    {
+     "pin": "E4.3",
+     "net": "CH4_N"
+    },
+    {
+     "pin": "E5.1",
+     "net": "CH5_P"
+    },
+    {
+     "pin": "E5.2",
+     "net": "BIAS"
+    },
+    {
+     "pin": "E5.3",
+     "net": "CH5_N"
+    },
+    {
+     "pin": "E6.1",
+     "net": "CH6_P"
+    },
+    {
+     "pin": "E6.2",
+     "net": "BIAS"
+    },
+    {
+     "pin": "E6.3",
+     "net": "CH6_N"
+    },
+    {
+     "pin": "E7.1",
+     "net": "CH7_P"
+    },
+    {
+     "pin": "E7.2",
+     "net": "BIAS"
+    },
+    {
+     "pin": "E7.3",
+     "net": "CH7_N"
+    },
+    {
+     "pin": "E8.1",
+     "net": "CH8_P"
+    },
+    {
+     "pin": "E8.2",
+     "net": "BIAS"
+    },
+    {
+     "pin": "E8.3",
+     "net": "CH8_N"
+    }
+   ],
+   "nc": [],
+   "flags": []
+  },
+  {
+   "title": "ELECTRODES, PODS 9 TO 16",
+   "color": "green",
+   "parts": [
+    {
+     "ref": "E9",
+     "lib": "neurband_d_flex:Electrode_Triplet",
+     "value": "Pod 9",
+     "at": [
+      0,
+      0
+     ],
+     "fp": "neurband_d_flex:Electrode_Triplet_D6.5_P10",
+     "mpn": "none (flex artwork)"
+    },
+    {
+     "ref": "E10",
+     "lib": "neurband_d_flex:Electrode_Triplet",
+     "value": "Pod 10",
+     "at": [
+      28,
+      0
+     ],
+     "fp": "neurband_d_flex:Electrode_Triplet_D6.5_P10",
+     "mpn": "none (flex artwork)"
+    },
+    {
+     "ref": "E11",
+     "lib": "neurband_d_flex:Electrode_Triplet",
+     "value": "Pod 11",
+     "at": [
+      56,
+      0
+     ],
+     "fp": "neurband_d_flex:Electrode_Triplet_D6.5_P10",
+     "mpn": "none (flex artwork)"
+    },
+    {
+     "ref": "E12",
+     "lib": "neurband_d_flex:Electrode_Triplet",
+     "value": "Pod 12",
+     "at": [
+      84,
+      0
+     ],
+     "fp": "neurband_d_flex:Electrode_Triplet_D6.5_P10",
+     "mpn": "none (flex artwork)"
+    },
+    {
+     "ref": "E13",
+     "lib": "neurband_d_flex:Electrode_Triplet",
+     "value": "Pod 13",
+     "at": [
+      0,
+      14
+     ],
+     "fp": "neurband_d_flex:Electrode_Triplet_D6.5_P10",
+     "mpn": "none (flex artwork)"
+    },
+    {
+     "ref": "E14",
+     "lib": "neurband_d_flex:Electrode_Triplet",
+     "value": "Pod 14",
+     "at": [
+      28,
+      14
+     ],
+     "fp": "neurband_d_flex:Electrode_Triplet_D6.5_P10",
+     "mpn": "none (flex artwork)"
+    },
+    {
+     "ref": "E15",
+     "lib": "neurband_d_flex:Electrode_Triplet",
+     "value": "Pod 15",
+     "at": [
+      56,
+      14
+     ],
+     "fp": "neurband_d_flex:Electrode_Triplet_D6.5_P10",
+     "mpn": "none (flex artwork)"
+    },
+    {
+     "ref": "E16",
+     "lib": "neurband_d_flex:Electrode_Triplet",
+     "value": "Pod 16",
+     "at": [
+      84,
+      14
+     ],
+     "fp": "neurband_d_flex:Electrode_Triplet_D6.5_P10",
+     "mpn": "none (flex artwork)"
+    }
+   ],
+   "wires": [],
+   "power": [],
+   "labels": [
+    {
+     "pin": "E9.1",
+     "net": "CH9_P"
+    },
+    {
+     "pin": "E9.2",
+     "net": "BIAS"
+    },
+    {
+     "pin": "E9.3",
+     "net": "CH9_N"
+    },
+    {
+     "pin": "E10.1",
+     "net": "CH10_P"
+    },
+    {
+     "pin": "E10.2",
+     "net": "BIAS"
+    },
+    {
+     "pin": "E10.3",
+     "net": "CH10_N"
+    },
+    {
+     "pin": "E11.1",
+     "net": "CH11_P"
+    },
+    {
+     "pin": "E11.2",
+     "net": "BIAS"
+    },
+    {
+     "pin": "E11.3",
+     "net": "CH11_N"
+    },
+    {
+     "pin": "E12.1",
+     "net": "CH12_P"
+    },
+    {
+     "pin": "E12.2",
+     "net": "BIAS"
+    },
+    {
+     "pin": "E12.3",
+     "net": "CH12_N"
+    },
+    {
+     "pin": "E13.1",
+     "net": "CH13_P"
+    },
+    {
+     "pin": "E13.2",
+     "net": "BIAS"
+    },
+    {
+     "pin": "E13.3",
+     "net": "CH13_N"
+    },
+    {
+     "pin": "E14.1",
+     "net": "CH14_P"
+    },
+    {
+     "pin": "E14.2",
+     "net": "BIAS"
+    },
+    {
+     "pin": "E14.3",
+     "net": "CH14_N"
+    },
+    {
+     "pin": "E15.1",
+     "net": "CH15_P"
+    },
+    {
+     "pin": "E15.2",
+     "net": "BIAS"
+    },
+    {
+     "pin": "E15.3",
+     "net": "CH15_N"
+    },
+    {
+     "pin": "E16.1",
+     "net": "CH16_P"
+    },
+    {
+     "pin": "E16.2",
+     "net": "BIAS"
+    },
+    {
+     "pin": "E16.3",
+     "net": "CH16_N"
+    }
+   ],
+   "nc": [],
+   "flags": []
+  },
+  {
+   "title": "POD SENSOR LANDS (pods 10 to 16)",
+   "color": "purple",
+   "parts": [
+    {
+     "ref": "TB10",
+     "lib": "neurband_d_flex:SensorLand_SPI",
+     "value": "Pod 10: BMP581 board",
+     "at": [
+      0,
+      0
+     ],
+     "fp": "neurband_d_flex:SensorLand_1x07_P0.8",
+     "mpn": "none (flex artwork)"
+    },
+    {
+     "ref": "TB11",
+     "lib": "neurband_d_flex:SensorLand_SPI",
+     "value": "Pod 11: LIS2DW12 board",
+     "at": [
+      46,
+      0
+     ],
+     "fp": "neurband_d_flex:SensorLand_1x07_P0.8",
+     "mpn": "none (flex artwork)"
+    },
+    {
+     "ref": "TB12",
+     "lib": "neurband_d_flex:SensorLand_SPI",
+     "value": "Pod 12: BMP581 board",
+     "at": [
+      92,
+      0
+     ],
+     "fp": "neurband_d_flex:SensorLand_1x07_P0.8",
+     "mpn": "none (flex artwork)"
+    },
+    {
+     "ref": "TB13",
+     "lib": "neurband_d_flex:SensorLand_PPG",
+     "value": "Pod 13: MAXM86161 board",
+     "at": [
+      138,
+      0
+     ],
+     "fp": "neurband_d_flex:SensorLand_1x07_P0.8",
+     "mpn": "none (flex artwork)"
+    },
+    {
+     "ref": "TB14",
+     "lib": "neurband_d_flex:SensorLand_SPI",
+     "value": "Pod 14: BMP581 board",
+     "at": [
+      0,
+      30
+     ],
+     "fp": "neurband_d_flex:SensorLand_1x07_P0.8",
+     "mpn": "none (flex artwork)"
+    },
+    {
+     "ref": "TB15",
+     "lib": "neurband_d_flex:SensorLand_SPI",
+     "value": "Pod 15: LIS2DW12 board",
+     "at": [
+      46,
+      30
+     ],
+     "fp": "neurband_d_flex:SensorLand_1x07_P0.8",
+     "mpn": "none (flex artwork)"
+    },
+    {
+     "ref": "TB16",
+     "lib": "neurband_d_flex:SensorLand_SPI",
+     "value": "Pod 16: BMP581 board",
+     "at": [
+      92,
+      30
+     ],
+     "fp": "neurband_d_flex:SensorLand_1x07_P0.8",
+     "mpn": "none (flex artwork)"
+    }
+   ],
+   "wires": [],
+   "power": [
+    {
+     "pin": "TB10.1",
+     "net": "DGND",
+     "stub": 3,
+     "drop": 2
+    },
+    {
+     "pin": "TB10.7",
+     "net": "VDD_POD",
+     "stub": 3,
+     "drop": 2
+    },
+    {
+     "pin": "TB11.1",
+     "net": "DGND",
+     "stub": 3,
+     "drop": 2
+    },
+    {
+     "pin": "TB11.7",
+     "net": "VDD_POD",
+     "stub": 3,
+     "drop": 2
+    },
+    {
+     "pin": "TB12.1",
+     "net": "DGND",
+     "stub": 3,
+     "drop": 2
+    },
+    {
+     "pin": "TB12.7",
+     "net": "VDD_POD",
+     "stub": 3,
+     "drop": 2
+    },
+    {
+     "pin": "TB13.1",
+     "net": "DGND",
+     "stub": 3,
+     "drop": 2
+    },
+    {
+     "pin": "TB13.5",
+     "net": "VDD_POD",
+     "stub": 3,
+     "drop": 2
+    },
+    {
+     "pin": "TB13.6",
+     "net": "VLED",
+     "stub": 3,
+     "drop": 2
+    },
+    {
+     "pin": "TB13.7",
+     "net": "DGND",
+     "stub": 3,
+     "drop": 2
+    },
+    {
+     "pin": "TB14.1",
+     "net": "DGND",
+     "stub": 3,
+     "drop": 2
+    },
+    {
+     "pin": "TB14.7",
+     "net": "VDD_POD",
+     "stub": 3,
+     "drop": 2
+    },
+    {
+     "pin": "TB15.1",
+     "net": "DGND",
+     "stub": 3,
+     "drop": 2
+    },
+    {
+     "pin": "TB15.7",
+     "net": "VDD_POD",
+     "stub": 3,
+     "drop": 2
+    },
+    {
+     "pin": "TB16.1",
+     "net": "DGND",
+     "stub": 3,
+     "drop": 2
+    },
+    {
+     "pin": "TB16.7",
+     "net": "VDD_POD",
+     "stub": 3,
+     "drop": 2
+    }
+   ],
+   "labels": [
+    {
+     "pin": "TB10.2",
+     "net": "CS_PRESS1"
+    },
+    {
+     "pin": "TB10.3",
+     "net": "SPI_SCK"
+    },
+    {
+     "pin": "TB10.4",
+     "net": "SPI_MOSI"
+    },
+    {
+     "pin": "TB10.5",
+     "net": "SPI_MISO"
+    },
+    {
+     "pin": "TB10.6",
+     "net": "INT_POD"
+    },
+    {
+     "pin": "TB11.2",
+     "net": "CS_ACC1"
+    },
+    {
+     "pin": "TB11.3",
+     "net": "SPI_SCK"
+    },
+    {
+     "pin": "TB11.4",
+     "net": "SPI_MOSI"
+    },
+    {
+     "pin": "TB11.5",
+     "net": "SPI_MISO"
+    },
+    {
+     "pin": "TB11.6",
+     "net": "INT_POD"
+    },
+    {
+     "pin": "TB12.2",
+     "net": "CS_PRESS2"
+    },
+    {
+     "pin": "TB12.3",
+     "net": "SPI_SCK"
+    },
+    {
+     "pin": "TB12.4",
+     "net": "SPI_MOSI"
+    },
+    {
+     "pin": "TB12.5",
+     "net": "SPI_MISO"
+    },
+    {
+     "pin": "TB12.6",
+     "net": "INT_POD"
+    },
+    {
+     "pin": "TB13.2",
+     "net": "INT_PPG"
+    },
+    {
+     "pin": "TB13.3",
+     "net": "I2C_SCL"
+    },
+    {
+     "pin": "TB13.4",
+     "net": "I2C_SDA"
+    },
+    {
+     "pin": "TB14.2",
+     "net": "CS_PRESS3"
+    },
+    {
+     "pin": "TB14.3",
+     "net": "SPI_SCK"
+    },
+    {
+     "pin": "TB14.4",
+     "net": "SPI_MOSI"
+    },
+    {
+     "pin": "TB14.5",
+     "net": "SPI_MISO"
+    },
+    {
+     "pin": "TB14.6",
+     "net": "INT_POD"
+    },
+    {
+     "pin": "TB15.2",
+     "net": "CS_ACC2"
+    },
+    {
+     "pin": "TB15.3",
+     "net": "SPI_SCK"
+    },
+    {
+     "pin": "TB15.4",
+     "net": "SPI_MOSI"
+    },
+    {
+     "pin": "TB15.5",
+     "net": "SPI_MISO"
+    },
+    {
+     "pin": "TB15.6",
+     "net": "INT_POD"
+    },
+    {
+     "pin": "TB16.2",
+     "net": "CS_PRESS4"
+    },
+    {
+     "pin": "TB16.3",
+     "net": "SPI_SCK"
+    },
+    {
+     "pin": "TB16.4",
+     "net": "SPI_MOSI"
+    },
+    {
+     "pin": "TB16.5",
+     "net": "SPI_MISO"
+    },
+    {
+     "pin": "TB16.6",
+     "net": "INT_POD"
+    }
+   ],
+   "nc": [],
+   "flags": []
+  }
+ ],
+ "netclasses": [
+  {
+   "name": "EMG",
+   "color": "green",
+   "nets": [
+    "CH*"
+   ]
+  },
+  {
+   "name": "Bias",
+   "color": "teal",
+   "nets": [
+    "BIAS"
+   ]
+  },
+  {
+   "name": "Analog ground",
+   "color": "grey",
+   "nets": [
+    "AGND"
+   ]
+  },
+  {
+   "name": "Pod SPI",
+   "color": "purple",
+   "nets": [
+    "SPI_*",
+    "CS_*",
+    "INT_POD"
+   ]
+  },
+  {
+   "name": "Optical I2C",
+   "color": "magenta",
+   "nets": [
+    "I2C_*",
+    "INT_PPG"
+   ]
+  },
+  {
+   "name": "Pod supplies",
+   "color": "red",
+   "nets": [
+    "VDD_POD",
+    "VLED"
+   ]
+  },
+  {
+   "name": "Digital ground",
+   "color": "brown",
+   "nets": [
+    "DGND"
+   ]
+  }
+ ],
+ "notes": [
+  "1. J1 is the flex tail itself. Its pin numbers are J2's circuit numbers on the EMG side board.",
+  "2. Tip row of the tail: circuits 1, 3 ... 61. Second row: 2, 4 ... 60. Contacts are on the face away from the skin.",
+  "3. AGND (pins 1, 10, 19, 29, 38, 39) and DGND (40, 43, 54, 58) are not joined on the flex. They meet on the side board.",
+  "4. Channel n goes to pod n. P is the pad toward the hand, N the pad toward the elbow, BIAS the middle pad.",
+  "5. Pins 59, 60 and 61 are not connected.",
+  "6. Sensor lands, pad 1 toward the tail. SPI: DGND, CS, SCK, MOSI, MISO, INT_POD, VDD_POD. Optical: DGND, INT_PPG, SCL, SDA, VDD_POD, VLED, DGND.",
+  "7. Skin pads are hard gold. Finished thickness at the tail contacts is 0.20 +/- 0.03 mm, to be confirmed by the fab."
+ ]
+}
