@@ -1,6 +1,6 @@
 # Rev D devkit electrode band (concept)
 
-Written on 10 Dec 2026. This note proposes where the 16 electrode pods sit around the wrist under and beside the three-shell wrist module, and what the electrode flex and the pod sensor boards look like. The [M/L/XL flex KiCad project](../../boards/neurband_d_flex/README.md) implements the approved geometry. At the 12 December placement milestone it had 16 electrode triplets, seven sensor land rows, and 58 connected tail fingers with tracks extending into the band. The schematic passed ERC. Body routing remained open at 105 connections.
+Written on 10 Dec 2026. This note proposes where the 16 electrode pods sit around the wrist under and beside the three-shell wrist module, and what the electrode flex and the pod sensor boards look like. The [M/L/XL flex KiCad project](../../boards/neurband_d_flex/README.md) implements the approved geometry. On 13 December the routed flex passed ERC, DRC and schematic parity with zero open connections. It connects 16 electrode triplets, six SPI pod interfaces and the five-land optical tab. The saved PCB still carries the editor’s 0.40 mm stackup; the target four-layer 0.20 mm flex build and exposed-tail thickness await fab confirmation.
 
 The numbers come from [band_layout.py](../../mech/rev_d_devkit/electrode_band/band_layout.py). It imports the wrist outline from [segment_geom.py](../../mech/rev_d_devkit/segment_geom.py) and the shells from [wm_params.py](../../mech/rev_d_devkit/wrist_module/wm_params.py), and it writes [band_layout.md](../../mech/rev_d_devkit/electrode_band/band_layout.md) with one table per wrist size, [band_layout.json](../../mech/rev_d_devkit/electrode_band/band_layout.json) and the figures below.
 
@@ -177,9 +177,9 @@ Radial means the thumb side of the wrist and ulnar the little-finger side. Those
 
 ### Boards and attachment
 
-For pod 13 the case model proposes a proximal wing from y = +10.5 to +17.5 mm, with a 5 mm optical window and a tab from the proximal flex edge. Confirm the LED and detector apertures, tab orientation, and webbing clearance together in the assembled pod.
+The optical board sits in a proximal wing on pod 13. Its five flex lands, in order, carry DGND, VLED, SDA, SCL and the optical interrupt. The electrical drawings agree on all five. The routed tab is 2.45 mm wide and ends at y = +17.50 mm. The last 0.25 mm projects past the proposed rigid board. The mating fit and optical window clearance are being checked in the assembly.
 
-Each sensor sits on a small rigid board, about 6 × 8 mm and 0.8 mm thick, inside the pod body between two pad rows. The flex has a tab at that place: a tongue about 3 mm wide and 5 mm long, cut free on three sides, with solder pads at its end. The board is soldered to the tab. The tab can rise about 1 mm from the flex, which the optical module needs because it is taller than the pad stack. A board can be replaced or left off without touching the flex, which suits a devkit that tests which sensors to keep.
+Each of the six SPI pods instead has a seven-land attachment in the flex lane. The pressure board’s mechanical seat depends on the single-pod silicone seal trial.
 
 | Board | Parts | Height needed from the skin | Available in a strap pod |
 |---|---|---|---|
