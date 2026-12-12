@@ -36,8 +36,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start -1.6 -2.3)
-		(end 1.6 -2.3)
+		(start -1.5 -2.25)
+		(end 1.5 -2.25)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -45,8 +45,8 @@
 		(layer "F.CrtYd")
 	)
 	(fp_line
-		(start -1.6 2.3)
-		(end -1.6 -2.3)
+		(start -1.5 2.25)
+		(end -1.5 -2.25)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -54,8 +54,8 @@
 		(layer "F.CrtYd")
 	)
 	(fp_line
-		(start 1.6 -2.3)
-		(end 1.6 2.3)
+		(start 1.5 -2.25)
+		(end 1.5 2.25)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -63,8 +63,8 @@
 		(layer "F.CrtYd")
 	)
 	(fp_line
-		(start 1.6 2.3)
-		(end -1.6 2.3)
+		(start 1.5 2.25)
+		(end -1.5 2.25)
 		(stroke
 			(width 0.05)
 			(type solid)
