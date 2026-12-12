@@ -18,7 +18,7 @@ The numbers come from [band_layout.py](../../mech/rev_d_devkit/electrode_band/ba
 2. Under the module the shells carry the pads. Where the room is 1.3 mm or less, the flex is glued to the shell's underside with a foam dot behind each pad. Where the room is larger, a soft printed spacer fills it. Each pod on the strap has its own printed body, as in rev C.
 3. The chain runs one way round the wrist. Pod 1 is under the EMG shell beside J2, and pod 16 is the free end beside the EMG shell's strap lug. The flex is then one straight strip with no branches. At a 9.5 mm pitch it is 171 mm long and 30 mm wide.
 4. One flex with a 9.5 mm pitch fits sizes M, L and XL. Size S needs its own flex with an 8.2 mm pitch, and that one is at the limit of what the flex can bend.
-5. No arrangement keeps the sensor pods named in the original J2 pin table (2, 7, 11, 14, 1, 16 and 9). The proposal moves all seven sensors to pods 10 to 16. Those are on the strap on sizes M, L and XL. On size S pod 10 sits under the battery shell's outer wall, where the room is 3.8 mm and its pressure board needs 2.8 mm. The boards do not change, because the nets are named by sensor and the pod numbers appear only in the documentation.
+5. No arrangement keeps the sensor pods named in the original J2 pin table (2, 7, 11, 14, 1, 16 and 9). The proposal moves all seven sensors to pods 10 to 16. Those are on the strap on sizes M, L and XL. On size S pod 10 sits under the battery shell's outer wall, where the room is 3.8 mm and its pressure board needs 2.4 mm when the shell serves as its cover (2.8 mm with a separate cover). The boards do not change, because the nets are named by sensor and the pod numbers appear only in the documentation.
 6. The proximal pad row under the centre shell lies under the radio module's antenna area and over the four holes for the charge clip. The proposal shifts the three pad rows 4.5 mm toward the hand to clear both.
 
 ![Size M cross-section](../../mech/rev_d_devkit/electrode_band/renders/band_xsec_M.png)
@@ -38,7 +38,7 @@ On every size one pod falls under or beside each hinge barrel. A pad stays clear
 
 ### How the pads reach the skin
 
-The pad is copper on the skin face of the flex. Behind the flex sits a foam dot, 0.55 mm thick when worn, which presses the pad onto the skin. Flex and foam together are 0.75 mm, which is the gap the wrist module already keeps.
+The gold electrode is on the skin face of the continuous 0.20 mm flex. Compliant backing supports the pad-bearing area from behind. At a 0.75 mm worn gap, 0.55 mm is available for compressed backing and adhesive combined. A spacer takes up larger gaps. The flex follows a smooth path between pads. Contact pressure needs a physical measurement.
 
 | Where | Room over the four sizes | What carries the pads |
 |---|---|---|
@@ -54,9 +54,9 @@ A sprung carrier was considered and left out. It needs moving parts in 1 to 3 mm
 
 ### Changes to the shells
 
-1. The centre shell's underside needs a recess about 0.25 mm deep where the flex is glued, 30 mm long along the arm, and two fixing points for the hinge spacers.
-2. Each side shell's underside needs the same recess and fixing points for its wedge spacer.
-3. The flex comes down through the opening of the EMG shell's strap lug, as the enlarged figure shows. The strap then needs a second opening further out. The lug grows from 4.5 mm to about 8 mm, with a rib between the flex and the strap.
+1. On every shell, retain at least 1.0 mm of wall measured normal to the surface. A 0.25 mm cut into the existing 1.05 mm floor would leave only 0.80 mm even on a flat. Use a shallower seat where the wall allows it, or put the seat in the spacer.
+2. Provide fixing points for the centre hinge spacers and the side wedge spacers. Keep the 20 mm strap and lug openings on the module centreline; each strap sleeve is 4.5 mm proximal of the pad centre.
+3. The flex comes down through the opening of the EMG shell's strap lug, as the enlarged figure shows. The strap then needs a second opening further out. The first 8.3 mm lug with two openings leaves 6.9 mm of clear skin at the M closure against the 8.0 mm design minimum. Its 13.0 mm straight pod-body-to-bar clearance measures a different distance. The closure entries in the concept tables above and below use the original 4.5 mm lug pending the revised fit check.
 4. The four clip holes in the centre shell's floor stay open. The shifted pad rows clear them by 2.45 mm.
 
 ![The flex at the EMG shell's outer wall](../../mech/rev_d_devkit/electrode_band/renders/band_root_M.png)
@@ -65,7 +65,7 @@ A sprung carrier was considered and left out. It needs moving parts in 1 to 3 mm
 
 The pad rows in the earlier concept sit at 10 mm proximal, 0 and 10 mm distal of the band's centre line. With the band centred on the module, the proximal pads under the centre shell reach 13.25 mm from the centre line. The antenna area of the centre board starts at 9.35 mm, and the clip holes are at 12.3 mm. Gold pads and flex copper 2 mm under the antenna would reduce radio range, and pads over the clip holes would block the charge clip.
 
-Shifting all three rows 4.5 mm toward the hand puts the proximal pad edge at 8.75 mm, which is 0.6 mm outside the antenna area. The distal pad edge then reaches 0.6 mm beyond the shell's distal end, and the flex 2.35 mm beyond it. The proximal edge of the 30 mm flex is then at 10.5 mm. That is 1.15 mm inside the antenna area and 0.7 mm from the clip holes. The flex carries no copper past the pad edge there, and it can be cut back to 9.2 mm under the centre shell.
+Shifting all three rows 4.5 mm toward the hand puts the proximal pad edge at 8.75 mm, which is 0.6 mm outside the antenna area. The distal pad edge then reaches 0.6 mm beyond the shell's distal end, and the flex 2.35 mm beyond it. The proximal edge of the 30 mm flex is then at 10.5 mm. That is 1.15 mm inside the antenna area and 0.7 mm from the clip holes. The flex carries no copper past the pad edge there, and the proximal flex edge is to be cut back to y = +9.2 mm across the centre shell, leaving 0.45 mm to the pad copper before tolerances. The mechanical seat may extend to +9.4 mm where wall thickness permits. The hinge transitions and their flat-pattern positions are pending the integrated fit check.
 
 ## 2. Sizes
 
