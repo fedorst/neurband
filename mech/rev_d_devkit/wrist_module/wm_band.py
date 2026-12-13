@@ -53,10 +53,10 @@ POD_Y = (-18.5, 11.5)          # strap pod body: the pad rows plus the strap sle
 WING_POD = 13
 WING_TOL = 0.30                # flex cut 0.05, tab soldered to the board 0.10, printed wing 0.15
 WING_RELIEF = 0.35             # clearance drawn round the tab, so 0.05 mm is left at full tolerance
-BOARD_OUTLINE_TOL = 0.10       # routed outline of the optical board (assumed: the fab's standard tolerance)
-WING_BOARD_PLAY = 0.30         # clearance round the 6.2 x 6.4 mm board: 0.05 mm is left with outline and print tolerance against it
-WING_LID_GAP = 0.20            # lid above the board's top: board thickness +/-0.04 and print 0.15 leave 0.01 mm
-BOARD_T_TOL = 0.04
+BOARD_OUTLINE_TOL = 0.20       # routed outline of the optical board: the fab's regular routing (pod thread, 13 Dec 2026)
+WING_BOARD_PLAY = 0.40         # clearance round the 6.2 x 6.4 mm board: 0.05 mm is left with outline and print tolerance against it
+BOARD_T_TOL = 0.10             # thickness of a board under 1.0 mm (the fab's figure)
+WING_LID_GAP = 0.30            # lid above the board's top: 0.05 mm is left with thickness and print tolerance against it
 TAB = (1.65, 4.10, 17.50)      # the routed flex tab: d0, d1 and the Y of its tip
 BOARD = (-3.1, 3.1, 11.0, 17.40)
 WING_BOARD = (BOARD[0] - WING_BOARD_PLAY, BOARD[1] + WING_BOARD_PLAY, BOARD[2] - WING_BOARD_PLAY, BOARD[3] + WING_BOARD_PLAY, 1.45, 1.85)
@@ -65,7 +65,7 @@ WING_TAB = (TAB[0] - WING_RELIEF, TAB[1] + WING_RELIEF, 10.5, 13.4, TAB[2] + WIN
 WING_D = (WING_BOARD[0] - 1.0, WING_TAB[1] + 1.0)     # 1.0 mm walls: d -4.2 to +5.45
 WING_Y = (10.5, WING_TAB[4] + 1.0)                    # 1.0 mm wall past the tab's tip: Y to +18.85
 WING_WALL_FROM_Y = 12.1        # the d+ wall starts here, 0.6 mm proximal of pod 14's body, and the channel is open sideways before it
-WING_H = 1.85 + WING_LID_GAP + 1.0   # board top at z 1.85, the gap and a 1.0 mm lid: 3.05
+WING_H = 1.85 + WING_LID_GAP + 1.0   # board top at z 1.85, the gap and a 1.0 mm lid: 3.15
 WING_FLOOR = 0.85              # floor top under the board (the pod thread's stack)
 WING_FLOOR_LOW = (12.35, 0.55) # up to this Y the floor top is lower, under the two 10 uF capacitors (0.70 mm at most)
 WING_LEDGE_Y = 17.1            # the board's proximal edge rests on a ledge from here
@@ -404,7 +404,7 @@ def band(size):
         "optical_board_pod13": {
             "board_mm": [6.2, round(BOARD[3] - BOARD[2], 2), 0.4],
             "board_to_wing_walls_mm": [WING_BOARD_PLAY, round(WING_BOARD_PLAY - TOL_PRINT - BOARD_OUTLINE_TOL, 2)],
-            "board_outline_tolerance_assumed_mm": BOARD_OUTLINE_TOL,
+            "board_outline_tolerance_mm": BOARD_OUTLINE_TOL, "board_thickness_tolerance_mm": BOARD_T_TOL,
             "board_is_located_by": "the module in its pocket (0.20 mm a side) and the soldered tab, so it cannot reach the wing walls",
             "board_top_to_lid_mm": [WING_LID_GAP, round(WING_LID_GAP - BOARD_T_TOL - TOL_PRINT, 2)],
             "wing_top_under_webbing_mm": round(SLEEVE[0] - WING_H, 2),

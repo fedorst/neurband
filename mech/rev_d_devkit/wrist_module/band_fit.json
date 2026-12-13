@@ -305,16 +305,17 @@
       0.4
      ],
      "board_to_wing_walls_mm": [
+      0.4,
+      0.05
+     ],
+     "board_outline_tolerance_mm": 0.2,
+     "board_thickness_tolerance_mm": 0.1,
+     "board_is_located_by": "the module in its pocket (0.20 mm a side) and the soldered tab, so it cannot reach the wing walls",
+     "board_top_to_lid_mm": [
       0.3,
       0.05
      ],
-     "board_outline_tolerance_assumed_mm": 0.1,
-     "board_is_located_by": "the module in its pocket (0.20 mm a side) and the soldered tab, so it cannot reach the wing walls",
-     "board_top_to_lid_mm": [
-      0.2,
-      0.01
-     ],
-     "wing_top_under_webbing_mm": 0.15,
+     "wing_top_under_webbing_mm": 0.05,
      "board_on_proximal_ledge_mm": 0.3,
      "rigid_edge_y_mm": 17.4,
      "tab_tip_y_mm": 17.5,
@@ -364,14 +365,14 @@
    },
    "pod13_wing": {
     "wing_d_mm": [
-     -4.4,
+     -4.5,
      5.45
     ],
     "wing_y_mm": [
      10.5,
      18.85
     ],
-    "wing_height_mm": 3.0500000000000003,
+    "wing_height_mm": 3.15,
     "tolerance_mm": 0.3,
     "tab_to_channel_mm": {
      "inner_side": [
@@ -409,7 +410,7 @@
       0.3
      ]
     },
-    "pod12_body_gap_mm": 1.6,
+    "pod12_body_gap_mm": 1.5,
     "webbing_edge_with_side_play_y_mm": 11.0,
     "tab_top_under_sleeve_floor_mm": 1.75
    },
@@ -980,16 +981,17 @@
       0.4
      ],
      "board_to_wing_walls_mm": [
+      0.4,
+      0.05
+     ],
+     "board_outline_tolerance_mm": 0.2,
+     "board_thickness_tolerance_mm": 0.1,
+     "board_is_located_by": "the module in its pocket (0.20 mm a side) and the soldered tab, so it cannot reach the wing walls",
+     "board_top_to_lid_mm": [
       0.3,
       0.05
      ],
-     "board_outline_tolerance_assumed_mm": 0.1,
-     "board_is_located_by": "the module in its pocket (0.20 mm a side) and the soldered tab, so it cannot reach the wing walls",
-     "board_top_to_lid_mm": [
-      0.2,
-      0.01
-     ],
-     "wing_top_under_webbing_mm": 0.15,
+     "wing_top_under_webbing_mm": 0.05,
      "board_on_proximal_ledge_mm": 0.3,
      "rigid_edge_y_mm": 17.4,
      "tab_tip_y_mm": 17.5,
@@ -1039,14 +1041,14 @@
    },
    "pod13_wing": {
     "wing_d_mm": [
-     -4.4,
+     -4.5,
      5.45
     ],
     "wing_y_mm": [
      10.5,
      18.85
     ],
-    "wing_height_mm": 3.0500000000000003,
+    "wing_height_mm": 3.15,
     "tolerance_mm": 0.3,
     "tab_to_channel_mm": {
      "inner_side": [
@@ -1084,7 +1086,7 @@
       0.3
      ]
     },
-    "pod12_body_gap_mm": 1.6,
+    "pod12_body_gap_mm": 1.5,
     "webbing_edge_with_side_play_y_mm": 11.0,
     "tab_top_under_sleeve_floor_mm": 1.75
    },
@@ -1655,16 +1657,17 @@
       0.4
      ],
      "board_to_wing_walls_mm": [
+      0.4,
+      0.05
+     ],
+     "board_outline_tolerance_mm": 0.2,
+     "board_thickness_tolerance_mm": 0.1,
+     "board_is_located_by": "the module in its pocket (0.20 mm a side) and the soldered tab, so it cannot reach the wing walls",
+     "board_top_to_lid_mm": [
       0.3,
       0.05
      ],
-     "board_outline_tolerance_assumed_mm": 0.1,
-     "board_is_located_by": "the module in its pocket (0.20 mm a side) and the soldered tab, so it cannot reach the wing walls",
-     "board_top_to_lid_mm": [
-      0.2,
-      0.01
-     ],
-     "wing_top_under_webbing_mm": 0.15,
+     "wing_top_under_webbing_mm": 0.05,
      "board_on_proximal_ledge_mm": 0.3,
      "rigid_edge_y_mm": 17.4,
      "tab_tip_y_mm": 17.5,
@@ -1714,14 +1717,14 @@
    },
    "pod13_wing": {
     "wing_d_mm": [
-     -4.4,
+     -4.5,
      5.45
     ],
     "wing_y_mm": [
      10.5,
      18.85
     ],
-    "wing_height_mm": 3.0500000000000003,
+    "wing_height_mm": 3.15,
     "tolerance_mm": 0.3,
     "tab_to_channel_mm": {
      "inner_side": [
@@ -1759,7 +1762,7 @@
       0.3
      ]
     },
-    "pod12_body_gap_mm": 1.6,
+    "pod12_body_gap_mm": 1.5,
     "webbing_edge_with_side_play_y_mm": 11.0,
     "tab_top_under_sleeve_floor_mm": 1.75
    },
