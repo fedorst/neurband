@@ -32,7 +32,7 @@ The lane between the pad rows is 3.5 mm wide and carries the bus, so the module 
 | Tab under the lands | 0.33 mm thick (0.20 flex, 0.10 polyimide stiffener, about 0.03 adhesive), provisional |
 | Wing floor | z 0.55 under d -3.2 to +1.30, Y 10.9 to 12.35 (the 10 uF capacitors), z 0.85 under the rest of the board, z 1.07 under the flat tab from Y 13.4 |
 
-The window positions come from ADI package outline 21-100309 rev B. The drawing does not name the two windows. This README calls the small one the LED window because the LED driver pins 6 to 8 are at that end of the package. Both windows lie inside the pocket with at least 0.7 mm to spare.
+The window positions come from ADI package outline 21-100309 rev B. The drawing does not name the two windows. This README calls the small one the LED window because the LED driver pins 6 to 8 are at that end of the package. Both windows lie inside the pocket with at least 0.64 mm to spare (case model commit 0c46884).
 
 The board ends at Y 17.40 so that the copper of tab pad 5 stays 0.2 mm from the edge. The case thread confirmed that board space on 13 December 2026. Its fitted assembly is `mech/rev_d_devkit/wrist_module/wrist_module_assembly.step` (commit 62c492d), and `band_fit.json` holds the populated fit under `pod13_wing` and `populated_pods`. No part of the board overlaps the wing on M, L or XL. The pocket is 0.20 mm wider than the module on each side because a 0.10 mm gap went negative at full print tolerance. The silicone in that gap is the optical seal.
 
