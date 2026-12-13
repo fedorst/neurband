@@ -312,13 +312,13 @@
      "rigid_edge_y_mm": 17.4,
      "tab_tip_y_mm": 17.5,
      "module_to_pocket_each_side_mm": [
-      0.1,
-      -0.05
+      0.2,
+      0.05
      ],
      "window_edge_to_pocket_edge_mm": {
-      "photodiode_d": 0.54,
-      "photodiode_proximal": 0.54,
-      "led_distal": 0.55
+      "photodiode_d": 0.64,
+      "photodiode_proximal": 0.64,
+      "led_distal": 0.65
      },
      "led_window_to_flex_edge_mm": 2.4,
      "led_window_to_webbing_with_side_play_mm": 1.9,
@@ -962,13 +962,13 @@
      "rigid_edge_y_mm": 17.4,
      "tab_tip_y_mm": 17.5,
      "module_to_pocket_each_side_mm": [
-      0.1,
-      -0.05
+      0.2,
+      0.05
      ],
      "window_edge_to_pocket_edge_mm": {
-      "photodiode_d": 0.54,
-      "photodiode_proximal": 0.54,
-      "led_distal": 0.55
+      "photodiode_d": 0.64,
+      "photodiode_proximal": 0.64,
+      "led_distal": 0.65
      },
      "led_window_to_flex_edge_mm": 2.4,
      "led_window_to_webbing_with_side_play_mm": 1.9,
@@ -1612,13 +1612,13 @@
      "rigid_edge_y_mm": 17.4,
      "tab_tip_y_mm": 17.5,
      "module_to_pocket_each_side_mm": [
-      0.1,
-      -0.05
+      0.2,
+      0.05
      ],
      "window_edge_to_pocket_edge_mm": {
-      "photodiode_d": 0.54,
-      "photodiode_proximal": 0.54,
-      "led_distal": 0.55
+      "photodiode_d": 0.64,
+      "photodiode_proximal": 0.64,
+      "led_distal": 0.65
      },
      "led_window_to_flex_edge_mm": 2.4,
      "led_window_to_webbing_with_side_play_mm": 1.9,

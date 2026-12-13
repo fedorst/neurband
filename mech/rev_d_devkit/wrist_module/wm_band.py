@@ -66,7 +66,7 @@ WING_H = 2.85                  # board top at z 1.85 plus a 1.0 mm lid
 WING_FLOOR = 0.85              # floor top under the board (the pod thread's stack)
 WING_FLOOR_LOW = (12.35, 0.55) # up to this Y the floor top is lower, under the two 10 uF capacitors (0.70 mm at most)
 WING_LEDGE_Y = 17.1            # the board's proximal edge rests on a ledge from here
-WING_POCKET = (-2.35, 0.75, 12.35, 16.85)             # through-pocket for the module, 3.1 x 4.5 mm, flush with the skin face
+WING_POCKET = (-2.45, 0.85, 12.25, 16.95)             # through-pocket for the module, 3.3 x 4.7 mm (0.20 mm a side, the pod thread's choice)
 # The finished pod boards as drawn (boards/neurband_d_pod_ppg and boards/neurband_d_pod_acc), for the populated fit.
 PPG_BOARD_Z = (1.45, 1.85)                             # 6.2 x 6.4 x 0.4 mm, BOARD above gives d and Y
 PPG_MODULE = (-2.25, 0.65, 12.45, 16.75, 0.0, 1.45)   # MAXM86161 body 2.9 x 4.3 mm, face flush with the skin face
