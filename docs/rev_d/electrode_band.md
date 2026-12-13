@@ -207,18 +207,16 @@ One strap of 20 mm woven elastic, as in rev C. It is fixed to the battery shell'
 
 On 12 December the M/L/XL design was approved with 9.5 mm pitch, a one-way strip from J2, the sensor map in section 4, and all three pad rows shifted 4.5 mm toward the hand. Compare EMG noise at pods 1 and 16 on the first prototype. Size S needs a separate bend trial.
 
-## Open decisions
+## Before the first hardware build
 
-| Decision | Options | Recommendation |
-|---|---|---|
-| Layers | 2 or 4 | 4 layers at 0.2 mm, if the fab confirms the thickness at the J2 contacts. |
-| Spacers | Printed per size, or one set | Print per size. They are small, and segment_geom.py can also shape them from one person's wrist measurements. |
-| Sensor attachment | Boards on flex tabs, or sensors assembled on the flex | Boards on tabs for the devkit. |
-| Pressure sensor seal | Open since the single-pod fixture | Finish the trial in mech/rev_d_devkit/pressure_trial before the pressure board is drawn. |
+The populated [size M assembly](../../mech/rev_d_devkit/wrist_module/wrist_module_assembly.step) includes the three shells, size-specific spacers, hinge plate and keeper, routed flex, and accelerometer and optical boards. M, L and XL have passed the nominal CAD overlap check. Size S needs a separate flex.
 
-## Limits of this concept
+- [ ] **Try the size M fit print.** Fit the plate and keeper, measure hinge play, then bond a dummy strip with the shells pulled apart and the hinges at the open end of their play. Check that the strip stays slack, the backing supports the pads across the spacer steps, and the closure gives at least 8.0 mm on the wrist. Seat the tail in J2 and check both 2.0 mm bends. Try the pod 13 board hold-down and move the tensioned strap through its full side play. The modeled vertical clearance over the wing is 0.05 mm. [Fit dimensions and bonding sequence](../../mech/rev_d_devkit/wrist_module/band_fit.json) · [Assembly checks](../../mech/rev_d_devkit/wrist_module/assembly_checks.json)
+- [ ] **Run the single-pod pressure trial.** Adapt the recorder for the QT Py and BMP581. Save a 60-second open-air trace, then record five presses at the same displacement with the sealed shoe and repeat with the vent open. Use the result to decide the seal before drawing the pressure board and seat. [Protocol](field-guide.html#pod-purchases) · [Existing Bosch-board recorder](../../extra/pressure_bench/README.md)
+- [ ] **Confirm the flex construction with the fab.** Record the copper thickness, exposed contact thickness, skin-pad gold finish, tail and tab edge clearances, plugged SPI-land vias and precision outline tolerance. Enter the confirmed four-layer stackup in KiCad and rerun checks before exporting. The board file currently specifies 0.40 mm and the target build is 0.20 mm. [Flex fabrication questions](../../boards/neurband_d_flex/README.md)
+- [ ] **Resolve pod-board fabrication.** Confirm the accelerometer stackup, panel assembly for both boards, optical-board assembly at 0.4 mm and optical sensor availability. [Accelerometer board](../../boards/neurband_d_pod_acc/README.md) · [Optical board](../../boards/neurband_d_pod_ppg/README.md)
 
-- The wrist is the superellipse of segment_geom.py. A real wrist is softer and less regular, so the room figures are good to about half a millimetre.
-- No 3D model was made. The figures are cross-sections and the unrolled outline.
-- The spacer shapes, the lug change and the recesses are described and not modelled. The wrist module scripts are unchanged.
+## Limits of the fit checks
+
+- The wrist model approximates a real wrist. Backing compression, pad preload and strap clearance under tension need a physical fit check.
 - The radio range with pads near the antenna is not measured. The range test already listed in devkit_interfaces.md should include a flex dummy.
