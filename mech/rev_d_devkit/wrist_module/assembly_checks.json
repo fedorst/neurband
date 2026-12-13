@@ -239,6 +239,10 @@
     "fit_plate to flex_under": 0.91,
     "fit_plate to webbing": 7.47
    },
+   "pod13_wing_to_neighbours_mm": {
+    "pod12": 1.85,
+    "pod14": 0.41
+   },
    "pod_boards": {
     "optical_board_to_pod_body_mm": 0.0,
     "optical_board_to_webbing_mm": 1.67,
@@ -378,6 +382,10 @@
     "fit_plate to flex_under": 0.9,
     "fit_plate to webbing": 7.47
    },
+   "pod13_wing_to_neighbours_mm": {
+    "pod12": 1.87,
+    "pod14": 0.43
+   },
    "pod_boards": {
     "optical_board_to_pod_body_mm": 0.0,
     "optical_board_to_webbing_mm": 1.61,
@@ -512,6 +520,10 @@
     "fit_plate to spacer_centre_battery": 0.54,
     "fit_plate to flex_under": 0.92,
     "fit_plate to webbing": 7.47
+   },
+   "pod13_wing_to_neighbours_mm": {
+    "pod12": 1.88,
+    "pod14": 0.44
    },
    "pod_boards": {
     "optical_board_to_pod_body_mm": 0.0,

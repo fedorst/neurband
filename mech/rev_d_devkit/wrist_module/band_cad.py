@@ -201,6 +201,8 @@ def check(size, parts, b, shell_items, wrist, loc, log):
                  ("spacer_battery", "wrist"), ("spacer_centre_emg", "wrist"), ("spacer_centre_battery", "wrist"),
                  ("fit_plate", "spacer_centre_emg"), ("fit_plate", "spacer_centre_battery"), ("fit_plate", "_flex_under"), ("fit_plate", "webbing")):
         res["clearances_mm"][f"{a.strip('_')} to {c.strip('_')}"] = gap(body(a), body(c))
+    pods_s = Bd["strap_pods"].Solids                          # pods 10 to 16 in order; pod 13 carries the wing
+    res["pod13_wing_to_neighbours_mm"] = {"pod12": gap(pods_s[3], pods_s[2]), "pod14": gap(pods_s[3], pods_s[4])}
     res["pod_boards"] = {"optical_board_to_pod_body_mm": gap(Bd["optical_board"], Bd["strap_pods"]),
                          "optical_board_to_webbing_mm": gap(Bd["optical_board"], Bd["webbing"]),
                          "accelerometer_boards_to_pod_bodies_mm": gap(Bd["accelerometer_boards"], Bd["strap_pods"]),

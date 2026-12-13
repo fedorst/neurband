@@ -33,6 +33,7 @@ G = P.G
 # ---------------- parameters (mm) ----------------
 N_PODS = 16
 POD_W = 7.0                 # stiff width of one pod round the wrist (band16.py)
+STRAP_POD_W = 7.3           # a strap pod is 0.3 mm wider toward J2, to cover the track that runs 3.6 mm from its centre
 PAD_D = 6.5                 # gold pad diameter
 PAD_Y = (-10.0, 0.0, 10.0)  # P, bias and N pads along the arm, before the shift below
 ROW_SHIFT_Y = -4.5          # the pad rows sit this far from the module's centre line (negative is distal)
@@ -251,7 +252,7 @@ def layout(size, pitch=None):
             row["sensor_fits"] = row["room_mm"] >= need
         pods.append(row)
     # the free links: a flat link between two stiff pods takes the whole turn of the skin between them
-    link = pitch - POD_W
+    link = pitch - STRAP_POD_W
     radii = []
     for n in range(1, N_PODS):
         if pods[n - 1]["carrier"] != "pod on the strap" and pods[n]["carrier"] != "pod on the strap":

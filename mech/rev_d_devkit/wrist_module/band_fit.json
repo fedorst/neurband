@@ -247,7 +247,7 @@
     "smallest_radius_under_module_mm": 15.1,
     "limit_mm": 2.0,
     "tightest_strap_link": {
-     "bend_radius_mm": 4.2,
+     "bend_radius_mm": 3.7,
      "between_pods": [
       10,
       11
@@ -351,7 +351,8 @@
       "away_from_j2": 0.0
      },
      "free_link_to_next_pod_mm": 2.2,
-     "free_link_if_the_body_gets_a_1_mm_wall_past_the_board_mm": 1.2
+     "free_link_if_the_body_gets_a_1_mm_wall_past_the_board_mm": 1.2,
+     "tightest_link_radius_then_mm": 2.02
     }
    },
    "pod13_wing": {
@@ -426,6 +427,16 @@
       "slack_then_mm": 0.038,
       "bow_height_mm": 0.26,
       "bow_radius_mm": 11.7
+     },
+     "hinge_pin_play_mm": 0.1,
+     "bonded_with_the_shells_pulled_apart_then_pushed_together_by_pin_play_and_backlash": {
+      "slack_then_mm": 0.138,
+      "bow_height_mm": 0.51,
+      "bow_radius_mm": 6.1,
+      "room_above_flex_mm": 1.74
+     },
+     "if_bonded_with_the_shells_pushed_together": {
+      "flex_would_stretch_by_up_to_mm": 0.11
      },
      "if_bonded_at_the_closed_end_instead": {
       "hinge_can_open_by_deg": 0.26,
@@ -508,6 +519,16 @@
       "slack_then_mm": 0.04,
       "bow_height_mm": 0.27,
       "bow_radius_mm": 11.3
+     },
+     "hinge_pin_play_mm": 0.1,
+     "bonded_with_the_shells_pulled_apart_then_pushed_together_by_pin_play_and_backlash": {
+      "slack_then_mm": 0.14,
+      "bow_height_mm": 0.51,
+      "bow_radius_mm": 6.1,
+      "room_above_flex_mm": 1.03
+     },
+     "if_bonded_with_the_shells_pushed_together": {
+      "flex_would_stretch_by_up_to_mm": 0.105
      },
      "if_bonded_at_the_closed_end_instead": {
       "hinge_can_open_by_deg": 0.28,
@@ -596,12 +617,14 @@
      "emg_hinge_most_closed_held_fold": 8.81,
      "flex_length_tolerance": 0.14,
      "lug_print_tolerance": 0.07,
+     "band_placement_nose_peg_and_hand": 0.3,
      "deep_seat_adds": 0.4
     },
-    "worst_case_mm": 8.59,
-    "worst_case_margin_mm": 0.59,
-    "best_case_mm": 9.62,
-    "smallest_wrist_that_keeps_the_minimum_mm": 161.4,
+    "worst_case_terms": "most closed held fold, flex length +0.1 %, lug print, band placement; the deep seat is left out because it only adds",
+    "worst_case_mm": 8.29,
+    "worst_case_margin_mm": 0.29,
+    "best_case_mm": 9.92,
+    "smallest_wrist_that_keeps_the_minimum_mm": 161.7,
     "pod16_body_to_strap_bar_mm": {
      "nominal": 16.6,
      "worst_case": 16.19,
@@ -874,7 +897,7 @@
     "smallest_radius_under_module_mm": 16.4,
     "limit_mm": 2.0,
     "tightest_strap_link": {
-     "bend_radius_mm": 4.71,
+     "bend_radius_mm": 4.14,
      "between_pods": [
       10,
       11
@@ -978,7 +1001,8 @@
       "away_from_j2": 0.0
      },
      "free_link_to_next_pod_mm": 2.2,
-     "free_link_if_the_body_gets_a_1_mm_wall_past_the_board_mm": 1.2
+     "free_link_if_the_body_gets_a_1_mm_wall_past_the_board_mm": 1.2,
+     "tightest_link_radius_then_mm": 2.26
     }
    },
    "pod13_wing": {
@@ -1053,6 +1077,16 @@
       "slack_then_mm": 0.032,
       "bow_height_mm": 0.24,
       "bow_radius_mm": 12.7
+     },
+     "hinge_pin_play_mm": 0.1,
+     "bonded_with_the_shells_pulled_apart_then_pushed_together_by_pin_play_and_backlash": {
+      "slack_then_mm": 0.132,
+      "bow_height_mm": 0.5,
+      "bow_radius_mm": 6.2,
+      "room_above_flex_mm": 1.64
+     },
+     "if_bonded_with_the_shells_pushed_together": {
+      "flex_would_stretch_by_up_to_mm": 0.112
      },
      "if_bonded_at_the_closed_end_instead": {
       "hinge_can_open_by_deg": 0.26,
@@ -1135,6 +1169,16 @@
       "slack_then_mm": 0.034,
       "bow_height_mm": 0.25,
       "bow_radius_mm": 12.3
+     },
+     "hinge_pin_play_mm": 0.1,
+     "bonded_with_the_shells_pulled_apart_then_pushed_together_by_pin_play_and_backlash": {
+      "slack_then_mm": 0.134,
+      "bow_height_mm": 0.5,
+      "bow_radius_mm": 6.2,
+      "room_above_flex_mm": 1.16
+     },
+     "if_bonded_with_the_shells_pushed_together": {
+      "flex_would_stretch_by_up_to_mm": 0.11
      },
      "if_bonded_at_the_closed_end_instead": {
       "hinge_can_open_by_deg": 0.28,
@@ -1223,12 +1267,14 @@
      "emg_hinge_most_closed_held_fold": 22.62,
      "flex_length_tolerance": 0.14,
      "lug_print_tolerance": 0.07,
+     "band_placement_nose_peg_and_hand": 0.3,
      "deep_seat_adds": 0.4
     },
-    "worst_case_mm": 22.4,
-    "worst_case_margin_mm": 14.4,
-    "best_case_mm": 23.5,
-    "smallest_wrist_that_keeps_the_minimum_mm": 161.6,
+    "worst_case_terms": "most closed held fold, flex length +0.1 %, lug print, band placement; the deep seat is left out because it only adds",
+    "worst_case_mm": 22.1,
+    "worst_case_margin_mm": 14.1,
+    "best_case_mm": 23.8,
+    "smallest_wrist_that_keeps_the_minimum_mm": 161.9,
     "pod16_body_to_strap_bar_mm": {
      "nominal": 30.54,
      "worst_case": 30.19,
@@ -1501,7 +1547,7 @@
     "smallest_radius_under_module_mm": 17.8,
     "limit_mm": 2.0,
     "tightest_strap_link": {
-     "bend_radius_mm": 4.85,
+     "bend_radius_mm": 4.27,
      "between_pods": [
       11,
       12
@@ -1605,7 +1651,8 @@
       "away_from_j2": 0.0
      },
      "free_link_to_next_pod_mm": 2.2,
-     "free_link_if_the_body_gets_a_1_mm_wall_past_the_board_mm": 1.2
+     "free_link_if_the_body_gets_a_1_mm_wall_past_the_board_mm": 1.2,
+     "tightest_link_radius_then_mm": 2.33
     }
    },
    "pod13_wing": {
@@ -1680,6 +1727,16 @@
       "slack_then_mm": 0.027,
       "bow_height_mm": 0.23,
       "bow_radius_mm": 13.7
+     },
+     "hinge_pin_play_mm": 0.1,
+     "bonded_with_the_shells_pulled_apart_then_pushed_together_by_pin_play_and_backlash": {
+      "slack_then_mm": 0.127,
+      "bow_height_mm": 0.49,
+      "bow_radius_mm": 6.4,
+      "room_above_flex_mm": 1.41
+     },
+     "if_bonded_with_the_shells_pushed_together": {
+      "flex_would_stretch_by_up_to_mm": 0.113
      },
      "if_bonded_at_the_closed_end_instead": {
       "hinge_can_open_by_deg": 0.26,
@@ -1762,6 +1819,16 @@
       "slack_then_mm": 0.029,
       "bow_height_mm": 0.23,
       "bow_radius_mm": 13.3
+     },
+     "hinge_pin_play_mm": 0.1,
+     "bonded_with_the_shells_pulled_apart_then_pushed_together_by_pin_play_and_backlash": {
+      "slack_then_mm": 0.129,
+      "bow_height_mm": 0.49,
+      "bow_radius_mm": 6.3,
+      "room_above_flex_mm": 1.33
+     },
+     "if_bonded_with_the_shells_pushed_together": {
+      "flex_would_stretch_by_up_to_mm": 0.114
      },
      "if_bonded_at_the_closed_end_instead": {
       "hinge_can_open_by_deg": 0.28,
@@ -1850,12 +1917,14 @@
      "emg_hinge_most_closed_held_fold": 38.16,
      "flex_length_tolerance": 0.14,
      "lug_print_tolerance": 0.07,
+     "band_placement_nose_peg_and_hand": 0.3,
      "deep_seat_adds": 0.4
     },
-    "worst_case_mm": 37.94,
-    "worst_case_margin_mm": 29.94,
-    "best_case_mm": 38.98,
-    "smallest_wrist_that_keeps_the_minimum_mm": 161.0,
+    "worst_case_terms": "most closed held fold, flex length +0.1 %, lug print, band placement; the deep seat is left out because it only adds",
+    "worst_case_mm": 37.64,
+    "worst_case_margin_mm": 29.64,
+    "best_case_mm": 39.28,
+    "smallest_wrist_that_keeps_the_minimum_mm": 161.3,
     "pod16_body_to_strap_bar_mm": {
      "nominal": 43.91,
      "worst_case": 43.57,

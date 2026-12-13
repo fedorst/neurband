@@ -106,6 +106,7 @@ TOL_FLEX_PLACING = 0.30        # where the flex ends up along the arm when it is
 TOL_PRINT = 0.15               # printed shell and spacer features
 TOL_BOND_EDGE = 0.30           # where a bond edge ends up beside a hinge
 LINK_CLEARANCE = 0.05          # radial clearance of a stud in its hole in the fit plate
+PIN_PLAY = P.PIN_BORE_D - P.PIN_D + 0.0   # a 1.5 mm pin in 1.6 mm bores lets a side shell shift this far against the centre shell
 COPPER_TO_EDGE = 0.30          # copper kept back from a cut edge on all layers
 
 
@@ -416,7 +417,8 @@ def band(size):
             "board_edge_to_pad_rows_along_the_arm_mm": [round(ACC_BOARD[2] - lane[0], 2), round(lane[1] - ACC_BOARD[3], 2)],
             "board_end_to_pod_body_face_mm": {"toward_j2": round(ACC_BOARD[0] - POD_D[0], 2), "away_from_j2": round(POD_D[1] - ACC_BOARD[1], 2)},
             "free_link_to_next_pod_mm": round(pitch - (POD_D[1] - POD_D[0]), 2),
-            "free_link_if_the_body_gets_a_1_mm_wall_past_the_board_mm": round(pitch - (ACC_BOARD[1] + 1.0 - POD_D[0]), 2)}}
+            "free_link_if_the_body_gets_a_1_mm_wall_past_the_board_mm": round(pitch - (ACC_BOARD[1] + 1.0 - POD_D[0]), 2),
+            "tightest_link_radius_then_mm": round(lay["tightest_free_link"]["bend_radius_mm"] * (pitch - (ACC_BOARD[1] + 1.0 - POD_D[0])) / lay["link_between_free_pods_mm"], 2)}}
     rep["pod13_wing"] = {
         "wing_d_mm": [round(WING_D[0], 2), round(WING_D[1], 2)], "wing_y_mm": [WING_Y[0], round(WING_Y[1], 2)], "wing_height_mm": WING_H,
         "tolerance_mm": WING_TOL,
@@ -532,6 +534,13 @@ def band(size):
             "after_bonding_at_the_open_end_of_the_backlash": {
                 "hinge_can_only_close_by_deg": round(backlash, 2), "slack_then_mm": round(natural + chord(fold) - chord(fold + backlash), 3),
                 "bow_height_mm": round(bow(fold + backlash)[0], 2), "bow_radius_mm": None if bow(fold + backlash)[1] is None else round(bow(fold + backlash)[1], 1)},
+            "hinge_pin_play_mm": round(PIN_PLAY, 2),
+            "bonded_with_the_shells_pulled_apart_then_pushed_together_by_pin_play_and_backlash": {
+                "slack_then_mm": round(natural + chord(fold) - chord(fold + backlash) + PIN_PLAY, 3),
+                "bow_height_mm": round(math.sqrt(3 * (natural + chord(fold) - chord(fold + backlash) + PIN_PLAY) * free / 8), 2),
+                "bow_radius_mm": round(free ** 2 / (8 * math.sqrt(3 * (natural + chord(fold) - chord(fold + backlash) + PIN_PLAY) * free / 8)), 1),
+                "room_above_flex_mm": round(room_mid - FLEX_T, 2)},
+            "if_bonded_with_the_shells_pushed_together": {"flex_would_stretch_by_up_to_mm": round(max(0.0, PIN_PLAY + chord(fold - backlash) - chord(fold) - natural), 3)},
             "if_bonded_at_the_closed_end_instead": {
                 "hinge_can_open_by_deg": round(backlash, 2), "flex_would_stretch_by_mm": round(max(0.0, chord(fold - backlash) - chord(fold) - natural), 3)},
             "gap_under_wedge_spacer_face_mm": {"at_fitted_fold": face_gap(fold), "at_most_closed_held_fold": face_gap(hi_f), "at_most_open_held_fold": face_gap(lo_f)},
@@ -569,15 +578,17 @@ def band(size):
         body = [(x16 + a * t16[0] + b * n16[0], z16 + a * t16[1] + b * n16[1]) for a in (-POD_W / 2, POD_W / 2) for b in (0.0, POD_H)]
         bar = [P.side_to_world(-1, fold, u, w) for u, w in P._sample(P.lug_polys("emg")["bar"] + P.lug_polys("emg")["bar"][:1], 0.1)]
         return min(math.dist(c, q) for c in body for q in bar)
-    worst = closure_at(he[1]) - len_tol - lug_tol              # most closed held fold, long flex, long lug, shallow seat
-    best = closure_at(he[0]) + len_tol + lug_tol + dep         # most open held fold, short flex, short lug, deep seat
+    worst = closure_at(he[1]) - len_tol - lug_tol - TOL_FLEX_PLACING   # most closed held fold, long flex, long lug, shallow seat, band placed 0.30 mm toward the closure
+    best = closure_at(he[0]) + len_tol + lug_tol + dep + TOL_FLEX_PLACING   # most open held fold, short flex, short lug, deep seat
     rep["closure"] = {
         "minimum_mm": BL.CLOSURE_MIN, "pads_placed_at": "the 9.5 mm pitch of the flex's neutral line",
         "clear_skin_nominal_mm": round(c_nom, 2), "nominal_margin_mm": round(c_nom - BL.CLOSURE_MIN, 2),
         "if_the_pitch_were_on_the_skin_mm": lay["closure_if_pitch_were_on_the_skin_mm"],
         "with_straight_8.3_mm_lug_mm": lay["closure_with_straight_8.3_mm_lug_mm"],
         "limit_cases_mm": {"emg_hinge_most_open_held_fold": round(closure_at(he[0]), 2), "emg_hinge_most_closed_held_fold": round(closure_at(he[1]), 2),
-                           "flex_length_tolerance": round(len_tol, 2), "lug_print_tolerance": round(lug_tol, 2), "deep_seat_adds": round(dep, 2)},
+                           "flex_length_tolerance": round(len_tol, 2), "lug_print_tolerance": round(lug_tol, 2),
+                           "band_placement_nose_peg_and_hand": TOL_FLEX_PLACING, "deep_seat_adds": round(dep, 2)},
+        "worst_case_terms": "most closed held fold, flex length +0.1 %, lug print, band placement; the deep seat is left out because it only adds",
         "worst_case_mm": round(worst, 2), "worst_case_margin_mm": round(worst - BL.CLOSURE_MIN, 2), "best_case_mm": round(best, 2),
         "smallest_wrist_that_keeps_the_minimum_mm": round(wrist.C - (worst - BL.CLOSURE_MIN), 1),
         "pod16_body_to_strap_bar_mm": {"nominal": round(bar_gap(f, 0.0), 2), "worst_case": round(bar_gap(he[1], len_tol), 2),
