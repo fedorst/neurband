@@ -91,7 +91,7 @@
    1.65,
    4.1
   ],
-  "rise": "S-bend r 2.0, Y 10.5 to 13.4, five lines on flex F.Cu only, no vias or lands",
+  "rise": "S-bend r 2.0, Y 10.5 to 13.4, five lines on flex B.Cu only, no vias or lands",
   "lands_face": "flex outer face (B.Cu), facing the board's skin-side pads",
   "lands": [
    {
@@ -130,13 +130,13 @@
    0.5
   ],
   "pitch": 0.8,
-  "stiffener": "polyimide 0.1 under the land area on the skin face, included in the 0.2 tab thickness budget to be confirmed by flex",
+  "stiffener": "0.10 mm polyimide under the land area on the skin face, in addition to the 0.20 mm flex and about 0.03 mm adhesive; finished thickness awaits fab confirmation",
   "vias": "none: all five lines on the flex outer face (B.Cu), one copper layer over the whole tab",
   "thickness_at_lands": "0.33 +/- 0.05 (0.20 flex + 0.10 polyimide stiffener + 0.03 adhesive), provisional",
   "tab_skin_face_z_at_lands": 1.07,
-  "channel_needed": "d +1.55 to +4.15 (case uses up to +4.15); open to the skin face only over the rise (Y 10.5 to 13.4); from Y 13.4 to 17.50 a floor at z 1.07 carries the flat tab",
+  "channel_needed": "d +1.30 to +4.45, ending at Y +17.85; open to the skin face only over the rise (Y 10.5 to 13.4); from Y 13.4 to 17.50 a floor at z 1.07 carries the flat tab",
   "ends_at_Y": 17.5,
-  "resistance_as_routed": "12 um copper: VLED J2 to land 2 1.17 ohm, ground 0.44 ohm plus about 0.1 ohm in the tail; 18 um: 0.78 and 0.30 ohm; SDA, SCL, INT_PPG 2.5 ohm each",
+  "resistance_as_routed": "Calculated track resistance at 12 um copper: VLED J2 to land 2 0.91 ohm, ground from land 1 to the pour 0.44 ohm. At 18 um these tracks are about 0.61 and 0.29 ohm respectively; SDA, SCL, INT_PPG 2.5 ohm each",
   "vled_loop_resistance_ohm": "1.45 with 12 um copper (VLED 0.91, ground 0.44 + 0.09 tail + 0.01 pour), about 0.97 with 18 um, as routed by the flex thread"
  },
  "not_needed_at_pod_13": "VDD_POD: LDO_EN is tied to VLED on the board (ADI datasheet p.7: LDO_EN to GND_DIG -0.3 to +6.0 V)",
@@ -147,7 +147,7 @@
   "tolerance_stack_mm": "flex cut 0.05 + tab soldered to board 0.10 + printed wing 0.15 = 0.30",
   "wing": "d -4.5 to +5.45, Y +10.5 to +18.85, 3.15 mm tall (0.05 mm under the webbing's lower face at z 3.2; they share Y only at the webbing's full 1.0 mm side play, Y +10.5 to +11); the d+ wall starts at Y +12.1",
   "board_space": "d -3.5 to +3.5, Y 10.6 to 17.8 (0.40 mm round the board, 0.05 mm left at outline +/-0.2 and print +/-0.15); the board is located by the module in its pocket and by the soldered tab, rests 0.3 mm on the proximal ledge and on the tab floor, and is held by silicone or an adhesive dot",
-  "tab_channel": "d +1.30 to +4.45, to Y 17.85; open to the skin from Y 10.5 to 13.4, then a floor with its top at z 1.07; the d+ wall (d +4.45 to +5.45) starts at Y +11.8, open sideways before that beside pod 14",
+  "tab_channel": "d +1.30 to +4.45, to Y 17.85; open to the skin from Y 10.5 to 13.4, then a floor with its top at z 1.07; the d+ wall (d +4.45 to +5.45) starts at Y +12.1, open sideways before that beside pod 14",
   "floor": "top z 0.55 under d -3.2 to +1.30, Y 10.9 to 12.35; z 0.85 under the rest of the board; ledge at Y 17.1 to 17.5 under the board's proximal edge",
   "pocket": "3.3 x 4.7 mm (0.20 mm round the nominal 2.9 x 4.3 body), centred at d -0.80, Y +14.60, i.e. d -2.45 to +0.85, Y 12.25 to 16.95; joined to the tab channel between Y 12.35 and 13.4; black silicone fills the gap round the module and is the optical seal",
   "populated_fit": "no overlap on M, L or XL; pocket 0.20 mm a side (0.05 worst); tab channel 0.35 mm (0.05 worst); 10 uF capacitors 0.20 mm over the z 0.55 floor (0.05 worst); windows 0.64 mm inside the pocket edge; wing 0.66 to 0.68 mm from pod 14 and 1.55 to 1.58 mm from pod 12 in 3D",
