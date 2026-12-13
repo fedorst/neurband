@@ -92,7 +92,7 @@ def build(size, loc, log, band=None):
             d0, d1, y0, y1, z0, z1 = B.WING_BOARD
             t0, t1, ty0, ty1, ty2, tab_z = B.WING_TAB
             pk = B.WING_POCKET
-            cuts = [C.box(d0, d1, y0, y1, z0, z1),                                             # the board
+            cuts = [C.box(d0, d1, y0, y1, z0, z1 + B.WING_LID_GAP),                            # the board and the gap under the lid
                     C.box(d0, t0, y0, B.WING_LEDGE_Y, B.WING_FLOOR, z0 + 0.01),               # room under the board
                     C.box(d0, t0, y0, B.WING_FLOOR_LOW[0], B.WING_FLOOR_LOW[1], z0 + 0.01),   # deeper under the tall capacitors
                     C.box(pk[0], pk[1], pk[2], pk[3], -1.0, z0 + 0.01),                       # module pocket, through
@@ -144,6 +144,27 @@ def build(size, loc, log, band=None):
     for p in (path[0], path[2], path[3], path[5]):
         plate = plate.cut(C.cyl_y(P.LINK_HOLE_D / 2, y1 - P.LINK_T - 1, y1 + 1, *p))
     out["fit_plate"] = (C.check(plate.removeSplitter(), f"fit_plate_{size}", log), C_PLATE)
+    # keeper: the plate's outline, 0.6 mm thick, in the studs' necks, with an open slot below each stud
+    k1 = -P.Y_HALF_OUT - P.STUD_L - 0.05
+    keeper = ribbon(path, P.LINK_W / 2, k1 - P.KEEPER_T, k1)
+    keeper = C.fuse([keeper, C.cyl_y(P.LINK_W / 2, k1 - P.KEEPER_T, k1, *path[0]), C.cyl_y(P.LINK_W / 2, k1 - P.KEEPER_T, k1, *path[-1])])
+    for p in (path[0], path[2], path[3], path[5]):
+        keeper = keeper.cut(C.cyl_y(P.KEEPER_SLOT / 2, k1 - P.KEEPER_T - 1, k1 + 1, *p))
+        keeper = keeper.cut(C.box(p[0] - P.KEEPER_SLOT / 2, p[0] + P.KEEPER_SLOT / 2, k1 - P.KEEPER_T - 1, k1 + 1, p[1] - 6.0, p[1]))
+    keeper = max(keeper.Solids, key=lambda x: x.Volume)
+    out["plate_keeper"] = (C.check(keeper, f"plate_keeper_{size}", log), (0.95, 0.75, 0.20))
+    # installation paths: the plate travels along the arm onto the studs, the keeper slides down in its own plane
+    full = ribbon(path, P.LINK_W / 2, y1 - P.LINK_T - 6.0, y1 - P.LINK_T)
+    for p in (path[0], path[2], path[3], path[5]):             # the studs pass through the plate's holes on the way
+        full = full.cut(C.cyl_y(P.LINK_HOLE_D / 2, y1 - P.LINK_T - 7.0, y1, *p))
+    out["_plate_path"] = (full, None)
+    up = keeper.copy()
+    lifted = [up]
+    for k in range(1, 5):
+        c = keeper.copy()
+        c.translate(V(0, 0, P.KEEPER_TRAVEL * k / 4))
+        lifted.append(c)
+    out["_keeper_path"] = (Part.makeCompound(lifted), None)
     return out, b
 
 
@@ -203,6 +224,13 @@ def check(size, parts, b, shell_items, wrist, loc, log):
         res["clearances_mm"][f"{a.strip('_')} to {c.strip('_')}"] = gap(body(a), body(c))
     pods_s = Bd["strap_pods"].Solids                          # pods 10 to 16 in order; pod 13 carries the wing
     res["pod13_wing_to_neighbours_mm"] = {"pod12": gap(pods_s[3], pods_s[2]), "pod14": gap(pods_s[3], pods_s[4])}
+    others = {k: body(k) for k in trays + lids + sp + ["_flex_root", "_flex_under", "backing", "webbing", "webbing_return", "strap_pods"]}
+    res["fit_plate_installation"] = {
+        "plate_path_overlap_mm3": round(sum(vol(Bd["_plate_path"], o) for o in others.values()), 4),
+        "plate_path_nearest_mm": {k: gap(Bd["_plate_path"], others[k]) for k in ("_flex_under", "spacer_centre_emg", "spacer_centre_battery", "webbing")},
+        "keeper_path_overlap_mm3": round(sum(vol(Bd["_keeper_path"], o) for o in list(others.values()) + [Bd["fit_plate"]]), 4),
+        "keeper_to_plate_mm": gap(Bd["plate_keeper"], Bd["fit_plate"]),
+        "keeper_to_flex_mm": gap(Bd["plate_keeper"], Bd["_flex_under"])}
     res["pod_boards"] = {"optical_board_to_pod_body_mm": gap(Bd["optical_board"], Bd["strap_pods"]),
                          "optical_board_to_webbing_mm": gap(Bd["optical_board"], Bd["webbing"]),
                          "accelerometer_boards_to_pod_bodies_mm": gap(Bd["accelerometer_boards"], Bd["strap_pods"]),

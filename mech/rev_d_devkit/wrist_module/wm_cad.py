@@ -121,9 +121,11 @@ def place_side(shape, sign, fold_deg):
 
 
 def stud(x, z, y_face=-P.Y_HALF_OUT):
-    """Stud with a head on a distal end face, for the fit plate that locks the hinges."""
-    return fuse([cyl_y(P.STUD_D / 2, y_face - P.STUD_L, y_face + 0.1, x, z),
-                 cyl_y(P.STUD_HEAD_D / 2, y_face - P.STUD_L - P.STUD_HEAD_T, y_face - P.STUD_L, x, z)])
+    """Headless stud on a distal end face for the fit plate that locks the hinges: shank, neck for the keeper, cap."""
+    y1 = y_face - P.STUD_L
+    y2 = y1 - P.STUD_NECK_L
+    return fuse([cyl_y(P.STUD_D / 2, y1, y_face + 0.1, x, z), cyl_y(P.STUD_NECK_D / 2, y2 - 0.01, y1 + 0.01, x, z),
+                 cyl_y(P.STUD_D / 2, y2 - P.STUD_CAP_L, y2, x, z)])
 
 
 def socket(x, y, z0, depth, d):

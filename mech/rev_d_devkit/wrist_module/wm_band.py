@@ -53,7 +53,10 @@ POD_Y = (-18.5, 11.5)          # strap pod body: the pad rows plus the strap sle
 WING_POD = 13
 WING_TOL = 0.30                # flex cut 0.05, tab soldered to the board 0.10, printed wing 0.15
 WING_RELIEF = 0.35             # clearance drawn round the tab, so 0.05 mm is left at full tolerance
-WING_BOARD_PLAY = 0.10         # clearance round the 6.2 x 6.4 mm board
+BOARD_OUTLINE_TOL = 0.10       # routed outline of the optical board (assumed: the fab's standard tolerance)
+WING_BOARD_PLAY = 0.30         # clearance round the 6.2 x 6.4 mm board: 0.05 mm is left with outline and print tolerance against it
+WING_LID_GAP = 0.20            # lid above the board's top: board thickness +/-0.04 and print 0.15 leave 0.01 mm
+BOARD_T_TOL = 0.04
 TAB = (1.65, 4.10, 17.50)      # the routed flex tab: d0, d1 and the Y of its tip
 BOARD = (-3.1, 3.1, 11.0, 17.40)
 WING_BOARD = (BOARD[0] - WING_BOARD_PLAY, BOARD[1] + WING_BOARD_PLAY, BOARD[2] - WING_BOARD_PLAY, BOARD[3] + WING_BOARD_PLAY, 1.45, 1.85)
@@ -61,8 +64,8 @@ WING_TAB = (TAB[0] - WING_RELIEF, TAB[1] + WING_RELIEF, 10.5, 13.4, TAB[2] + WIN
                                                       # from y0 to y1 (the rise); from y1 to y2 a floor with its top at the last z
 WING_D = (WING_BOARD[0] - 1.0, WING_TAB[1] + 1.0)     # 1.0 mm walls: d -4.2 to +5.45
 WING_Y = (10.5, WING_TAB[4] + 1.0)                    # 1.0 mm wall past the tab's tip: Y to +18.85
-WING_WALL_FROM_Y = 11.8        # the d+ wall starts here, 0.3 mm proximal of pod 14's body, and the channel is open sideways before it
-WING_H = 2.85                  # board top at z 1.85 plus a 1.0 mm lid
+WING_WALL_FROM_Y = 12.1        # the d+ wall starts here, 0.6 mm proximal of pod 14's body, and the channel is open sideways before it
+WING_H = 1.85 + WING_LID_GAP + 1.0   # board top at z 1.85, the gap and a 1.0 mm lid: 3.05
 WING_FLOOR = 0.85              # floor top under the board (the pod thread's stack)
 WING_FLOOR_LOW = (12.35, 0.55) # up to this Y the floor top is lower, under the two 10 uF capacitors (0.70 mm at most)
 WING_LEDGE_Y = 17.1            # the board's proximal edge rests on a ledge from here
@@ -399,8 +402,13 @@ def band(size):
     lane = (ROW_Y[0] + PAD_D / 2, ROW_Y[1] - PAD_D / 2)
     rep["populated_pods"] = {
         "optical_board_pod13": {
-            "board_mm": [6.2, round(BOARD[3] - BOARD[2], 2), 0.4], "board_to_wing_walls_mm": [WING_BOARD_PLAY, round(WING_BOARD_PLAY - TOL_PRINT, 2)],
-            "board_top_to_lid_mm": 0.0, "rigid_edge_y_mm": BOARD[3], "tab_tip_y_mm": TAB[2],
+            "board_mm": [6.2, round(BOARD[3] - BOARD[2], 2), 0.4],
+            "board_to_wing_walls_mm": [WING_BOARD_PLAY, round(WING_BOARD_PLAY - TOL_PRINT - BOARD_OUTLINE_TOL, 2)],
+            "board_outline_tolerance_assumed_mm": BOARD_OUTLINE_TOL,
+            "board_is_located_by": "the module in its pocket (0.20 mm a side) and the soldered tab, so it cannot reach the wing walls",
+            "board_top_to_lid_mm": [WING_LID_GAP, round(WING_LID_GAP - BOARD_T_TOL - TOL_PRINT, 2)],
+            "wing_top_under_webbing_mm": round(SLEEVE[0] - WING_H, 2),
+            "board_on_proximal_ledge_mm": round(BOARD[3] - WING_LEDGE_Y, 2), "rigid_edge_y_mm": BOARD[3], "tab_tip_y_mm": TAB[2],
             "module_to_pocket_each_side_mm": [round(PPG_MODULE[0] - WING_POCKET[0], 2), round(PPG_MODULE[0] - WING_POCKET[0] - TOL_PRINT, 2)],
             "window_edge_to_pocket_edge_mm": {"photodiode_d": round(PPG_WINDOWS["photodiode"][0] - WING_POCKET[0], 2),
                                               "photodiode_proximal": round(WING_POCKET[3] - PPG_WINDOWS["photodiode"][3], 2),
@@ -426,7 +434,7 @@ def band(size):
                               "outer_side": [round(WING_TAB[1] - TAB[1], 2), round(WING_TAB[1] - TAB[1] - WING_TOL, 2)],
                               "tip": [round(WING_TAB[4] - TAB[2], 2), round(WING_TAB[4] - TAB[2] - WING_TOL, 2)]},
         "walls_mm": {"d_plus_from_y_%.1f" % WING_WALL_FROM_Y: round(WING_D[1] - WING_TAB[1], 2), "proximal_end": round(WING_Y[1] - WING_TAB[4], 2),
-                     "d_minus": round(WING_BOARD[0] - WING_D[0], 2), "lid": round(WING_H - WING_BOARD[5], 2)},
+                     "d_minus": round(WING_BOARD[0] - WING_D[0], 2), "lid": 1.0},
         "floors_under_the_board_mm": [WING_FLOOR, WING_FLOOR_LOW[1]],
         "pod14_body": {"near_edge_d_mm": round(pod14_edge, 2), "ends_at_y_mm": POD_Y[1],
                        "gap_round_the_wrist_to_wing_mm": [round(pod14_edge - WING_D[1], 2), round(pod14_edge - WING_D[1] - 2 * TOL_PRINT, 2)],
@@ -593,6 +601,21 @@ def band(size):
         "smallest_wrist_that_keeps_the_minimum_mm": round(wrist.C - (worst - BL.CLOSURE_MIN), 1),
         "pod16_body_to_strap_bar_mm": {"nominal": round(bar_gap(f, 0.0), 2), "worst_case": round(bar_gap(he[1], len_tol), 2),
                                        "best_case": round(bar_gap(he[0], -len_tol - dep), 2)}}
+    rep["hinge_lock_assembly"] = {
+        "fastening": "four headless 2.0 mm studs with a 1.3 mm neck; the 1.2 mm fit plate goes on along the arm; a 0.6 mm keeper with four "
+                     "open slots slides %.1f mm down into the necks and snaps past the two centre studs" % P.KEEPER_TRAVEL,
+        "stud_in_plate_hole_clearance_mm": LINK_CLEARANCE, "hole_position_tolerance_mm": round(P.LINK_TOL - LINK_CLEARANCE, 2),
+        "keeper_axial_play_mm": round(P.STUD_NECK_L - P.KEEPER_T, 2), "plate_axial_play_mm": round(P.STUD_L - P.LINK_T, 2),
+        "module_length_along_arm_mm": round(2 * P.Y_HALF_OUT + P.STUD_L + P.STUD_NECK_L + P.STUD_CAP_L, 2),
+        "sequence": ["1. Pin both side shells to the centre shell and fit the three boards, the cell and the lids.",
+                     "2. Peg the four spacers of the wrist size into their sockets and bond them.",
+                     "3. Push the fit plate of that size onto the four studs from the distal end and slide the keeper down until it snaps.",
+                     "4. Check both folds against the plate's size mark with the shells pulled apart at each hinge.",
+                     "5. Feed the flex tail through the lug's flex opening and the wall slot into J2 and close the latch.",
+                     "6. Wrap the flex round the wedge spacer's nose and lay it along the underside.",
+                     "7. Bond the backing of pods 1 to 9 from the skin side, with each side shell pulled away from the centre shell (pin play taken up "
+                     "outward) and each hinge at the open end of the plate's backlash. Leave %.1f mm unbonded at the pad regions beside each hinge." % BOND_RELIEF,
+                     "8. Fit the strap. The plate and keeper stay on in use. No bonded hinge is opened at any step."]}
     rep["spacers"] = {k: {kk: ([round(x, 2) for x in vv] if isinstance(vv, tuple) else vv) for kk, vv in v.items()
                           if kk not in ("profile", "lip", "arm", "frame")} for k, v in spacers.items()}
     return out

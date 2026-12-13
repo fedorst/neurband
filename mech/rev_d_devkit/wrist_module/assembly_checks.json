@@ -106,7 +106,7 @@
  },
  "size_mm": {
   "across_wrist": 82.0,
-  "along_arm": 36.1,
+  "along_arm": 36.8,
   "highest_point_above_wrist_top": 6.55,
   "lowest_point_below_wrist_top": 25.6,
   "across_when_laid_flat": 105.0
@@ -240,8 +240,20 @@
     "fit_plate to webbing": 7.47
    },
    "pod13_wing_to_neighbours_mm": {
-    "pod12": 1.85,
-    "pod14": 0.41
+    "pod12": 1.65,
+    "pod14": 0.66
+   },
+   "fit_plate_installation": {
+    "plate_path_overlap_mm3": 0.0,
+    "plate_path_nearest_mm": {
+     "_flex_under": 0.91,
+     "spacer_centre_emg": 0.81,
+     "spacer_centre_battery": 0.5,
+     "webbing": 9.32
+    },
+    "keeper_path_overlap_mm3": 0.0,
+    "keeper_to_plate_mm": 0.13,
+    "keeper_to_flex_mm": 0.91
    },
    "pod_boards": {
     "optical_board_to_pod_body_mm": 0.0,
@@ -383,8 +395,20 @@
     "fit_plate to webbing": 7.47
    },
    "pod13_wing_to_neighbours_mm": {
-    "pod12": 1.87,
-    "pod14": 0.43
+    "pod12": 1.67,
+    "pod14": 0.67
+   },
+   "fit_plate_installation": {
+    "plate_path_overlap_mm3": 0.0,
+    "plate_path_nearest_mm": {
+     "_flex_under": 0.9,
+     "spacer_centre_emg": 0.87,
+     "spacer_centre_battery": 0.54,
+     "webbing": 9.32
+    },
+    "keeper_path_overlap_mm3": 0.0,
+    "keeper_to_plate_mm": 0.13,
+    "keeper_to_flex_mm": 0.9
    },
    "pod_boards": {
     "optical_board_to_pod_body_mm": 0.0,
@@ -522,8 +546,20 @@
     "fit_plate to webbing": 7.47
    },
    "pod13_wing_to_neighbours_mm": {
-    "pod12": 1.88,
-    "pod14": 0.44
+    "pod12": 1.68,
+    "pod14": 0.68
+   },
+   "fit_plate_installation": {
+    "plate_path_overlap_mm3": 0.0,
+    "plate_path_nearest_mm": {
+     "_flex_under": 0.92,
+     "spacer_centre_emg": 0.87,
+     "spacer_centre_battery": 0.54,
+     "webbing": 9.32
+    },
+    "keeper_path_overlap_mm3": 0.0,
+    "keeper_to_plate_mm": 0.13,
+    "keeper_to_flex_mm": 0.92
    },
    "pod_boards": {
     "optical_board_to_pod_body_mm": 0.0,

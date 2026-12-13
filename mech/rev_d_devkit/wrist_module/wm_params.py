@@ -121,10 +121,17 @@ WIRE_OD = 0.8
 
 # hinge lock: one fit plate per wrist size on the distal end faces. Two studs on the centre shell fix the plate,
 # and one stud on each side shell sits in a hole of the plate, which holds that shell's fold both ways.
+# The studs have no head, so the plate goes on along the arm. Each stud has a neck beyond the plate. A thin
+# keeper with four open slots slides down into the necks and holds the plate on; pulling it up frees the plate.
 STUD_D = 2.0
 STUD_L = 1.3               # shank, which carries the 1.2 mm plate
-STUD_HEAD_D = 2.8
-STUD_HEAD_T = 0.5
+STUD_NECK_D = 1.3
+STUD_NECK_L = 0.7          # the 0.6 mm keeper sits here
+STUD_CAP_L = 0.5           # end of the stud beyond the neck, the same 2.0 mm as the shank
+KEEPER_T = 0.6
+KEEPER_SLOT = 1.4          # slot width in the keeper, on the 1.3 mm necks
+KEEPER_THROAT = 1.15       # the two centre slots narrow to this just below the neck, so the keeper snaps on
+KEEPER_TRAVEL = 2.6        # how far the keeper slides down to seat
 LINK_T = 1.2
 LINK_W = 4.0
 LINK_HOLE_D = 2.1
