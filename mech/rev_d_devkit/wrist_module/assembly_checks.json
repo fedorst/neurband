@@ -240,7 +240,7 @@
     "fit_plate to webbing": 7.47
    },
    "pod13_wing_to_neighbours_mm": {
-    "pod12": 1.65,
+    "pod12": 1.55,
     "pod14": 0.66
    },
    "fit_plate_installation": {
@@ -395,7 +395,7 @@
     "fit_plate to webbing": 7.47
    },
    "pod13_wing_to_neighbours_mm": {
-    "pod12": 1.67,
+    "pod12": 1.57,
     "pod14": 0.67
    },
    "fit_plate_installation": {
@@ -546,7 +546,7 @@
     "fit_plate to webbing": 7.47
    },
    "pod13_wing_to_neighbours_mm": {
-    "pod12": 1.68,
+    "pod12": 1.58,
     "pod14": 0.68
    },
    "fit_plate_installation": {
