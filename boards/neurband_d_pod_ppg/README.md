@@ -21,8 +21,8 @@ The lane between the pad rows is 3.5 mm wide and carries the bus, so the module 
 
 | Item | Position |
 |---|---|
-| Wing on pod 13's body (case) | d -4.2 to +5.45, Y +10.5 to +18.85, 2.85 mm tall, outside the 20 mm webbing |
-| Board | d -3.1 to +3.1, Y 11.0 to 17.40, z 1.45 to 1.85 (0.4 mm thick), in a board space 0.10 mm larger all round |
+| Wing on pod 13's body (case) | d -4.5 to +5.45, Y +10.5 to +18.85, 3.15 mm tall, outside the 20 mm webbing |
+| Board | d -3.1 to +3.1, Y 11.0 to 17.40, z 1.45 to 1.85 (0.4 mm thick), in a board space 0.40 mm larger all round, held by silicone or an adhesive dot |
 | Module | Centre d -0.80, Y +14.60, long side along Y, face at the skin (z 0 to -0.10) |
 | Photodiode window on the module face | 2.03 x 1.74 mm, centred at d -0.80, Y 15.44 |
 | LED window on the module face | 2.01 x 0.80 mm, centred at d -0.80, Y 13.30 |
@@ -107,7 +107,7 @@ The 10 V capacitor is an extended part because the basic 10 uF 0402 is rated 6.3
 1. The fab's stock has 1 MAXM86161EFD+T. A build needs another source or parts supplied to the fab.
 2. The MAXM86161 and the 0201 parts need the fab's standard assembly, which takes boards from 70 x 70 mm with rails and fiducials, so the board needs a panel. The fab also has to confirm assembly on a 0.4 mm board. The fallback is 0.6 mm, which puts the board top at z 2.05.
 3. The seat exists only as a candidate in the case model (`mech/rev_d_devkit/wrist_module/band_cad.py`, parameters `WING_*`). The pod design still has to take the wing, the pocket with 0.3 mm corner radii, the tab channel, the 0.8 mm floor strip between pocket and channel, and the sealing.
-4. The board-to-wall margin is 0.10 mm nominal and -0.05 mm at full print tolerance (case model). The pod print has to hold +/-0.10 mm, or the wing grows.
+4. The case model at commit 61fe2f6 keeps every clearance positive at the fab's +/-0.2 mm outline, +/-0.1 mm thickness and +/-0.15 mm print tolerance, with 0.05 mm left at worst. The board does not touch the lid, so silicone or an adhesive dot holds it.
 5. The flex's tab thickness (0.33 mm) and its copper (12 or 18 um) wait for the fab.
 6. The module has no 3D model in the project, so the 3D render shows its pads only.
 7. Crosstalk and contact through the open pocket with silicone round the module need a bench test. No cover glass is planned.
