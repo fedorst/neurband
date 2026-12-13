@@ -21,20 +21,20 @@ The lane between the pad rows is 3.5 mm wide and carries the bus, so the module 
 
 | Item | Position |
 |---|---|
-| Wing on pod 13's body (case) | d -4.1 to +5.15, Y +10.5 to +18.5, 2.85 mm tall, outside the 20 mm webbing |
-| Board | d -3.1 to +3.1, Y 11.0 to 17.40, z 1.45 to 1.85 (0.4 mm thick) |
+| Wing on pod 13's body (case) | d -4.2 to +5.45, Y +10.5 to +18.85, 2.85 mm tall, outside the 20 mm webbing |
+| Board | d -3.1 to +3.1, Y 11.0 to 17.40, z 1.45 to 1.85 (0.4 mm thick), in a board space 0.10 mm larger all round |
 | Module | Centre d -0.80, Y +14.60, long side along Y, face at the skin (z 0 to -0.10) |
 | Photodiode window on the module face | 2.03 x 1.74 mm, centred at d -0.80, Y 15.44 |
 | LED window on the module face | 2.01 x 0.80 mm, centred at d -0.80, Y 13.30 |
-| Pocket through the wing face | d -2.35 to +0.75, Y 12.35 to 16.85, open, module flush, black silicone in the gap |
+| Pocket through the wing face | 3.3 x 4.7 mm, d -2.45 to +0.85, Y 12.25 to 16.95, open, module flush, black silicone in the 0.20 mm gap |
 | Flex tab | d +1.65 to +4.10 from Y +10.5 to +17.50, five lands on its outer face at d +2.40 |
 | Tab rise | S-bend at radius 2.0 mm from the skin plane to z 1.07, between Y 10.5 and 13.4, one copper layer, no vias |
 | Tab under the lands | 0.33 mm thick (0.20 flex, 0.10 polyimide stiffener, about 0.03 adhesive), provisional |
-| Wing floor | z 0.85 under the board outside the openings, z 1.07 under the flat tab from Y 13.4, and z 0.65 or lower requested under d -3.1 to +1.45, Y 11.0 to 12.35 |
+| Wing floor | z 0.55 under d -3.2 to +1.30, Y 10.9 to 12.35 (the 10 uF capacitors), z 0.85 under the rest of the board, z 1.07 under the flat tab from Y 13.4 |
 
-The window positions come from ADI package outline 21-100309 rev B. The drawing does not name the two windows. This README calls the small one the LED window because the LED driver pins 6 to 8 are at that end of the package. Both windows lie inside the pocket with at least 0.5 mm to spare.
+The window positions come from ADI package outline 21-100309 rev B. The drawing does not name the two windows. This README calls the small one the LED window because the LED driver pins 6 to 8 are at that end of the package. Both windows lie inside the pocket with at least 0.7 mm to spare.
 
-The board ends at Y 17.40 so that the copper of tab pad 5 stays 0.2 mm from the edge. The case thread confirmed that board space on 13 December 2026, and its fitted assembly is `mech/rev_d_devkit/wrist_module/wrist_module_assembly.step`.
+The board ends at Y 17.40 so that the copper of tab pad 5 stays 0.2 mm from the edge. The case thread confirmed that board space on 13 December 2026. Its fitted assembly is `mech/rev_d_devkit/wrist_module/wrist_module_assembly.step` (commit 62c492d), and `band_fit.json` holds the populated fit under `pod13_wing` and `populated_pods`. No part of the board overlaps the wing on M, L or XL. The pocket is 0.20 mm wider than the module on each side because a 0.10 mm gap went negative at full print tolerance. The silicone in that gap is the optical seal.
 
 ## Pin mapping
 
@@ -55,7 +55,7 @@ The flex thread chose the order of lands 3 to 5 so that its single-layer tab nee
 - The MAXM86161 has no 1.8 V supply pin. It runs from VLED (3.0 V to 5.5 V, datasheet page 7) and makes its own 1.8 V with an internal regulator. VDD_POD is not used on this board.
 - LDO_EN is tied to VLED. Its absolute maximum is 6.0 V (page 7), and it reads high from 1.1 V (page 10). The module therefore starts whenever VLED is on.
 - C3 (1 uF) decouples VLDO and C4 (1 uF) decouples VREF, each to ground, as the pin table on page 14 and the layout notes on page 30 ask.
-- C1 and C2 are two 10 uF, 10 V X5R capacitors at VLED. The pin table asks for 10 uF. Two parts are used because a 0402 X5R part keeps only part of its capacitance at 5 V. About 8 uF remaining at 5 V is an estimate, to be read from the maker's DC-bias curve. Samsung gives their height as 0.50 +/- 0.20 mm, so they hang down to z 0.75 at most. They sit at d -2.1 to +1.3, Y 11.3 to 12.0, 0.25 mm clear of the tab channel where the tab is still rising, and the case thread was asked for a floor at z 0.65 or lower under them.
+- C1 and C2 are two 10 uF, 10 V X5R capacitors at VLED. The pin table asks for 10 uF. Two parts are used because a 0402 X5R part keeps only part of its capacitance at 5 V. About 8 uF remaining at 5 V is an estimate, to be read from the maker's DC-bias curve. Samsung gives their height as 0.50 +/- 0.20 mm, so they hang down to z 0.75 at most. They sit at d -2.1 to +1.3, Y 11.3 to 12.0, 0.25 mm clear of the tab channel where the tab is still rising, and the case model has a floor at z 0.55 under them, which leaves 0.20 mm nominal and 0.05 mm at full tolerance.
 - INTB is an open-drain output (pin table page 14, VOL_OD on page 10). Its pull-up and the I2C pull-ups are on the centre board.
 - SDA, SCL and INTB are rated to 6.0 V with respect to ground whatever VLED is (page 7). The board therefore does not load the PMIC's I2C bus while VLED is off.
 - Pins 6 to 8 are LED driver nodes. They are soldered to isolated pads and connect to nothing (page 14). GPIO (pin 13) is not used.
@@ -107,7 +107,7 @@ The 10 V capacitor is an extended part because the basic 10 uF 0402 is rated 6.3
 1. The fab's stock has 1 MAXM86161EFD+T. A build needs another source or parts supplied to the fab.
 2. The MAXM86161 and the 0201 parts need the fab's standard assembly, which takes boards from 70 x 70 mm with rails and fiducials, so the board needs a panel. The fab also has to confirm assembly on a 0.4 mm board. The fallback is 0.6 mm, which puts the board top at z 2.05.
 3. The seat exists only as a candidate in the case model (`mech/rev_d_devkit/wrist_module/band_cad.py`, parameters `WING_*`). The pod design still has to take the wing, the pocket with 0.3 mm corner radii, the tab channel, the 0.8 mm floor strip between pocket and channel, and the sealing.
-4. The case thread has not yet answered the request for a floor at z 0.65 or lower under the two 10 uF capacitors.
+4. The board-to-wall margin is 0.10 mm nominal and -0.05 mm at full print tolerance (case model). The pod print has to hold +/-0.10 mm, or the wing grows.
 5. The flex's tab thickness (0.33 mm) and its copper (12 or 18 um) wait for the fab.
 6. The module has no 3D model in the project, so the 3D render shows its pads only.
 7. Crosstalk and contact through the open pocket with silicone round the module need a bench test. No cover glass is planned.
